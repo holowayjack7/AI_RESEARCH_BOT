@@ -437,7 +437,10 @@
     "https://arxiv.org/abs/2611.33148",
     "https://developers.google.com/workspace/tasks/reference/mcp",
     "https://arxiv.org/html/2611.25582v1",
-    "https://huggingface.co/papers/2611.32649"
+    "https://huggingface.co/papers/2611.32649",
+    "https://github.com/aws-solutions/konductor",
+    "https://aws.amazon.com/blogs/security/introducing-api-and-ai-security-on-aws-from-discovery-to-protection",
+    "https://github.com/HUST-AI-HYZ/MemoryAgentBench"
   ],
   "seen_event_ids": [
     "evt-gpt6-astra-launch",
@@ -801,175 +804,12 @@
     "evt-cot-proxy-distillation",
     "evt-google-tasks-mcp-server-ga",
     "evt-autoragbench-rag-agent-benchmark",
-    "evt-iclworld-agent-benchmark"
+    "evt-iclworld-agent-benchmark",
+    "evt-aws-konductor-multiagent-sdlc",
+    "evt-aws-waf-ai-security-mcp",
+    "evt-memoryagentbench-evaluating-memory"
   ],
   "events": [
-    {
-      "event_id": "evt-gemini-35-flash-thought-preservation",
-      "title": "Gemini 3.5 Flash: Thought Preservation და მულტი-ტურნ მსჯელობის შენარჩუნება",
-      "category": "LLM APIs და ხელსაწყოები",
-      "primary_url": "https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.5",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 9,
-      "source_quality": 10,
-      "confidence": 95,
-      "tldr": "Gemini 3.5 Flash-მა დაამატა Thought Preservation ფუნქცია, რომელიც ავტომატურად ინარჩუნებს მსჯელობის კონტექსტს მულტი-ტურნ ლუპებში.",
-      "what_happened": "Google-მა წარადგინა Gemini 3.5 Flash აპი განახლებული პარამეტრებით და thinking_level მხარდაჭერით.",
-      "what_changed": "ხელით პრომპტებით მსჯელობის შენარჩუნება -> მოდელი ავტომატურად ატარებს აზროვნების კონტექსტს.",
-      "why_it_matters": "გაძლევს ძლიერ და სწრაფ მოდელს აგენტური ლუპებისა და კოდის დებაგინგისთვის.",
-      "key_takeaways": [
-        "მსჯელობის კონტექსტი ავტომატურად გადადის დიალოგის ისტორიაში.",
-        "thinking_level პარამეტრი აკონტროლებს აზროვნების სიღრმეს.",
-        "არ საჭიროებს API სტრუქტურის ცვლილებას."
-      ],
-      "technical_architecture": [
-        "გააჩნია შიდა მსჯელობის ბუფერი მულტი-ტურნ კომუნიკაციისთვის.",
-        "მხარდაჭერილია generation_config შიგნით thinking_level და thinking_budget ფლაგებით."
-      ],
-      "technical_details": [
-        "მოდელის სახელი: gemini-3.5-flash.",
-        "პარამეტრები: thinking_level: 'high', 'medium', 'low'."
-      ],
-      "potential_impact": "აუმჯობესებს აგენტების կოდის გენერაციისა და შეცდომების სწორების სიზუსტეს.",
-      "action_type": "TRY",
-      "action": "გამოძახე Gemini 3.5 Flash API thinking_level: 'high' პარამეტრით და შეამოწმე მრავალბიჯიანი კოდის დებაგინგი.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Short-term Opportunity"
-      ],
-      "verified_facts": [
-        "Gemini 3.5 Flash ავტომატურად ინარჩუნებს შუალედურ მსჯელობას მულტი-ტურნ დიალოგებში.",
-        "მხარს უჭერს thinking_level პარამეტრს ('low', 'medium', 'high').",
-        "კონტექსტი გადადის ისტორიაში ყოველგვარი API ცვლილების გარეშე."
-      ],
-      "interpretation": "მსჯელობის მოდელები უფრო ეფექტური ხდება აგენტურ ლუპებში, რადგან კონტექსტი არ იკარგება ნაბიჯებს შორის.",
-      "uncertainty": "არ არის სრულად დაკონკრეტებული ტოკენების დამატებითი ხარჯი შენარჩუნებული მსჯელობის გამო.",
-      "counter_argument": "ზედმეტმა შუალედურმა მსჯელობამ შეიძლება გაზარდოს latency და API გამოძახების ღირებულება.",
-      "strategic_assessment": "გამოიყენე Gemini 3.5 Flash აგენტურ ლუპებში, სადაც საჭიროა მრავალბიჯიანი კოდის დებაგინგი და იტერაციული რეפקტორინგი.",
-      "time_horizon": "short-term",
-      "what_could_change": "მრავალბიჯიანი აგენტები გახდებიან უფრო მდგრადი და ნაკლებად დაუშვებენ შეცდომებს გრძელ დიალოგებში.",
-      "risks": [
-        "გაზრდილი ტოკენების მოხმარება",
-        "დამატებითი latency რთული მსჯელობის დროს"
-      ],
-      "non_obvious_opportunity": "შეგიძლია გამოიყენო thinking_level პარამეტრი რთული ლოგიკური ამოცანების გადასაჭრელად დამატებითი Chain-of-Thought პრომპტების გარეშე.",
-      "fit_assessment": "შესანიშნავია შენი მიმდინარე ეტაპისთვის, როდესაც მოძრაობ LLM API-ებიდან tool calling-სა და agent loops-ისკენ."
-    },
-    {
-      "event_id": "evt-webharbor-evolving-gui-agents",
-      "title": "WebHarbor: 153 დოკერიზებული ვებსაიტი GUI აგენტების განსავითარებლად და შესაფასებლად",
-      "category": "AI Research / Agent Architecture",
-      "primary_url": "https://arxiv.org/abs/2611.03634",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 8,
-      "confidence": 90,
-      "tldr": "WebHarbor წარმოადგენს 153 დოკერიზებული ვებსაიტის ბაზას, რომელიც ეხმარება GUI აგენტებს რინფორსმენთ ლენინგში.",
-      "what_happened": "მკვლევარებმა გამოუშვეს WebHarbor, რომელიც რეალური ვებსაიტების დოკერიზებულ ასლებს აწვდის GUI აგენტებს.",
-      "what_changed": "ცოცხალ ვებსაიტებზე არასტაბილური ტესტები -> სტაბილური, დოკერიზებული და განმეორებადი გარემო.",
-      "why_it_matters": "გაძლევს სტაბილურ პლატფორმას აგენტების ვებ ავტომატიზაციის შესამოწმებლად.",
-      "key_takeaways": [
-        "153 დოკერიზებული ვებსაიტი უზრუნველყოფს დეტერმინისტულ ტესტირებას.",
-        "3,518 რეალური ამოცანა მულტი-ტურნ ვორკფლოვებისთვის.",
-        "კოდი და მონაცემები სრულად ღიაა."
-      ],
-      "technical_architecture": [
-        "დოკერზე გაშვებული ვებ სერვისები მართული Playwright სკრიპტებით.",
-        "ხელმისაწვდომია გამოსაყენებლად წვრთნისა და შეფასებისთვის."
-      ],
-      "technical_details": [
-        "მოიცავს 3,518 ამოცანას.",
-        "თავსებადია Qwen 4B დონის მოდელებთან."
-      ],
-      "potential_impact": "ქმნის საიმედო საფუძველს ავტონომიური ვებ აგენტების ინდუსტრიული ტესტირებისთვის.",
-      "action_type": "LEARN",
-      "action": "გაეცანი GitHub რეპოზიტორიას და შეისწავლე, როგორ მართავენ დოკერ კონტეინერებს აგენტური ტესტებისთვის.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "WebHarbor მოიცავს 153 დოკერიზებულ და შესრულებად ვებსაიტ გარემოს.",
-        "შეдержит 3,518 ამოცანას მულტი-ტურნ და ავტორიზებულ ვორკფლოვებზე.",
-        "Qwen 4B დონის GUI აგენტი გაწვრთნილი ამ გარემოში წარმატებით ეჯიბრება ღია ალტერნატივებს."
-      ],
-      "interpretation": "რეალური ვებსაიტების ცვალებადობის პრობლემა წყდება დოკერიზებული და დეტერმინისტული გარემოების შექმნით.",
-      "uncertainty": "დოკერიზებული გარემოებები შესაძლოა სრულად არ იმეორებდნენ რეალური ინტერნეტის ქსელურ შეყოვნებებს.",
-      "counter_argument": "სინთეზური გარემოებები ვერ ასახავენ რეალური ვებ სერვისების უსასრულო მრავალფეროვნებას.",
-      "strategic_assessment": "გამოიყენე ღია საწყისი კოდი და დოკერიზებული არქიტექტურა, რომ შეამოწმო შენი აგენტების ნავიგაცია სარეზერვო სავარჯიშო გარემოში.",
-      "time_horizon": "mid-term",
-      "what_could_change": "ვებ აგენტების ტესტირება გახდება სტანდარტიზებული და აღარ იქნება დამოკიდებული ცოცხალ ვებსაიტებზე.",
-      "risks": [
-        "დოკერის კონტეინერების გაშვების მაღალი რესურსული მოთხოვნა",
-        "გარემოს სინქრონიზაციის სირთულეები"
-      ],
-      "non_obvious_opportunity": "შეგიძლია შექმნა შენი პატარა დოკერიზებული ვებ აპლიკაცია და გაწვრთნა მარტივი Playwright აგენტი მონაცემების მოსაგროვებლად.",
-      "fit_assessment": "ძალიან კარგია აგენტების ევოლუციისა და ევალუაციის პატერნების შესასწავლად."
-    },
-    {
-      "event_id": "evt-tencent-loco-reasoning-compression",
-      "title": "LoCo: Local Preference Learning for Reasoning Compression",
-      "category": "AI Research / Agent Architecture",
-      "primary_url": "https://huggingface.co/papers/2611.04814",
-      "supporting_urls": [],
-      "importance": 9,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 8,
-      "confidence": 95,
-      "tldr": "LoCo მეთოდი ამცირებს reasoning ტოკენებს 40%-ით მათემატიკასა და კოდირებაში მსჯელობის დინამიკური შეჩერებით.",
-      "what_happened": "Tencent-ის მკვლევარებმა გამოაქვეყნეს LoCo, რომელიც იყენებს local preference learning-ს reasoning compression-ისთვის.",
-      "what_changed": "მთლიანი reasoning ტაექტორიის უცვლელად შენახვიდან გადავედით მდგომარეობაზე დაფუძნებულ პრეფერენციულ ტუნინგზე.",
-      "why_it_matters": "გაძლევს საშუალებას შეამცირო API ხარჯები და აგენტების პასუხის დრო (latency) ტოკენების ეკონომიით.",
-      "key_takeaways": [
-        "Reduces math completion length by up to 45.4%.",
-        "Reduces code completion length by up to 36.3%.",
-        "Uses DPO on self-generated state-conditioned preference pairs."
-      ],
-      "technical_architecture": [
-        "State-conditioned preference pairs with DPO optimization.",
-        "Local decision mechanism for overthinking state detection."
-      ],
-      "technical_details": [
-        "Trained on math traces and transfers to code tasks.",
-        "Releases code and model weights via Hugging Face."
-      ],
-      "potential_impact": "მკვეთრად ზრდის აგენტური სისტემების ხარჯ-ეფექტურობას და ამცირებს გამოთვლით დატვირთვას.",
-      "action_type": "LEARN",
-      "action": "გადახედე Hugging Face-ზე LoCo პროექტის რეპოზიტორიას და შეისწავლე როგორ მუშაობს DPO state-conditioned წყვილებზე.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value",
-        "Short-term Opportunity"
-      ],
-      "verified_facts": [
-        "LoCo uses local preference learning to teach reasoning models when to stop deliberating.",
-        "It reduces completion length by 41.7% to 45.4% on math and 23.4% to 36.3% on…",
-        "Trained entirely on self-generated mathematical traces with DPO."
-      ],
-      "interpretation": "მოდელები ხშირად აგრძელებენ ფიქრს მას შემდეგაც, რაც საკმარისი ინფორმაცია აქვთ, რაც ზრდის ლატენტობას და ხარჯებს.",
-      "uncertainty": "არ არის ბოლომდე ნათელი, რამდენად ზიანდება რთული მრავალეტაპიანი ლოგიკა ძალიან აგრესიული შეჩერებისას.",
-      "counter_argument": "ადრეული შეჩერებამ შეიძლება გამოტოვოს კრიტიკული თვითშემოწმების ფაზა რთულ ამოცანებში.",
-      "strategic_assessment": "შეისწავლე preference optimization და DPO მეთოდები — ეს გამოგადგება აგენტების ლატენტობისა და API ხარჯების შესამცირებლად.",
-      "time_horizon": "mid-term",
-      "what_could_change": "LLM API-ების გამოყენების ხარჯები მკვეთრად შემცირდება, რაც აგენტურ ამოცანებს უფრო ეკონომიურს გახდის.",
-      "risks": [
-        "Model might stop verification too early on tricky edge cases.",
-        "Requires access to reasoning model logits or open weights."
-      ],
-      "non_obvious_opportunity": "მცირე ღია მოდელების ტუნინგი LoCo მიდგომით საშუალებას გაძლევს ააგო ლოკალური, სწრაფი აგენტური რანთაიმი.",
-      "fit_assessment": "იდეალურია შენთვის, რადგან გაძლევს ინსტრუმენტს უფასო ღია მოდელების ოპტიმიზაციისთვის მცირე რესურსებით."
-    },
     {
       "event_id": "evt-adversarial-speculative-reasoning",
       "title": "Adversarial Speculative Reasoning Improves Long Horizon Agents",
@@ -6577,6 +6417,174 @@
       ],
       "non_obvious_opportunity": "აგენტების არქიტექტურაში Guardrail State Machine-ის დამატება, რომელიც ბლოკავს არასწორ Action-ს execution-მდე.",
       "fit_assessment": "მნიშვნელოვანი გაკვეთილია აგენტის საიმედოობის შესასწავლად — ცოდნა != შესრულებას."
+    },
+    {
+      "event_id": "evt-aws-konductor-multiagent-sdlc",
+      "title": "GitHub - aws-solutions/konductor: Open-Source AI Agent Framework მრავალაგენტიანი SDLC ავტომატიზაციისთვის",
+      "category": "აგენტის არქიტექტურა და წარმოება",
+      "primary_url": "https://github.com/aws-solutions/konductor",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 10,
+      "actionability": 9,
+      "source_quality": 8,
+      "confidence": 95,
+      "tldr": "AWS-მა გამოუშვა Konductor — open-source მრავალაგენტიანი ჩარჩო, რომელიც აერთიანებს PM, Architect, Developer და QA აგენტებს.",
+      "what_happened": "AWS Solutions-მა გამოაქვეყნა konductor რეპოზიტორია, რომელიც ავტომატიზებს კოდის წერის მთელ ციკლს სპეციალიზებული აგენტებით.",
+      "what_changed": "ადრე დეველოპერი手动 ატარებდა კოდს სხვადასხვა ჩატებს შორის, ხოლო ახლა ორკესტრატორი ავტომატურად გადასცემს არტეფაქტებს აგენტებს შორის.",
+      "why_it_matters": "გაძლევს მზა არქიტექტურულ პატერნს, თუ როგორ უნდა დააკავშირო რამდენიმე AI აგენტი ერთმანეთთან სერიოზული ამოცანების შესასრულებლად.",
+      "key_takeaways": [
+        "Konductor აერთიანებს პპროდუქტ მენეჯერს, არქიტექტორს, დეველოპერს და QA ინჟინერს ერთ სისტემაში.",
+        "თითოეული ფაზის შედეგი გადის დამოუკიდებელ შემოწმებას (Reviewer).",
+        "არ საჭიროებს დამატებით ინფრასტრუქტურას; ეფუძნება Kiro და Claude Code რუნტაიმებს."
+      ],
+      "technical_architecture": [
+        "orchestrator მართავს კონტექსტს და გადასცემს ამოცანებს სპეციალიზებულ სუბ-აგენტებს.",
+        "გამოიყენებს 79 სკილსა და 19 სტანდარტულ ოპერაციულ პროცედურას (SOPs)."
+      ],
+      "technical_details": [
+        "აერთიანებს k-product-manager, k-architect, k-developer და k-quality-assurance როლებს.",
+        "ავტომატურად ამოწმებს 50 ხაზზე მეტ კოდის ცვლილებებს ლინტერითა და ტესტებით."
+      ],
+      "potential_impact": "დეველოპერები შეძლებენ მოთხოვნიდან დასრულებულ რავილეველ კოდამდე მისვლას ხელით ჩარევის გარეშე, მინიმალური შეცდომებით.",
+      "action_type": "BUILD",
+      "action": "გადადგი კონდუქტორის რეპოზიტორია GitHub-იდან, შეისწავლე მისი AGENTS.md სტრუქტურა და აღწერე ერთი პატარა აგენტი შენი პერსონალური პროექტისთვის.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value",
+        "Real Business Opportunity"
+      ],
+      "verified_facts": [
+        "Konductor არის AWS Solutions-ის მიერ გამოშვებული open-source AI agent framework პროგრამული უზრუნველყოფის სასიცოცხლო ციკლის (SDLC)…",
+        "სისტემა შეიცავს სპეციალიზებულ აგენტებს: Product Manager, Architect, Developer და QA Engineer.",
+        "ორკესტრატორი ანაწილებს ამოცანებს და ამოწმებს თითოეულ ფაზას დამოუკიდებელი მიმოხილვით (Reviewer)."
+      ],
+      "interpretation": "ერთგენერატორიანი კოდირების ასისტენტების ეპოქა მთავრდება; რეალური პროდუქტიული ინჟინერია მოითხოვს მრავალაგენტიან ორკესტრაციას, სადაც როლები და შემოწმებები მკაცრად გამიჯნულია.",
+      "uncertainty": "კოდის ავტომატური გენერაციის დროს შესაძლებელია მრავალშრიანი აგენტების ტოკენების ხარჯი ძალიან მაღალი იყოს რეალური მცირე პროექტებისთვის.",
+      "counter_argument": "კოდის გენერაციისას მრავალი აგენტის ჩართვა ზრდის ლატენტობას და აძნელებს დებაგინგს, როცა შეცდომა ორკესტრაციის რომელიღაც შრეში იკარგება.",
+      "strategic_assessment": "გააანალიზე Konductor-ის არქიტექტურა GitHub-ზე. ეს არის ზუსტად ის პატერნი, რომელიც შენ შეგიძლია გამოიყენო საკუთარი აგენტური სისტემების ასაგებად უფასო API-ებით.",
+      "time_horizon": "mid-term",
+      "what_could_change": "პროგრამული უზრუნველყოფის დეველოპმენტში ადამიანის როლი გადაინაცვლებს ორკესტრაციასა და არქიტექტურულ ვერიფიკაციაზე, ხოლო კოდის წერას სრულად შეასრულებენ აგენტური გუნდები.",
+      "risks": [
+        "ტოკენების მაღალი მოხმარება რავალაგენტიანი ციკლის დროს",
+        "აგენტებს შორის კომუნიკაციის შეცდომები კომპლექსურ დავალებებზე"
+      ],
+      "non_obvious_opportunity": "შეგიძლია გამოიყენო Konductor-ის სტრუქტურული პატერნი შენივე თავისუფალი LLM მოდელებით (Llama/Qwen) და შექმნა მსუბუქი ლოკალური SDLC ორკესტრატორი.",
+      "fit_assessment": "ძალიან უხდება შენს მიზნებს, რადგან სწავლობ agent loops და state მართვას; Konductor არის საუკეთესო ღია კოდის არქიტექტურული ნიმუში შესასწავლად."
+    },
+    {
+      "event_id": "evt-aws-waf-ai-security-mcp",
+      "title": "AWS WAF AI Security და API Portal: MCP და LLM Endpoint-ების დაცვის მართული წესები",
+      "category": "აგენტების ინფრასტრუქტურა და MCP",
+      "primary_url": "https://aws.amazon.com/blogs/security/introducing-api-and-ai-security-on-aws-from-discovery-to-protection",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 10,
+      "confidence": 98,
+      "tldr": "AWS-მა გამოუშვა WAF API და AI Security მართული წესები MCP სერვერებისა და LLM Endpoint-ების დასაცავად.",
+      "what_happened": "AWS-მა წარმოადგინა API Portal და WAF მართული წესები API-ებისა და AI სერვერების აღმოსაჩენად და დასაცავად.",
+      "what_changed": "მანამდე MCP სერვერები დაცვის გარეშე იდგა Load Balancer-ების უკან, ხოლო ახლა ხელმისაწვდომია ავტომატური აღმოჩენა და უსაფრთხოების ფილტრაცია.",
+      "why_it_matters": "შენ სწავლობ MCP პროტოკოლს და აგენტების მშენებლობას; აგენტების უსაფრთხოების ცოდნა გაძლევს უპირატესობას.",
+      "key_takeaways": [
+        "API Portal ავტომატურად პოულობს LLM და MCP სერვერებს ორგანიზაციაში.",
+        "AWS WAF AI Security იცავს AI Endpoint-ებს არასანქცირებული გამოძახებისგან.",
+        "MCP და A2A კლიენტები კითხულობენ სერვერის ინსტრუქციებს tools/list პროტოკოლით."
+      ],
+      "technical_architecture": [
+        "API Portal ინტეგრირებულია Amazon API Gateway-თან და AWS Organizations-თან.",
+        "AWS WAF managed rule groups ამუშავებენ ტრაფიკს Application Load Balancer-ის წინ."
+      ],
+      "technical_details": [
+        "MCP კლიენტები იყენებენ tools/list მეთოდს ხელსაწყოების აღმოსაჩენად.",
+        "A2A სერვერები აქვეყნებენ Agent Card ფაილებს ავტომატური აღმოჩენისთვის."
+      ],
+      "potential_impact": "საოპერაციო გუნდები მიიღებენ ავტომატურ ხილვადობას AI ენდპოინტებზე, რაც ამცირებს იატაკქვეშა MCP სერვერების რისკებს.",
+      "action_type": "LEARN",
+      "action": "შეისწავლე როგორ მუშაობს MCP სერვერის tools/list პროტოკოლი და დაწერე Python სკრიპტი, რომელიც ამოწმებს შენი MCP სერვერის ენდპოინტების უსაფრთხოებას.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value",
+        "Real Business Opportunity"
+      ],
+      "verified_facts": [
+        "AWS-მა გამოუშვა API Portal რეგიონალური და ორგანიზაციული API და AI Endpoint-ების აღმოსაჩენად.",
+        "AWS WAF-ს დაემატა ორი ახალი მართული წესების ჯგუფი: API Security და AI Security.",
+        "AI სერვერები, როგორიცაა MCP და Agent2Agent (A2A), მუშაობენ Bedrock და EKS გარემოში."
+      ],
+      "interpretation": "AI აგენტების და MCP სერვერების მასობრივი გამოყენება ქმნის ახალ ევოლუციურ ზედაპირს უსაფრთხოების რისკებისთვის, რაც მოითხოვს ტრადიციული API WAF-ის გადასვლას AI-aware პროქსი და Gateway არქიტექტურაზე.",
+      "uncertainty": "უცნობია, რამდენად შეძლებს მართული წესების პაკეტი მორგებას ღია კოდის და თვითნაკეთი MCP სერვერების უნიკალურ JSON-RPC სტრუქტურებზე.",
+      "counter_argument": "მცირე პროექტებისთვის AWS WAF-ის სრული სტეკის გამართვა ძვირია და დეველოპერები უფრო მარტივ, ღია კოდის პროქსი გადაწყვეტილებებს ირჩევენ.",
+      "strategic_assessment": "ისწავლე MCP და Agent Gateway უსაფრთხოება ახლავე. აგენტების ეპოქაში ის ვინც უსაფრთხო და კონტროლირებად ინტეგრაციას აწყობს, ყველაზე ძვირადღირებული ინჟინერია.",
+      "time_horizon": "mid-term",
+      "what_could_change": "AI აგენტების ტრაფიკი გახდება ძირითადი ქსელური დატვირთვა, ხოლო MCP სერვერების ავტორიზაცია და Rate Limiting გახდება სტანდარტული ინფრასტრუქტურული მოთხოვნა.",
+      "risks": [
+        "ღრუბლოვანი WAF სერვისების მაღალი თვიური ხარჯები",
+        "MCP სერვერების დინამიური სქემების არასწორი ფილტრაცია"
+      ],
+      "non_obvious_opportunity": "შეგიძლია ააგო მსუბუქი, ღია კოდის MCP Proxy მცირე კომპანიებისთვის, რომლებიც ვერ იყენებენ ძვირიან AWS WAF სერვისებს.",
+      "fit_assessment": "იდეალურია შენი მიზნისთვის, რადგან MCP და აგენტების უსაფრთხოება არის ზუსტად ის სფერო, სადაც ტრადიციულ დეველოპერებს ცოდნა აკლია."
+    },
+    {
+      "event_id": "evt-memoryagentbench-evaluating-memory",
+      "title": "GitHub - HUST-AI-HYZ/MemoryAgentBench: ICLR 2026 ბენჩმარკი LLM აგენტების გრძელვადიანი მეხსიერების შესაფასებლად",
+      "category": "AI Evaluation & საიმედოობა",
+      "primary_url": "https://github.com/HUST-AI-HYZ/MemoryAgentBench",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 8,
+      "confidence": 95,
+      "tldr": "MemoryAgentBench (ICLR 2026) აფასებს აგენტების მეხსიერებას 4 კრიტერიუმით: ძიება, ტესტ-დროს სწავლება, გრძელი კონტექსტი და კონფლიქტების მოგვარება.",
+      "what_happened": "გამოქვეყნდა MemoryAgentBench რეპოზიტორია, რომელიც ტესტავს აგენტების მეხსიერების უნარებს Letta, Mem0 და Cognee ბიბლიოთეკების გამოყენებით.",
+      "what_changed": "ადრე აგენტების მეხსიერება იზომებოდა მარტივი RAG ტესტებით, ხოლო ახლა გამოიყენება მრავალსვლიანი ინკრემენტული დიალოგური სცენარები.",
+      "why_it_matters": "აგენტი, რომელსაც არ ახსოვს მომხმარებლის წინა ინსტრუქციები, არის უბრალოდ ჩვეულებრივი ჩატი. მეხსიერება არის ბიზნეს აგენტების საფუძველი.",
+      "key_takeaways": [
+        "მოიცავს 4 ძირითად კომპეტენციას: Accurate Retrieval, Test-Time Learning, Long-Range Understanding, Conflict Resolution.",
+        "ინტეგრირებულია Lettal და Mem0 ღია კოდის მეხსიერების ჩარჩოებთან.",
+        "იყენებს 'inject once, query multiple times' დიზაინის ფილოსოფიას ეფექტურობისთვის."
+      ],
+      "technical_architecture": [
+        "მუშაობს Python 3.10 და PyTorch გარემოში.",
+        "იყენებს Cognee და Letta არქიტექტურებს გრძელვადიანი მეხსიერების ინდექსირებისთვის."
+      ],
+      "technical_details": [
+        "მოითხოვს torch და numpy პაკეტებს (numpy<2 ვერსია კონფლიქტების თავიდან ასაცილებლად).",
+        "შეიცავს EventQA და FactConsolidation ახალ სინთეზურ დიალოგურ სატესტო ნაკრებებს."
+      ],
+      "potential_impact": "დეველოპერები შეძლებენ ობიექტურად გაზომონ და გააუმჯობესონ თავიანთი აგენტების მეხსიერების საიმედოობა.",
+      "action_type": "TRY",
+      "action": "დააკლონე MemoryAgentBench რეპოზიტორია და გაუშვი მისი საბაზისო ტესტი ადგილობრივად Mem0 ბიბლიოთეკის ინტეგრაციით.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value",
+        "Real Technical Skill"
+      ],
+      "verified_facts": [
+        "MemoryAgentBench არის ICLR 2026 კონფერენციაზე მიღებული ბენჩმარკი LLM აგენტების მეხსიერების შესაფასებლად.",
+        "ბენჩმარკი აფასებს ოთხ ძირითად კომპეტენციას: Accurate Retrieval (AR), Test-Time Learning (TTL), Long-Range Understanding (LRU) და…",
+        "პროექტი ინტეგრირებულია ცნობილ მეხსიერების ბიბლიოთეკებთან: Letta, Mem0 და Cognee."
+      ],
+      "interpretation": "აგენტების მთავარი შეზღუდვა დღეს არის არა ზოგადი ინტელექტი, არამედ გრძელვადიანი მეხსიერების მართვა მრავალჯერადი დიალოგების დროს. მეხსიერების არქიტექტურა ხდება აგენტების ინჟინერიის ცენტრი.",
+      "uncertainty": "ბენჩმარკის შედეგები ძლიერ არის დამოკიდებული გამოყენებულ LLM მოდელზე, რაც ართულებს სუფთა მეხსიერების ალგორითმის ეფექტურობის იზოლირებას.",
+      "counter_argument": "დღევანდელი კონტექსტური ფანჯრების ზრდა (მაგალითად 1M-token) ნაწილობრივ ხსნის გრძელვადიანი მეხსიერების პრობლემას და ხდის რთულ ვექტორულ მეხსიერებას ზედმეტს.",
+      "strategic_assessment": "გაეცანი MemoryAgentBench-ის კოდს და შეისწავლე როგორ მუშაობს Mem0 ან Cognee ბიბლიოთეკები. აგენტებს, რომლებსაც შენ აგებ, სჭირდებათ მყარი მეხსიერების შრე.",
+      "time_horizon": "mid-term",
+      "what_could_change": "სტატიკური RAG სისტემები შეიცვლება დინამიური აგენტური მეხსიერების მართვის სისტემებით, რომლებიც ავტომატურად ახლებენ ფაქტებს და წყვეტენ კონფლიქტებს.",
+      "risks": [
+        "მეხსიერების ბაზების სინქრონიზაციის სირთულეები",
+        "დღევანდელი მეხსიერების ჩარჩოების მაღალი დამოკიდებულება ძვირიან LLM მოდელებზე"
+      ],
+      "non_obvious_opportunity": "შეგიძლია შეიმუშაო ძალიან მსუბუქი, SQLite-ზე დაფუძნებული მახსოვრობის მოდული შენი აგენტებისთვის, რომელიც არ საჭიროებს მძიმე ბიბლიოთეკებს.",
+      "fit_assessment": "ძალიან გეხმარება, რადგან შენ გადმოიარე SQL და ახლა მოძრაობ tool calling-იდან agent loops და state მართვისკენ."
     }
   ],
   "topics": {
@@ -6684,7 +6692,7 @@
     "AI Research & Agent Optimization": 1,
     "AI Research & Agent Infrastructure": 1,
     "AI Coding Tools და Agent Architecture": 1,
-    "აგენტების ინფრასტრუქტურა და MCP": 26,
+    "აგენტების ინფრასტრუქტურა და MCP": 27,
     "აგენტების ინფრასტრუქტურა და უსაფრთხოება": 2,
     "": 1,
     "AI Research & RAG": 1,
@@ -6697,7 +6705,7 @@
     "RAG & Database Architecture": 2,
     "აგენტის არქიტექტურა და Cost Optimization": 1,
     "აგენტების უსაფრთხოება და Sandbox": 3,
-    "AI Evaluation & საიმედოობა": 26,
+    "AI Evaluation & საიმედოობა": 27,
     "აგენტის არქიტექტურა და ხელსაწყოები": 4,
     "Long-Term Career Strategy": 1,
     "უსაფრთხოება და ღია კოდი": 1,
@@ -6723,7 +6731,7 @@
     "აგენტის არქიტექტურა და საიმედოობა": 1,
     "Open Source AI & Model Architecture": 1,
     "აგენტის არქიტექტურა და ინფრასტრუქტურა": 2,
-    "აგენტის არქიტექტურა და წარმოება": 7,
+    "აგენტის არქიტექტურა და წარმოება": 8,
     "AI Research / Self-Improvement": 1,
     "აგენტების არქიტექტურა და ინფრასტრუქტურა": 1,
     "აგენტის არქიტექტურა და Open Source": 2,
@@ -6736,242 +6744,6 @@
     "ინფრასტრუქტურა და ოპტიმიზაცია": 2
   },
   "reports": [
-    {
-      "date": "2026-11-12",
-      "summary": "დღევანდელი ანალიზი ფოკუსირდება LLM აგენტების API ხარჯებისა და ლატენტურობის რადიკალურ შემცირებაზე. ReTrace კვლევა აჩვენებს, თუ როგორ ვთარგმნოთ აგენტის ლოგები სწრაფ Python Workflow-ში, ხოლო SteerDistill საშუალებას იძლევა W4A16 ქვანტიზებული აგენტები ვმართოთ BF16 სიზუსტით. AWS-მა გამოუშვა Claude Haiku 5.5 Effort Control-ით, რაც მაღალი სიხშირის subagent-ების ხარჯს 75%-ით ამცირებს.",
-      "events": [
-        {
-          "event_id": "evt-retrace-agent-distillation-workflows",
-          "title": "ReTrace: Tool-Using აგენტების დისტილაცია Planner-Free კოდურ Workflows-ში",
-          "category": "აგენტის არქიტექტურა და ოპტიმიზაცია",
-          "primary_url": "https://arxiv.org/abs/2611.14492",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 10,
-          "actionability": 9,
-          "source_quality": 8,
-          "confidence": 92,
-          "tldr": "ReTrace გარდაქმნის LLM აგენტის ტრესებს planner-free Python კოდად, რაც ლატენტურობას 170s-დან 1.3s-მდე ამცირებს 24%-ით ნაკლები ხარჯით.",
-          "what_happened": "მკვლევარებმა წარადგინეს ReTrace არქიტექტურა, რომელიც natural language SOP-ებს და აგენტის ლოგებს გარდაქმნის შესრულებად rule-based Workflow კოდად.",
-          "what_changed": "მანამდე ყოველი ინსტრუმენტის გამოძახება მოითხოვდა LLM Planner-ს -> ახლა კოდი იღებს გადაწყვეტილებას, ხოლო LLM გამოიყენება მხოლოდ წესების შესადგენად.",
-          "why_it_matters": "შენ შეგიძლია ააგო საწარმოო აგენტები უფასო API tier-ების ლიმიტებში, რადგან LLM გამოძახება ხდება მხოლოდ ერთხელ Workflow-ს შესაქმნელად.",
-          "key_takeaways": [
-            "ReTrace ამცირებს აგენტის latency-ს 170 წამიდან 1.3 წამამდე",
-            "API ხარჯი მცირდება 24%-ით 93.8% task success-ის შენარჩუნებით",
-            "LLM reasoning traces გამოიყენება if/else პირობების შესადგენად"
-          ],
-          "technical_architecture": [
-            "SOP Log Extractor -> Rule Document Compiler -> Executable Python Workflow",
-            "Self-repair loop: 3 rounds of failure repair lifts success to 87.8%"
-          ],
-          "technical_details": [
-            "Python subprocess and AST parsing for workflow generation",
-            "tau2-Bench and SOP-Bench task execution benchmarking",
-            "Rule extraction from agent tool-call reasoning trace strings"
-          ],
-          "potential_impact": "საშუალებას იძლევა საწარმოო პროცესების ავტომატიზაცია განხორციელდეს მილიწამებში, API ხარჯების მინიმუმამდე დაყვანით.",
-          "action_type": "BUILD",
-          "action": "დაწერე Python სკრიპტი, რომელიც შენი Telegram ბოტის JSON traces-ებიდან ამოიღებს ხშირად განმეორებად Tool Calls-ებს და გარდაქმნის if/else ფუნქციებად.",
-          "evidence": [],
-          "factuality_level": "single_source",
-          "classification": [
-            "Real Technical Skill",
-            "Real Business Opportunity",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "ReTrace ამცირებს აგენტის შესრულების დროს 170 წამიდან 1.3 წამამდე tau2-Bench ბენჩმარკზე",
-            "79 საწარმოო SOP პროცედურაზე ReTrace ინარჩუნებს 93.8% წარმატებას 24%-ით ნაკლები API ხარჯით",
-            "სწავლების შეცდომების 3-ეტაპიანი repair პროცესი ზრდის შეასრულების სიზუსტეს 66.7%-იდან 87.8%-მდე"
-          ],
-          "interpretation": "LLM Planner-ის ყოველ ნაბიჯზე გამოძახება ძვირი და ნელია. ReTrace იღებს აგენტის ლოგებს და აგენერირებს ლოგიკურ Python rules-ებს, რაც საწარმოო ბიზნეს-პროცესებს კოდურ ავტომატიზაციად გარდაქმნის.",
-          "uncertainty": "კვლევა ეყრდნობა ფიქსირებულ SOP-ებს; დინამიურ, უცნობ გარემოში სუფთა კოდური Workflow ვერ შეცვლის LLM მსჯელობას.",
-          "counter_argument": "თუ ბიზნეს-პროცესი ხშირად იცვლება, კოდური წესების ხელახალი გენერაცია და repair ციკლი უფრო ძვირი დაჯდება, ვიდრე LLM-ის გამოყენება.",
-          "strategic_assessment": "გამოიყენე ReTrace პატერნი შენს Telegram ბოტებში: ჩაწერე აგენტის traces, ამოიღე განმეორებადი if/else პირობები და შეცვალე LLM Planner-ი სწრაფი Python ლოგიკით.",
-          "time_horizon": "short-term",
-          "what_could_change": "ბიზნეს აგენტების არქიტექტურა გადავა hybrid მოდელზე: LLM გამოიყენება მხოლოდ უცნობი შემთხვევებისთვის, ხოლო ცნობილი SOP სრულდება ლოკალური Python კოდით.",
-          "risks": [
-            "არასაკმარისი traces იწვევს კოდის შეცდომებს ッジ-ქეისებზე",
-            "Repair ციკლისთვის საჭიროა ხელით ეტიკეტირებული მონაცემები"
-          ],
-          "non_obvious_opportunity": "შეგიძლია შექმნა მცირე ბიზნესებისთვის Agent-to-Code დისტილაციის სერვისი: აწყობ დემო აგენტს, აგროვებ ლოგებს და ყიდი 100x უფრო სწრაფ Python script-ს.",
-          "fit_assessment": "იდეალურად ერგება 16 წლის დეველოპერის პროფილს: მოითხოვს მხოლოდ Python fundamentals და ამცირებს API API ხარჯებს 0 დოლარამდე."
-        },
-        {
-          "event_id": "evt-aws-bedrock-haiku-55-strands-agentcore",
-          "title": "AWS AI განახლება: Claude Haiku 5.5 Effort Control-ით, AgentCore და open-source Strands SDK",
-          "category": "LLM APIs და ხელსაწყოები",
-          "primary_url": "https://aws.amazon.com/blogs/machine-learning/icymi-what-landed-for-ai-builders-in-october-2026",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 9,
-          "source_quality": 10,
-          "confidence": 95,
-          "tldr": "AWS Bedrock-ზე ჩაეშვა Claude Haiku 5.5 75%-ით ნაკლები ფასით და Effort Control-ით, GPT-6.1 Terra და open-source Strands agent SDK.",
-          "what_happened": "AWS-მა გამოაქვეყნა 2026 წლის ოქტომბრის AI ინსტრუმენტების განახლება, მათ შორის ახალი იაფი მოდელები subagent-ებისთვის და ღია Agent framework.",
-          "what_changed": "მანამდე მცირე მოდელებს არ ჰქონდათ reasoning effort კონტროლი -> ახლა Haiku 5.5 საშუალებას იძლევა დაარეგულირო ხარჯი და ინტელექტი თითოეულ ეტაპზე.",
-          "why_it_matters": "შეგიძლია შეამცირო შენი აგენტების API ხარჯი 75%-ით და ააგო მულტი-აგენტური იერარქიული სისტემები მინიმალური capital-ით.",
-          "key_takeaways": [
-            "Haiku 5.5 არის 75%-ით იაფი და მოიცავს Effort Controls-ს",
-            "GPT-6.1 Terra ხელმისაწვდომია 1M ტოკენის კონტექსტით",
-            "Strands SDK არის open-source ინსტრუმენტი აგენტების ასაგებად"
-          ],
-          "technical_architecture": [
-            "Orchestrator Model (Opus/Sonnet) -> Subagent Pool (Haiku 5.5 with Effort Tuning)",
-            "Amazon Bedrock AgentCore abstraction over Strands open-source SDK"
-          ],
-          "technical_details": [
-            "1 Million input token context window support on Terra",
-            "Effort parameter tuning (low/medium/high) per execution call",
-            "Nova 2.5 Sonic low-latency speech-to-speech integration"
-          ],
-          "potential_impact": "Multi-agent სისტემების დეპლოის ხარჯი რადიკალურად მცირდება საწარმოო და პერსონალურ პროექტებში.",
-          "action_type": "TRY",
-          "action": "გამოცადე Claude Haiku 5.5 API-ში effort პარამეტრის ცვლილება JSON სტრუქტურირებული output-ის გენერირებისას.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Short-term Opportunity"
-          ],
-          "verified_facts": [
-            "Claude Haiku 5.5 ღირს 75%-ით ნაკლები Claude Haiku 4.5-თან შედარებით და პირველია Haiku სერიიდან effort…",
-            "GPT-6.1 Terra ხელმისაწვდომია Bedrock-ზე 1M ტოკენის კონტექსტით და Sol მოდელზე 3-ჯერ სწრაფი სიჩქარით",
-            "Amazon Bedrock AgentCore და open-source Strands SDK უზრუნველყოფს მოდელ-აგნოსტიკურ აგენტების დეპლოის"
-          ],
-          "interpretation": "Claude Haiku 5.5 ხდება მთავარი ინსტრუმენტი subagent-ების არქიტექტურისთვის, სადაც Opus/Sonnet გეგმავს, ხოლო Haiku ასრულებს იაფად ხარისხის tuning-ის შესაძლებლობით.",
-          "uncertainty": "Bedrock-ის enterprise pricing შესაძლოა მაინც მოითხოვდეს საკრედიტო ბარათს, თუმცა Anthropic Direct API სთავაზობს მსგავს ტარიფებს.",
-          "counter_argument": "მრავალი მცირე მოდელის კასკადური გამოძახება ზოგჯერ ზრდის საერთო ლატენტურობას ერთიან დიდ მოდელთან შედარებით.",
-          "strategic_assessment": "გამოიყენე Haiku 5.5 Effort Control შენს multi-agent სისტემებში: მარტივი ტასკებისთვის დაწიე effort 0-ზე, ხოლო რთულ JSON Tool Call-ებზე გაზარდე.",
-          "time_horizon": "short-term",
-          "what_could_change": "Multi-agent არქიტექტურის ფასი 4-ჯერ შემცირდება, რაც საშუალებას მისცემს დეველოპერებს გააშვან ათობით პარალელური subagent-ი 1 დოლარის ფარგლებში.",
-          "risks": [
-            "Effort Control-ის არასწორმა პარამეტრებმა შეიძლება გამოიწვიოს tool call Schema-ს გაფუჭება",
-            "AWS Bedrock SDK-ს ლიმიტები უფასო tier-ზე"
-          ],
-          "non_obvious_opportunity": "შეგიძლია ააგო Telegram-ის automated research bot, სადაც Haiku 5.5 აჯამებს სტატიებს დაბალი effort-ით, ხოლო ძვირი მოდელი იწერება მხოლოდ საბოლოო ანალიზისთვის.",
-          "fit_assessment": "იდეალურია დაბალი ბიუჯეტის მქონე 16 წლის დეველოპერისთვის: 75%-იანი ფასდაკლება და Effort Control გაძლევს მაქსიმალურ leverage-ს."
-        },
-        {
-          "event_id": "evt-steerdistill-quantized-agent-distillation",
-          "title": "SteerDistill: LLM აგენტების ქვანტიზაცია (W4A16) Closed-Loop Teacher Steering-ით",
-          "category": "აგენტის არქიტექტურა და ოპტიმიზაცია",
-          "primary_url": "https://huggingface.co/papers/2611.13410",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 8,
-          "confidence": 88,
-          "tldr": "SteerDistill საშუალებას იძლევა W4A16 ქვანტიზებულმა აგენტებმა შეინარჩუნონ BF16 სიზუსტე teacher feedback-ის და კონტექსტური დისტილაციის მეშვეობით.",
-          "what_happened": "მკვლევარებმა შექმნეს SteerDistill მეთოდი, სადაც BF16 მოდელი ასწორებს 4-bit სტუდენტი აგენტის შეცდომებს closed-loop გარემოში.",
-          "what_changed": "მანამდე 4-bit ქვანტიზაცია იწვევდა აგენტის Tool Call შეცდომებს -> ახლა SteerDistill ინარჩუნებს ორიგინალ სიზუსტეს 67%-ით ნაკლები სწავლების ხარჯით.",
-          "why_it_matters": "საშუალებას გაძლევს გაშვა რთული აგენტური ლოგიკა იაფ ან ლოკალურ ჰოსტინგზე (მაგ. GitHub Actions ან მცირე VPS) ძვირადღირებული API-ების გარეშე.",
-          "key_takeaways": [
-            "W4A16 აგენტი ინარჩუნებს BF16 მოდელის ეფექტურობას",
-            "67%-ით ნაკლები GPU საათი სჭირდება QeRL baseline-თან შედარებით",
-            "შესრულების ტრაექტორიები უფრო მოკლე და ზუსტია"
-          ],
-          "technical_architecture": [
-            "Frozen BF16 Teacher -> Closed-loop Execution Feedback -> Quantized Student Update",
-            "Context Distillation without teacher prompts during inference"
-          ],
-          "technical_details": [
-            "W4A16 and W2A16 quantization levels evaluated on Qwen3-8B",
-            "Benchmarked across tau2-Bench and BFCL tool calling test suites",
-            "Trajectory compression and locally verified step corrections"
-          ],
-          "potential_impact": "ლოკალური და იაფი აგენტების ეფექტურობა უახლოვდება frontier მოდელების დონეს.",
-          "action_type": "LEARN",
-          "action": "გადახედე SteerDistill-ის GitHub რეპოზიტორიას და გაიაზრე, როგორ გამოიყენება Teacher Execution Feedback აგენტის შეცდომების გამოსასწორებლად.",
-          "evidence": [],
-          "factuality_level": "corroborated",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "SteerDistill W4A16 ქვანტიზაციისას ინარჩუნებს BF16 მოდელის შედეგთან 1 ქულის ფარგლებში ახლოს მყოფ სიზუსტეს",
-            "tau2-Bench ბენჩმარკზე გადააჭარბა QeRL მოდელს 1.84%-ით 67%-ით ნაკლები GPU საათების დახარჯვით",
-            "გამოყენებულია Closed-loop guidance BF16 teacher მოდელიდან სტუდენტის შეცდომების გასასწორებლად"
-          ],
-          "interpretation": "დაბალი ბიტის ქვანტიზაცია (4-bit/2-bit) აფუჭებს აგენტის მიერ გარემოს აღქმას. Teacher-guided correction საშუალებას იძლევა მცირე ლოკალურმა მოდელებმა იმოქმედონ ფლაგმანური მოდელების დონეზე.",
-          "uncertainty": "საჭიროებს BF16 მასწავლებელ მოდელთან წვდომას distillation-ის ეტაპზე, რაც თავდაპირველად მოითხოვს Compute რესურსს.",
-          "counter_argument": "ღრუბლოვანი API-ების ფასის სწრაფი ვარდნის ფონზე, ლოკალური 4-bit მოდელების ტრეინინგი შეიძლება ნაკლებად მომგებიანი იყოს მცირე პროექტებისთვის.",
-          "strategic_assessment": "ისწავლე აგენტების distillation პრინციპები. ლოკალური open-weight მოდელების (Qwen/GLM) ეფექტური მართვა 4-bit რეჟიმში გაძლევს უპირატესობას დაბალბიუჯეტიან პროექტებში.",
-          "time_horizon": "mid-term",
-          "what_could_change": "აგენტური AI გადავა ლოკალურ edge მოწყობილობებზე: 4-bit მოდელები შეძლებენ რთული tool-calling დავალებების შესრულებას სერვერული API-ების გარეშე.",
-          "risks": [
-            "W2A16 ქვანტიზაციისას შესაძლოა მოხდეს reasoning loop-ის გაწყვეტა",
-            "Teacher model-ის ლიცენზიის შეზღუდვები distillation-ზე"
-          ],
-          "non_obvious_opportunity": "შეგიძლია შექმნა ლოკალური Telegram აგენტი, რომელიც მუშაობს უფასო Ollama/Qwen 4-bit მოდელზე და არ მოითხოვს თვიურ API ბილინგს.",
-          "fit_assessment": "მნიშვნელოვანია შენი კარიერული ზრდისთვის: გიჩვენებს, როგორ მუშაობს აგენტების ოპტიმიზაცია API-ების მიღმა, ლოკალურ GPU/CPU გარემოში."
-        },
-        {
-          "event_id": "evt-continual-arc-agent-harness-limits",
-          "title": "Continual-ARC: აგენტების Harness Memory vs წონებზე დაფუძნებული Continual Learning",
-          "category": "AI Research / Agent Architecture",
-          "primary_url": "https://arxiv.org/abs/2611.14505",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 8,
-          "actionability": 7,
-          "source_quality": 8,
-          "confidence": 89,
-          "tldr": "Continual-ARC ავლენს, რომ აგენტის Harness-ში მეხსიერების შენახვა ვერ უზრუნველყოფს გენერალიზაციას წონების განახლების ან მკაცრი ინსტრუქციების გარეშე.",
-          "what_happened": "დაინერგა Continual-ARC ბენჩმარკი, რომელმაც შეადარა memory-based აგენტები და weight-based სწავლება ARC ამოცანების უწყვეტ ნაკადზე.",
-          "what_changed": "მანამდე ითვლებოდა, რომ long-term memory harness საკმარისი იყო აგენტის განვითარებისთვის -> კვლევამ აჩვენა harness-ის ლიმიტები უცნობ ამოცანებზე.",
-          "why_it_matters": "აგენტების დაპროექტებისას ყურადღება უნდა გადაიტანო ზუსტ ეფექტურ State-ზე და არა უსასრულო ტექსტური ისტორიის შენახვაზე.",
-          "key_takeaways": [
-            "Harness persistence ვერ აუმჯობესებს გენერალიზაციას unseen tasks-ზე",
-            "Simple demonstration caching ხშირად სჯობნის რთულ agent memory harness-ებს",
-            "წონების განახლება (weight-based learning) აუცილებელია durable skill-ისთვის"
-          ],
-          "technical_architecture": [
-            "Task Stream -> Agent Harness Persistence Layer -> Feedback Budget Scorer",
-            "Frozen LLM Backbones (Qwen3.5-9B, GLM-5.3 Flash) vs Weight Fine-Tuning"
-          ],
-          "technical_details": [
-            "Continual task evaluation across three ARC-AGI benchmark editions",
-            "Feedback budget scoring based on demonstration requests and execution retries",
-            "Comparison of prompt induction vs weight imitation baselines"
-          ],
-          "potential_impact": "ცვლის AI ინჟინრების მიდგომას აგენტების long-term state-ისა და continual learning არქიტექტურის მიმართ.",
-          "action_type": "LEARN",
-          "action": "წაიკითხე Continual-ARC სტატიის Abstract და გაიაზრე, რატომ სჯობნის სტრუქტურირებული State Caching უბრალო Chat Memory-ს.",
-          "evidence": [],
-          "factuality_level": "single_source",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "Continual-ARC აფასებს აგენტების უნარების ათვისებას ARC-AGI-ს 3 გამოცემის საფუძველზე",
-            "აგენტის harness-ში მეხსიერების (persistence) შენარჩუნება ვერ აუმჯობესებს უცნობ დავალებებზე გენერალიზაციას explicit guidance-ის გარეშე",
-            "მეხსიერებაზე დაფუძნებული აგენტები ჩამოუვარდებიან უბრალო demonstration caching-ს და წონების სწავლებაზე დაფუძნებულ მეთოდებს"
-          ],
-          "interpretation": "მხოლოდ Prompt Context-ში ან Vector DB-ში ისტორიის შენახვა (Harness Persistence) საკმარისი არ არის აგენტის დასასწავლად. ნამდვილი გენერალიზაცია მოითხოვს fine-tuning-ს ან მკაცრად სტრუქტურირებულ ექსპერტულ ინსტრუქციებს.",
-          "uncertainty": "ბენჩმარკი იყენებს ARC-AGI ამოცანებს, რომლებიც აბსტრაქტულია; ბიზნეს ტასკებზე Harness Memory შესაძლოა უკეთ მუშაობდეს.",
-          "counter_argument": "კარგად დაპროექტებულმა RAG და Graph Memory არქიტექტურამ შესაძლოა ჩაანაცვლოს წონების ცვლილება ბიზნეს აპლიკაციების 90%-ში.",
-          "strategic_assessment": "ნუ დაეყრდნობი მხოლოდ \"აგენტის მეხსიერებას\" პროμπტში. გამოიყენე მკაცრი Tool Rules, სქემები და სტრუქტურირებული State Machine-ები აგენტის საიმედოობისთვის.",
-          "time_horizon": "long-term",
-          "what_could_change": "მომავლის აგენტური არქიტექტურები გადავლენ Test-Time Weight Adaptation-ზე (წონების სწრაფ განახლებაზე) უბრალო Context Ingestion-ის ნაცვლად.",
-          "risks": [
-            "Context Window-ის გადატვირთვა უსარგებლო historical traces-ით",
-            "მეხსიერების დეგრადაცია დროთა განმავლობაში (Memory Drift)"
-          ],
-          "non_obvious_opportunity": "შეგიძლია შექმნა hybrid სისტემა, სადაც აგენტი წარმატებულ traces-ებს ინახავს SQLite-ში და იყენებს მათ Few-Shot Prompt-ების დინამიურ სელექტორად.",
-          "fit_assessment": "ეხმარება 16 წლის AI ინჟინერს თავიდან აიცილოს პოპულარული ილუზია, თითქოს \"Agent Memory\" პრობლემას უბრალო chat history ინახავს."
-        }
-      ],
-      "trends": [
-        "LLM აგენტების დისტილაცია სწრაფ k-step Python workflows-ში (ReTrace პატერნი)",
-        "4-bit დაბალი სიზუსტის (W4A16) აგენტების ეფექტურობის აღდგენა Closed-Loop Teacher Steering-ით",
-        "Subagent-ების ხარჯების შემცირება Effort Control და იაფი მოდელების (Haiku 5.5) კასკადებით"
-      ]
-    },
     {
       "date": "2026-11-13",
       "summary": "Google-მა გამოუშვა Gemini 4 Hydrogen agentic workflows-ისთვის, რომელიც Google AI Studio-ს უფასო Tier-შია ხელმისაწვდომი და მულტი-აგენტური დამხმარე მოდელის როლს ასრულებს. AWS-მა და LiteLLM-მა წარმოადგინეს LLM Gateway პატერნი virtual keys და token limits მართვისთვის. SO-Arena ბენჩმარკმა დაადგინა, რომ მაღალი accuracy აგენტების decision reliability-ს და ოპციების ცვლილებისას სტაბილურობას არ გარანტირებს.",
@@ -10929,14 +10701,192 @@
         "Action-Only Distillation: პატარა მოდელების სწავლება დახურული LLM-ების ტრაექტორიებიდან CoT-ის გარეშე",
         "Remote MCP Standard: Google Workspace API-ების მასობრივი გადაყვანა Remote MCP Endpoint-ებზე"
       ]
+    },
+    {
+      "date": "2026-11-26",
+      "summary": "AWS-მა წარმოადგინა WAF API და AI Security მართული წესები MCP და LLM Endpoint-ების დასაცავად. Konductor გთავაზობთ multi-agent SDLC ავტომატიზაციას კოდის დამოუკიდებელი შემოწმებით. აგრეთვე, MemoryAgentBench ზომავს LLM აგენტების გრძელვადიან მეხსიერებას მრავალჯერადი დიალოგის დროს.",
+      "events": [
+        {
+          "event_id": "evt-aws-konductor-multiagent-sdlc",
+          "title": "GitHub - aws-solutions/konductor: Open-Source AI Agent Framework მრავალაგენტიანი SDLC ავტომატიზაციისთვის",
+          "category": "აგენტის არქიტექტურა და წარმოება",
+          "primary_url": "https://github.com/aws-solutions/konductor",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 10,
+          "actionability": 9,
+          "source_quality": 8,
+          "confidence": 95,
+          "tldr": "AWS-მა გამოუშვა Konductor — open-source მრავალაგენტიანი ჩარჩო, რომელიც აერთიანებს PM, Architect, Developer და QA აგენტებს.",
+          "what_happened": "AWS Solutions-მა გამოაქვეყნა konductor რეპოზიტორია, რომელიც ავტომატიზებს კოდის წერის მთელ ციკლს სპეციალიზებული აგენტებით.",
+          "what_changed": "ადრე დეველოპერი手动 ატარებდა კოდს სხვადასხვა ჩატებს შორის, ხოლო ახლა ორკესტრატორი ავტომატურად გადასცემს არტეფაქტებს აგენტებს შორის.",
+          "why_it_matters": "გაძლევს მზა არქიტექტურულ პატერნს, თუ როგორ უნდა დააკავშირო რამდენიმე AI აგენტი ერთმანეთთან სერიოზული ამოცანების შესასრულებლად.",
+          "key_takeaways": [
+            "Konductor აერთიანებს პპროდუქტ მენეჯერს, არქიტექტორს, დეველოპერს და QA ინჟინერს ერთ სისტემაში.",
+            "თითოეული ფაზის შედეგი გადის დამოუკიდებელ შემოწმებას (Reviewer).",
+            "არ საჭიროებს დამატებით ინფრასტრუქტურას; ეფუძნება Kiro და Claude Code რუნტაიმებს."
+          ],
+          "technical_architecture": [
+            "orchestrator მართავს კონტექსტს და გადასცემს ამოცანებს სპეციალიზებულ სუბ-აგენტებს.",
+            "გამოიყენებს 79 სკილსა და 19 სტანდარტულ ოპერაციულ პროცედურას (SOPs)."
+          ],
+          "technical_details": [
+            "აერთიანებს k-product-manager, k-architect, k-developer და k-quality-assurance როლებს.",
+            "ავტომატურად ამოწმებს 50 ხაზზე მეტ კოდის ცვლილებებს ლინტერითა და ტესტებით."
+          ],
+          "potential_impact": "დეველოპერები შეძლებენ მოთხოვნიდან დასრულებულ რავილეველ კოდამდე მისვლას ხელით ჩარევის გარეშე, მინიმალური შეცდომებით.",
+          "action_type": "BUILD",
+          "action": "გადადგი კონდუქტორის რეპოზიტორია GitHub-იდან, შეისწავლე მისი AGENTS.md სტრუქტურა და აღწერე ერთი პატარა აგენტი შენი პერსონალური პროექტისთვის.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value",
+            "Real Business Opportunity"
+          ],
+          "verified_facts": [
+            "Konductor არის AWS Solutions-ის მიერ გამოშვებული open-source AI agent framework პროგრამული უზრუნველყოფის სასიცოცხლო ციკლის (SDLC)…",
+            "სისტემა შეიცავს სპეციალიზებულ აგენტებს: Product Manager, Architect, Developer და QA Engineer.",
+            "ორკესტრატორი ანაწილებს ამოცანებს და ამოწმებს თითოეულ ფაზას დამოუკიდებელი მიმოხილვით (Reviewer)."
+          ],
+          "interpretation": "ერთგენერატორიანი კოდირების ასისტენტების ეპოქა მთავრდება; რეალური პროდუქტიული ინჟინერია მოითხოვს მრავალაგენტიან ორკესტრაციას, სადაც როლები და შემოწმებები მკაცრად გამიჯნულია.",
+          "uncertainty": "კოდის ავტომატური გენერაციის დროს შესაძლებელია მრავალშრიანი აგენტების ტოკენების ხარჯი ძალიან მაღალი იყოს რეალური მცირე პროექტებისთვის.",
+          "counter_argument": "კოდის გენერაციისას მრავალი აგენტის ჩართვა ზრდის ლატენტობას და აძნელებს დებაგინგს, როცა შეცდომა ორკესტრაციის რომელიღაც შრეში იკარგება.",
+          "strategic_assessment": "გააანალიზე Konductor-ის არქიტექტურა GitHub-ზე. ეს არის ზუსტად ის პატერნი, რომელიც შენ შეგიძლია გამოიყენო საკუთარი აგენტური სისტემების ასაგებად უფასო API-ებით.",
+          "time_horizon": "mid-term",
+          "what_could_change": "პროგრამული უზრუნველყოფის დეველოპმენტში ადამიანის როლი გადაინაცვლებს ორკესტრაციასა და არქიტექტურულ ვერიფიკაციაზე, ხოლო კოდის წერას სრულად შეასრულებენ აგენტური გუნდები.",
+          "risks": [
+            "ტოკენების მაღალი მოხმარება რავალაგენტიანი ციკლის დროს",
+            "აგენტებს შორის კომუნიკაციის შეცდომები კომპლექსურ დავალებებზე"
+          ],
+          "non_obvious_opportunity": "შეგიძლია გამოიყენო Konductor-ის სტრუქტურული პატერნი შენივე თავისუფალი LLM მოდელებით (Llama/Qwen) და შექმნა მსუბუქი ლოკალური SDLC ორკესტრატორი.",
+          "fit_assessment": "ძალიან უხდება შენს მიზნებს, რადგან სწავლობ agent loops და state მართვას; Konductor არის საუკეთესო ღია კოდის არქიტექტურული ნიმუში შესასწავლად."
+        },
+        {
+          "event_id": "evt-aws-waf-ai-security-mcp",
+          "title": "AWS WAF AI Security და API Portal: MCP და LLM Endpoint-ების დაცვის მართული წესები",
+          "category": "აგენტების ინფრასტრუქტურა და MCP",
+          "primary_url": "https://aws.amazon.com/blogs/security/introducing-api-and-ai-security-on-aws-from-discovery-to-protection",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 10,
+          "confidence": 98,
+          "tldr": "AWS-მა გამოუშვა WAF API და AI Security მართული წესები MCP სერვერებისა და LLM Endpoint-ების დასაცავად.",
+          "what_happened": "AWS-მა წარმოადგინა API Portal და WAF მართული წესები API-ებისა და AI სერვერების აღმოსაჩენად და დასაცავად.",
+          "what_changed": "მანამდე MCP სერვერები დაცვის გარეშე იდგა Load Balancer-ების უკან, ხოლო ახლა ხელმისაწვდომია ავტომატური აღმოჩენა და უსაფრთხოების ფილტრაცია.",
+          "why_it_matters": "შენ სწავლობ MCP პროტოკოლს და აგენტების მშენებლობას; აგენტების უსაფრთხოების ცოდნა გაძლევს უპირატესობას.",
+          "key_takeaways": [
+            "API Portal ავტომატურად პოულობს LLM და MCP სერვერებს ორგანიზაციაში.",
+            "AWS WAF AI Security იცავს AI Endpoint-ებს არასანქცირებული გამოძახებისგან.",
+            "MCP და A2A კლიენტები კითხულობენ სერვერის ინსტრუქციებს tools/list პროტოკოლით."
+          ],
+          "technical_architecture": [
+            "API Portal ინტეგრირებულია Amazon API Gateway-თან და AWS Organizations-თან.",
+            "AWS WAF managed rule groups ამუშავებენ ტრაფიკს Application Load Balancer-ის წინ."
+          ],
+          "technical_details": [
+            "MCP კლიენტები იყენებენ tools/list მეთოდს ხელსაწყოების აღმოსაჩენად.",
+            "A2A სერვერები აქვეყნებენ Agent Card ფაილებს ავტომატური აღმოჩენისთვის."
+          ],
+          "potential_impact": "საოპერაციო გუნდები მიიღებენ ავტომატურ ხილვადობას AI ენდპოინტებზე, რაც ამცირებს იატაკქვეშა MCP სერვერების რისკებს.",
+          "action_type": "LEARN",
+          "action": "შეისწავლე როგორ მუშაობს MCP სერვერის tools/list პროტოკოლი და დაწერე Python სკრიპტი, რომელიც ამოწმებს შენი MCP სერვერის ენდპოინტების უსაფრთხოებას.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value",
+            "Real Business Opportunity"
+          ],
+          "verified_facts": [
+            "AWS-მა გამოუშვა API Portal რეგიონალური და ორგანიზაციული API და AI Endpoint-ების აღმოსაჩენად.",
+            "AWS WAF-ს დაემატა ორი ახალი მართული წესების ჯგუფი: API Security და AI Security.",
+            "AI სერვერები, როგორიცაა MCP და Agent2Agent (A2A), მუშაობენ Bedrock და EKS გარემოში."
+          ],
+          "interpretation": "AI აგენტების და MCP სერვერების მასობრივი გამოყენება ქმნის ახალ ევოლუციურ ზედაპირს უსაფრთხოების რისკებისთვის, რაც მოითხოვს ტრადიციული API WAF-ის გადასვლას AI-aware პროქსი და Gateway არქიტექტურაზე.",
+          "uncertainty": "უცნობია, რამდენად შეძლებს მართული წესების პაკეტი მორგებას ღია კოდის და თვითნაკეთი MCP სერვერების უნიკალურ JSON-RPC სტრუქტურებზე.",
+          "counter_argument": "მცირე პროექტებისთვის AWS WAF-ის სრული სტეკის გამართვა ძვირია და დეველოპერები უფრო მარტივ, ღია კოდის პროქსი გადაწყვეტილებებს ირჩევენ.",
+          "strategic_assessment": "ისწავლე MCP და Agent Gateway უსაფრთხოება ახლავე. აგენტების ეპოქაში ის ვინც უსაფრთხო და კონტროლირებად ინტეგრაციას აწყობს, ყველაზე ძვირადღირებული ინჟინერია.",
+          "time_horizon": "mid-term",
+          "what_could_change": "AI აგენტების ტრაფიკი გახდება ძირითადი ქსელური დატვირთვა, ხოლო MCP სერვერების ავტორიზაცია და Rate Limiting გახდება სტანდარტული ინფრასტრუქტურული მოთხოვნა.",
+          "risks": [
+            "ღრუბლოვანი WAF სერვისების მაღალი თვიური ხარჯები",
+            "MCP სერვერების დინამიური სქემების არასწორი ფილტრაცია"
+          ],
+          "non_obvious_opportunity": "შეგიძლია ააგო მსუბუქი, ღია კოდის MCP Proxy მცირე კომპანიებისთვის, რომლებიც ვერ იყენებენ ძვირიან AWS WAF სერვისებს.",
+          "fit_assessment": "იდეალურია შენი მიზნისთვის, რადგან MCP და აგენტების უსაფრთხოება არის ზუსტად ის სფერო, სადაც ტრადიციულ დეველოპერებს ცოდნა აკლია."
+        },
+        {
+          "event_id": "evt-memoryagentbench-evaluating-memory",
+          "title": "GitHub - HUST-AI-HYZ/MemoryAgentBench: ICLR 2026 ბენჩმარკი LLM აგენტების გრძელვადიანი მეხსიერების შესაფასებლად",
+          "category": "AI Evaluation & საიმედოობა",
+          "primary_url": "https://github.com/HUST-AI-HYZ/MemoryAgentBench",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 8,
+          "confidence": 95,
+          "tldr": "MemoryAgentBench (ICLR 2026) აფასებს აგენტების მეხსიერებას 4 კრიტერიუმით: ძიება, ტესტ-დროს სწავლება, გრძელი კონტექსტი და კონფლიქტების მოგვარება.",
+          "what_happened": "გამოქვეყნდა MemoryAgentBench რეპოზიტორია, რომელიც ტესტავს აგენტების მეხსიერების უნარებს Letta, Mem0 და Cognee ბიბლიოთეკების გამოყენებით.",
+          "what_changed": "ადრე აგენტების მეხსიერება იზომებოდა მარტივი RAG ტესტებით, ხოლო ახლა გამოიყენება მრავალსვლიანი ინკრემენტული დიალოგური სცენარები.",
+          "why_it_matters": "აგენტი, რომელსაც არ ახსოვს მომხმარებლის წინა ინსტრუქციები, არის უბრალოდ ჩვეულებრივი ჩატი. მეხსიერება არის ბიზნეს აგენტების საფუძველი.",
+          "key_takeaways": [
+            "მოიცავს 4 ძირითად კომპეტენციას: Accurate Retrieval, Test-Time Learning, Long-Range Understanding, Conflict Resolution.",
+            "ინტეგრირებულია Lettal და Mem0 ღია კოდის მეხსიერების ჩარჩოებთან.",
+            "იყენებს 'inject once, query multiple times' დიზაინის ფილოსოფიას ეფექტურობისთვის."
+          ],
+          "technical_architecture": [
+            "მუშაობს Python 3.10 და PyTorch გარემოში.",
+            "იყენებს Cognee და Letta არქიტექტურებს გრძელვადიანი მეხსიერების ინდექსირებისთვის."
+          ],
+          "technical_details": [
+            "მოითხოვს torch და numpy პაკეტებს (numpy<2 ვერსია კონფლიქტების თავიდან ასაცილებლად).",
+            "შეიცავს EventQA და FactConsolidation ახალ სინთეზურ დიალოგურ სატესტო ნაკრებებს."
+          ],
+          "potential_impact": "დეველოპერები შეძლებენ ობიექტურად გაზომონ და გააუმჯობესონ თავიანთი აგენტების მეხსიერების საიმედოობა.",
+          "action_type": "TRY",
+          "action": "დააკლონე MemoryAgentBench რეპოზიტორია და გაუშვი მისი საბაზისო ტესტი ადგილობრივად Mem0 ბიბლიოთეკის ინტეგრაციით.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value",
+            "Real Technical Skill"
+          ],
+          "verified_facts": [
+            "MemoryAgentBench არის ICLR 2026 კონფერენციაზე მიღებული ბენჩმარკი LLM აგენტების მეხსიერების შესაფასებლად.",
+            "ბენჩმარკი აფასებს ოთხ ძირითად კომპეტენციას: Accurate Retrieval (AR), Test-Time Learning (TTL), Long-Range Understanding (LRU) და…",
+            "პროექტი ინტეგრირებულია ცნობილ მეხსიერების ბიბლიოთეკებთან: Letta, Mem0 და Cognee."
+          ],
+          "interpretation": "აგენტების მთავარი შეზღუდვა დღეს არის არა ზოგადი ინტელექტი, არამედ გრძელვადიანი მეხსიერების მართვა მრავალჯერადი დიალოგების დროს. მეხსიერების არქიტექტურა ხდება აგენტების ინჟინერიის ცენტრი.",
+          "uncertainty": "ბენჩმარკის შედეგები ძლიერ არის დამოკიდებული გამოყენებულ LLM მოდელზე, რაც ართულებს სუფთა მეხსიერების ალგორითმის ეფექტურობის იზოლირებას.",
+          "counter_argument": "დღევანდელი კონტექსტური ფანჯრების ზრდა (მაგალითად 1M-token) ნაწილობრივ ხსნის გრძელვადიანი მეხსიერების პრობლემას და ხდის რთულ ვექტორულ მეხსიერებას ზედმეტს.",
+          "strategic_assessment": "გაეცანი MemoryAgentBench-ის კოდს და შეისწავლე როგორ მუშაობს Mem0 ან Cognee ბიბლიოთეკები. აგენტებს, რომლებსაც შენ აგებ, სჭირდებათ მყარი მეხსიერების შრე.",
+          "time_horizon": "mid-term",
+          "what_could_change": "სტატიკური RAG სისტემები შეიცვლება დინამიური აგენტური მეხსიერების მართვის სისტემებით, რომლებიც ავტომატურად ახლებენ ფაქტებს და წყვეტენ კონფლიქტებს.",
+          "risks": [
+            "მეხსიერების ბაზების სინქრონიზაციის სირთულეები",
+            "დღევანდელი მეხსიერების ჩარჩოების მაღალი დამოკიდებულება ძვირიან LLM მოდელებზე"
+          ],
+          "non_obvious_opportunity": "შეგიძლია შეიმუშაო ძალიან მსუბუქი, SQLite-ზე დაფუძნებული მახსოვრობის მოდული შენი აგენტებისთვის, რომელიც არ საჭიროებს მძიმე ბიბლიოთეკებს.",
+          "fit_assessment": "ძალიან გეხმარება, რადგან შენ გადმოიარე SQL და ახლა მოძრაობ tool calling-იდან agent loops და state მართვისკენ."
+        }
+      ],
+      "trends": [
+        "AI აგენტების უსაფრთხოება და Gateway არქიტექტურა ხდება კორპორატიული სტანდარტი",
+        "მრავალაგენტიანი ორკესტრაცია (Multi-Agent SDLC) ანაცვლებს ერთჯერად ჩატის ასისტენტებს",
+        "აგენტების გრძელვადიანი მეხსიერება და კონფლიქტების მოგვარება იზომება მკაცრი ბენჩმარკებით"
+      ]
     }
   ],
   "learning_queue": [
-    "SAG-Mem-1.0-ის მიხედვით BM25 და Lexical Expansion-ის რეალიზაცია Python-ში (rank_bm25 ბიბლიოთეკა)",
-    "Google Tasks Remote MCP Endpoint-თან მუშაობა JSON-RPC მოთხოვნებით",
-    "Tool call trajectory logs-ის ფორმატირება მცირე Qwen/Llama მოდელების Fine-Tuning-ისთვის"
+    "MCP სერვერების დაცვის პატერნები და Rate Limiting",
+    "Mem0 და Cognee ბიბლიოთეკების ინტეგრაცია Python აგენტურ ციკლებში"
   ],
-  "last_run": "2026-11-25T19:49:16.470315+00:00",
+  "last_run": "2026-11-26T19:33:20.618962+00:00",
   "seen_dedup_keys": [
     "arxiv:2609.17708",
     "arxiv:2609.19128",
@@ -11105,9 +11055,9 @@
     "arxiv:2611.32649"
   ],
   "last_report_files": {
-    "markdown": "data/reports/2026-11-25/report.md",
-    "json": "data/reports/2026-11-25/report.json",
-    "newsletter": "data/reports/2026-11-25/newsletter.md",
-    "social": "data/reports/2026-11-25/social_posts.txt"
+    "markdown": "data/reports/2026-11-26/report.md",
+    "json": "data/reports/2026-11-26/report.json",
+    "newsletter": "data/reports/2026-11-26/newsletter.md",
+    "social": "data/reports/2026-11-26/social_posts.txt"
   }
 }
