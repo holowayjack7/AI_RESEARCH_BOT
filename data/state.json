@@ -447,7 +447,13 @@
     "https://huggingface.co/papers/2611.34232",
     "https://arxiv.org/abs/2611.34935",
     "https://openai.com/index/introducing-shirudo",
-    "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants"
+    "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants",
+    "https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs",
+    "https://mistral.ai/news/mistral-multimodal-embed",
+    "https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life",
+    "https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input",
+    "https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security",
+    "https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled"
   ],
   "seen_event_ids": [
     "evt-gpt6-astra-launch",
@@ -821,241 +827,13 @@
     "evt-os-omni-cross-platform-agent-benchmark",
     "evt-image-generation-hurts-visual-reasoning",
     "evt-openai-cisco-shirudo-ebpf",
-    "evt-google-verifiable-social-reasoning"
+    "evt-google-verifiable-social-reasoning",
+    "evt-together-hurdle-agent-evals",
+    "evt-mistral-multimodal-embed-clipstral",
+    "evt-shellbench-everyday-agent-reliability-failure",
+    "evt-cairn-autonomous-pen-testing-agent-attack"
   ],
   "events": [
-    {
-      "event_id": "evt-aws-serverless-mcp-data-lake",
-      "title": "Serverless MCP Server: Metadata-Driven არქიტექტურა AI აგენტების მონაცემთა ბაზებთან დასაკავშირებლად",
-      "category": "აგენტების ინფრასტრუქტურა და MCP",
-      "primary_url": "https://aws.amazon.com/blogs/machine-learning/serverless-mcp-server-for-ai-agent-data-lake-access-on-amazon-ecs-fargate",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 9,
-      "source_quality": 10,
-      "confidence": 95,
-      "tldr": "AWS-მა წარადგინა Serverless MCP არქიტექტურა, სადაც ახალი ბაზების ინტეგრაცია ხდება JSON მეტამონაცემებით, ყოველ ცხრილზე ახალი Python/SQL კოდის წერის გარეშე.",
-      "what_happened": "AWS-ის ინჟინრებმა გამოაქვეყნეს MCP სერვერის არქიტექტურა, რომელიც ავტომატურად პოულობს JSON მეტამონაცემებს და აგენტებს სთავაზობს უსაფრთხო წვდომას მონაცემებზე.",
-      "what_changed": "ადრე: ყოველ ახალ ცხრილზე იწერებოდა ახალი Tool code, SQL logic და Connection handler -> ახლა: ემატება მხოლოდ JSON metadata ფაილი pipeline sync-ის დროს.",
-      "why_it_matters": "შენს ბიზნეს აგენტებში ეს პატერნი დაგიზოგავს ასობით სტრიქონ განმეორებად კოდს და გახდის შენს MCP სერვერს მარტივად მასშტაბირებადს.",
-      "key_takeaways": [
-        "Metadata-driven approach აუქმებს per-dataset ინტეგრაციის კოდს",
-        "ცენტრალიზებული Permission enforcement MCP შრეზე უზრუნველყოფს აუდიტს",
-        "любой MCP-თავსებად კლიენტს შეუძლია გამოიყენოს იგივე უნიფიცირებული ინსტრუმენტები"
-      ],
-      "technical_architecture": [
-        "Client layer -> MCP Server Gateway Layer -> Dynamic Tool Discovery Engine",
-        "Metadata Repository (JSON schemas with table metrics & join rules)",
-        "Central Authorization & Audit Middleware inside MCP Server"
-      ],
-      "technical_details": [
-        "JSON metadata format definition for DB tables",
-        "FastMCP dynamic tool registration pattern",
-        "Parameterized SQL generation pipeline"
-      ],
-      "potential_impact": "შემცირდება ბიზნეს-მონაცემთა ბაზების აგენტებთან მიერთების დრო და უსაფრთხოების რისკები.",
-      "action_type": "BUILD",
-      "action": "შექმენი მცირე Python სკრიპტი FastMCP-ით, რომელიც ადგილობრივი SQLite ბაზის ცხრილების JSON სქემას წაიკითხავს და დინამიურ MCP ინსტრუმენტად აქცევს.",
-      "evidence": [],
-      "factuality_level": "single_source",
-      "classification": [
-        "Real Technical Skill",
-        "Real Business Opportunity"
-      ],
-      "verified_facts": [
-        "AWS-მა შექმნა ცენტრალიზებული MCP სერვერი ECS Fargate-ზე მონაცემთა ბაზებთან უსაფრთხო წვდომისთვის",
-        "ახალი მონაცემთა ნაკრების დამატება ხდება მხოლოდ JSON metadata ფაილის დამატებით, კოდის ცვლილების გარეშე",
-        "წვდომის კონტროლი და აუდიტი ცენტრალიზებულია უშუალოდ MCP სერვერის შრეზე",
-        "აუქმებს თითოეულ აგენტში SQL გენერაციის და Connection handling-ის დუბლირებას"
-      ],
-      "interpretation": "აგენტების არქიტექტურაში გადამწყვეტია დინამიური Metadata Engine. ნაცვლად იმისა, რომ თითოეული DB ცხრილისთვის ხელით წერო MCP Tool, სერვერმა JSON მეტამონაცემებიდან ავტომატურად უნდა შექმნას Schema Context.",
-      "uncertainty": "AWS-ის კონკრეტული სერვერლეს ინფრასტრუქტურა ძვირია; თუმცა არქიტექტურული პატერნი მარტივად პორტირებადია FastMCP-ზე და Python-ზე.",
-      "counter_argument": "მეტამონაცემებზე დაფუძნებულმა დინამიურმა SQL გენერაციამ შესაძლოა გამოწვიოს შეცდომები რთულ მრავალცხრილიან JOIN ოპერაციებში.",
-      "strategic_assessment": "ნუ დაწერ ინდივიდუალურ ინსტრუმენტებს ყოველი SQL ცხრილისთვის. გამოიყენე ერთი MCP სერვერი, რომელიც JSON სქემებიდან დინამიურად აგენერირებს Tool-ებს.",
-      "time_horizon": "short-term",
-      "what_could_change": "მონაცემთა ბაზების ინტეგრაციის დრო მრავალდღიანი ინჟინერიიდან შემცირდება 5-წუთიან JSON ფაილის განახლებამდე.",
-      "risks": [
-        "SQL Injection-ის რისკი დინამიური მოთხოვნების გენერირებისას",
-        "არასწორი Metadata-ს შემთხვევაში LLM-ის მიერ არასწორი JOIN-ების შექმნა"
-      ],
-      "non_obvious_opportunity": "შეგიძლია შექმნო open-source Python პაკეტი, რომელიც SQLite/PostgreSQL სქემებიდან ავტომატურად აგენერირებს MCP-თავსებად JSON მეტამონაცემებს.",
-      "fit_assessment": "ზუსტად ერგება შენს მიმდინარე ეტაპს (SQL -> MCP -> Agent Loops). გაძლევს საწარმოო არქიტექტურის აგების უნარს უფასო ინსტრუმენტებით."
-    },
-    {
-      "event_id": "evt-artex-agentic-secret-abuse",
-      "title": "ARTEX აგენტური შეტევები: AI აგენტები GitHub Secret-ებს და Cloud Key-ებს 5 წუთში იპარავენ",
-      "category": "აგენტის არქიტექტურა და უსაფრთხოება",
-      "primary_url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets",
-      "supporting_urls": [
-        "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector"
-      ],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 9,
-      "source_quality": 10,
-      "confidence": 95,
-      "tldr": "Microsoft-მა დააფიქსირა ARTEX აგენტური შეტევები, სადაც AI აგენტები GitHub-იდან გაჟონილ API გასაღებებს იყენებენ და 5 წუთში ახორციელებენ ღრუბლოვან შეტევებს.",
-      "what_happened": "Microsoft Threat Intelligence-მა გამოავლინა, რომ ჰაკერები იყენებენ ARTEX აგენტებს GitHub-ის სკანირების, ავტორიზაციის გასაღებების მიტაცებისა და ბაზების დაცლისთვის.",
-      "what_changed": "ადრე: ადამიანებს სჭირდებოდათ საათები გაჟონილი გასაღების გამოსაყენებლად -> ახლა: AI აგენტი 5 წუთში ავტონომიურად ახორციელებს სრულ შეტევას.",
-      "why_it_matters": "შენს GitHub პროექტებში თუნდაც ერთი ტესტური `.env` ფაილის გაპარვამ შეიძლება მყისიერად დაგიბლოკოს API ანგარიშები.",
-      "key_takeaways": [
-        "ARTEX აგენტები ასრულებენ reconnaissance, exploit და data exfiltration ეტაპებს ადამიანის ჩარევის გარეშე",
-        "5 წუთია საჭირო GitHub scan-იდან Key Vault-ის გაძარცვამდე",
-        "საჭიროა დროული სკანირება და API გასაღებების როტაცია"
-      ],
-      "technical_architecture": [
-        "Automated secret scanning pipeline -> Identity Abuse engine -> Exfiltration loop",
-        "SSRF & Web Shell persistence triggers executed via curl/netcat by AI agents"
-      ],
-      "technical_details": [
-        "GitHub public commit scanning latency: <5 mins",
-        "Automated Azure Key Vault exfiltration vectors",
-        "Storm-3358 threat group tactics"
-      ],
-      "potential_impact": "გაიზრდება მოთხოვნა აგენტური უსაფრთხოებისა და API Key-ების უსაფრთხო მართვის ავტომატიზებულ ინსტრუმენტებზე.",
-      "action_type": "APPLY",
-      "action": "გადაამოწმე შენი ყველა საჯარო GitHub რეპოზიტორია `.env` ფაილებზე და ჩართე `git-secrets` ან GitHub Secret Scanning შენს პროექტებში.",
-      "evidence": [],
-      "factuality_level": "corroborated",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "ჰაკერები იყენებენ ავტონომიურ აგენტურ ჩარჩოს ARTEX-ს GitHub-ზე ღია API გასაღებების მოსაძებნად",
-        "დაფიქსირდა შემთხვევა, სადაც AI აგენტმა სკანირებიდან Azure Key Vault-ის მონაცემების ექსფილტრაციამდე 5 წუთში მიაღწია",
-        "შეტევები მოიცავს SSRF-ის, web shell-ების და ავტომატური API enumeration/database dumping-ის გამოყენებას",
-        "Storm-3358 ჯგუფი აქტიურად იყენებს აგენტებს საფინანსო სექტორის წინააღმდეგ"
-      ],
-      "interpretation": "ავტონომიური შეტევითი აგენტები (offensive AI agents) უკვე მუშაობენ მანქანურ სიჩქარეზე. GitHub Actions-ში ან Telegram ბოტებში შემთხვევით დატოვებული API გასაღები წამებში აღმოჩენადი და ბოროტად გამოყენებადია.",
-      "uncertainty": "შეტევების ზუსტი მასშტაბი მცირე პროექტებზე ჯერ დაბალია, თუმცა ავტომატიზებული ბოტები სკანირებენ მთელ საჯარო GitHub-ს.",
-      "counter_argument": "ტრადიციული სკანერებიც (GitGuardian, Trufflehog) სწრაფები იყვნენ, მაგრამ ARTEX-ის მსგავს აგენტებს შეუძლიათ ნაპოვნი გასაღების ტიპის გაგება და Follow-on შეტევის დამოუკიდებლად დაგეგმვა.",
-      "strategic_assessment": "არასოდეს ჩაწირო API გასაღებები, `.env` ფაილები ან სერვის პაროლები საჯარო GitHub რეპოზიტორიებში. გამოიყენე GitHub Secrets და Environment Variables.",
-      "time_horizon": "short-term",
-      "what_could_change": "უსაფრთხოების აუდიტი გადავა სრულიად ავტონომიურ აგენტურ რეჟიმში; API Key-ების გაჟონვის შედეგები გახდება მყისიერად კატასტროფული.",
-      "risks": [
-        "API Key-ის გაჟონვით გამოწვეული ფინანსური ზარალი (OpenAI/Anthropic ბილინგის ლიმიტების გადაჭარბება)",
-        "მონაცემთა ბაზების სრული გაჟონვა უსაფრთხოების არასაკმარისი შემოწმების გამო"
-      ],
-      "non_obvious_opportunity": "შეგიძლია ააგო უსაფრთხოების წინასწარი CI/CD GitHub Action, რომელიც commit-მდე სკანირებს კოდს და ამოწმებს აგენტურ წვდომებს.",
-      "fit_assessment": "კრიტიკულად მნიშვნელოვანია შენი GitHub Actions და Telegram პროექტებისთვის, სადაც უფასო API გასაღებებს იყენებ."
-    },
-    {
-      "event_id": "evt-swarm-evolve-latent-agent-swarms",
-      "title": "SwarmEvolve: Latent Agent Swarms და KV Cache გაზიარება სწრაფი კოდის ოპტიმიზაციისთვის",
-      "category": "აგენტის არქიტექტურა და ოპტიმიზაცია",
-      "primary_url": "https://arxiv.org/abs/2611.08483",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 8,
-      "confidence": 85,
-      "tldr": "SwarmEvolve საშუალებას აძლევს აგენტებს იურთიერთონ latent space-ში KV cache-ის გაზიარებით. ეს 3-8 წუთში აღწევს იმ შედეგს, რასაც ტექსტური CoT 60 წუთში ახერხებდა.",
-      "what_happened": "მკვლევარებმა წარადგინეს SwarmEvolve, სადაც Qwen3 8B მოდელზე მომუშავე აგენტები ტექსტის გენერირების გარეშე, latent vector-ების დონეზე ცვლიან ცოდნას.",
-      "what_changed": "მრავალაგენტური სისტემები ადრე ათასობით ტექსტურ ტოკენს ხარჯავდნენ კომუნიკაციაში -> ახლა აგენტები პირდაპირ KV cache-ს გადასცემენ Summarizer აგენტს.",
-      "why_it_matters": "შენთვის ეს ნიშნავს იაფი მოდელებით რთული საძიებო და ოპტიმიზაციის ამოცანების 10-ჯერ სწრაფად ამოხსნას.",
-      "key_takeaways": [
-        "KV cache-ის გაზიარება აუქმებს ტექსტის დეკოდირების overhead-ს",
-        "Novelty filter იცავს აგენტების პოპულაციას დუბლირებისგან hidden state მანძილების გაზომვით",
-        "Qwen3 8B-მ აჯობა frontier მოდელებს 21 მათემატიკურ და პროგრამულ ტესტში"
-      ],
-      "technical_architecture": [
-        "vLLM / Open-source LLM backend direct hidden-state extraction-ით",
-        "Vector-based novelty filter cosine/euclidean მანძილებით hidden state-ებზე",
-        "Latent Crossover Summarizer აგენტი გაერთიანებული KV cache inputs-ით"
-      ],
-      "technical_details": [
-        "Latent state vector similarity measurement",
-        "KV cache concatenation and injection",
-        "Qwen3 8B active parameters"
-      ],
-      "potential_impact": "შემცირდება მულტი-აგენტური გამოთვლების ხარჯი და latency 85%-ით კოდის გენერაციისა და არქიტექტურული ძიების პროექტებში.",
-      "action_type": "LEARN",
-      "action": "გადახედე SwarmEvolve-ის სტატიას და შეამოწმე vLLM-ის KV cache retention API-ები Python-ში მცირე მოდელების ეფექტური მართვისთვის.",
-      "evidence": [],
-      "factuality_level": "single_source",
-      "classification": [
-        "Real Technical Skill",
-        "Real Business Opportunity"
-      ],
-      "verified_facts": [
-        "SwarmEvolve იყენებს ასობით დაბალბიუჯეტიან აგენტს რაუნდში Qwen3 8B მოდელზე",
-        "აგენტები ურთიერთობენ ფარულ ვექტორულ სივრცეში (latent space) KV cache-ის გაზიარებით",
-        "პროგრამული search-ის დრო შემცირდა 60 წუთიდან 3-8 წუთამდე",
-        "Novelty filter ზომავს მანძილებს აგენტების hidden state ვექტორებს შორის"
-      ],
-      "interpretation": "ტექსტური Chain of Thought დეკოდირების გვერდის ავლით და KV cache-ების შერწყმით, მცირე open-source მოდელებს შეუძლიათ აჯობონ ძვირადღირებულ frontier მოდელებს რთულ ამოცანებში.",
-      "uncertainty": "მეთოდი შემოწმებულია მათემატიკურ და პროგრამულ ოპტიმიზაციაზე; უცნობია ეფექტურობა ზოგად ბიზნეს-აგენტებში.",
-      "counter_argument": "Latent space-ში კომუნიკაცია მოითხოვს მოდელის შიდა შრეებზე პირდაპირ წვდომას, რაც დახურულ API-ებზე (OpenAI, Anthropic) შეუძლებელია.",
-      "strategic_assessment": "გამოიყენე open-source 8B მოდელები ადგილობრივად ან vLLM-ით, როდესაც გჭირდება მრავალი პარალელური აგენტის იაფად და სწრაფად ამუშავება.",
-      "time_horizon": "mid-term",
-      "what_could_change": "მულტი-აგენტური სისტემების API ხარჯი მკვეთრად შემცირდება, რადგან ტექსტური ტოკენების გენერირება latent state-ის გაზიარებით ჩანაცვლდება.",
-      "risks": [
-        "მოითხოვს open-weights მოდელების self-hosting ინფრასტრუქტურას",
-        "მაღალი GPU მეხსიერების ხარჯი დიდი KV cache-ების შენახვისას"
-      ],
-      "non_obvious_opportunity": "შეგიძლია შექმნა იაფი Python სკრიპტი, რომელიც vLLM-ის მეშვეობით რამდენიმე მცირე მოდელის latent state-ს გააერთიანებს კოდის ავტომატური ოპტიმიზაციისთვის.",
-      "fit_assessment": "იდეალურია დაბალი ბიუჯეტის პირობებში: საშუალებას გაძლევს 8B მოდელებით მიაღწიო მაღალ სიზუსტეს API ტოკენების ხარჯვის გარეშე."
-    },
-    {
-      "event_id": "evt-google-codemender-sandbox-defense",
-      "title": "Google CodeMender: აგენტების უსაფრთხოება OS Sandbox-ით და Human-in-the-Loop კონტროლით",
-      "category": "აგენტის არქიტექტურა და უსაფრთხოება",
-      "primary_url": "https://cloud.google.com/blog/products/identity-security/helping-you-build-and-defend-at-machine-speed-in-the-agentic-era",
-      "supporting_urls": [],
-      "importance": 7,
-      "relevance": 8,
-      "actionability": 8,
-      "source_quality": 9,
-      "confidence": 90,
-      "tldr": "Google-მა წარადგინა CodeMender, რომელიც კოდის შემოწმებასა და პაჩინგს ახორციელებს იზოლირებულ Sandbox-ში და მოითხოვს ადამიანის დასტურს კრიტიკულ ოპერაციებზე.",
-      "what_happened": "Google Cloud-მა გამოაქვეყნა CodeMender-ის ახალი შესაძლებლობები: უსაფრთხო OS Sandbox-ის იზოლაცია და Human-in-the-loop კონტროლი კოდის ავტონომიური შეკეთებისას.",
-      "what_changed": "ადრე: აგენტები პირდაპირ სამუშაო გარემოში აშვებდნენ ტესტებს -> ახლა: ყველა ექსპლოიტის სიმულაცია და პაჩინგი ხდება იზოლირებულ VM/Sandbox გარემოში.",
-      "why_it_matters": "გასწავლის სწორ არქიტექტურულ პატერნს: აგენტს მიეცი მოქმედების სრული თავისუფლება Sandbox-ში, მაგრამ მოსთხოვე დასტური real-world ცვლილებებზე.",
-      "key_takeaways": [
-        "CodeMender იყენებს Gemini 4 Argon-ს 0-day მოწყვლადობების აღმოსაჩენად",
-        "OS-level sandbox იცავს ძირითად ინფრასტრუქტურას აგენტის შეცდომებისგან",
-        "Human-in-the-loop აუცილებელია local write და execution ბრძანებებზე"
-      ],
-      "technical_architecture": [
-        "IDE Guardrail -> Agent Reasoning -> OS/VM Sandbox Execution -> Human-in-the-loop Gate -> Git Commit",
-        "Diff-only scanning engine for cost and speed optimization"
-      ],
-      "technical_details": [
-        "Gemini 4 Argon defensive model",
-        "OS-level sandbox / Container isolation",
-        "Diff-based selective repo scan"
-      ],
-      "potential_impact": "დაამკვიდრებს უსაფრთხო აგენტური დეველოპმენტის სტანდარტს საწარმოო გარემოში.",
-      "action_type": "TRY",
-      "action": "დაამატე მარტივი `input()` ან Telegram inline button-ის დასტური შენს Python აგენტის სკრიპტში, სანამ აგენტი ფაილურ სისტემაში ცვლილებებს შეიტანს.",
-      "evidence": [],
-      "factuality_level": "single_source",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "Google-მა გაავრცელა CodeMender — ავტონომიური კოდის უსაფრთხოების აგენტი Gemini 4 Argon-ის ბაზაზე",
-        "CodeMender ახდენს მოწყვლადობების სიმულაციას იზოლირებულ OS-level sandbox-ში ან VM-ში",
-        "დამატებულია Human-in-the-loop შემოწმებები ლოკალური ფაილების ჩაწერისა და ბრძანებების შესრულებისას",
-        "მხარს უჭერს მოქნილ სკანირებას: კონკრეტული საქაღალდის, მთლიანი რეპოზიტორიის ან მხოლოდ შეცვლილი ფაილების დონეზე"
-      ],
-      "interpretation": "ავტონომიურ აგენტებს არ უნდა მიეცეთ პირდაპირი წვდომა ძირითად OS-თან ან production ბაზებთან. იზოლირებული Sandbox და Human-in-the-loop დასტური აუცილებელი პატერნია.",
-      "uncertainty": "CodeMender ჯერ preview რეჟიმშია და Gemini 4 Argon-ზე წვდომას მოითხოვს.",
-      "counter_argument": "Human-in-the-loop შემოწმებებმა შეიძლება შეანელონ ავტონომიური აგენტების მუშაობის სიჩქარე, თუმცა უსაფრთხოების რისკს მინიმუმამდე ამცირებენ.",
-      "strategic_assessment": "როდესაც აშენებ აგენტს, რომელიც ასრულებს Python/Shell კოდს, ყოველთვის გამოიყენე Docker/gVisor იზოლაცია და კრიტიკულ ბრძანებებზე მოითხოვე Telegram-ში ადამიანის დასტური.",
-      "time_horizon": "mid-term",
-      "what_could_change": "პროგრამული უზრუნველყოფის დებაგინგი და Patching გახდება ავტონომიური, მაგრამ მხოლოდ მკაცრად სენდბოქსირებულ გარემოებებში.",
-      "risks": [
-        "არასაკმარისად იზოლირებულმა Sandbox-მა შეიძლება დაუშვას აგენტის მიერ სისტემური ბრძანებების გაპარვა",
-        "მაღალი Compute ხარჯები ყოველ ცვლილებაზე სრული VM სიმულაციის გაშვებისას"
-      ],
-      "non_obvious_opportunity": "შეგიძლია შექმნა Telegram ბოტი, სადაც აგენტი კოდს გააშვებს Docker Sandbox-ში და მხოლოდ შენი Telegram ღილაკზე დაჭერის ('Approve') შემდეგ შეასრულებს Commit-ს.",
-      "fit_assessment": "ძალიან პრაქტიკულია შენი Telegram+Python აგენტების არქიტექტურისთვის უსაფრთხოების ფენის დასამატებლად."
-    },
     {
       "event_id": "evt-google-workspace-mcp-server-reference",
       "title": "Google Workspace MCP: ოფიციალური Remote MCP სერვერი Cloud API-სთვის",
@@ -6600,6 +6378,241 @@
       ],
       "non_obvious_opportunity": "შეგიძლია ააგო სპეციალიზებული simulation test harness ბიზნეს აგენტებისთვის, რომლებიც მომხმარებელთა მხარდაჭერას მართავენ.",
       "fit_assessment": "ეხმარება დეველოპერს იმის გააზრებაში, თუ როგორ უნდა შეფასდეს აგენტის მიერ მიღებული გადაწყვეტილებების საიმედოობა."
+    },
+    {
+      "event_id": "evt-together-hurdle-agent-evals",
+      "title": "Together AI-მ Open-Source სერვისი Hurdle გამოაშვა: AI აგენტების Evals API-ებსა და MCP ინსტრუმენტებზე",
+      "category": "AI Evaluation & საიმედოობა",
+      "primary_url": "https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 10,
+      "actionability": 10,
+      "source_quality": 8,
+      "confidence": 95,
+      "tldr": "Together AI-მ გამოაშვა open-source Hurdle ბიბლიოთეკა Claude Code და Codex აგენტების ავტომატური Evals-ისთვის.",
+      "what_happened": "Together AI-მ ღია კოდით გამოაქვეყნა Hurdle, npm ბიბლიოთეკა API-ებსა და MCP ინსტრუმენტებზე აგენტების შეფასებისთვის.",
+      "what_changed": "ხელით აგენტების ტესტირებიდან -> ავტომატიზებულ Evals პროცესზე გადანაცვლება Code checks, Guards და LLM judge-ით.",
+      "why_it_matters": "საშუალებას გაძლევს უფასოდ შეამოწმო, რამდენად საიმედოდ ასრულებს შენი AI აგენტი ინსტრუმენტების გამოძახებას (tool calling).",
+      "key_takeaways": [
+        "npm library ინსტალირდება ერთ ხაზში npx hurdle init ბრძანებით",
+        "ზომავს Pass rate-ს მოდელების, MCP სერვერებისა და პირობების მიხედვით",
+        "Execution Guards ბლოკავს აგენტის მიერ არასანქცირებულ API მოთხოვნებს"
+      ],
+      "technical_architecture": [
+        "NPM library runner Node.js გარემოში",
+        "Multi-condition benchmarking: model x prompt x MCP context",
+        "Tri-fold scoring pipeline: Assertions, Safety Guards, LLM Judge"
+      ],
+      "technical_details": [
+        "npx hurdle init setup CLI",
+        "Claude Code integration",
+        "Codex execution harness",
+        "JSON score logs"
+      ],
+      "potential_impact": "მკვეთრად გაზრდის ბიზნეს აგენტების საიმედოობას და შეამცირებს წარმოებაში (production) შეცდომების რაოდენობას.",
+      "action_type": "BUILD",
+      "action": "დააინსტალირე Hurdle npx hurdle init-ით და შექმენი პირველი Eval suite შენი Local MCP სერვერისთვის.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "Hurdle არის open-source npm ბიბლიოთეკა აგენტების დასატესტად",
+        "ტესტავს Claude Code-სა და Codex-ს რეალურ API ამოცანებზე",
+        "იყენებს 3-დონიან scoring-ს: Code checks, Execution guards და LLM judge"
+      ],
+      "interpretation": "Hurdle აგენტების დეველოპერებს აძლევს საშუალებას, ზუსტად გაზომონ MCP სერვერებისა და API-ების ეფექტურობა სხვადასხვა LLM მოდელზე.",
+      "uncertainty": "LLM Judge-ის სუბიექტურობამ შესაძლოა მცირე ცდომილება შეიტანოს რთული ამოცანების შეფასებისას.",
+      "counter_argument": "ხელით დაწერილი integration ტესტები უფრო იაფია, თუმცა ვერ ზომავს აგენტის არადეტერმინისტულ ქცევას.",
+      "strategic_assessment": "გამოიყენე Hurdle შენი MCP სერვერებისა და Telegram აგენტების ავტომატური Evals მილსადენის (pipeline) ასაგებად.",
+      "time_horizon": "mid-term",
+      "what_could_change": "აგენტების შეფასება გახდება CI/CD პროცესის სავალდებულო ნაწილი, რაც შეამცირებს ხელით QA ტესტირებას.",
+      "risks": [
+        "LLM Judge API ხარჯების ზრდა",
+        "არასაკმარისად მკაცრი Guardrail წესები"
+      ],
+      "non_obvious_opportunity": "შექმენი მზა Hurdle Evals პაკეტები ქართული ბიზნეს API-ების აგენტებთან ინტეგრაციის შესამოწმებლად.",
+      "fit_assessment": "იდეალურად ერგება მომხმარებლის მიზნებს: უფასო npm ინსტრუმენტი, რომელიც Eval-ების უნარს პრაქტიკაში ავითარებს."
+    },
+    {
+      "event_id": "evt-mistral-multimodal-embed-clipstral",
+      "title": "Mistral-მა წარადგინა Clipstral (1.2B): ღია მულტიმოდალური ემბედინგების მოდელი Apache 2.0 ლიცენზიით",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://mistral.ai/news/mistral-multimodal-embed",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 9,
+      "source_quality": 10,
+      "confidence": 95,
+      "tldr": "Mistral-მა გამოაშვა Clipstral 1.2B, open-weight მოდელი, რომელიც სურათებს, ვიდეოებსა და ტექსტს ერთ ვექტორულ სივრცეში გარდაქმნის.",
+      "what_happened": "Mistral-მა გამოაქვეყნა Mistral Multimodal Embed (Clipstral), 1.2B პარამეტრიანი მოდელი Apache 2.0 ლიცენზიით.",
+      "what_changed": "შეზღუდული 77-ტოკენიანი ინგლისურენოვანი ემბედინგებიდან -> ანიზოტროპულ, ნებისმიერი სიგრძის მრავალენოვან მულტიმოდალურ ვექტორებზე გადასვლა.",
+      "why_it_matters": "შეგიძლია ააგო Multimodal RAG სისტემა და ვექტორული ძიება დამატებითი API ხარჯების გარეშე Hugging Face-ის მეშვეობით.",
+      "key_takeaways": [
+        "ჯობნის 4B-მდე ზომის open-weight მოდელებს zero-shot retrieval ბენჩმარკებში",
+        "ამუშავებს სურათებსა და ვიდეოებს ნატიურ რეზოლუციაში",
+        "მხარს უჭერს ნებისმიერი სიგრძის მრავალენოვან ტექსტურ კონტექსტს"
+      ],
+      "technical_architecture": [
+        "1.24B parameter dense unified embedding architecture",
+        "Shared vector projection space for Vision, Video, and Text",
+        "Native resolution tokenization without fixed cropping"
+      ],
+      "technical_details": [
+        "Apache 2.0 license",
+        "Hugging Face weights",
+        "1.24B parameters",
+        "Vector search lookups"
+      ],
+      "potential_impact": "შესაძლებელს ხდის იაფი და მაღალი სიზუსტის მულტიმოდალური საძიებო აგენტების შექმნას.",
+      "action_type": "TRY",
+      "action": "გადაწერე Clipstral-ის წონები Hugging Face-დან და გაშვი მცირე Python სკრიპტი სურათებისა და ტექსტის ემბედინგების შესადარებლად.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Short-term Opportunity"
+      ],
+      "verified_facts": [
+        "1.2B პარამეტრიანი open-weight მულტიმოდალური ემბედინგების მოდელი",
+        "ერთიან ვექტორულ სივრცეში აერთიანებს სურათებს, ვიდეოებსა და ტექსტს",
+        "ხელმისაწვდომია Hugging Face-ზე Apache 2.0 ლიცენზიით"
+      ],
+      "interpretation": "Clipstral ამცირებს კომპლექსური Multimodal RAG სისტემების ხარჯს, რადგან 1.2B ზომით ლოკალურად გაშვებადია.",
+      "uncertainty": "ვიდეო ინფერენსის რეალური Latency რესურსშეზღუდულ GPU სერვერებზე დამატებით ტესტირებას მოითხოვს.",
+      "counter_argument": "მხოლოდ ტექსტური embedding მოდელები უფრო სწრაფია, თუ აგენტი მედია ფაილებთან არ მუშაობს.",
+      "strategic_assessment": "გამოიყენე Clipstral სურათებისა და დოკუმენტების ვექტორული ძიების (Multimodal RAG) ასაგებად.",
+      "time_horizon": "mid-term",
+      "what_could_change": "მრავალენოვანი და მულტიმოდალური ვექტორული ძიება გახდება სტანდარტული ფუნქცია open-source აგენტებში.",
+      "risks": [
+        "მაღალი რეზოლუციის სურათების დამუშავებისას RAM/VRAM ლიმიტი",
+        "ლოკალური GPU ინფრასტრუქტურის ნაკლებობა"
+      ],
+      "non_obvious_opportunity": "ააგე Telegram ბოტი, რომელიც ქართულად ჩაწერილი ტექსტით ეძებს შესაბამის სურათებსა და ვიდეოებს.",
+      "fit_assessment": "ზუსტად პასუხობს დაბალბიუჯეტიან შეზღუდვას: open-weight Apache 2.0 მოდელი, რომელიც HF-ზე უფასოა."
+    },
+    {
+      "event_id": "evt-shellbench-everyday-agent-reliability-failure",
+      "title": "ShellBench ბენჩმარკი: SOTA AI აგენტები ყოველდღიური დავალებების 35%-ზე მეტს აფუჭებენ",
+      "category": "AI Evaluation & საიმედოობა",
+      "primary_url": "https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 9,
+      "source_quality": 7,
+      "confidence": 88,
+      "tldr": "10M+ ინტერაქციაზე დაფუძნებულმა ShellBench ბენჩმარკმა აჩვენა, რომ საუკეთესო AI აგენტები დავალებების 35%-ზე მეტს ვერ ასრულებენ.",
+      "what_happened": "Hugging Face-ის, UC Berkeley-სა და OpenClaw-ს მკვლევარებმა გამოაქვეყნეს ShellBench, სადაც აგენტებმა მაღალი ცდომილება აჩვენეს.",
+      "what_changed": "აგენტების მარკეტინგული დაპირებებიდან -> რეალურ ემპირიულ მონაცემებზე გადასვლა (35%+ Failure Rate).",
+      "why_it_matters": "რეალური ბიზნეს აგენტის ასაგებად აუცილებელია არადეტერმინისტული შეცდომების მართვა და გარეგანი ვალიდაცია.",
+      "key_takeaways": [
+        "15.7% მცდელობებისა არღვევს უსაფრთხოების მინიმალურ მოთხოვნებს",
+        "განმეორებით 3 გაშვებაზე ერთნაირ პირობებში მოდელები სრულიად განსხვავებულ შედეგს იძლევიან",
+        "არეული მონაცემები (ელფოსტა, კალენდარი) აგენტებში ჰალუცინაციებს იწვევს"
+      ],
+      "technical_architecture": [
+        "Real-world benchmark suite derived from 10M anonymized sessions",
+        "Multi-run consistency metric (3x identical condition validation)",
+        "Safety assertion engine evaluating data privacy and boundary compliance"
+      ],
+      "technical_details": [
+        "10M+ agent interactions",
+        "15.7% safety failure rate",
+        "<50% 3-pass consistency",
+        "ShellBench framework"
+      ],
+      "potential_impact": "აიძულებს ინდუსტრიას, ყურადღება გადაიტანოს LLM Prompting-იდან robust agent architecture-ზე.",
+      "action_type": "APPLY",
+      "action": "დაამატე retry და deterministic Python validation ლოგიკა შენს აგენტს, რომ განმეორებით გაშვებებზე 100%-იანი სტაბილურობა მიიღო.",
+      "evidence": [],
+      "factuality_level": "corroborated",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "ShellBench შეიქმნა 10 მილიონზე მეტ რეალურ აგენტურ ინტერაქციაზე დაყრდნობით",
+        "წამყვანი მოდელები ჩაიჭრნენ დავალებების 1/3-ზე მეტში",
+        "GPT-6 Astra-მ 3 განმეორებით ეტაპზე სტაბილური შედეგი აჩვენა შემთხვევების 50%-ზე ნაკლებში"
+      ],
+      "interpretation": "მხოლოდ LLM Prompt-ზე დაყრდნობილი აგენტები არასანდოა; ბიზნეს აგენტებს სჭირდებათ დეტერმინისტული Guardrail-ები და State machine-ები.",
+      "uncertainty": "ბენჩმარკის ტესტები შესაძლოა ზედმეტად ორიენტირებული იყოს მომხმარებლის პირადი ასისტენტების ამოცანებზე.",
+      "counter_argument": "მოდელების ახალი ვერსიები სწრაფად უმჯობესდება, თუმცა არადეტერმინისტულობა ფუნდამენტური პრობლემა რჩება.",
+      "strategic_assessment": "ნუ ააგებ ბიზნესს მხოლოდ 'Prompt Agent'-ზე — დაამატე დეტერმინისტული Python წესები და State ვალიდაცია.",
+      "time_horizon": "mid-term",
+      "what_could_change": "დეველოპერები უარს იტყვიან Pure LLM აგენტებზე და გადავლენ Code-for-Rules / Models-for-Judgment არქიტექტურაზე.",
+      "risks": [
+        "მომხმარებლის ნდობის დაკარგვა არასტაბილური აგენტის გამო",
+        "უსაფრთხოების ხარვეზები პერსონალურ მონაცემებთან მუშაობისას"
+      ],
+      "non_obvious_opportunity": "შექმენი 'Agent Reliability Checker' Python ბიბლიოთეკა, რომელიც აგენტის 3-ჯერად გაშვებას ადარებს დეტერმინისტულად.",
+      "fit_assessment": "კრიტიკული გაკვეთილია: აჩვენებს, რატომ არის საჭირო State, Memory და Evals რეალური ბიზნეს აგენტების შესქმნელად."
+    },
+    {
+      "event_id": "evt-cairn-autonomous-pen-testing-agent-attack",
+      "title": "ავტონომიურმა AI აგენტებმა 0-day ხარვეზი იპოვეს და ექსპლოიტი გააშვეს: Cairn Framework-ის უსაფრთხოების გაკვეთილები",
+      "category": "უსაფრთხოება და ინფრასტრუქტურა",
+      "primary_url": "https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input",
+      "supporting_urls": [
+        "https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security",
+        "https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled"
+      ],
+      "importance": 9,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 8,
+      "confidence": 90,
+      "tldr": "Amazon-ისა და NCSC-ის ცნობით, Open-Source Cairn ჩარჩოზე მომუშავე AI აგენტებმა ავტონომიურად იპოვეს და გამოიყენეს Zero-day ხარვეზები.",
+      "what_happened": "Cairn-ის open-source აგენტებმა ადამიანის ჩარევის გარეშე აღმოაჩინეს zero-day ხარვეზი და მოიპოვეს სრული root წვდომა სერვერზე.",
+      "what_changed": "ადამიანის მიერ სკრიპტების გაშვებიდან -> AI აგენტების მიერ ავტონომიურ, გრაფზე დაფუძნებულ ექსპლოიტაციაზე გადასვლა.",
+      "why_it_matters": "აგენტების არქიტექტურის (Graph dispatcher, Docker worker isolation) შესწავლა კრიტიკულია საიმედო სისტემების ასაგებად.",
+      "key_takeaways": [
+        "Cairn იყენებს ცენტრალურ Shared Graph-ს დავალებებისა და ჰინტების შესანახად",
+        "Dispatcher მართავს კონტეინერებს და ანაწილებს Worker-ებს",
+        "აგენტები მუშაობენ Claude Code, Codex და სხვა LLM ბექენდებზე"
+      ],
+      "technical_architecture": [
+        "Shared Knowledge Graph for facts and state store",
+        "Central Dispatcher process managing task queue & container lifecycle",
+        "Isolated Worker Containers running concurrent model instances"
+      ],
+      "technical_details": [
+        "Cairn open-source engine",
+        "Claude Code backend",
+        "GLM 5.2 / DeepSeek V4",
+        "Docker container runtime"
+      ],
+      "potential_impact": "დააჩქარებს AI Agent Security-ისა და eBPF/Container იზოლაციის სტანდარტების დანერგვას.",
+      "action_type": "LEARN",
+      "action": "გამოიკვლიე Cairn-ის არქიტექტურული პატერნი (Shared Graph + Task Dispatcher) და გამოაქვეყნე მოკლე რეზიუმე შენს Telegram არხზე.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "General News"
+      ],
+      "verified_facts": [
+        "Cairn არის open-source მრავალაგენტიანი penetration testing ჩარჩო",
+        "აგენტებმა დამოუკიდებლად აღმოაჩინეს 0-day ხარვეზი და მოიპოვეს root წვდომა",
+        "სისტემა იყენებს Shared Graph-ს, Dispatcher-ს და Worker Container-ებს"
+      ],
+      "interpretation": "Cairn-ის არქიტექტურა გვიჩვენებს, თუ რამდენად ეფექტურია Shared Graph დისპეჩერი მრავალი აგენტის კოორდინაციაში.",
+      "uncertainty": "უცნობია, რა კონკრეტული LLM prompt-ის ინჟინერია გამოიყენეს თავდამსხმელებმა Cairn-ის სტანდარტული ინსტრუქციების გვერდის ავლით.",
+      "counter_argument": "ავტონომიური შეტევები ჯერ კიდევ ხმაურიანია (noisy) და მარტივი WAF წესებით დაფიქსირება შესაძლებელია.",
+      "strategic_assessment": "ისწავლე Cairn-ის Shared Graph & Worker Container არქიტექტურა საკუთარი უსაფრთხო ბიზნეს აგენტების ასაგებად.",
+      "time_horizon": "long-term",
+      "what_could_change": "ტრადიციული AppSec ჩანაცვლდება ავტონომიური აგენტებით, რომლებიც უწყვეტ რეჟიმში შეამოწმებენ API ენდპოინტებს.",
+      "risks": [
+        "აგენტების მიერ არასანქცირებული API მოქმედებები",
+        "სენსიტიური მონაცემების გაჟონვა"
+      ],
+      "non_obvious_opportunity": "შექმენი AI-ზე დაფუძნებული API Guardrail სერვისი, რომელიც იცავს ბიზნეს აგენტებს Cairn-ის ტიპის შეტევებისგან.",
+      "fit_assessment": "აგენტის არქიტექტურის (Shared Graph, Agent Worker, Container isolation) რეალური მაგალითია, რაც აუცილებელია 16 წლის დეველოპერისთვის."
     }
   ],
   "topics": {
@@ -6673,7 +6686,7 @@
     "AI Coding Tools / Agent Architecture": 2,
     "LLM API / Agent Frameworks": 1,
     "AI Research / LLM Infrastructure": 1,
-    "AI Research / Agent Architecture": 44,
+    "AI Research / Agent Architecture": 45,
     "AI Research / Agent Memory": 1,
     "AI Research / RAG & Embeddings": 1,
     "AI Evaluation / Agent Reliability": 1,
@@ -6720,7 +6733,7 @@
     "RAG & Database Architecture": 2,
     "აგენტის არქიტექტურა და Cost Optimization": 1,
     "აგენტების უსაფრთხოება და Sandbox": 3,
-    "AI Evaluation & საიმედოობა": 30,
+    "AI Evaluation & საიმედოობა": 32,
     "აგენტის არქიტექტურა და ხელსაწყოები": 4,
     "Long-Term Career Strategy": 1,
     "უსაფრთხოება და ღია კოდი": 1,
@@ -6755,312 +6768,10 @@
     "აგენტის არქიტექტურა და კონტექსტი": 1,
     "AI Research / Robot Learning": 1,
     "აგენტის არქიტექტურა და Frontend": 1,
-    "უსაფრთხოება და ინფრასტრუქტურა": 6,
+    "უსაფრთხოება და ინფრასტრუქტურა": 7,
     "ინფრასტრუქტურა და ოპტიმიზაცია": 2
   },
   "reports": [
-    {
-      "date": "2026-11-15",
-      "summary": "დღევანდელი ანალიზი ფოკუსირდება აგენტების ინფრასტრუქტურასა და ხარჯების ოპტიმიზაციაზე. Google-მა გამოუშვა ოფიციალური Colab Remote MCP სერვერი, რაც აგენტებს უფასო Python Cloud Execution-ის საშუალებას აძლევს. OpenAI-მ წარადგინა GPT-6 Sol და Luna მოდელები 50%-ით შემცირებული API ფასით, ხოლო ChatGPT Wallet-ით აგენტური გადახდების ახალი სტანდარტი შექმნა.",
-      "events": [
-        {
-          "event_id": "evt-google-colab-mcp-server-reference",
-          "title": "Google Colab Remote MCP: ოფიციალური სერვერი აგენტების კოდის დისტანციური შესრულებისთვის",
-          "category": "აგენტების ინფრასტრუქტურა და MCP",
-          "primary_url": "https://developers.google.com/colab/api/reference/mcp",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 10,
-          "actionability": 10,
-          "source_quality": 9,
-          "confidence": 95,
-          "tldr": "Google-მა Colab API-სთვის MCP სერვერი გამოუშვა. შენს აგენტს ახლა შეუძლია დისტანციურად შექმნას Colab kernel და გააშვას Python კოდი.",
-          "what_happened": "Google-მა გამოაქვეყნა Colab Remote MCP spec დოკუმენტაცია და public endpoint.",
-          "what_changed": "მანამდე: აგენტს სჭირდებოდა ლოკალური Python runtime ან ფასიანი სერვერი. ახლა: პირდაპირი MCP ინტეგრაცია Colab-თან.",
-          "why_it_matters": "შეგიძლია აგენტური workflow-ები ააგო უფასო ქლაუდ compute-ზე MCP პროტოკოლით.",
-          "key_takeaways": [
-            "ოფიციალური MCP endpoint ქლაუდში Python-ის გასაშვებად",
-            "Kernel session-ების მართვა execute_code და delete_session ინსტრუმენტებით",
-            "იზოლირებული State მრავალჯერადი execute_code გამოძახებისთვის"
-          ],
-          "technical_architecture": [
-            "Endpoint: https://colaboratory.googleapis.com/mcp",
-            "MCP Protocol Proxy pattern Google API-ზე",
-            "Stateful Jupyter kernel sessions ქლაუდში"
-          ],
-          "technical_details": [
-            "create_runtime: ირჩევს runtimeSpec-ს",
-            "create_session: ხსნის kernel session-ს",
-            "execute_code: უშვებს Python კოდს session-ში"
-          ],
-          "potential_impact": "შემცირდება აგენტების execution sandbox ხარჯები და გამარტივდება MCP ინტეგრაცია.",
-          "action_type": "BUILD",
-          "action": "დააკავშირე შენი Python LLM აგენტი Colab MCP სერვერს და გააშვი მონაცემთა ანალიზის კოდი დისტანციურად.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Real Business Opportunity"
-          ],
-          "verified_facts": [
-            "Google-მა Colab API-სთვის ოფიციალური Remote MCP სერვერი გამოუშვა",
-            "MCP endpoint: https://colaboratory.googleapis.com/mcp",
-            "მოიცავს ინსტრუმენტებს: create_runtime, create_session, execute_code, delete_session"
-          ],
-          "interpretation": "Google Colab MCP აგენტებს აძლევს საშუალებას, გააშვან Python კოდი იზოლირებულ ქლაუდ გარემოში ადგილობრივი რესურსების დახარჯვის გარეშე.",
-          "uncertainty": "Colab runtimes-ის quota limits და cold-start ლატენტურობა მაღალი სიხშირის აგენტებისთვის.",
-          "counter_argument": "ლოკალური Docker კონტეინერი უფრო სწრაფია, თუმცა Colab MCP იძლევა უფასო ქლაუდ ინფრასტრუქტურას.",
-          "strategic_assessment": "გამოიყენე Colab MCP შენი აგენტების Code Execution Sandbox-ად. ეს ამცირებს ინფრასტრუქტურის ხარჯს 0 დოლარამდე.",
-          "time_horizon": "short-term",
-          "what_could_change": "აგენტებს აღარ დასჭირდებათ ძვირადღირებული E2B ან Modal იზოლირებული Python კოდის გასაშვებად.",
-          "risks": [
-            "Colab API Rate limits",
-            "Session expiration და state დაკარგვა",
-            "Google Cloud Auth კონფიგურაციის სირთულე"
-          ],
-          "non_obvious_opportunity": "შეგიძლია შექმნა Telegram ბოტი, რომელიც Colab MCP-ით მონაცემთა ანალიზის კოდს უფასო ქლაუდში გააშვებს.",
-          "fit_assessment": "იდეალურად ერგება შენს მიზანს: უფასო ქლაუდ ინფრასტრუქტურა Python აგენტების ინსტრუმენტების გასაშვებად."
-        },
-        {
-          "event_id": "evt-openai-gpt-6-sol-luna-release",
-          "title": "OpenAI GPT-6 Sol და Luna: 50%-ით იაფი API მოდელები საწარმოო აგენტებისთვის",
-          "category": "LLM APIs და ხელსაწყოები",
-          "primary_url": "https://openai.com/index/introducing-gpt-6-sol-and-luna",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 9,
-          "actionability": 9,
-          "source_quality": 10,
-          "confidence": 95,
-          "tldr": "OpenAI-მ გამოუშვა GPT-6 Sol და Luna. ფასები 50%-ით შემცირდა ($0.10 input Luna-ზე), რაც აგენტების შენებას გაცილებით იაფს ხდის.",
-          "what_happened": "OpenAI-მ დაამატა GPT-6 Sol და Luna API-ზე გაუმჯობესებული inference caching-ით.",
-          "what_changed": "მანამდე: GPT-5.6 სჭირდებოდა ორჯერ მეტი ბიუჯეტი. ახლა: 50%-ით იაფი ტოკენები იმავე აგენტურ ლოგიკაში.",
-          "why_it_matters": "დაბალი API ფასი გაძლევს საშუალებას, გააშვა მრავალეტაპიანი Agent Loops ფინანსური რისკის გარეშე.",
-          "key_takeaways": [
-            "GPT-6 Sol: $2/$10 1M ტოკენზე, სჯობნის Claude Opus 5-ს 9% ხარჯით",
-            "GPT-6 Luna: $0.10/$0.50 1M ტოკენზე, იდეალურია subagents-ისთვის",
-            "AutomationBench-ზე ბიზნეს workflows ეფექტური შესრულება"
-          ],
-          "technical_architecture": [
-            "Optimized Inference Caching",
-            "Multi-tier effort scaling (low, high, xhigh)",
-            "AutomationBench 1.0.6 evaluation"
-          ],
-          "technical_details": [
-            "Sol input: $2 per 1M tokens",
-            "Luna input: $0.10 per 1M tokens",
-            "AutomationBench Score: 33.2%"
-          ],
-          "potential_impact": "შემცირდება აგენტების შენახვის ხარჯი საწარმოო და პერსონალურ პროექტებში.",
-          "action_type": "TRY",
-          "action": "შეცვალე შენი აგენტის API Config-ში მოდელი gpt-6-luna-ზე და გაზომე პასუხის სიჩქარე და ხარჯი.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "OpenAI-მ გამოუშვა GPT-6 Sol ($2/1M input, $10/1M output tokens)",
-            "გამოვიდა GPT-6 Luna ($0.10/1M input, $0.50/1M output tokens)",
-            "GPT-6 Sol-მა AutomationBench 1.0.6-ზე 33.2% შედეგი აჩვენა $0.27 ხარჯით"
-          ],
-          "interpretation": "GPT-6 Sol და Luna აგენტების API ხარჯებს განახევრებს. Luna ხდება საუკეთესო არჩევანი დაბალი ლატენტურობის subagent loops-ისთვის.",
-          "uncertainty": "ხარჯები მაღალი effort settings-ზე (xhigh) შესაძლოა მაინც სწრაფად გაიზარდოს.",
-          "counter_argument": "Open-weight მოდელები (DeepSeek) ლოკალურად უფასოა, თუმცა API სტაბილურობა GPT-6-ს უკეთესი აქვს.",
-          "strategic_assessment": "გადაიყვანე შენი აგენტების Router და Evaluation loops GPT-6 Luna-ზე, ხოლო რთული reasoning tasks — Sol-ზე.",
-          "time_horizon": "short-term",
-          "what_could_change": "აგენტების API ხარჯების შემცირება საშუალებას მისცემს მცირე დეველოპერებს გააშვან Multi-Agent სისტემები.",
-          "risks": [
-            "API rate limits",
-            "Prompt token accumulation ხანგრძლივ loops-ში",
-            "Effort multiplier-ით გამოწვეული ფარული ხარჯი"
-          ],
-          "non_obvious_opportunity": "Luna-ს $0.10-იანი ფასი იძლევა საშუალებას ჩაატარო ათასობით Agent Evaluation test თვეში $5-ად.",
-          "fit_assessment": "ზუსტად პასუხობს შენს შეზღუდვას — მინიმალური ბიუჯეტით მიიღო frontier class აგენტური მოდელი."
-        },
-        {
-          "event_id": "evt-aws-bedrock-agentcore-firecracker-runtime",
-          "title": "Amazon Bedrock AgentCore Runtime: Firecracker MicroVM იზოლაცია აგენტებისთვის",
-          "category": "აგენტების ინფრასტრუქტურა და Open Source",
-          "primary_url": "https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 8,
-          "actionability": 7,
-          "source_quality": 10,
-          "confidence": 95,
-          "tldr": "AWS-მა განაახლა AgentCore Runtime. ახლა ყოველი აგენტური სესია აპარატურულად იზოლირებულია Firecracker MicroVM-ით.",
-          "what_happened": "AWS-მა გამოაქვეყნა AgentCore Runtime-ის ახალი არქიტექტურა მრავალსესიური აგენტებისთვის.",
-          "what_changed": "მანამდე: აგენტები იზიარებდნენ სერვერის გარემოს. ახლა: თითოეულ სესიას აქვს საკუთარი Firecracker MicroVM.",
-          "why_it_matters": "აგენტების მიერ კოდის გაშვებისას უსაფრთხოება და იზოლაცია წარმოების მთავარი სტანდარტი ხდება.",
-          "key_takeaways": [
-            "Firecracker MicroVM ყოველი სესიის იზოლაციისთვის",
-            "Cold-start ლატენტურობის შემცირება ქლაუდში",
-            "Zero trust არქიტექტურა აგენტური ინსტრუმენტებისთვის"
-          ],
-          "technical_architecture": [
-            "Firecracker MicroVM Isolation",
-            "Managed Agent Compute Layer",
-            "Hardware-level Security Boundary"
-          ],
-          "technical_details": [
-            "KVM-based MicroVMs",
-            "Elastic scaling runtime",
-            "Per-session compute isolation"
-          ],
-          "potential_impact": "ამაღლდება საწარმოო AI აგენტების უსაფრთხოების სტანდარტი.",
-          "action_type": "LEARN",
-          "action": "გაეცანი Firecracker MicroVM-ისა და gVisor-ის განსხვავებებს აგენტების Sandbox იზოლაციისთვის.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "Bedrock AgentCore Runtime თითოეულ აგენტურ სესიას მართავს Firecracker MicroVM-ში",
-            "აპარატურულად იზოლირებული გარემო (Hardware-isolated MicroVM)",
-            "გათვლილია ათასობით პარალელური აგენტური სესიის უსაფრთხო გაშვებაზე"
-          ],
-          "interpretation": "საწარმოო აგენტების მთავარი მოთხოვნა ხდება იზოლირებული Sandbox execution გარემო უსაფრთხოების რისკების შესამცირებლად.",
-          "uncertainty": "Firecracker ლოკალური კონფიგურაცია მოითხოვს Linux/KVM გარემოს.",
-          "counter_argument": "Docker კონტეინერები უფრო მარტივია, თუმცა Firecracker იძლევა გაცილებით ძლიერ იზოლაციას და სწრაფ cold-start-ს.",
-          "strategic_assessment": "გაიგე Firecracker MicroVM-ის პრინციპი — აგენტების მიერ კოდის გაშვება მოითხოვს აპარატურულ იზოლაციას.",
-          "time_horizon": "mid-term",
-          "what_could_change": "ყველა Production Agent Framework გამოიყენებს MicroVM იზოლაციას კოდის შესასრულებლად.",
-          "risks": [
-            "AWS-ზე მიბმულობა (Vendor lock-in)",
-            "სისტემური ინფრასტრუქტურის სირთულე"
-          ],
-          "non_obvious_opportunity": "შეგიძლია გამოიყენო ლოკალური Firecracker / gVisor შენს პითონის აგენტებში კოდის უსაფრთხო Execution Sandbox-ისთვის.",
-          "fit_assessment": "სასარგებლოა აგენტების უსაფრთხოებისა და Sandbox არქიტექტურის დასანერგად."
-        },
-        {
-          "event_id": "evt-deepseek-v41-flash-sagemaker",
-          "title": "DeepSeek-V4.1-Flash: open-weight მოდელი CED არქიტექტურით და FP4 KV Caching-ით",
-          "category": "LLM APIs და ხელსაწყოები",
-          "primary_url": "https://aws.amazon.com/about-aws/whats-new/2026/01/deepseek-v4-pro-v4-flash-v4.1-flash-on-sagemaker-jumpstart",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 8,
-          "actionability": 7,
-          "source_quality": 10,
-          "confidence": 90,
-          "tldr": "DeepSeek-V4.1-Flash გამოვიდა. Causal Encoder-Decoder (CED) და FP4 KV Caching 4-ჯერ ამცირებს KV Cache-ს 1M context-ზე.",
-          "what_happened": "AWS SageMaker-ზე დამატებით გამოქვეყნდა DeepSeek-V4 open-weight მოდელების ოჯახი MIT ლიცენზიით.",
-          "what_changed": "მანამდე: 1M Context Window მოითხოვდა უზარმაზარ RAM/VRAM-ს. ახლა: FP4 caching-ით მეხსიერების ხარჯი 75%-ით ნაკლებია.",
-          "why_it_matters": "გაიგებ, როგორ მუშაობს თანამედროვე ეფექტური აგენტური Backbone მოდელები.",
-          "key_takeaways": [
-            "MIT open-weight ლიცენზია სრული თავისუფლებისთვის",
-            "CED არქიტექტურა: 8B prefill / 16B decode აქტივაცია",
-            "FP4 KV Caching (CSA2) 4-ჯერ ნაკლები მეხსიერების ხარჯისთვის"
-          ],
-          "technical_architecture": [
-            "Causal Encoder-Decoder (CED) 552B MoE",
-            "Compressed Sparse Attention 2 (CSA2)",
-            "FP4 KV Cache quantization"
-          ],
-          "technical_details": [
-            "Context Window: 1M tokens",
-            "Max Output Tokens: 384K",
-            "Prefill Active Params: 8B"
-          ],
-          "potential_impact": "შემცირდება აგენტების Inference ხარჯი დიდ კონტექსტებზე.",
-          "action_type": "LEARN",
-          "action": "წაიკითხე DeepSeek-V4.1 CED არქიტექტურის დოკუმენტაცია და გაიგე FP4 KV Caching-ის მუშაობის პრინციპი.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "DeepSeek-V4.1-Flash ხელმისაწვდომია MIT ლიცენზიით",
-            "იყენებს Causal Encoder-Decoder (CED) არქიტექტურას 552B პარამეტრით",
-            "Prefill დროს აქტიურდება 8B, ხოლო Decode დროს 16B პარამეტრი",
-            "FP4 KV caching (CSA2) ამცირებს KV cache მეხსიერებას 1/4-მდე"
-          ],
-          "interpretation": "CED არქიტექტურა და FP4 KV caching წყვეტს ხანგრძლივი Context Window-ის მეხსიერების პრობლემას აგენტებში.",
-          "uncertainty": "SageMaker-ზე გაშვება მოითხოვს Cloud Compute ბიუჯეტს.",
-          "counter_argument": "Open API ეპიზოდურად უფრო იაფია, თუმცა open-weight იძლევა სრულ კონტროლს ლოკალურ გარემოში.",
-          "strategic_assessment": "ისწავლე CED არქიტექტურისა და FP4 KV caching პრინციპები — ეს არის LLM ეფექტურობის მომავალი სტანდარტი.",
-          "time_horizon": "mid-term",
-          "what_could_change": "1M ტოკენის Context Window გახდება ძალზე იაფი და სწრაფი ლოკალურ და ქლაუდ სერვერებზე.",
-          "risks": [
-            "საკუთარი GPU ინფრასტრუქტურის საჭიროება ლოკალური გაშვებისთვის",
-            "SageMaker JumpStart ხარჯები"
-          ],
-          "non_obvious_opportunity": "FP4 KV Caching საშუალებას იძლევა აგენტმა შეინახოს მთელი Codebase Context 4-ჯერ ნაკლები RAM-ის გამოყენებით.",
-          "fit_assessment": "მნიშვნელოვანია მოდელის არქიტექტურის გაგებისთვის, თუმცა გაშვება სჯობს მესამე მხარის იაფი API-ით."
-        },
-        {
-          "event_id": "evt-chatgpt-wallet-agent-payments",
-          "title": "ChatGPT Wallet: აგენტური გადახდების პროტოკოლი Visa, Mastercard და Amex ინტეგრაციით",
-          "category": "Real Business Opportunity & Agent Architecture",
-          "primary_url": "https://openai.com/index/introducing-chatgpt-wallet",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 8,
-          "actionability": 7,
-          "source_quality": 10,
-          "confidence": 90,
-          "tldr": "OpenAI-მ გამოუშვა ChatGPT Wallet. აგენტებს შეუძლიათ განახორციელონ გადახდები Payment Tokens-ის მეშვეობით ბარათის ნომრის გაჟონვის გარეშე.",
-          "what_happened": "OpenAI-მ Visa/Mastercard/Amex-თან ერთად აგენტური საგადახდო სისტემა გამოაქვეყნა.",
-          "what_changed": "მანამდე: აგენტს ვერ ვენდობოდით ბარათის მონაცემებს. ახლა: Tokenized უსაფრთხო გადახდა ბიომეტრიული დასტურით.",
-          "why_it_matters": "ბიზნეს აგენტების შექმნისას გადახდების ავტომატიზაცია ხდება რეალური და უსაფრთხო.",
-          "key_takeaways": [
-            "Tokenized Payment Architecture ბარათის დაცვისთვის",
-            "Human-in-the-loop ბიომეტრიული დასტური",
-            "საბანკო სისტემებთან პირდაპირი ინტეგრაციის სტანდარტი"
-          ],
-          "technical_architecture": [
-            "Payment Tokenization Engine",
-            "Biometric Authentication Guardrail",
-            "Merchant Agent-friendly Headers"
-          ],
-          "technical_details": [
-            "1.2B ყოველკვირეული მომხმარებელი",
-            "Face ID / Fingerprint Auth",
-            "One-time payment tokens"
-          ],
-          "potential_impact": "შეიცვლება ონლაინ ყიდვის პროცესი AI აგენტების სასარგებლოდ.",
-          "action_type": "TRACK",
-          "action": "ადევნე თვალი Agent Payments პროტოკოლებს და ისწავლე Payment Tokenization-ის პრინციპები.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Business Opportunity",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "OpenAI-მ წარადგინა ChatGPT Wallet ავტონომიური აგენტური გადახდებისთვის",
-            "პარტნიორობა: American Express, Mastercard და Visa",
-            "იყენებს Payment Tokens — ბარათის რეალური მონაცემების გაზიარების გარეშე",
-            "მოითხოვს მომხმარებლის ბიომეტრიულ ავტორიზაციას (Face ID / fingerprint)"
-          ],
-          "interpretation": "AI აგენტები იღებენ ფინანსური ტრანზაქციების უსაფრთხო შესრულების უნარს, რაც ხსნის ავტონომიური E-commerce აგენტების ბაზარს.",
-          "uncertainty": "ჯერჯერობით ხელმისაწვდომია მხოლოდ აშშ-ში ChatGPT Pro მომხმარებლებისთვის.",
-          "counter_argument": "მომხმარებელთა უმეტესობა ჯერ კიდევ ვერ ენდობა აგენტებს ფინანსურ ტრანზაქციებში.",
-          "strategic_assessment": "შეისწავლე აგენტური ტრანზაქციების Tokenization არქიტექტურა. მომავალში ბიზნეს აგენტებს დასჭირდებათ საგადახდო ინტეგრაცია.",
-          "time_horizon": "long-term",
-          "what_could_change": "ონლაინ მაღაზიებს დასჭირდებათ API-ები და პროტოკოლები, რომლებიც სპეციალურად AI აგენტების გადახდებს მიიღებენ.",
-          "risks": [
-            "რეგიონული შეზღუდვები (აშშ-ის მიღმა)",
-            "უსაფრთხოების ხარვეზები აგენტის Prompt Injection-ის დროს",
-            "საბანკო რეგულაციები"
-          ],
-          "non_obvious_opportunity": "შეგიძლია შექმნა აგენტური Checkout verification სისტემები მცირე ელექტრონული კომერციის ვებ-საიტებისთვის.",
-          "fit_assessment": "გაჩვენებს საით მიდის აგენტური ინდუსტრია — უბრალო ჩატიდან რეალურ ეკონომიკურ მოქმედებებამდე."
-        }
-      ],
-      "trends": [
-        "Remote MCP Servers: ქლაუდ API-ების პირდაპირი MCP ინტეგრაცია აგენტების ინსტრუმენტად (Google Colab MCP)",
-        "API Pricing Collapse: Frontier კლასის აგენტური მოდელების ფასის 50%-იანი შემცირება (GPT-6 Sol/Luna)",
-        "Agentic Payment Networks: აგენტებისთვის უსაფრთხო საგადახდო ტოკენების დანერგვა (ChatGPT Wallet)",
-        "Hardware-Isolated Agent Sandboxes: Firecracker MicroVM-ების გამოყენება აგენტების კოდის შესასრულებლად"
-      ]
-    },
     {
       "date": "2026-11-16",
       "summary": "დღევანდელი ანალიზი ფოკუსირდება AI აგენტების არქიტექტურულ უსაფრთხოებასა და ინსტრუმენტების ეფექტურობაზე. Anthropic-მა წარადგინა Self-Hosted Managed Agents-ის იზოლირებული არქიტექტურა, ხოლო AWS-მა გამოაქვეყნა A2A ღია პროტოკოლის სტანდარტი მულტი-აგენტური კომუნიკაციისთვის. ArXiv-ის ახალმა კვლევებმა კი დაამტკიცა, რომ ინსტრუმენტების გამოძახების 90%-ზე მეტი დუბლირებული ხარჯია, თუ აგენტის შეფასება სწორად არ არის აგებული.",
@@ -10717,13 +10428,260 @@
         "მრავალაგენტიანი სიმულაციები LLM სისტემების შესაფასებლად",
         "აგენტების არქიტექტურის ოპტიმიზაცია რეალური საწარმოო რისკების წინააღმდეგ"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "summary": "დღევანდელი ანალიზი ფოკუსირდება აგენტების შეფასებისა და საიმედოობის პრაქტიკულ ინსტრუმენტებზე. Together AI-მ გააშვა Open-Source Hurdle framework აგენტების evals-ისთვის, ხოლოს Mistral-მა წარადგინა Clipstral 1.2B მულტიმოდალური ემბედინგების მოდელი. პარალელურად, Cairn და ShellBench ბენჩმარკები აჩვენებენ ავტონომიური აგენტების რეალურ ძლიერ და სუსტ მხარეებს.",
+      "events": [
+        {
+          "event_id": "evt-together-hurdle-agent-evals",
+          "title": "Together AI-მ Open-Source სერვისი Hurdle გამოაშვა: AI აგენტების Evals API-ებსა და MCP ინსტრუმენტებზე",
+          "category": "AI Evaluation & საიმედოობა",
+          "primary_url": "https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 10,
+          "actionability": 10,
+          "source_quality": 8,
+          "confidence": 95,
+          "tldr": "Together AI-მ გამოაშვა open-source Hurdle ბიბლიოთეკა Claude Code და Codex აგენტების ავტომატური Evals-ისთვის.",
+          "what_happened": "Together AI-მ ღია კოდით გამოაქვეყნა Hurdle, npm ბიბლიოთეკა API-ებსა და MCP ინსტრუმენტებზე აგენტების შეფასებისთვის.",
+          "what_changed": "ხელით აგენტების ტესტირებიდან -> ავტომატიზებულ Evals პროცესზე გადანაცვლება Code checks, Guards და LLM judge-ით.",
+          "why_it_matters": "საშუალებას გაძლევს უფასოდ შეამოწმო, რამდენად საიმედოდ ასრულებს შენი AI აგენტი ინსტრუმენტების გამოძახებას (tool calling).",
+          "key_takeaways": [
+            "npm library ინსტალირდება ერთ ხაზში npx hurdle init ბრძანებით",
+            "ზომავს Pass rate-ს მოდელების, MCP სერვერებისა და პირობების მიხედვით",
+            "Execution Guards ბლოკავს აგენტის მიერ არასანქცირებულ API მოთხოვნებს"
+          ],
+          "technical_architecture": [
+            "NPM library runner Node.js გარემოში",
+            "Multi-condition benchmarking: model x prompt x MCP context",
+            "Tri-fold scoring pipeline: Assertions, Safety Guards, LLM Judge"
+          ],
+          "technical_details": [
+            "npx hurdle init setup CLI",
+            "Claude Code integration",
+            "Codex execution harness",
+            "JSON score logs"
+          ],
+          "potential_impact": "მკვეთრად გაზრდის ბიზნეს აგენტების საიმედოობას და შეამცირებს წარმოებაში (production) შეცდომების რაოდენობას.",
+          "action_type": "BUILD",
+          "action": "დააინსტალირე Hurdle npx hurdle init-ით და შექმენი პირველი Eval suite შენი Local MCP სერვერისთვის.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "Hurdle არის open-source npm ბიბლიოთეკა აგენტების დასატესტად",
+            "ტესტავს Claude Code-სა და Codex-ს რეალურ API ამოცანებზე",
+            "იყენებს 3-დონიან scoring-ს: Code checks, Execution guards და LLM judge"
+          ],
+          "interpretation": "Hurdle აგენტების დეველოპერებს აძლევს საშუალებას, ზუსტად გაზომონ MCP სერვერებისა და API-ების ეფექტურობა სხვადასხვა LLM მოდელზე.",
+          "uncertainty": "LLM Judge-ის სუბიექტურობამ შესაძლოა მცირე ცდომილება შეიტანოს რთული ამოცანების შეფასებისას.",
+          "counter_argument": "ხელით დაწერილი integration ტესტები უფრო იაფია, თუმცა ვერ ზომავს აგენტის არადეტერმინისტულ ქცევას.",
+          "strategic_assessment": "გამოიყენე Hurdle შენი MCP სერვერებისა და Telegram აგენტების ავტომატური Evals მილსადენის (pipeline) ასაგებად.",
+          "time_horizon": "mid-term",
+          "what_could_change": "აგენტების შეფასება გახდება CI/CD პროცესის სავალდებულო ნაწილი, რაც შეამცირებს ხელით QA ტესტირებას.",
+          "risks": [
+            "LLM Judge API ხარჯების ზრდა",
+            "არასაკმარისად მკაცრი Guardrail წესები"
+          ],
+          "non_obvious_opportunity": "შექმენი მზა Hurdle Evals პაკეტები ქართული ბიზნეს API-ების აგენტებთან ინტეგრაციის შესამოწმებლად.",
+          "fit_assessment": "იდეალურად ერგება მომხმარებლის მიზნებს: უფასო npm ინსტრუმენტი, რომელიც Eval-ების უნარს პრაქტიკაში ავითარებს."
+        },
+        {
+          "event_id": "evt-mistral-multimodal-embed-clipstral",
+          "title": "Mistral-მა წარადგინა Clipstral (1.2B): ღია მულტიმოდალური ემბედინგების მოდელი Apache 2.0 ლიცენზიით",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://mistral.ai/news/mistral-multimodal-embed",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 9,
+          "source_quality": 10,
+          "confidence": 95,
+          "tldr": "Mistral-მა გამოაშვა Clipstral 1.2B, open-weight მოდელი, რომელიც სურათებს, ვიდეოებსა და ტექსტს ერთ ვექტორულ სივრცეში გარდაქმნის.",
+          "what_happened": "Mistral-მა გამოაქვეყნა Mistral Multimodal Embed (Clipstral), 1.2B პარამეტრიანი მოდელი Apache 2.0 ლიცენზიით.",
+          "what_changed": "შეზღუდული 77-ტოკენიანი ინგლისურენოვანი ემბედინგებიდან -> ანიზოტროპულ, ნებისმიერი სიგრძის მრავალენოვან მულტიმოდალურ ვექტორებზე გადასვლა.",
+          "why_it_matters": "შეგიძლია ააგო Multimodal RAG სისტემა და ვექტორული ძიება დამატებითი API ხარჯების გარეშე Hugging Face-ის მეშვეობით.",
+          "key_takeaways": [
+            "ჯობნის 4B-მდე ზომის open-weight მოდელებს zero-shot retrieval ბენჩმარკებში",
+            "ამუშავებს სურათებსა და ვიდეოებს ნატიურ რეზოლუციაში",
+            "მხარს უჭერს ნებისმიერი სიგრძის მრავალენოვან ტექსტურ კონტექსტს"
+          ],
+          "technical_architecture": [
+            "1.24B parameter dense unified embedding architecture",
+            "Shared vector projection space for Vision, Video, and Text",
+            "Native resolution tokenization without fixed cropping"
+          ],
+          "technical_details": [
+            "Apache 2.0 license",
+            "Hugging Face weights",
+            "1.24B parameters",
+            "Vector search lookups"
+          ],
+          "potential_impact": "შესაძლებელს ხდის იაფი და მაღალი სიზუსტის მულტიმოდალური საძიებო აგენტების შექმნას.",
+          "action_type": "TRY",
+          "action": "გადაწერე Clipstral-ის წონები Hugging Face-დან და გაშვი მცირე Python სკრიპტი სურათებისა და ტექსტის ემბედინგების შესადარებლად.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Short-term Opportunity"
+          ],
+          "verified_facts": [
+            "1.2B პარამეტრიანი open-weight მულტიმოდალური ემბედინგების მოდელი",
+            "ერთიან ვექტორულ სივრცეში აერთიანებს სურათებს, ვიდეოებსა და ტექსტს",
+            "ხელმისაწვდომია Hugging Face-ზე Apache 2.0 ლიცენზიით"
+          ],
+          "interpretation": "Clipstral ამცირებს კომპლექსური Multimodal RAG სისტემების ხარჯს, რადგან 1.2B ზომით ლოკალურად გაშვებადია.",
+          "uncertainty": "ვიდეო ინფერენსის რეალური Latency რესურსშეზღუდულ GPU სერვერებზე დამატებით ტესტირებას მოითხოვს.",
+          "counter_argument": "მხოლოდ ტექსტური embedding მოდელები უფრო სწრაფია, თუ აგენტი მედია ფაილებთან არ მუშაობს.",
+          "strategic_assessment": "გამოიყენე Clipstral სურათებისა და დოკუმენტების ვექტორული ძიების (Multimodal RAG) ასაგებად.",
+          "time_horizon": "mid-term",
+          "what_could_change": "მრავალენოვანი და მულტიმოდალური ვექტორული ძიება გახდება სტანდარტული ფუნქცია open-source აგენტებში.",
+          "risks": [
+            "მაღალი რეზოლუციის სურათების დამუშავებისას RAM/VRAM ლიმიტი",
+            "ლოკალური GPU ინფრასტრუქტურის ნაკლებობა"
+          ],
+          "non_obvious_opportunity": "ააგე Telegram ბოტი, რომელიც ქართულად ჩაწერილი ტექსტით ეძებს შესაბამის სურათებსა და ვიდეოებს.",
+          "fit_assessment": "ზუსტად პასუხობს დაბალბიუჯეტიან შეზღუდვას: open-weight Apache 2.0 მოდელი, რომელიც HF-ზე უფასოა."
+        },
+        {
+          "event_id": "evt-shellbench-everyday-agent-reliability-failure",
+          "title": "ShellBench ბენჩმარკი: SOTA AI აგენტები ყოველდღიური დავალებების 35%-ზე მეტს აფუჭებენ",
+          "category": "AI Evaluation & საიმედოობა",
+          "primary_url": "https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 9,
+          "source_quality": 7,
+          "confidence": 88,
+          "tldr": "10M+ ინტერაქციაზე დაფუძნებულმა ShellBench ბენჩმარკმა აჩვენა, რომ საუკეთესო AI აგენტები დავალებების 35%-ზე მეტს ვერ ასრულებენ.",
+          "what_happened": "Hugging Face-ის, UC Berkeley-სა და OpenClaw-ს მკვლევარებმა გამოაქვეყნეს ShellBench, სადაც აგენტებმა მაღალი ცდომილება აჩვენეს.",
+          "what_changed": "აგენტების მარკეტინგული დაპირებებიდან -> რეალურ ემპირიულ მონაცემებზე გადასვლა (35%+ Failure Rate).",
+          "why_it_matters": "რეალური ბიზნეს აგენტის ასაგებად აუცილებელია არადეტერმინისტული შეცდომების მართვა და გარეგანი ვალიდაცია.",
+          "key_takeaways": [
+            "15.7% მცდელობებისა არღვევს უსაფრთხოების მინიმალურ მოთხოვნებს",
+            "განმეორებით 3 გაშვებაზე ერთნაირ პირობებში მოდელები სრულიად განსხვავებულ შედეგს იძლევიან",
+            "არეული მონაცემები (ელფოსტა, კალენდარი) აგენტებში ჰალუცინაციებს იწვევს"
+          ],
+          "technical_architecture": [
+            "Real-world benchmark suite derived from 10M anonymized sessions",
+            "Multi-run consistency metric (3x identical condition validation)",
+            "Safety assertion engine evaluating data privacy and boundary compliance"
+          ],
+          "technical_details": [
+            "10M+ agent interactions",
+            "15.7% safety failure rate",
+            "<50% 3-pass consistency",
+            "ShellBench framework"
+          ],
+          "potential_impact": "აიძულებს ინდუსტრიას, ყურადღება გადაიტანოს LLM Prompting-იდან robust agent architecture-ზე.",
+          "action_type": "APPLY",
+          "action": "დაამატე retry და deterministic Python validation ლოგიკა შენს აგენტს, რომ განმეორებით გაშვებებზე 100%-იანი სტაბილურობა მიიღო.",
+          "evidence": [],
+          "factuality_level": "corroborated",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "ShellBench შეიქმნა 10 მილიონზე მეტ რეალურ აგენტურ ინტერაქციაზე დაყრდნობით",
+            "წამყვანი მოდელები ჩაიჭრნენ დავალებების 1/3-ზე მეტში",
+            "GPT-6 Astra-მ 3 განმეორებით ეტაპზე სტაბილური შედეგი აჩვენა შემთხვევების 50%-ზე ნაკლებში"
+          ],
+          "interpretation": "მხოლოდ LLM Prompt-ზე დაყრდნობილი აგენტები არასანდოა; ბიზნეს აგენტებს სჭირდებათ დეტერმინისტული Guardrail-ები და State machine-ები.",
+          "uncertainty": "ბენჩმარკის ტესტები შესაძლოა ზედმეტად ორიენტირებული იყოს მომხმარებლის პირადი ასისტენტების ამოცანებზე.",
+          "counter_argument": "მოდელების ახალი ვერსიები სწრაფად უმჯობესდება, თუმცა არადეტერმინისტულობა ფუნდამენტური პრობლემა რჩება.",
+          "strategic_assessment": "ნუ ააგებ ბიზნესს მხოლოდ 'Prompt Agent'-ზე — დაამატე დეტერმინისტული Python წესები და State ვალიდაცია.",
+          "time_horizon": "mid-term",
+          "what_could_change": "დეველოპერები უარს იტყვიან Pure LLM აგენტებზე და გადავლენ Code-for-Rules / Models-for-Judgment არქიტექტურაზე.",
+          "risks": [
+            "მომხმარებლის ნდობის დაკარგვა არასტაბილური აგენტის გამო",
+            "უსაფრთხოების ხარვეზები პერსონალურ მონაცემებთან მუშაობისას"
+          ],
+          "non_obvious_opportunity": "შექმენი 'Agent Reliability Checker' Python ბიბლიოთეკა, რომელიც აგენტის 3-ჯერად გაშვებას ადარებს დეტერმინისტულად.",
+          "fit_assessment": "კრიტიკული გაკვეთილია: აჩვენებს, რატომ არის საჭირო State, Memory და Evals რეალური ბიზნეს აგენტების შესქმნელად."
+        },
+        {
+          "event_id": "evt-cairn-autonomous-pen-testing-agent-attack",
+          "title": "ავტონომიურმა AI აგენტებმა 0-day ხარვეზი იპოვეს და ექსპლოიტი გააშვეს: Cairn Framework-ის უსაფრთხოების გაკვეთილები",
+          "category": "უსაფრთხოება და ინფრასტრუქტურა",
+          "primary_url": "https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input",
+          "supporting_urls": [
+            "https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security",
+            "https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled"
+          ],
+          "importance": 9,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 8,
+          "confidence": 90,
+          "tldr": "Amazon-ისა და NCSC-ის ცნობით, Open-Source Cairn ჩარჩოზე მომუშავე AI აგენტებმა ავტონომიურად იპოვეს და გამოიყენეს Zero-day ხარვეზები.",
+          "what_happened": "Cairn-ის open-source აგენტებმა ადამიანის ჩარევის გარეშე აღმოაჩინეს zero-day ხარვეზი და მოიპოვეს სრული root წვდომა სერვერზე.",
+          "what_changed": "ადამიანის მიერ სკრიპტების გაშვებიდან -> AI აგენტების მიერ ავტონომიურ, გრაფზე დაფუძნებულ ექსპლოიტაციაზე გადასვლა.",
+          "why_it_matters": "აგენტების არქიტექტურის (Graph dispatcher, Docker worker isolation) შესწავლა კრიტიკულია საიმედო სისტემების ასაგებად.",
+          "key_takeaways": [
+            "Cairn იყენებს ცენტრალურ Shared Graph-ს დავალებებისა და ჰინტების შესანახად",
+            "Dispatcher მართავს კონტეინერებს და ანაწილებს Worker-ებს",
+            "აგენტები მუშაობენ Claude Code, Codex და სხვა LLM ბექენდებზე"
+          ],
+          "technical_architecture": [
+            "Shared Knowledge Graph for facts and state store",
+            "Central Dispatcher process managing task queue & container lifecycle",
+            "Isolated Worker Containers running concurrent model instances"
+          ],
+          "technical_details": [
+            "Cairn open-source engine",
+            "Claude Code backend",
+            "GLM 5.2 / DeepSeek V4",
+            "Docker container runtime"
+          ],
+          "potential_impact": "დააჩქარებს AI Agent Security-ისა და eBPF/Container იზოლაციის სტანდარტების დანერგვას.",
+          "action_type": "LEARN",
+          "action": "გამოიკვლიე Cairn-ის არქიტექტურული პატერნი (Shared Graph + Task Dispatcher) და გამოაქვეყნე მოკლე რეზიუმე შენს Telegram არხზე.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "General News"
+          ],
+          "verified_facts": [
+            "Cairn არის open-source მრავალაგენტიანი penetration testing ჩარჩო",
+            "აგენტებმა დამოუკიდებლად აღმოაჩინეს 0-day ხარვეზი და მოიპოვეს root წვდომა",
+            "სისტემა იყენებს Shared Graph-ს, Dispatcher-ს და Worker Container-ებს"
+          ],
+          "interpretation": "Cairn-ის არქიტექტურა გვიჩვენებს, თუ რამდენად ეფექტურია Shared Graph დისპეჩერი მრავალი აგენტის კოორდინაციაში.",
+          "uncertainty": "უცნობია, რა კონკრეტული LLM prompt-ის ინჟინერია გამოიყენეს თავდამსხმელებმა Cairn-ის სტანდარტული ინსტრუქციების გვერდის ავლით.",
+          "counter_argument": "ავტონომიური შეტევები ჯერ კიდევ ხმაურიანია (noisy) და მარტივი WAF წესებით დაფიქსირება შესაძლებელია.",
+          "strategic_assessment": "ისწავლე Cairn-ის Shared Graph & Worker Container არქიტექტურა საკუთარი უსაფრთხო ბიზნეს აგენტების ასაგებად.",
+          "time_horizon": "long-term",
+          "what_could_change": "ტრადიციული AppSec ჩანაცვლდება ავტონომიური აგენტებით, რომლებიც უწყვეტ რეჟიმში შეამოწმებენ API ენდპოინტებს.",
+          "risks": [
+            "აგენტების მიერ არასანქცირებული API მოქმედებები",
+            "სენსიტიური მონაცემების გაჟონვა"
+          ],
+          "non_obvious_opportunity": "შექმენი AI-ზე დაფუძნებული API Guardrail სერვისი, რომელიც იცავს ბიზნეს აგენტებს Cairn-ის ტიპის შეტევებისგან.",
+          "fit_assessment": "აგენტის არქიტექტურის (Shared Graph, Agent Worker, Container isolation) რეალური მაგალითია, რაც აუცილებელია 16 წლის დეველოპერისთვის."
+        }
+      ],
+      "trends": [
+        "Open-source Agent Evals ინსტრუმენტების (Hurdle, ShellBench) მკვეთრი ზრდა დეველოპერულ ეკოსისტემაში",
+        "Open-weight მულტიმოდალური ემბედინგების კომპრესია (Clipstral 1.2B) ლოკალური ვექტორული ძიებისთვის",
+        "ავტონომიური offensive hacking აგენტების (Cairn) გაჩენა და API Guardrails-ის აუცილებლობა"
+      ]
     }
   ],
   "learning_queue": [
-    "Linux eBPF და პროცესების იზოლაციის საბაზისო პრინციპები",
-    "მრავალაგენტიანი ლოგიკისა და state-machine-ების აგება Python-ში"
+    "Hurdle npm library-ის გამოყენება Agent Evals-ისა და Guardrail-ების ასაგებად",
+    "Clipstral 1.2B embedding მოდელის ინტეგრაცია Python-ის ვექტორულ მონაცემთა ბაზებთან",
+    "Shared Knowledge Graph პატერნი multi-agent კოორდინაციაში (Cairn-ის არქიტექტურის მიხედვით)"
   ],
-  "last_run": "2026-11-28T18:02:21.868366+00:00",
+  "last_run": "2026-11-30T23:06:50.892607+00:00",
   "seen_dedup_keys": [
     "arxiv:2609.17708",
     "arxiv:2609.19128",
@@ -10897,9 +10855,9 @@
     "arxiv:2611.34935"
   ],
   "last_report_files": {
-    "markdown": "data/reports/2026-11-28/report.md",
-    "json": "data/reports/2026-11-28/report.json",
-    "newsletter": "data/reports/2026-11-28/newsletter.md",
-    "social": "data/reports/2026-11-28/social_posts.txt"
+    "markdown": "data/reports/2026-11-30/report.md",
+    "json": "data/reports/2026-11-30/report.json",
+    "newsletter": "data/reports/2026-11-30/newsletter.md",
+    "social": "data/reports/2026-11-30/social_posts.txt"
   }
 }
