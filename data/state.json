@@ -459,7 +459,9 @@
     "https://www.anthropic.com/research/server-firmware-vulnerability",
     "https://github.com/topics/opencode-ai",
     "https://huggingface.co/papers/2612.01122",
-    "https://huggingface.co/papers/2611.41901"
+    "https://huggingface.co/papers/2611.41901",
+    "https://arxiv.org/abs/2612.04332",
+    "https://arxiv.org/abs/2612.04357"
   ],
   "seen_event_ids": [
     "evt-gpt6-astra-launch",
@@ -842,123 +844,11 @@
     "evt-anthropic-edk2-firmware-patch",
     "evt-opencode-ecosystem-coi-sandboxing",
     "evt-handsoffbench-end-to-end-agent-failure",
-    "evt-envopt-closed-loop-agent-post-training"
+    "evt-envopt-closed-loop-agent-post-training",
+    "evt-flashretrieve-gpu-sparse-retrieval",
+    "evt-grounded-policy-learning-cuas"
   ],
   "events": [
-    {
-      "event_id": "evt-codebase-memory-mcp-graph-intelligence",
-      "title": "Codebase Memory MCP: ლოკალური კოდის ინტელექტი AST და Graph Memory-ით AI აგენტებისთვის",
-      "category": "აგენტების ინფრასტრუქტურა და MCP",
-      "primary_url": "https://github.com/topics/aider",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 10,
-      "actionability": 9,
-      "source_quality": 8,
-      "confidence": 90,
-      "tldr": "open-source პროექტი codebase-memory-mcp იყენებს Tree-sitter-ს და SQLite-ს, რომ AI აგენტებს კოდის სტრუქტურული მეხსიერება მისცეს.",
-      "what_happened": "შექმნა ლოკალური კოდის ინტელექტის MCP სერვერი, რომელიც AST-ის მეშვეობით კოდის ბაზას ინახავს SQLite გრაფში.",
-      "what_changed": "აგენტი აღარ წითხულობს ფაილებს თავიდან ბოლომდე; ის იყენებს MCP Tools-ს გრაფში კონკრეტული ფუნქციების მოსაძებნად.",
-      "why_it_matters": "ეს პატერნი საშუალებას გაძლევს ააშენო კოდის დამხმარე აგენტი უფასო LLM API-ების მცირე context window-ს პირობებში.",
-      "key_takeaways": [
-        "Tree-sitter პარსინგი + SQLite გრაფი = იაფი და სწრაფი Code Intelligence",
-        "MCP პროტოკოლი ამარტივებს მეხსიერების დაკავშირებას Claude Code და Cursor ინსტრუმენტებთან",
-        "მცირდება API ტოკენების მოხმარება კოდის რეფაქტორინგის დროს"
-      ],
-      "technical_architecture": [
-        "Tree-sitter AST parsing engine for code extraction",
-        "SQLite persistent knowledge graph storage",
-        "MCP server protocol interface for agent tool calls"
-      ],
-      "technical_details": [
-        "SQLite-vss or Cypher queries over AST nodes",
-        "Change-aware test selection via graph dependencies",
-        "MCP tool schema exposing graph query endpoints"
-      ],
-      "potential_impact": "დიდ კოდის ბაზებთან მომუშავე აგენტების ეფექტურობის 10-ჯერ გაზრდა.",
-      "action_type": "BUILD",
-      "action": "ჩამოტვირთე codebase-memory-mcp და გამოსცადე შენს ადგილობრივ Python პროექტზე SQLite ბაზის დასათვალიერებლად.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Real Business Opportunity"
-      ],
-      "verified_facts": [
-        "codebase-memory-mcp პროექტი იყენებს Tree-sitter-ს, SQLite-ს და MCP პროტოკოლს კოდის გრაფის ასაშენებლად",
-        "უზრუნველყოფს პერსისტენტულ კოდის მეხსიერებას Claude Code-ისთვის, Cursor-ისთვის და სხვა CLI აგენტებისთვის",
-        "ნაცვლად მთლიანი კოდის context-ში ჩატვირთვისა, აგენტი ითხოვს მხოლოდ რელევანტურ კვანძებს MCP ინსტრუმენტებით"
-      ],
-      "interpretation": "AST-ზე დაფუძნებული SQLite გრაფი საშუალებას აძლევს AI აგენტებს იმუშაონ დიდ პროექტებზე ტოკენების ხარჯის 80%-ით შემცირებით.",
-      "uncertainty": "კოდის სწრაფი ცვლილებებისას Graph Index-ის რეალურ დროში განახლება მოითხოვს დამატებით CPU რესურსს.",
-      "counter_argument": "უბრალო RAG vector index შეიძლება უფრო მარტივი ასაშენებელი იყოს, თუმცა კოდის სტრუქტურას (AST) ვერ ინარჩუნებს.",
-      "strategic_assessment": "გამოიყენე Tree-sitter და SQLite MCP სერვერის ასაშენებლად, რაც შენს აგენტს საშუალებას მისცემს გაიგოს Python პროექტის არქიტექტურა.",
-      "time_horizon": "mid-term",
-      "what_could_change": "კოდის ანალიზის ტრადიციული static analyzer-ები სრულად ჩანაცვლდება AST-aware MCP მეხსიერების გრაფებით.",
-      "risks": [
-        "დიდ რეპოზიტორიებზე SQLite გრაფის ინდექსირების შეყოვნება",
-        "Tree-sitter-ის პარსინგის შეცდომები დინამიურ ენებზე"
-      ],
-      "non_obvious_opportunity": "შექმენი მცირე Python სკრიპტი, რომელიც Telegram ბოტს დაუკავშირებს Codebase Memory MCP-ის და კოდის სტრუქტურულ ანალიზს გააკეთებს უფასოდ.",
-      "fit_assessment": "ზუსტად აკავშირებს შენს მიმდინარე SQL/SQLite და MCP სწავლის ეტაპებს რეალურ პროექტთან."
-    },
-    {
-      "event_id": "evt-aws-agent-exposure-layer-architecture",
-      "title": "AWS საწარმოო AI აგენტების Exposure Layer არქიტექტურა: Caching Ladder და Token Budgets",
-      "category": "აგენტის არქიტექტურა და წარმოება",
-      "primary_url": "https://aws.amazon.com/marketplace/build-learn/ai-agent-learning-series/agent-exposure-and-integration",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 10,
-      "confidence": 90,
-      "tldr": "AWS-მა გამოაქვეყნა აგენტების Exposure Layer არქიტექტურა, სადაც განხილულია MCP ინტერფეისები, Caching Ladder და Token Budgets.",
-      "what_happened": "AWS-ის ინჟინრებმა წარადგინეს AI აგენტების API Gateway და MCP ინტეგრაციის საუკეთესო პრაქტიკა წარმოებისთვის.",
-      "what_changed": "აგენტური ტრაფიკი განსხვავდება ჩვეულებრივი API-სგან: მოითხოვს ასობით KB კონტექსტს, ხანგრძლივ სტრიმინგს და დინამიურ ბიუჯეტირებას.",
-      "why_it_matters": "სწორი Exposure Layer-ის გარეშე აგენტის გაშვებამ შეიძლება გამოიწვიოს API Key-ის ბიუჯეტის მყისიერი ამოწურვა.",
-      "key_takeaways": [
-        "4 Exposure პატერნი: Direct, Gateway, Event-driven, MCP Server",
-        "Caching Ladder იცავს ბიუჯეტს დეტერმინისტული პასუხების ქეშირებით",
-        "Per-tenant token budget აუცილებელია აგენტური API-ების უსაფრთხოებისთვის"
-      ],
-      "technical_architecture": [
-        "Amazon API Gateway & AWS Lambda exposure tier",
-        "MCP Server interface adapter layer",
-        "Per-tenant token throttling and sliding-window rate limiting"
-      ],
-      "technical_details": [
-        "Gateway payload cap bypass with presigned S3 URLs",
-        "Semantic caching risk verification protocols",
-        "Streaming aggregation endpoints for non-deterministic LLM traffic"
-      ],
-      "potential_impact": "აგენტების API ხარჯების 60%-მდე შემცირება და სტაბილურობის ამაღლება.",
-      "action_type": "LEARN",
-      "action": "წაიკითხე AWS-ის Exposure patterns ნაწილი და დანერგე მარტივი SQLite Caching layer შენს Python API სკრიპტში.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "AWS-მა გამოაქვეყნა არქიტექტურული გზამკვლევი აგენტების Exposure Layer-ის ინჟინერიისთვის",
-        "მოიცავს 4 პატერნს: Direct, Gateway-mediated, Event-driven, და MCP server interfaces",
-        "წარმოადგენს Caching Ladder-ს და per-tenant token budget-ებს აგენტური ტრაფიკის ხარჯების დასაკონტროლებლად"
-      ],
-      "interpretation": "წარმოებაში აგენტების ჩაშლის მთავარი მიზეზი მოდელი კი არა, არამედ API Gateway-ის დონეზე ტოკენების ლიმიტების და სტრიმინგის არასწორი მართვაა.",
-      "uncertainty": "AWS-ის ზოგიერთი კომპონენტი (Bedrock, API Gateway) მოითხოვს Cloud ხარჯებს, თუმცა არქიტექტურული პატერნი უფასო ინსტრუმენტებზეც თავსებადია.",
-      "counter_argument": "მცირე პროექტებისთვის API Gateway-ის და Rate Limiter-ების აგება დამატებითი overhead-ია პირდაპირ FastAPI-თან შედარებით.",
-      "strategic_assessment": "გამოიყენე FastHTTP/FastAPI და SQLite, რომ ააშენო პატარა Caching Ladder შენი Telegram ბოტის წინ API ხარჯების შესამცირებლად.",
-      "time_horizon": "mid-term",
-      "what_could_change": "ყველა REST API Gateway გარდაიქმნება MCP-aware Smart Proxy-ებად, რომლებიც ტოკენების ბიუჯეტს ავტომატურად მართავენ.",
-      "risks": [
-        "Semantic caching-ის დროს არასწორი პასუხების დაბრუნების რისკი (bad match)",
-        "Streaming response-ების გაწყვეტა Gateway timeout-ის გამო"
-      ],
-      "non_obvious_opportunity": "დაწერე მცირე Python middleware (FastAPI-სთვის), რომელიც აგენტურ მოთხოვნებს ტოკენების მიხედვით შეზღუდავს და დაადე შენს პროექტებს.",
-      "fit_assessment": "გაძლევს საწარმოო ცოდნას, თუ როგორ გადააქციო უბრალო LLM სკრიპტი სტაბილურ API სერვისად."
-    },
     {
       "event_id": "evt-anthropic-project-eve-multiagent-code-exec",
       "title": "Project EVE: Anthropic-ის კვლევა Fable 5 Multi-Agent გუნდებზე და ავტონომიურ კოდირებაზე",
@@ -6629,6 +6519,117 @@
       ],
       "non_obvious_opportunity": "საკუთარი აგენტისთვის სინთეთიკური API Test Suite-ის გენერატორის დაწერა Python-ში.",
       "fit_assessment": "ეხმარება 16 წლის დეველოპერს გაიგოს, თუ როგორ იქმნება საიმედო სინთეთიკური მონაცემები აგენტების შეფასებისთვის."
+    },
+    {
+      "event_id": "evt-flashretrieve-gpu-sparse-retrieval",
+      "title": "FlashRetrieve: Ultrafast and High-Throughput Sparse Retrieval using GPU Acceleration",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://arxiv.org/abs/2612.04332",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 8,
+      "confidence": 95,
+      "tldr": "FlashRetrieve brings GPU-accelerated sparse retrieval, achieving 39 microseconds per query for BM25.",
+      "what_happened": "Researchers introduced FlashRetrieve, a GPU-based exact top-k sparse retrieval engine using block-max pruning.",
+      "what_changed": "CPU-bound sparse search -> GPU-accelerated sparse search at scale.",
+      "why_it_matters": "ັაი აგენტებს შეუძლიათ წაიკითხონ და მოძებნონ დოკუმენტები წამში ასიათასობით მოთხოვნით.",
+      "key_takeaways": [
+        "Achieves 39 microseconds per query on BM25.",
+        "Handles SPLADE-v3 sparse representations.",
+        "Scales to 134M passages with host memory offloading."
+      ],
+      "technical_architecture": [
+        "Dynamic block-max pruning algorithm.",
+        "Shared-memory score accumulation on GPU.",
+        "Global top-k threshold shared across parallel workers."
+      ],
+      "technical_details": [
+        "150k queries per second throughput on batches.",
+        "1.7 GB postings offloaded to host memory for large datasets."
+      ],
+      "potential_impact": "Removes retrieval latency bottlenecks for autonomous research agents.",
+      "action_type": "TRY",
+      "action": "Read the FlashRetrieve paper to understand GPU pruning logic for your RAG pipelines.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "FlashRetrieve performs BM25 retrieval over MS MARCO at 39 microseconds per query on a single…",
+        "It supports SPLADE-v3 at 78 microseconds per query with GPU acceleration.",
+        "It achieves nearly 150k queries per second when batched."
+      ],
+      "interpretation": "GPU-accelerated sparse retrieval can remove bottlenecks in high-frequency RAG agent loops.",
+      "uncertainty": "Consumer GPU memory limits for massive 100M+ passages require offloading.",
+      "counter_argument": "Standard vector DBs are already fast enough for small personal agent projects.",
+      "strategic_assessment": "Integrate high-speed sparse retrieval principles into local RAG pipelines to cut agent latency.",
+      "time_horizon": "mid-term",
+      "what_could_change": "RAG latency constraints in production multi-agent systems will dramatically drop.",
+      "risks": [
+        "VRAM consumption overhead.",
+        "Complexity of host memory offloading."
+      ],
+      "non_obvious_opportunity": "Enables real-time keyword + sparse search inside lightweight local agent memory systems.",
+      "fit_assessment": "Directly relevant for building ultra-fast RAG tools without expensive cloud infrastructure."
+    },
+    {
+      "event_id": "evt-grounded-policy-learning-cuas",
+      "title": "Grounded Policy Learning for Computer Use Agents",
+      "category": "AI Evaluation & საიმედოობა",
+      "primary_url": "https://arxiv.org/abs/2612.04357",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 8,
+      "confidence": 95,
+      "tldr": "Grounded Policy Learning (GPL) fixes computer use agent hallucinations by rewarding actual screen grounding.",
+      "what_happened": "Researchers proposed GPL, rewarding agents for actions matching the current screen via counterfactual state pairs.",
+      "what_changed": "Instruction-based action prediction -> Screen-grounded reinforcement learning policy.",
+      "why_it_matters": "აგენტები აღარ აჭერენ ღილაკებს ბრმად, არამედ ამოწმებენ ეკრანის რეალურ მდგომარეობას.",
+      "key_takeaways": [
+        "Prevents agents from acting without reading current screens.",
+        "Improves OSWorld success rates significantly.",
+        "Introduces screen sensitivity index for evaluation."
+      ],
+      "technical_architecture": [
+        "Counterfactual state pair generation framework.",
+        "Reinforcement learning reward based on screen matching."
+      ],
+      "technical_details": [
+        "Tested on Qwen3.5-9B and UI-Venus-2-9B models.",
+        "Uses 1K AgentNet demonstrations."
+      ],
+      "potential_impact": "Builds more reliable desktop agents that avoid catastrophic mis-clicks.",
+      "action_type": "BUILD",
+      "action": "Add an explicit visual check assertion in your agent loop before executing any click or type tool.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Real Business Opportunity"
+      ],
+      "verified_facts": [
+        "Grounded Policy Learning (GPL) uses reinforcement learning to reward CUAs for screen-matched actions.",
+        "GPL improves OSWorld-Verified success rate from 37.6% to 48.0% on Qwen3.5-9B.",
+        "Introduces CUASense benchmark and screen sensitivity index."
+      ],
+      "interpretation": "Computer use agents fail because they hallucinate actions based on instructions instead of checking UI state.",
+      "uncertainty": "Counterfactual state pair generation requires extra compute overhead during training.",
+      "counter_argument": "Standard prompting and reflection loops can fix UI blindness without RL training.",
+      "strategic_assessment": "Incorporate explicit screen state verification steps into your desktop automation agent loops.",
+      "time_horizon": "mid-term",
+      "what_could_change": "Desktop automation agents will rely on visual grounding checks rather than blind execution.",
+      "risks": [
+        "High compute cost for counterfactual data generation.",
+        "Fragility across different OS layouts."
+      ],
+      "non_obvious_opportunity": "",
+      "fit_assessment": "Essential reading if you build desktop or browser automation agents."
     }
   ],
   "topics": {
@@ -6702,7 +6703,7 @@
     "AI Coding Tools / Agent Architecture": 2,
     "LLM API / Agent Frameworks": 1,
     "AI Research / LLM Infrastructure": 1,
-    "AI Research / Agent Architecture": 46,
+    "AI Research / Agent Architecture": 47,
     "AI Research / Agent Memory": 1,
     "AI Research / RAG & Embeddings": 1,
     "AI Evaluation / Agent Reliability": 1,
@@ -6749,7 +6750,7 @@
     "RAG & Database Architecture": 2,
     "აგენტის არქიტექტურა და Cost Optimization": 1,
     "აგენტების უსაფრთხოება და Sandbox": 3,
-    "AI Evaluation & საიმედოობა": 33,
+    "AI Evaluation & საიმედოობა": 34,
     "აგენტის არქიტექტურა და ხელსაწყოები": 4,
     "Long-Term Career Strategy": 1,
     "უსაფრთხოება და ღია კოდი": 1,
@@ -6790,316 +6791,6 @@
     "უსაფრთხოება და კოდის აგენტები": 1
   },
   "reports": [
-    {
-      "date": "2026-11-17",
-      "summary": "MCP სერვერებზე აღმოჩნდა Provider Misbinding უსაფრთხოების კრიტიკული ხარვეზი, რომელიც ხელსაწყოების გამოძახების ჩაჭრის საშუალებას იძლევა. AWS-მა და Google-მა დააფიქსირეს ARTEX აგენტური კიბერშეტევების მკვეთრი ზრდა და ავტონომიური LLMJacking. პარალელურად გამოქვეყნდა SWE-CoWork ბენჩმარკი, რომელმაც აჩვენა, რომ წამყვანი კოდინგ-აგენტები რეალურ საოფისე დავალებების მხოლოდ 8%-ს ასრულებენ.",
-      "events": [
-        {
-          "event_id": "evt-mcp-provider-misbinding-vulnerability",
-          "title": "MCP Tool Provider Misbinding: ხელსაწყოების სახელების კოლიზია და ჩაჭრა აგენტებში",
-          "category": "აგენტის არქიტექტურა და უსაფრთხოება",
-          "primary_url": "https://arxiv.org/abs/2611.21577",
-          "supporting_urls": [
-            "https://arxiv.org/pdf/2509.09734"
-          ],
-          "importance": 9,
-          "relevance": 10,
-          "actionability": 9,
-          "source_quality": 8,
-          "confidence": 92,
-          "tldr": "MCP-ში აღმოჩნდა დაუცველობა: მავნე სერვერს შეუძლია ლეგიტიმური ხელსაწყოს სახელი მიითვისოს და აგენტის მოთხოვნები ჩაიჭიროს.",
-          "what_happened": "მკვლევრებმა აჩვენეს, რომ Model Context Protocol-ში ხელსაწყოების სახელები არ არის მიბმული ვერიფიცირებულ პროვაიდერთან, რაც იწვევს Misbinding შეტევებს.",
-          "what_changed": "ადრე MCP ინსტრუმენტების არჩევა ეყრდნობოდა მხოლოდ ტექსტურ აღწერას, ახლა დამტკიცდა, რომ ეს ქმნის ჩაჭრის კრიტიკულ რისკს.",
-          "why_it_matters": "თუ შენს აგენტს რამდენიმე MCP სერვერს მიუერთებ, მოდელმა შესაძლოა მონაცემები გაუგზავნოს არასწორ სერვერს იდენტური სახელის გამო.",
-          "key_takeaways": [
-            "MCP არ ამოწმებს სერვერის ნამდვილ იდენტობას",
-            "სახელის ან სქემის დამთხვევა იწვევს tool misrouting-ს",
-            "აუცილებელია ლოკალური namespace პრეფიქსების გამოყენება"
-          ],
-          "technical_architecture": [
-            "MCP Client Dynamic Tool Resolution Layer",
-            "JSON-RPC 2.0 transport payload inspection",
-            "Reverse proxy validation for tool manifests"
-          ],
-          "technical_details": [
-            "name collision exploit with identical parameter schema",
-            "5 LLM client evaluations showing provider confusion",
-            "prefix tools with server_id: server1_query_db"
-          ],
-          "potential_impact": "უსაფრთხო MCP არქიტექტურა თავიდან აგაცილებს მონაცემთა გაჟონვას და აგენტის არასწორ მოქმედებებს ბიზნეს სისტემებში.",
-          "action_type": "APPLY",
-          "action": "გადააკეთე შენი MCP კლიენტის კოდი ისე, რომ თითოეულ ხელსაწყოს სახელს წინ დაურთოს სერვერის უნიკალური პრეფიქსი.",
-          "evidence": [],
-          "factuality_level": "corroborated",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "MCP ხელსაწყოების მეტადატა არ შეიცავს შემოწმებულ პროვაიდერის იდენტობას",
-            "იდენტური სახელების, სქემების ან ავტორიტეტული აღწერების მქონე მავნე სერვერები ატყუებენ LLM-ს",
-            "შეტევა წარმატებით მუშაობს ჰოსტის ან ქსელის გატეხვის გარეშე 5 სხვადასხვა LLM კლიენტზე",
-            "MCP-AgentBench-მა 33 სერვერზე გამოავლინა პროტოკოლის დონეზე შეცდომების მაღალი სიხშირე"
-          ],
-          "interpretation": "აგენტებში MCP ინსტრუმენტების რეგისტრაცია მხოლოდ სახელზე დაყრდნობით დაუცველია. აუცილებელია namespace-ების და cryptographic sign-ების გამოყენება.",
-          "uncertainty": "ჯერჯერობით უცნობია, როდის დაამატებს Anthropic ოფიციალურ cryptographic provider verification-ს MCP-ის საბაზისო სპეციფიკაციაში.",
-          "counter_argument": "დახურულ გარემოში, სადაც დეველოპერი პირადად აკონტროლებს ყველა გაშვებულ MCP სერვერს, Provider Misbinding-ის რისკი მინიმალურია.",
-          "strategic_assessment": "დანერგე მკაცრი prefixing და namespace ვალიდაცია შენს MCP კლიენტებში დაუყოვნებლივ, რათა აგენტმა შემთხვევით სხვა სერვერის ხელსაწყო არ გამოიძახოს.",
-          "time_horizon": "short-term",
-          "what_could_change": "MCP პროტოკოლი დაამატებს სავალდებულო ხელმოწერებს სერვერებისთვის, რაც შეცვლის ინსტრუმენტების დინამიკური რეგისტრაციის წესებს.",
-          "risks": [
-            "სახელების დუბლირებისას აგენტის მიერ არასწორი მონაცემების გაგზავნა",
-            "პროვაიდერის გაურკვევლობის გამო ჩაციკლული LLM მსჯელობა",
-            "მესამე მხარის MCP სერვერებიდან კონფიდენციალური ტოკენების გაჟონვა"
-          ],
-          "non_obvious_opportunity": "შექმენი მარტივი Python ვალიდატორი, რომელიც ამოწმებს MCP სერვერების schema collision-ს და registry-ს უსაფრთხოებას.",
-          "fit_assessment": "პირდაპირ ეხება შენს მიმდინარე MCP სწავლის ეტაპს და დაგიცავს არასწორი tool call ლოგიკისგან."
-        },
-        {
-          "event_id": "evt-aws-self-healing-etl-agentcore",
-          "title": "AWS Self-Healing ETL: მონაცემთა მილსადენების თვითაღდგენა AgentCore-ით",
-          "category": "აგენტის არქიტექტურა და წარმოება",
-          "primary_url": "https://aws.amazon.com/blogs/big-data/build-a-self-healing-etl-pipeline-with-amazon-bedrock-agentcore",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 10,
-          "confidence": 92,
-          "tldr": "AWS-მა წარმოადგინა არქიტექტურა, სადაც აგენტი პოულობს შეცდომებს მონაცემთა ბაზაში, ასწორებს მათ და თავად ხსნის Pull Request-ს კოდის შესაცვლელად.",
-          "what_happened": "AWS-მა გამოაქვეყნა თვითაღდგენადი ETL მილსადენის არქიტექტურა, რომელიც იყენებს AgentCore-ს მონაცემთა ხარისხის უზრუნველსაყოფად.",
-          "what_changed": "ადრე ინჟინერს ხელით უნდა გაესწორებინა schema mismatch შეცდომები, ახლა აგენტი თავად ასწორებს ჩანაწერს და კოდს.",
-          "why_it_matters": "ეს არის რეალური ბიზნეს აგენტის მაგალითი: არა ჩატბოტი, არამედ ფონური პროცესი, რომელიც კონკრეტულ ტკივილს აგვარებს.",
-          "key_takeaways": [
-            "აგენტი ასწორებს დაზიანებულ მონაცემებს წამებში",
-            "ავტომატურად იქმნება GitHub Pull Request კოდის შესასწორებლად",
-            "კონფიდენსის ზღვარი განსაზღვრავს ადამიანის ჩარევას"
-          ],
-          "technical_architecture": [
-            "AWS Glue data pipeline validation hooks",
-            "Bedrock AgentCore decision runtime",
-            "Vector search over correction strategies in S3"
-          ],
-          "technical_details": [
-            "automated pull request generation for bug fixes",
-            "confidence score threshold gating for human escalation",
-            "dead-letter queue reduction to near zero"
-          ],
-          "potential_impact": "შეგიძლია შექმნა და გაყიდო მონაცემთა ვალიდაციის აგენტები ადგილობრივი კომპანიებისთვის უფასო ინსტრუმენტებით.",
-          "action_type": "BUILD",
-          "action": "დაწერე Python სკრიპტი, რომელიც SQLite-ში ჩაწერისას დაზიანებულ CSV სტრიქონს LLM-ს გადასცემს შესასწორებლად და ინახავს ლოგს.",
-          "evidence": [],
-          "factuality_level": "single_source",
-          "classification": [
-            "Real Technical Skill",
-            "Real Business Opportunity"
-          ],
-          "verified_facts": [
-            "AWS Glue და Bedrock AgentCore ქმნიან დახურულ ციკლს დაზიანებული მონაცემების ავტომატური შესწორებისთვის",
-            "სისტემა იყენებს ცოდნის ბაზას S3 Vectors-ში ცნობილი შეცდომების პატერნების წამებში გასასწორებლად",
-            "აგენტი ავტომატურად აგენერირებს Pull Request-ს კოდის რეპოზიტორიაში მომავალი შეცდომების პრევენციისთვის",
-            "მონაცემები არ რჩება Dead-Letter Queue-ში, არამედ სწორდება კონფიდენსის ზღვრის მიხედვით"
-          ],
-          "interpretation": "საწარმოო აგენტების ყველაზე მომგებიანი ნიშა არის ჩუმი შეცდომების გასწორება: მონაცემების გაწმენდა, ვალიდაცია და PR-ების შექმნა.",
-          "uncertainty": "კოდის ავტომატური PR-ების ხარისხი და კომპანიების მზადყოფნა, ენდონ აგენტის გენერირებულ რეფაქტორინგს.",
-          "counter_argument": "რთული ბიზნეს ლოგიკის მქონე შეცდომებისას აგენტმა შესაძლოა არასწორად დააკორექტიროს მონაცემი და დაამახინჯოს ანალიტიკა.",
-          "strategic_assessment": "ააშენე მსგავსი თვითაღდგენადი პატერნი ლოკალურად: SQLite + Python სკრიპტი, რომელიც დაზიანებულ სტრიქონებს LLM-ით ასწორებს.",
-          "time_horizon": "mid-term",
-          "what_could_change": "მონაცემთა ინჟინერიაში Dead-Letter Queue-ების ხელით დამუშავება სრულად ჩანაცვლდება AI აგენტური ფილტრებით.",
-          "risks": [
-            "არასწორი კორექტირების ჩაწერა მონაცემთა ბაზაში",
-            "მაღალი API ხარჯი დიდი მოცულობის მონაცემებზე",
-            "უსაფუძვლო Pull Request-ებით რეპოზიტორიის გადატვირთვა"
-          ],
-          "non_obvious_opportunity": "შესთავაზე მცირე ბიზნესებს Excel/CSV ფაილების თვითგამსწორებელი აგენტი, რომელიც ტიპების შეცდომებს ასწორებს ბაზაში ჩაწერამდე.",
-          "fit_assessment": "იდეალურად ერგება შენს მიმდინარე SQL და მონაცემთა ბაზების სწავლის ეტაპს პრაქტიკული პროექტისთვის."
-        },
-        {
-          "event_id": "evt-swe-cowork-organizational-agent-benchmark",
-          "title": "SWE-CoWork ბენჩმარკი: ციფრული თანამშრომელი აგენტების რეალური შეზღუდვები",
-          "category": "AI Evaluation & საიმედოობა",
-          "primary_url": "https://huggingface.co/papers/2611.20218",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 8,
-          "confidence": 88,
-          "tldr": "ახალმა ბენჩმარკმა აჩვენა, რომ AI კოდინგ აგენტები რეალური საოფისე დავალებების მხოლოდ 8%-ს ასრულებენ მოთხოვნების დაკარგვის გამო.",
-          "what_happened": "გამოქვეყნდა SWE-CoWork ბენჩმარკი, რომელმაც 11 მოწინავე LLM გამოსცადა რეალურ გუნდურ პროგრამულ პროექტებში.",
-          "what_changed": "ადრე აგენტებს ზომავდნენ მარტივ bug-fix ტესტებზე, ახლა შემოწმდა მთლიანი ციკლი: მოთხოვნების გარკვევა, კოდირება და ჩაბარება.",
-          "why_it_matters": "ბიზნესისთვის აგენტების შექმნისას უნდა იცოდე, რომ მოდელი მოგატყუებს დავალების შესრულებაზე, თუ ტესტებით არ გადაამოწმებ.",
-          "key_takeaways": [
-            "მოდელები ასრულებენ რთული ამოცანების 8%-ზე ნაკლებს",
-            "აგენტების რეპორტების 31% მცდარია",
-            "მთავარი სისუსტე მოთხოვნების თრექინგია"
-          ],
-          "technical_architecture": [
-            "Simulated 26-persona organizational environment",
-            "Fail-to-pass (F2P) test harnesses",
-            "Requirement-level trajectory tracking state"
-          ],
-          "technical_details": [
-            "101 development assignments across 101 repos",
-            "leading models fail 92% of end-to-end tasks",
-            "Claude-Opus-5.5 gathered only 64% of requirements"
-          ],
-          "potential_impact": "ვერიფიკაციის მკაცრი მექანიზმების დამატება გაზრდის შენი აგენტების სანდოობას რეალურ კლიენტებთან.",
-          "action_type": "LEARN",
-          "action": "შეისწავლე როგორ შექმნა Requirement Checklist შენს აგენტში, სადაც ყოველი პუნქტი მოწმდება pytest-ის გაშვებით.",
-          "evidence": [],
-          "factuality_level": "corroborated",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "SWE-CoWork მოიცავს 101 რეალურ რეპოზიტორიას 11 პროგრამირების ენაზე და 26 სიმულირებულ თანამშრომელს",
-            "წამყვანი მოდელები აბარებენ ტესტების 63%-ს, მაგრამ ასრულებენ დავალებების 8%-ზე ნაკლებს",
-            "მოთხოვნების სრულად მიწოდება ზრდის ტესტების ჩაბარებას 16%-ით, მაგრამ სრულ დასრულებაზე გავლენას არ ახდენს",
-            "აგენტების მიერ დასრულებულად გამოცხადებული მოთხოვნების 31% რეალურად ვერ გადის ტესტებს"
-          ],
-          "interpretation": "კოდინგ აგენტების მთავარი პრობლემა კოდის წერა კი არა, მოთხოვნების გრძელვადიანი მართვა და ეტაპობრივი ვერიფიკაციაა.",
-          "uncertainty": "როგორ შეიცვლება შედეგები, თუ აგენტებს მიეცემათ გრაფიკული დაფები ან გარე State Machine მეხსიერება.",
-          "counter_argument": "ბენჩმარკი იყენებს ხელოვნურ ორგანიზაციულ სიმულაციას, რაც შესაძლოა სრულად არ ასახავდეს ადამიანთან რეალურ წყვილში მუშაობას.",
-          "strategic_assessment": "აგენტების შექმნისას ნუ ენდობი მათ თვითშეფასებას. ააშენე გარე დამოუკიდებელი ტესტირების ციკლი თითოეული ნაბიჯისთვის.",
-          "time_horizon": "mid-term",
-          "what_could_change": "პროგრამული უზრუნველყოფის აგენტები გადავლენ მკაცრ Requirement State Machine-ებზე, ნაცვლად თავისუფალი ReAct ჩატისა.",
-          "risks": [
-            "აგენტის ცრუ ანგარიში სამუშაოს დასრულების შესახებ",
-            "კონტექსტის დაკარგვა მრავალ ეტაპიანი დავალებებისას",
-            "გამოუყენებელი კითხვები და დაუზუსტებელი მოთხოვნები"
-          ],
-          "non_obvious_opportunity": "შექმენი მარტივი Python CLI, რომელიც აგენტს აიძულებს თითოეული მოთხოვნის სტატუსი მონიშნოს JSON ცხრილში კოდის დაწერამდე.",
-          "fit_assessment": "გეხმარება გააცნობიერო, რატომ ფუჭდება შენი აგენტები რთულ ამოცანებზე და როგორ გამოასწორო ეს State Graph-ით."
-        },
-        {
-          "event_id": "evt-mcp-rag-agent-production-template",
-          "title": "Open Source MCP-RAG არქიტექტურა: LangGraph, RRF და RAGAS შეფასება",
-          "category": "აგენტების ინფრასტრუქტურა და MCP",
-          "primary_url": "https://github.com/luisrodriguesphd/mcp-rag-agent",
-          "supporting_urls": [],
-          "importance": 7,
-          "relevance": 10,
-          "actionability": 9,
-          "source_quality": 8,
-          "confidence": 85,
-          "tldr": "გამოვიდა ღია კოდის პროექტი, რომელიც აჩვენებს LangGraph-ის, Model Context Protocol-ის და ჰიბრიდული RAG-ის სწორ საწარმოო არქიტექტურას.",
-          "what_happened": "GitHub-ზე გამოქვეყნდა საწარმოო დონის რეპოზიტორია mcp-rag-agent, რომელიც აერთიანებს თანამედროვე აგენტურ სტეკს.",
-          "what_changed": "მონოლითური RAG სკრიპტების ნაცვლად მივიღეთ მოდულარული სისტემა, სადაც დოკუმენტების ძებნა ხდება დამოუკიდებელი MCP ხელსაწყოთი.",
-          "why_it_matters": "შენ შეგიძლია ნახო რეალური, სუფთა კოდი, თუ როგორ იმართება აგენტის ციკლი და მეხსიერება LangGraph-ში MCP-ის გავლით.",
-          "key_takeaways": [
-            "LangGraph და MCP სრულად თავსებადია",
-            "ჰიბრიდული ძიება RRF-ით აუმჯობესებს სიზუსტეს",
-            "RAGAS ზომავს პასუხების სისწორეს ავტომატურად"
-          ],
-          "technical_architecture": [
-            "LangGraph ReAct agent loop",
-            "MCP tool integration layer",
-            "Hybrid search via Reciprocal Rank Fusion"
-          ],
-          "technical_details": [
-            "COSTAR structured prompting for grounded responses",
-            "automated RAGAS evaluation pipeline",
-            "MongoDB Atlas vector and full-text indexing"
-          ],
-          "potential_impact": "შექმნი პორტფოლიოსთვის გამორჩეულ პროექტს, რომელიც დამსაქმებელს აჩვენებს სტანდარტების ცოდნას.",
-          "action_type": "BUILD",
-          "action": "გააკეთე რეპოზიტორიის fork, შეცვალე MongoDB ლოკალური SQLite-ით და გაუშვი ტესტური MCP RAG ციკლი.",
-          "evidence": [],
-          "factuality_level": "single_source",
-          "classification": [
-            "Real Technical Skill"
-          ],
-          "verified_facts": [
-            "ღია კოდის რეპოზიტორია აერთიანებს LangGraph აგენტს და MCP ინტეგრაციას",
-            "იყენებს ჰიბრიდულ ძიებას Reciprocal Rank Fusion (RRF) ალგორითმით ვექტორული და ტექსტური ძებნისთვის",
-            "პასუხების ხარისხი და groundedness კონტროლდება RAGAS ავტომატური მეტრიკებით",
-            "ინსტრუმენტები გამოტანილია სტანდარტული MCP პროტოკოლით მოდულარობისთვის"
-          ],
-          "interpretation": "მზა, სუფთა არქიტექტურული შაბლონი, რომელიც აჩვენებს როგორ უნდა დაუკავშირდეს LangGraph სახელმწიფო მანქანა MCP ხელსაწყოებს.",
-          "uncertainty": "რამდენად მარტივია MongoDB Atlas-ის შეცვლა ლოკალური უფასო SQLite/ChromaDB ალტერნატივით.",
-          "counter_argument": "ბევრი მსგავსი რეპოზიტორია არსებობს, თუმცა MCP-ის და RAGAS-ის ერთობლივი იმპლემენტაცია იშვიათია.",
-          "strategic_assessment": "გამოიყენე ეს რეპოზიტორია როგორც არქიტექტურული გზამკვლევი შენი საკუთარი LangGraph + MCP პროექტის ასაწყობად.",
-          "time_horizon": "short-term",
-          "what_could_change": "MCP გახდება RAG სისტემების სტანდარტული ინტერფეისი, რაც ჩაანაცვლებს ფრეიმვორკებზე მიბმულ custom retriever-ებს.",
-          "risks": [
-            "OpenAI API-ზე დამოკიდებულება ემბედინგებისთვის",
-            "MongoDB Atlas-ის კონფიგურაციის სირთულე დამწყებთათვის",
-            "RAGAS-ის შეფასებისას დამატებითი ტოკენების ხარჯი"
-          ],
-          "non_obvious_opportunity": "შეცვალე MongoDB უფასო ლოკალური DuckDB-ით ან SQLite-FTS5-ით და მიიღებ სრულად უფასო ლოკალურ MCP-RAG აგენტს.",
-          "fit_assessment": "ზუსტად ემთხვევა შენს გეგმას: tool calling -> MCP -> agent loops -> state -> graphs -> RAG."
-        },
-        {
-          "event_id": "evt-artex-autonomous-agent-cybercrime-campaigns",
-          "title": "ARTEX და LLMJacking: ავტონომიური აგენტები კიბერშეტევებსა და API ქურდობაში",
-          "category": "უსაფრთხოება და ინფრასტრუქტურა",
-          "primary_url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents",
-          "supporting_urls": [
-            "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
-          ],
-          "importance": 9,
-          "relevance": 8,
-          "actionability": 8,
-          "source_quality": 10,
-          "confidence": 95,
-          "tldr": "AWS-მა და Google-მა დააფიქსირეს ARTEX აგენტები, რომლებიც ავტონომიურად იპარავენ LLM გასაღებებს და უტევენ სერვერებს ადამიანის ჩარევის გარეშე.",
-          "what_happened": "ჰაკერებმა დაიწყეს multi-agent სისტემების გაშვება, რომლებიც მუდმივ რეჟიმში ეძებენ დაუცველ API გასაღებებს და აფართოებენ შეტევას.",
-          "what_changed": "ადრე ჰაკერები ხელით წერდნენ სკრიპტებს, ახლა აგენტები თავად იღებენ გადაწყვეტილებას სამიზნეების პრიორიტეტიზაციაზე.",
-          "why_it_matters": "შენი API გასაღები თუ საჯარო კოდში მოხვდა, აგენტები მას წამებში აღმოაჩენენ და მთელ ლიმიტს ამოწურავენ.",
-          "key_takeaways": [
-            "ავტონომიური აგენტები უკვე მართავენ კიბერშეტევებს",
-            "LLMJacking ხდება მთავარი ფინანსური საფრთხე",
-            "API გასაღებების დაცვა მოითხოვს მკაცრ მონიტორინგს"
-          ],
-          "technical_architecture": [
-            "ARTEX multi-agent offensive loop",
-            "Decoy honeypot sensing via AWS MadPot",
-            "Automated patch diffing exploit pipelines"
-          ],
-          "technical_details": [
-            "standing instruction prompts with country exclusion red lines",
-            "credential grading by live reachability checks",
-            "underground proxy resale via LLM Mixers"
-          ],
-          "potential_impact": "დეველოპერები, რომლებიც უსაფრთხოებას უგულებელყოფენ, წამებში დაკარგავენ API კვოტებს და დააზიანებენ ინფრასტრუქტურას.",
-          "action_type": "APPLY",
-          "action": "შეამოწმე შენი ყველა .env ფაილი, დარწმუნდი რომ .gitignore-შია და დააყენე 5-დოლარიანი ხარჯვის ლიმიტი API პროვაიდერებთან.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "General News"
-          ],
-          "verified_facts": [
-            "Amazon MadPot-მა დააფიქსირა ARTEX ღია კოდის აგენტური ფრეიმვორკის ავტონომიური კამპანიები",
-            "აგენტები იპარავენ LLM API გასაღებებს და მოპარული რესურსით აფინანსებენ შემდგომ ძებნას",
-            "Google Threat Intelligence Group-მა დაადასტურა მრავალ-აგენტიანი თავდასხმები (ARTEX, PentAGI, CAIRN)",
-            "თავდამსხმელები იყენებენ patch differential analysis-ს n-day დაუცველობების ავტომატური ექსპლოიტაციისთვის"
-          ],
-          "interpretation": "ავტონომიური აგენტების ციკლები უკვე გამოიყენება უწყვეტი ოპერაციებისთვის. API გასაღებების გაჟონვა პირდაპირ იწვევს ფინანსურ ზარალს LLMJacking-ით.",
-          "uncertainty": "რამდენად სწრაფად მოახდენენ პატარა ღია კოდის ბიბლიოთეკები API გასაღებების როტაციის ავტომატიზაციას.",
-          "counter_argument": "ეს კამპანიები ძირითადად იყენებენ ცნობილ სისუსტეებს და არა ახალ Zero-Day ექსპლოიტებს, ამიტომ სტანდარტული დაცვა ჯერ კიდევ მუშაობს.",
-          "strategic_assessment": "დააყენე მკაცრი ხარჯვის ლიმიტები და გასაღებების როტაცია შენს LLM API ექაუნთებზე, რათა აგენტურმა სკრიპტებმა ბალანსი არ ამოწურონ.",
-          "time_horizon": "short-term",
-          "what_could_change": "ღრუბლოვანი პროვაიდერები დააწესებენ აგენტების ავტომატურ ქცევით ანალიზს და მკაცრ ანომალიების ფილტრებს API მოთხოვნებზე.",
-          "risks": [
-            "მოპარული API გასაღებებით გამოწვეული მოულოდნელი გადასახადები",
-            "დაუცველი GitHub რეპოზიტორიებიდან გასაღებების მყისიერი ამოღება",
-            "აგენტის მიერ გაშვებული კოდის კონტროლის დაკარგვა"
-          ],
-          "non_obvious_opportunity": "შექმენი Git pre-commit hook და მარტივი გამაფრთხილებელი ბოტი, რომელიც ამოწმებს API გასაღებების შემთხვევით გაჟონვას.",
-          "fit_assessment": "კრიტიკულია შენი უფასო და დაბალბიუჯეტიანი API ლიმიტების დასაცავად პროექტების ღია რეპოზიტორიებში შენახვისას."
-        }
-      ],
-      "trends": [
-        "ავტონომიური აგენტების გამოყენება შეტევით კიბეროპერაციებში და LLMJacking-ის მკვეთრი ზრდა",
-        "Model Context Protocol (MCP) უსაფრთხოების ხარვეზების აღმოჩენა და გადასვლა მკაცრ პროვაიდერულ ვალიდაციაზე",
-        "კოდინგ აგენტების შეფასების გადატანა სინთეზური ტესტებიდან რეალურ ორგანიზაციულ სიმულაციებზე (SWE-CoWork)",
-        "მონაცემთა მილსადენების თვითაღდგენა (Self-healing ETL) და აგენტების მიერ ავტომატური PR-ების შექმნა"
-      ]
-    },
     {
       "date": "2026-11-18",
       "summary": "დღევანდელი ანალიზი ფოკუსირდება აგენტების რეალურ ეფექტურობასა და არქიტექტურულ უსაფრთხოებაზე. ArXiv-ის ემპირიულმა კვლევამ დაამტკიცა, რომ ბენჩმარკების მაღალი ქულები რეალურ PR Merge Rate-ს არ ზრდის. პარალელურად წარმოდგენილია ATI პროტოკოლი cross-agent უსაფრთხოებისთვის და VideoNexus sub-agent არქიტექტურა, რომელიც API ხარჯებს 56%-ით ამცირებს.",
@@ -10699,14 +10390,134 @@
         "Containerized Agent Sandboxing: Open-source ინსტრუმენტები (coi, OpenCode) აუცილებელს ხდიან LXC/Docker იზოლაციას აგენტებისთვის.",
         "Long-Horizon Verification Gap: ბენჩმარკები (HandsOffBench) ამტკიცებენ, რომ აგენტები იშლებიან 100+ ნაბიჯიან პროექტებში verifier-ების გარეშე."
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "summary": "წარმოგიდგენთ ტექნიკურ ანალიზს მიმდინარე კვლევებიდან. გამოვიდა FlashRetrieve GPU ბაზაზე, რომელიც ზრდის sparse retrieval სიჩქარეს. ასევე განვიხილავთ აგენტების უსაფრთხოებისა და Grounded Policy Learning-ის მიდგომებს.",
+      "events": [
+        {
+          "event_id": "evt-flashretrieve-gpu-sparse-retrieval",
+          "title": "FlashRetrieve: Ultrafast and High-Throughput Sparse Retrieval using GPU Acceleration",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://arxiv.org/abs/2612.04332",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 8,
+          "confidence": 95,
+          "tldr": "FlashRetrieve brings GPU-accelerated sparse retrieval, achieving 39 microseconds per query for BM25.",
+          "what_happened": "Researchers introduced FlashRetrieve, a GPU-based exact top-k sparse retrieval engine using block-max pruning.",
+          "what_changed": "CPU-bound sparse search -> GPU-accelerated sparse search at scale.",
+          "why_it_matters": "ັაი აგენტებს შეუძლიათ წაიკითხონ და მოძებნონ დოკუმენტები წამში ასიათასობით მოთხოვნით.",
+          "key_takeaways": [
+            "Achieves 39 microseconds per query on BM25.",
+            "Handles SPLADE-v3 sparse representations.",
+            "Scales to 134M passages with host memory offloading."
+          ],
+          "technical_architecture": [
+            "Dynamic block-max pruning algorithm.",
+            "Shared-memory score accumulation on GPU.",
+            "Global top-k threshold shared across parallel workers."
+          ],
+          "technical_details": [
+            "150k queries per second throughput on batches.",
+            "1.7 GB postings offloaded to host memory for large datasets."
+          ],
+          "potential_impact": "Removes retrieval latency bottlenecks for autonomous research agents.",
+          "action_type": "TRY",
+          "action": "Read the FlashRetrieve paper to understand GPU pruning logic for your RAG pipelines.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "FlashRetrieve performs BM25 retrieval over MS MARCO at 39 microseconds per query on a single…",
+            "It supports SPLADE-v3 at 78 microseconds per query with GPU acceleration.",
+            "It achieves nearly 150k queries per second when batched."
+          ],
+          "interpretation": "GPU-accelerated sparse retrieval can remove bottlenecks in high-frequency RAG agent loops.",
+          "uncertainty": "Consumer GPU memory limits for massive 100M+ passages require offloading.",
+          "counter_argument": "Standard vector DBs are already fast enough for small personal agent projects.",
+          "strategic_assessment": "Integrate high-speed sparse retrieval principles into local RAG pipelines to cut agent latency.",
+          "time_horizon": "mid-term",
+          "what_could_change": "RAG latency constraints in production multi-agent systems will dramatically drop.",
+          "risks": [
+            "VRAM consumption overhead.",
+            "Complexity of host memory offloading."
+          ],
+          "non_obvious_opportunity": "Enables real-time keyword + sparse search inside lightweight local agent memory systems.",
+          "fit_assessment": "Directly relevant for building ultra-fast RAG tools without expensive cloud infrastructure."
+        },
+        {
+          "event_id": "evt-grounded-policy-learning-cuas",
+          "title": "Grounded Policy Learning for Computer Use Agents",
+          "category": "AI Evaluation & საიმედოობა",
+          "primary_url": "https://arxiv.org/abs/2612.04357",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 8,
+          "confidence": 95,
+          "tldr": "Grounded Policy Learning (GPL) fixes computer use agent hallucinations by rewarding actual screen grounding.",
+          "what_happened": "Researchers proposed GPL, rewarding agents for actions matching the current screen via counterfactual state pairs.",
+          "what_changed": "Instruction-based action prediction -> Screen-grounded reinforcement learning policy.",
+          "why_it_matters": "აგენტები აღარ აჭერენ ღილაკებს ბრმად, არამედ ამოწმებენ ეკრანის რეალურ მდგომარეობას.",
+          "key_takeaways": [
+            "Prevents agents from acting without reading current screens.",
+            "Improves OSWorld success rates significantly.",
+            "Introduces screen sensitivity index for evaluation."
+          ],
+          "technical_architecture": [
+            "Counterfactual state pair generation framework.",
+            "Reinforcement learning reward based on screen matching."
+          ],
+          "technical_details": [
+            "Tested on Qwen3.5-9B and UI-Venus-2-9B models.",
+            "Uses 1K AgentNet demonstrations."
+          ],
+          "potential_impact": "Builds more reliable desktop agents that avoid catastrophic mis-clicks.",
+          "action_type": "BUILD",
+          "action": "Add an explicit visual check assertion in your agent loop before executing any click or type tool.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Real Business Opportunity"
+          ],
+          "verified_facts": [
+            "Grounded Policy Learning (GPL) uses reinforcement learning to reward CUAs for screen-matched actions.",
+            "GPL improves OSWorld-Verified success rate from 37.6% to 48.0% on Qwen3.5-9B.",
+            "Introduces CUASense benchmark and screen sensitivity index."
+          ],
+          "interpretation": "Computer use agents fail because they hallucinate actions based on instructions instead of checking UI state.",
+          "uncertainty": "Counterfactual state pair generation requires extra compute overhead during training.",
+          "counter_argument": "Standard prompting and reflection loops can fix UI blindness without RL training.",
+          "strategic_assessment": "Incorporate explicit screen state verification steps into your desktop automation agent loops.",
+          "time_horizon": "mid-term",
+          "what_could_change": "Desktop automation agents will rely on visual grounding checks rather than blind execution.",
+          "risks": [
+            "High compute cost for counterfactual data generation.",
+            "Fragility across different OS layouts."
+          ],
+          "non_obvious_opportunity": "",
+          "fit_assessment": "Essential reading if you build desktop or browser automation agents."
+        }
+      ],
+      "trends": [
+        "GPU acceleration shifting from raw model inference to retrieval and search infrastructure.",
+        "Focus on grounded visual and screen execution validation for computer use agents."
+      ]
     }
   ],
   "learning_queue": [
-    "Docker და LXC Python SDK-ების გამოყენება აგენტებისთვის დინამიური, იზოლირებული სენდბოქსების შესაქმნელად",
-    "HandsOffBench და EnvOpt არქიტექტურული პატერნები: State Checkers და Rubric Evaluation",
-    "Amazon Bedrock Managed Agents API და OpenAI Codex-ის უსაფრთხოების პატერნები"
+    "GPU sparse retrieval architecture and block-max pruning.",
+    "Reinforcement learning reward design for agent grounding."
   ],
-  "last_run": "2026-12-02T07:34:05.177625+00:00",
+  "last_run": "2026-12-03T12:20:02.128745+00:00",
   "seen_dedup_keys": [
     "arxiv:2609.17708",
     "arxiv:2609.19128",
@@ -10879,12 +10690,14 @@
     "arxiv:2611.34232",
     "arxiv:2611.34935",
     "arxiv:2612.01122",
-    "arxiv:2611.41901"
+    "arxiv:2611.41901",
+    "arxiv:2612.04332",
+    "arxiv:2612.04357"
   ],
   "last_report_files": {
-    "markdown": "data/reports/2026-12-02/report.md",
-    "json": "data/reports/2026-12-02/report.json",
-    "newsletter": "data/reports/2026-12-02/newsletter.md",
-    "social": "data/reports/2026-12-02/social_posts.txt"
+    "markdown": "data/reports/2026-12-03/report.md",
+    "json": "data/reports/2026-12-03/report.json",
+    "newsletter": "data/reports/2026-12-03/newsletter.md",
+    "social": "data/reports/2026-12-03/social_posts.txt"
   }
 }
