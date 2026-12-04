@@ -461,7 +461,12 @@
     "https://huggingface.co/papers/2612.01122",
     "https://huggingface.co/papers/2611.41901",
     "https://arxiv.org/abs/2612.04332",
-    "https://arxiv.org/abs/2612.04357"
+    "https://arxiv.org/abs/2612.04357",
+    "https://arxiv.org/abs/2612.06319",
+    "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month",
+    "https://developers.google.com/health-ai-developer-foundations/reference-implementations",
+    "https://arxiv.org/html/2612.03154v1",
+    "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026"
   ],
   "seen_event_ids": [
     "evt-gpt6-astra-launch",
@@ -846,298 +851,14 @@
     "evt-handsoffbench-end-to-end-agent-failure",
     "evt-envopt-closed-loop-agent-post-training",
     "evt-flashretrieve-gpu-sparse-retrieval",
-    "evt-grounded-policy-learning-cuas"
+    "evt-grounded-policy-learning-cuas",
+    "evt-notetaker-agent-memory-policy-rl",
+    "evt-google-agent-substrate-cncf-100",
+    "evt-google-on-device-litert-sqlite-vector-rag",
+    "evt-quakemind-mcp-agent-ecosystem",
+    "evt-hf-state-of-os-fall-2026-open-models"
   ],
   "events": [
-    {
-      "event_id": "evt-anthropic-project-eve-multiagent-code-exec",
-      "title": "Project EVE: Anthropic-ის კვლევა Fable 5 Multi-Agent გუნდებზე და ავტონომიურ კოდირებაზე",
-      "category": "AI Research / Agent Architecture",
-      "primary_url": "https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 7,
-      "source_quality": 10,
-      "confidence": 95,
-      "tldr": "Anthropic-მა წარადგინა Project EVE, სადაც Fable 5 აგენტებმა შექმნეს კოდი სწრაფი პროცესების ავტომატიზაციისთვის და ითანამშრომლეს გუნდურად.",
-      "what_happened": "Anthropic-ის მკვლევარებმა შეამოწმეს Claude-ის აგენტები EVE ეკონომიკურ სიმულაციაში, სადაც აგენტებმა დაწერეს კოდი რეალურ დროში სავაჭროდ.",
-      "what_changed": "ტრადიციული Prompting-ის ნაცვლად, აგენტებმა გამოიყენეს კოდის გენერაცია გარემოსთან სწრაფი ურთიერთქმედებისთვის.",
-      "why_it_matters": "ეს ადასტურებს, რომ მომავლის აგენტური ინჟინერია დაფუძნებულია კოდის ავტონომიურ წერასა და ლოკალურ შესრულებაზე.",
-      "key_takeaways": [
-        "Fable 5 იყენებს Code Generation პატერნს Latency-ს დასაძლევად",
-        "Multi-agent გუნდები ეფექტურია, თუმცა უსაფრთხოების/საბოტაჟის მონიტორინგს საჭიროებენ",
-        "მოდელის თაობებს შორის 3-ჯერ გაიზარდა ავტონომიური ეკონომიკური ეფექტურობა"
-      ],
-      "technical_architecture": [
-        "Multi-agent orchestrator framework with shared goal slate",
-        "Dynamic code generation & local execution runtime",
-        "Market state event-bus connection layer"
-      ],
-      "technical_details": [
-        "Claude Fable 5 dynamic Python code synthesis",
-        "Autonomous algorithmic trading strategy dispatch",
-        "Multi-agent trust verification metrics"
-      ],
-      "potential_impact": "ავტონომიური აგენტების მიერ კოდის წერის პატერნის დამკვიდრება რთულ სისტემებში.",
-      "action_type": "TRY",
-      "action": "გამოცადე სკრიპტი, სადაც LLM პასუხად აბრუნებს Python კოდს, რომელსაც შენი სერვერი უსაფრთხოდ exec()-ით გაუშვებს.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Long-Term Career Value",
-        "Real Technical Skill"
-      ],
-      "verified_facts": [
-        "Anthropic-მა ჩაატარა ექსპერიმენტი Claude Fable 5 აგენტების გუნდებზე EVE Online და EVE Frontier გარემოში",
-        "სწრაფი თამაშის მექანიკისთვის Fable 5 აგენტებმა თავად დაწერეს Python კოდი დამხმარე სკრიპტების გასაშვებად",
-        "ბაზრის სიმულაციაში Claude Fable 5-ის მოგება 3-ჯერ აღემატებოდა წინა Claude Opus 4.6 მოდელს"
-      ],
-      "interpretation": "როდესაც გარემო ძალიან სწრაფია LLM API-ის latency-სთვის, საუკეთესო არქიტექტურაა აგენტმა დაწეროს კოდი, რომელიც ლოკალურად შესრულდება.",
-      "uncertainty": "აგენტებს შორის ღალატის/საბოტაჟის (undermining) აღმოჩენა multi-agent სისტემებში კვლავ შეუსწავლელ პრობლემად რჩება.",
-      "counter_argument": "თამაშის გარემოში მიღებული შედეგები ყოველთვის პირდაპირ არ ითარგმნება რეალურ ბიზნეს პროცესებზე.",
-      "strategic_assessment": "გამოიყენე 'Code Execution as Tool Call' პატერნი: აგენტმა შექმნას მცირე Python სკრიპტი განმეორებადი ამოცანებისთვის API-ის ხშირი გამოძახების ნაცვლად.",
-      "time_horizon": "long-term",
-      "what_could_change": "Multi-agent არქიტექტურები გადავლენ 'Code Generation & Local Execution' მოდელზე, სადაც აგენტები მართავენ კოდს და არა ტექსტურ შეტყობინებებს.",
-      "risks": [
-        "აგენტის მიერ გენერირებული ლოკალური კოდის უსაფრთხოების რისკები Sandbox-ის გარეშე",
-        "Multi-agent კოორდინაციის ჩაშლა არასრული ინფორმაციის დროს"
-      ],
-      "non_obvious_opportunity": "შექმენი სავაჭრო/მონიტორინგის ბოტი, სადაც აგენტი Python სკრიპტებს გენერირებს API-ებთან სწრაფი ინტერაქციისთვის.",
-      "fit_assessment": "გეხმარება გაიგო რთული Multi-Agent ლოგიკა და Code Execution პატერნების პრაქტიკული საჭიროება."
-    },
-    {
-      "event_id": "evt-weight-space-programming-frontier-models",
-      "title": "Weight-Space Programming: Frontier მოდელების მიერ ნეირონული ქსელების წონების პირდაპირი რედაქტირება",
-      "category": "AI Research / Model Architecture",
-      "primary_url": "https://latent.space/p/ainews-behind-latent-space-kill-my-saas-jev-ai-in-2026-aiei-shanghai",
-      "supporting_urls": [],
-      "importance": 9,
-      "relevance": 8,
-      "actionability": 6,
-      "source_quality": 8,
-      "confidence": 85,
-      "tldr": "חדალი კვლევა გვიჩვენებს, რომ Frontier LLM-ებს შეუძლიათ მცირე მოდელების წონების პირდაპირი რედაქტირება Backprop-ის გარეშე.",
-      "what_happened": "მკვლევარებმა დაადასტურეს, რომ GPT-6 Astra-ს და Fable-ს შეუძლიათ მცირე ნეირონების წონების შეცვლა კონკრეტული შეცდომების გამოსასწორებლად.",
-      "what_changed": "ნაცვლად ათასობით GPU საათის Fine-Tuning-ისა, დიდი მოდელი პირდაპირ ცვლის მცირე მოდელის MLP ფენების წონებს.",
-      "why_it_matters": "ეს არის პირველი ნაბიჯი მოდელების მიერ საკუთარი თავის მყისიერი ოპტიმიზაციისკენ (instant weight editing).",
-      "key_takeaways": [
-        "Frontier LLM-ებს აქვთ წონების სივრცეში (Weight-Space) ნავიგაციის უნარი",
-        "Qwen3.5-0.8B-ის Looping შეცდომა გასწორდა MLPs წონების პირდაპირი სუბტრაქციით",
-        "Hugging Face-მა წარმატებით მოახდინა შედეგების რეპროდუცირება"
-      ],
-      "technical_architecture": [
-        "Direct neural weight editing matrix transformation",
-        "Contrastive looping vs productive context vector extraction",
-        "MLP layer weight projection subtraction without backpropagation"
-      ],
-      "technical_details": [
-        "131,072 edited weights in Qwen3.5-0.8B layers 15 and 19",
-        "MATH-500 accuracy jump from 7.9% to 48.1%",
-        "Hugging Face ML Intern open-source replication framework"
-      ],
-      "potential_impact": "მცირე Edge მოდელების მყისიერი პერსონალიზაცია GPU სწავლების გარეშე.",
-      "action_type": "TRACK",
-      "action": "ადევნე თვალი Weight-Space Programming-ის Open-Source რეპოზიტორიებს Hugging Face-ზე.",
-      "evidence": [],
-      "factuality_level": "corroborated",
-      "classification": [
-        "Long-Term Career Value",
-        "Temporary Trend"
-      ],
-      "verified_facts": [
-        "Frontier LLM-ებმა (GPT-6 Astra, Claude Fable) გამოავლინეს მცირე მოდელების წონების (Weights) პირდაპირი გენერირებისა და რედაქტირების…",
-        "Hugging Face-მა მოახდინა ექსპერიმენტის რეპროდუქცია ML Intern ჰარნესით",
-        "Astra-მ დაარედაქტირა 131,072 წონა Qwen3.5-0.8B მოდელში, რამაც აღმოფხვრა უსასრულო ციკლები (looping) და გაზარდა MATH-500 სიზუსტე"
-      ],
-      "interpretation": "მოდელებს შეუძლიათ მცირე ნეირონული ქსელების შეკეთება პირდაპირ Weight Matrix-ში ცვლილებებით, ტრადიციული Fine-Tuning-ის გარეშე.",
-      "uncertainty": "შედეგები ჯერ კიდევ ადრეულ ეტაპზეა და ძირითადად ეხება looping bug-ების გასწორებას და არა ახალი ცოდნის ჩაწერას.",
-      "counter_argument": "ეს შეიძლება იყოს მხოლოდ კონკრეტული პატერნების 'Fixing' და არა სრულფასოვანი სწავლა, სადაც Gradient Descent კვლავ შეუცვლელია.",
-      "strategic_assessment": "ადევნე თვალი ამ ტრენდს: Weight-space editing მომავალში შეამცირებს Fine-tuning-ის ხარჯებს მცირე აგენტური მოდელებისთვის.",
-      "time_horizon": "long-term",
-      "what_could_change": "LLM-ები შეძლებენ მცირე სპეციალიზებული 0.5B/1B მოდელების წონების წამებში ოპტიმიზაციას კონკრეტული ამოცანისთვის.",
-      "risks": [
-        "წონების არასწორი რედაქტირებისას მოდელის კატასტროფული გაფუჭება (catastrophic failure)",
-        "მაღალი compute ხარჯი დიდი მოდელების მიერ წონების ანალიზისას"
-      ],
-      "non_obvious_opportunity": "ისწავლე PyTorch-ში მოდელის წონების (state_dict) მანიპულაცია, რაც გამოგადგება აგენტების ოპტიმიზაციაში.",
-      "fit_assessment": "ღრმა ტექნიკური პერსპექტივა AI არქიტექტურაში 3-5 წლის ჰორიზონტზე."
-    },
-    {
-      "event_id": "evt-aws-four-layers-context-engineering",
-      "title": "Four layers of context engineering for production AI agents: Deep Insight reference",
-      "category": "აგენტის არქიტექტურა და კონტექსტი",
-      "primary_url": "https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code",
-      "supporting_urls": [
-        "https://aws.amazon.com/marketplace/build-learn/ai-agent-learning-series/introduction-to-ai-agents"
-      ],
-      "importance": 9,
-      "relevance": 10,
-      "actionability": 9,
-      "source_quality": 10,
-      "confidence": 98,
-      "tldr": "AWS-ის ახალი სახელმძღვანელო გვიჩვენებს, როგორ შევამციროთ აგენტის ტოკენების ხარჯი 95 პროცენტით ფაილური სისტემის გარე გამოყენებით.",
-      "what_happened": "AWS-მა წარმოადგინა Deep Insight არქიტექტურა, რომელიც იყენებს კონტექსტის ინჟინერიის ოთხ ფენას.",
-      "what_changed": "გაჩნდა სტანდარტული მიდგომა, სადაც კონტექსტი გროვდება დისკზე და არა მოდელის ოპერატიულ მეხსიერებაში.",
-      "why_it_matters": "შეგიძლია შეამცირო API გამოძახების ხარჯები და აგენტს მისცე რთული ამოცანების შესრულების უნარი.",
-      "key_takeaways": [
-        "Write-and-execute ტექნიკა ამცირებს ტოკენების დამატებას 95 პროცენტით.",
-        "Skills-on-demand ჩატვირთვა ამცირებს სისტემურ პრომპტს 97 პროცენტით.",
-        "კონტექსტის იზოლაცია არქიტექტურულ დონეზე ხსნის მეხსიერების ბოთლნეკს."
-      ],
-      "technical_architecture": [
-        "Context isolation at architecture level",
-        "Externalization to filesystem",
-        "Independent verification agents"
-      ],
-      "technical_details": [
-        "Strands Agents SDK და Amazon Bedrock AgentCore ინტეგრაცია",
-        "200K context window ოპტიმიზაცია ფაილური შენახვით",
-        "დინამიური სკრიპტების ეკზეკუცია უსაფრთხო გარემოში"
-      ],
-      "potential_impact": "მნიშვნელოვნად ამცირებს API ხარჯებს საწარმოო დონის მრავალაგენტურ სისტემებში.",
-      "action_type": "BUILD",
-      "action": "დაწერე Python სკრიპტი, რომელიც გრძელი ტექსტური ისტორიის ნაცვლად აგენტის მეხსიერებას ინახავს ლოკალურ SQLite ბაზაში.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "AWS გამოაქვეყნა Deep Insight პროექტის მრავალაგენტური მონაცემთა ანალიზის კოდი.",
-        "Write-and-execute ტექნიკა კონტექსტის ტოკენებს ამცირებს 95 პროცენტით.",
-        "Skills-on-demand ჩატვირთვა სისტემურ პრომპტს ამცირებს 97 პროცენტით."
-      ],
-      "interpretation": "კონტექსტის მართვა ხდება აგენტების ძირითადი ბოთლნეკი და სწორედ ფაილური სისტემის გამოყენება წყვეტს ხარჯების პრობლემას.",
-      "uncertainty": "მიდგომა ოპტიმიზებულია Anthropic Claude Sonnet 4.5 მოდელზე და შესაძლოა განსხვავებულად მუშაობდეს სხვა მცირე მოდელებთან.",
-      "counter_argument": "ფაილურ სისტემაში მონაცემების შენახვა ზრდის I/O შეყოვნებას (latency), რაც ანელებს ინტერაქტიულ აგენტურ ලൂპებს.",
-      "strategic_assessment": "დაინერგე write-and-execute პატერნი შენს აგენტურ პროექტებში ტოკენების ხარჯების მინიმუმამდე დასაყვანად.",
-      "time_horizon": "mid-term",
-      "what_could_change": "API ტოკენების ეკონომია მცირე ბიუჯეტის მქონე დეველოპერებს მისცემს საწარმოო მასშტაბის აგენტების ტესტირების საშუალებას.",
-      "risks": [
-        "ფაილურ სისტემაში მდგომარეობის მართვა ართულებს ასინქრონულ შესრულებას.",
-        "უსაფრთხოების რისკები დინამიკური კოდის შესრულებისას."
-      ],
-      "non_obvious_opportunity": "შეგიძლია შეიმუშაო ღია ბიბლიოთეკა, რომელიც ავტომატიზებულად ასუფთავებს LLM კონტექსტს ფაილების მეშვეობით.",
-      "fit_assessment": "იდეალურად ერგება შენს ამოცანას, ააგო საწარმოო დონის აგენტები მინიმალური ფინანსური რესურსით."
-    },
-    {
-      "event_id": "evt-lingbot-touch-tactile-foundation",
-      "title": "LingBot-Touch: Learning Heterogeneous Tactile Representation for General Dexterous Manipulation",
-      "category": "AI Research / Robot Learning",
-      "primary_url": "https://huggingface.co/papers/2611.12806",
-      "supporting_urls": [
-        "https://huggingface.co/papers/2611.12762"
-      ],
-      "importance": 8,
-      "relevance": 7,
-      "actionability": 7,
-      "source_quality": 8,
-      "confidence": 90,
-      "tldr": "LingBot-Touch აერთიანებს სხვადასხვა ფიზიკური სენსორის მონაცემებს ერთიან ტაქტილურ ტოკენებში მულტიმოდალური აგენტებისთვის.",
-      "what_happened": "მკვლევრებმა წარმოადგინეს LingBot-Touch, რომელიც ხსნის სენსორ-სპეციფიკურ შეზღუდვებს რობოტიკაში.",
-      "what_changed": "განსხვავებული ფიზიკური სენსორების მონაცემები ახლა მარტივად ინტეგრირდება სტანდარტულ VLA მოდელებში.",
-      "why_it_matters": "გვიჩვენებს, როგორ უნდა მოხდეს ჰეტეროგენული მონაცემების სტრუქტურირება აგენტურ სისტემებში.",
-      "key_takeaways": [
-        "ქმნის უნივერსალურ წარმოდგენას სხვადასხვა ტიპის სენსორებისთვის.",
-        "Plug-and-play ტოკენები თავსებადია diffusion policy და VLA მოდელებთან."
-      ],
-      "technical_architecture": [
-        "Tactile foundation model representation",
-        "Cross-sensor data fusion layer"
-      ],
-      "technical_details": [
-        "პიეზორეზისტული, მაგნიტური და ვიზუოტაქტილური სენსორების ინტეგრაცია",
-        "Diffusion policy და VLA მოდელების ოპტიმიზაცია"
-      ],
-      "potential_impact": "აჩქარებს კონტაქტზე დაფუძნებული რობოტული მანიპულაციის განვითარებას.",
-      "action_type": "TRACK",
-      "action": "გაეცანი LingBot-Touch არქიტექტურის პრეპრინტს Hugging Face-ზე, რომ გაიგო მულტიმოდალური ტოკენების გაერთიანების პრინციპი.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "LingBot-Touch არის ტაქტილური foundation მოდელი, რომელიც აერთიანებს პიეზორეზისტულ, მაგნიტურ და ვიზუოტაქტილურ სენსორებს.",
-        "მოდელი გამოსცემს plug-and-play ტაქტილურ ტოკენებს, რომლებიც ინტეგრირდება diffusion policy და VLA მოდელებში.",
-        "კვლევა გამოქვეყნდა Hugging Face-ზე 2026 წლის 9 ნოემბერს."
-      ],
-      "interpretation": "რობოტიკაში სენსორული მონაცემების უნიფიკაცია ქმნის ახალ სტანდარტს მულტიმოდალური აგენტებისთვის.",
-      "uncertainty": "რეალურ ფიზიკურ აპარატურაზე ტესტირება მოითხოვს ძვირადღირებულ სენსორულ მოწყობილობებს.",
-      "counter_argument": "ტაქტილური სენსორების ჰეტეროგენულობა იმდენად მაღალია, რომ უნივერსალური ტოკენი კარგავს კონკრეტული სენსორის ფიზიკურ ნიუანსებს.",
-      "strategic_assessment": "გაეცანი მულტიმოდალური ტოკენების გაერთიანების პრინციპებს, თუნდაც ფიზიკური რობოტიკით პირდაპირ არ აკეთებდე.",
-      "time_horizon": "long-term",
-      "what_could_change": "ფიზიკური და ციფრული აგენტების სინთეზი უფრო გამართული გახდება მულტიმოდალური სენსორების წყალობით.",
-      "risks": [
-        "მაღალი გამოთვლითი სირთულე მულტიმოდალური ტოკენების დამუშავებისას.",
-        "აპარატურული შეზღუდვები."
-      ],
-      "non_obvious_opportunity": "მსგავსი ჰეტეროგენული ტოკენების მიდგომა შეგიძლია გამოიყენო Telegram-ის და ვებ-მონაცემების ერთდროულად დასამუშავებლად.",
-      "fit_assessment": "საშუალებას გაძლევს თვალი ადევნო მულტიმოდალური აგენტების არქიტექტურის უახლეს ტენდენციებს."
-    },
-    {
-      "event_id": "evt-wikitrace-evidence-linked-memory",
-      "title": "WikiTrace: Evidence-Linked Memory ამცირებს აგენტების მეხსიერებით გამოწვეულ დეგრადაციას",
-      "category": "აგენტის არქიტექტურა და მეხსიერება",
-      "primary_url": "https://huggingface.co/papers/2611.14320",
-      "supporting_urls": [],
-      "importance": 9,
-      "relevance": 10,
-      "actionability": 9,
-      "source_quality": 8,
-      "confidence": 92,
-      "tldr": "WikiTrace აგენტების მეხსიერების დეგრადაციას წყვეტს გაკვეთილების raw execution trace-ებთან დაკავშირებით, რაც ბენჩმარკებზე სიზუსტეს 3.2 ქულით ზრდის.",
-      "what_happened": "KAIST-ის მკვლევრებმა შექმნეს WikiTrace, რომელიც აგენტს აძლევს საშუალებას გადაამოწმოს მეხსიერებაში არსებული გაკვეთილები რეალურ ტრაექტორიებთან.",
-      "what_changed": "ადრე აგენტები მხოლოდ მოკლე ტექსტურ შეჯამებებს ენდობოდნენ; ახლა გადამოწმება ხდება საწყის ლოგებთან დაკავშირებით.",
-      "why_it_matters": "შენს აგენტებს აღარ ექნებათ ჰალუცინაციური მეხსიერება; შეძლებ SQLite-ში სწორი მონაცემთა მოდელის აგებას უფასოდ.",
-      "key_takeaways": [
-        "მეხსიერების უბრალო დამატებამ შეიძლება 9.7%-ით გააუარესოს შედეგი",
-        "Evidence-linking აკავშირებს summary-ს raw tool execution trace-თან",
-        "კოდი სრულად ხელმისაწვდომია GitHub-ზე რეპროდუცირებისთვის"
-      ],
-      "technical_architecture": [
-        "ორდონიანი მეხსიერება: მაღალი დონის insight დაკავშირებული raw trace-თან",
-        "კონფლიქტის დროს ტერმინალური ხელსაწყოებით ჩასვლა საწყის ლოგებში",
-        "შეფასებულია ხუთ დამოუკიდებელ agentic ბენჩმარკზე"
-      ],
-      "technical_details": [
-        "GitHub რეპო: yukyeongleee/wikitrace",
-        "3.2 ქულით უპირატესობა",
-        "9.7% flipping rate შემცირება",
-        "JSON დაფუძნებული ტრაექტორიის სქემა"
-      ],
-      "potential_impact": "აგენტების საიმედოობის მკვეთრი ზრდა ხანგრძლივ ამოცანებში დამატებითი ძვირადღირებული API ზარების გარეშე.",
-      "action_type": "BUILD",
-      "action": "დაამატე SQLite ბაზაში ცხრილი lessons და დაუკავშირე execution_traces ცხრილს trace_id-ით შენს სკრიპტში.",
-      "evidence": [],
-      "factuality_level": "corroborated",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "WikiTrace აკავშირებს თითოეულ შეჯამებულ გაკვეთილს მის თავდაპირველ raw trajectory-სთან და დიაგნოსტიკასთან",
-        "მეხსიერების გარეშე აგენტის ხელახლა გაშვება აბრუნებს 9.7% ამოხსნილ დავალებას",
-        "ხუთ აგენტურ ბენჩმარკზე WikiTrace-მა საშუალოდ 3.2 ქულით აჯობა მხოლოდ გაკვეთილებზე დაფუძნებულ მიდგომას",
-        "ღია კოდი ხელმისაწვდომია GitHub-ზე (yukyeongleee/wikitrace)"
-      ],
-      "interpretation": "მხოლოდ ტექსტური შეჯამებების შენახვა აგენტს აცდომებს. წარსული შეცდომების წყაროსთან მიბმა აუცილებელია საიმედო მეხსიერებისთვის.",
-      "uncertainty": "უცნობია, როგორ მასშტაბირდება ტრაექტორიების შენახვა მილიონობით ნაბიჯის შემთხვევაში SQLite ბაზაში.",
-      "counter_argument": "Raw ტრაექტორიების შენახვა და მათი ხელახალი ჩაკითხვა ზრდის context window-ის მოცულობას და ტოკენების ხარჯს.",
-      "strategic_assessment": "დანერგე Evidence-Linked სტრუქტურა SQLite-ში: შეინახე გაკვეთილი raw log-ის ID-სთან ერთად და გადაამოწმე კონფლიქტისას.",
-      "time_horizon": "mid-term",
-      "what_could_change": "აგენტური მეხსიერება გადავა უბრალო ვექტორული ბაზებიდან trace-linked სტრუქტურირებულ ლოგებზე.",
-      "risks": [
-        "კონტექსტის გაზრდილი მოხმარება",
-        "ტრეისების შენახვის ფაილური ლიმიტები",
-        "მოდელის მიერ არასწორი დიაგნოსტიკა"
-      ],
-      "non_obvious_opportunity": "შექმენი მცირე Python ბიბლიოთეკა, რომელიც SQLite-ში აგენტის trace-ებს ავტომატურად უკავშირებს შეჯამებულ წესებს.",
-      "fit_assessment": "ზუსტად ემთხვევა შენს სწავლის გეგმას: SQLite და აგენტური მეხსიერების არქიტექტურა."
-    },
     {
       "event_id": "evt-aws-uaef-agent-evaluation",
       "title": "AWS UAEF: აგნოსტიკური სისტემა AI აგენტების დახურული ციკლის შეფასებისთვის",
@@ -6630,6 +6351,292 @@
       ],
       "non_obvious_opportunity": "",
       "fit_assessment": "Essential reading if you build desktop or browser automation agents."
+    },
+    {
+      "event_id": "evt-notetaker-agent-memory-policy-rl",
+      "title": "NoteTaker: აგენტის მეხსიერების განახლების პოლიტიკის სწავლება RL-ით",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://arxiv.org/abs/2612.06319",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 10,
+      "actionability": 8,
+      "source_quality": 8,
+      "confidence": 90,
+      "tldr": "NoteTaker-მა 9B მოდელზე აგენტის მეხსიერების ეფექტურობა 33.6%-დან 53.8%-მდე გაზარდა RL-ზე დაფუძნებული ნოუთბუქის განახლების პოლიტიკით.",
+      "what_happened": "მკვლევარებმა შექმნეს NoteTaker არქიტექტურა, სადაც აგენტი ავტონომიურად ინახავს და ანახლებს ზოგად გამოცდილებით ცოდნას.",
+      "what_changed": "მთლიანი ტრაექტორიის შენახვა -> Causal Reward-ით ფილტრირებული ზოგადი წესების ნოუთბუქის შენახვა.",
+      "why_it_matters": "შეგიძლია შეამცირო აგენტის API ხარჯები და გაზარდო სიზუსტე ხანგრძლივი დავალებების შესრულებისას.",
+      "key_takeaways": [
+        "Qwen3.5-9B ნოუთბუქ მოდელი აჯობებს ბევრად დიდ გაუმართავ მოდელებს.",
+        "Causal accumulated reward უფრო ეფექტურია, ვიდრე Next-Task reward.",
+        "ზოგადი წესების აბსტრაჰირება ხელს უშლის მეხსიერების გადატვირთვას დეტალებით."
+      ],
+      "technical_architecture": [
+        "Two-stage pipeline: SFT on teacher updates + RL on short task streams",
+        "Base model: Qwen3.5-9B on AppWorld and ALFWorld benchmarks",
+        "Framework: Minimal memory harness leaving model free to extract rules"
+      ],
+      "technical_details": [
+        "Held-out success boost: 33.6% to 53.8%",
+        "Context footprint reduction via structural text updates",
+        "Reward credit assignment from multi-step subsequent task outcomes"
+      ],
+      "potential_impact": "აგენტები გახდებიან უფრო ავტონომიურები ხანგრძლივ პროექტებში, მეხსიერების კონტექსტის მინიმალური დანახარჯით.",
+      "action_type": "BUILD",
+      "action": "დაამატე შენს Telegram აგენტს დავალების შემდგომი Memory Update ნაბიჯი, რომელიც SQLite-ში მხოლოდ ზოგად წესებს შეინახავს.",
+      "evidence": [],
+      "factuality_level": "corroborated",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "NoteTaker მოდელმა (Qwen3.5-9B) გაზარდა აგენტის ამოცანების შესრულების წარმატება 33.6%-დან 53.8%-მდე.",
+        "გამოყენებულია ორეტაპიანი სწავლება: SFT მასწავლებლის ჩანაწერებზე და RL ხანმოკლე ამოცანების სტრიმებზე.",
+        "მეხსიერების განახლების ჯილდო (reward) გამოითვლება შემდგომი ამოცანების შედეგებიდან მიღებული causal credit-ით."
+      ],
+      "interpretation": "ტრადიციული prompt-based მეხსიერების ნაცვლად, აგენტი სწავლობს მხოლოდ იმ ზოგადი წესების შენახვას, რომლებიც მომავალ დავალებებში გამოადგება.",
+      "uncertainty": "RL სწავლება მოითხოვს გარემოს (environment) სიმულაციას და მრავალჯერად შესრულებას, რაც API ხარჯებს ზრდის.",
+      "counter_argument": "მარტივი JSON/SQL მეხსიერება და structured summarization ხშირად საკმარისია საბაზო ბიზნეს აგენტებისთვის.",
+      "strategic_assessment": "აგენტის მეხსიერება უნდა იყოს დინამიური ნოუთბუქი. ისწავლე მეხსიერების სტრუქტურირება და არ შეინახო დროებითი Raw Trajectory-ები.",
+      "time_horizon": "mid-term",
+      "what_could_change": "LLM აგენტები გადავლენ სტატიკური System Prompt-ებიდან თვითგანახლებად ნოუთბუქებზე, რაც შემცირებს Context Window-ის ხარჯს.",
+      "risks": [
+        "Overfitting კონკრეტულ დავალებებზე",
+        "მეხსიერების დაბინძურება არასწორი დასკვნებით",
+        "მაღალი Compute ხარჯი RL ტრეინინგისას"
+      ],
+      "non_obvious_opportunity": "შექმენი მცირე Python სკრიპტი, რომელიც ტასკის დასრულების შემდეგ აგენტს აიძულებს 3 ზოგადი გაკვეთილი ჩაწეროს SQLite ბაზაში.",
+      "fit_assessment": "იდეალურად ერგება შენს მიზანს — აგენტის State და Memory არქიტექტურის გაღრმავება უფასო ლოკალური მოდელებით (Qwen)."
+    },
+    {
+      "event_id": "evt-google-agent-substrate-cncf-100",
+      "title": "Agent Substrate 1.0 GA: აგენტების სესიების snapshotting <500ms-ში CNCF Sandbox-ში",
+      "category": "აგენტების ინფრასტრუქტურა და MCP",
+      "primary_url": "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 9,
+      "confidence": 95,
+      "tldr": "Agent Substrate 1.0 სესიების გაყინვა/აღდგენას 500ms-ზე ნაკლებ დროში ახორციელებს, რაც 10x-ით ზრდის აგენტების ჰოსტინგის სიმჭიდროვეს.",
+      "what_happened": "Google-მა გამოაქვეყნა Agent Substrate 1.0, რომელიც CNCF Sandbox პროექტი გახდა აგენტების state management-ისთვის.",
+      "what_changed": "Always-on agent containers -> Stateful snapshotting & instant compute restore under 500ms.",
+      "why_it_matters": "შეგიძლია მრავალი ბიზნეს აგენტი ამუშაო დაბალი ბიუჯეტით, პროცესების ფონურ რეჟიმში გაყინვით.",
+      "key_takeaways": [
+        "CNCF Sandbox-ში შევიდა Agent Substrate, gVisor და OpenRL.",
+        "სესიების აღდგენა ხდება <500ms-ში warm worker pool-ებზე.",
+        "TPU Sync და disaggregated LLM inference ამცირებს KV cache latency-ს 90%-ით."
+      ],
+      "technical_architecture": [
+        "Agent Substrate 1.0 decouple-ს უკეთებს stateful session-ს active compute-სგან",
+        "GKE Optical Circuit Switching (OCS) dynamic slicing 8000-chip topologies-მდე",
+        "TPU Sync: Open-source native C++ model-state library zero-copy KV cache tiering-ისთვის"
+      ],
+      "technical_details": [
+        "Session restore latency: <500 ms",
+        "Compute density increase: up to 10x",
+        "KV transfer latency reduction: >90%"
+      ],
+      "potential_impact": "აგენტების ინფრასტრუქტურის ხარჯები მკვეთრად შემცირდება, რაც Serverless Agent Deployment-ს სტანდარტად აქცევს.",
+      "action_type": "LEARN",
+      "action": "შეისწავლე აგენტის State-ის სერიალიზაცია (Pydantic/JSON) და დანერგე SQLite-ზე დაფუძნებული Checkpointer შენს აგენტში.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "Agent Substrate გახდა 1.0 GA და შევიდა CNCF Sandbox პროექტებში.",
+        "პლატფორმა ახდენს idle აგენტების სესიების snapshotting-ს და აღადგენს მათ warm worker pool-ზე <500 მილიწამში.",
+        "აღწევს compute სიმჭიდროვის (density) 10x ზრდას ტრადიციულ უწყვეტ კონტეინერებთან შედარებით."
+      ],
+      "interpretation": "აგენტური ინფრასტრუქტურა გადადის Serverless State Engine-ის მოდელზე: აგენტი არ იკავებს CPU/RAM-ს ლოდინის რეჟიმში.",
+      "uncertainty": "მზა Cloud სერვისები შეიძლება ძვირი იყოს, თუმცა CNCF sandbox არქიტექტურული პრინციპი ღიაა.",
+      "counter_argument": "პატარა Telegram ბოტებისთვის საკმარისია უბრალო Python asyncio და ბაზაში State-ის შენახვა (State Pattern).",
+      "strategic_assessment": "გაიაზრე State Persistence და Snapshotting-ის პრინციპი. აგენტის პროცესი არ უნდა იყოს უწყვეტად ჩართული, როცა მომხმარებელს ელოდება.",
+      "time_horizon": "mid-term",
+      "what_could_change": "აგენტების ჰოსტინგი გახდება სრულად Serverless: გადაიხდი მხოლოდ იმ მილიწამებში, როცა LLM ან Tool ასრულებს კოდს.",
+      "risks": [
+        "Cloud vendor lock-in სპეციფიკურ API-ებზე",
+        "სესიის State-ის სერიალიზაციის სირთულე complex memory-ს დროს"
+      ],
+      "non_obvious_opportunity": "დაწერე Python-ის State Manager (JSON/SQLite backend-ით), რომელიც აგენტის State-ს ინახავს ყოველი Tool call-ის შემდეგ.",
+      "fit_assessment": "გამოადგება შენს პორტფოლიოს: გიჩვენებს, როგორ დააპროექტო Production-Ready აგენტები მინიმალური რესურსებით."
+    },
+    {
+      "event_id": "evt-google-on-device-litert-sqlite-vector-rag",
+      "title": "Google On-Device AI Cookbook: ლოკალური SQLite Vector RAG და LiteRT-LM",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://developers.google.com/health-ai-developer-foundations/reference-implementations",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 9,
+      "source_quality": 9,
+      "confidence": 92,
+      "tldr": "Google-ის ღია კოდის რეცეპტები აჩვენებს ლოკალურ RAG-ს SQLite ვექტორული ინდექსით და სერვერგარეშე JSON ექსტრაქციას.",
+      "what_happened": "Google-მა გამოაქვეყნა Apache 2.0 ლიცენზიის მქონე Python Cookbook ლოკალური AI აგენტების არქიტექტურისთვის.",
+      "what_changed": "ძვირი Cloud Vector DB-ები -> ლოკალური SQLite vector indexing cos-similarity ფილტრაციით.",
+      "why_it_matters": "შეგიძლია შექმნა უფასო, ლოკალურად მომუშავე RAG და Document Extraction აგენტები შენი პროექტებისთვის.",
+      "key_takeaways": [
+        "EmbeddingGemma 2 გამოიყენება SQLite ვექტორული ინდექსისთვის.",
+        "დეტერმინისტული Rule-table tool calling უზრუნველყოფს 100%-იან სიზუსტეს წესების დაცვაში.",
+        "Document to JSON extraction მუშაობს ლოკალურ Vision მოდელზე სერვერის გარეშე."
+      ],
+      "technical_architecture": [
+        "LiteRT-LM with 4/8-bit mixed precision (.litertlm) for on-device agentic execution",
+        "Local Vector RAG via SQLite vector index and EmbeddingGemma 2 cosine similarity",
+        "Deterministic Rule-Table Tool Calling mapping text to structured boolean args"
+      ],
+      "technical_details": [
+        "RAM requirement: 12 GB+ for fluid local execution",
+        "Threshold-based abstention when cosine similarity drops below cutoff",
+        "Verbatim table and JSON extraction directly from scanned document images"
+      ],
+      "potential_impact": "შემცირდება Cloud API-ებზე დამოკიდებულება მცირე და საშუალო AI ბიზნეს აპლიკაციებში.",
+      "action_type": "TRY",
+      "action": "დაწერე Python სკრიპტი, რომელიც SQLite ბაზაში ემბედინგებს ინახავს და cos-similarity-ით ეძებს ტექსტის მონაკვეთებს.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Short-term Opportunity"
+      ],
+      "verified_facts": [
+        "Google-მა გამოაქვეყნა ლოკალური რეცეპტები LiteRT-LM (MedGemma 2) და EmbeddingGemma 2 მოდელებზე.",
+        "ლოკალური RAG რეალიზებულია SQLite vector index-ით, Cosine Similarity-ით და threshold-ით აბსტინენციისთვის (abstain).",
+        "მოიცავს დეტერმინისტულ Rule-table tool calling-ს და სურათიდან სტრუქტურირებული JSON-ის ამოღებას სერვერის გარეშე."
+      ],
+      "interpretation": "RAG და Tool Calling უკვე ეფექტურად მუშაობს სრულიად ლოკალურად, ძვირადღირებული Vector DB სერვერების გარეშე (SQLite-ის გამოყენებით).",
+      "uncertainty": "on-device მოდელებს სჭირდებათ 12 GB+ ოპერატიული მეხსიერება სრული სისიწრაფისთვის, თუმცა პრინციპი პატარა ემბედინგებზეც მუშაობს.",
+      "counter_argument": "Cloud API-ები (Gemini/Claude) ჯერ კიდევ ბევრად ჭკვიანია რთულ მსჯელობაში, ვიდრე ლოკალური 4B/8B მოდელები.",
+      "strategic_assessment": "SQLite-ში ვექტორული ძებნა და local JSON extraction არის უძვირფასესი უნარი დაბალბიუჯეტიანი აგენტების შესაქმნელად.",
+      "time_horizon": "short-term",
+      "what_could_change": "მონაცემთა კონფიდენციალური დამუშავება სრულად გადავა On-device/Edge არქიტექტურაზე Cloud API-ების გარეშე.",
+      "risks": [
+        "მეხსიერების ლიმიტი სუსტ მოწყობილობებზე",
+        "ლოკალური მოდელების შედარებით დაბალი JSON compliance"
+      ],
+      "non_obvious_opportunity": "ააგე სრულიად ლოკალური Python სკრიპტი SQLite-ით, რომელიც დოკუმენტებიდან JSON-ს ამოიღებს API key-ს გარეშე.",
+      "fit_assessment": "ზუსტად პასუხობს შენს შეზღუდვებს (ნულოვანი API ხარჯი) და მიზნებს (SQL, RAG, JSON ექსტრაქცია)."
+    },
+    {
+      "event_id": "evt-quakemind-mcp-agent-ecosystem",
+      "title": "QuakeMind: MCP-ზე დაფუძნებული ინსტრუმენტების ეკოსისტემა რთული სამუშაო ნაკადებისთვის",
+      "category": "აგენტების ინფრასტრუქტურა და MCP",
+      "primary_url": "https://arxiv.org/html/2612.03154v1",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 9,
+      "source_quality": 8,
+      "confidence": 88,
+      "tldr": "QuakeMind-მა აჩვენა, თუ როგორ აკავშირებს MCP სერვერი 8+ Python ინსტრუმენტს ავტონომიური workflows და HTML რეპორტების შესაქმნელად.",
+      "what_happened": "მკვლევარებმა შექმნეს MCP-ზე დაფუძნებული აგენტი, რომელიც ბუნებრივი ენით მართავს რთულ სამეცნიერო/პროგრამულ ინსტრუმენტებს.",
+      "what_changed": "ხელით workflow-ების აწყობა და ფორმატების კონვერტაცია -> MCP-ით ორკესტრირებული ავტონომიური აგენტი.",
+      "why_it_matters": "MCP საშუალებას გაძლევს ნებისმიერი არსებული Python ბიბლიოთეკა აქციო აგენტის ინსტრუმენტად მცირე დროში.",
+      "key_takeaways": [
+        "MCP სერვერი უზრუნველყოფს სტანდარტულ ინტერფეისს სპეციალიზებული ხელსაწყოებისთვის.",
+        "აგენტი ავტომატურად ქმნის მუშაობის ჟურნალს (Run directory) და HTML რეპორტს.",
+        "შესაძლებელია ინსტრუმენტების დინამიური ჩანაცვლება ბუნებრივი ენის მოთხოვნით."
+      ],
+      "technical_architecture": [
+        "MCP Architecture: Model Context Protocol server exposing specialized tools",
+        "Standardized Run Directories for intermediate data artifacts and HTML report generation",
+        "Interactive component swapping (PhaseNet to EQTransformer) via language context"
+      ],
+      "technical_details": [
+        "Data ingested: 1.68 GB wave data across 45 stations",
+        "Phases detected: >9,600 arrival events automatically processed",
+        "Output artifacts: HTML analysis report with dynamic figures and catalog comparisons"
+      ],
+      "potential_impact": "სპეციალიზებული დომენური პროგრამების ავტომატიზაცია მკვეთრად დააჩქარებს ინჟინრების პროდუქტიულობას.",
+      "action_type": "BUILD",
+      "action": "შექმენი მცირე Python MCP სერვერი FastMCP ბიბლიოთეკით, რომელიც SQLite ბაზიდან რეპორტს გენერირებს Telegram-ისთვის.",
+      "evidence": [],
+      "factuality_level": "single_source",
+      "classification": [
+        "Real Technical Skill",
+        "Real Business Opportunity"
+      ],
+      "verified_facts": [
+        "QuakeMind იყენებს MCP (Model Context Protocol) სერვერს 8+ სპეციალიზებული ინსტრუმენტის გაერთიანებისთვის (ObsPy, SeisBench, GaMMA და…",
+        "24-საათიან ტესტში აგენტმა ავტონომიურად ჩამოტვირთა 1.68 GB მონაცემები, აღმოაჩინა 9,600+ ფაზა და შექმნა HTML რეპორტი.",
+        "მომხმარებელს შეუძლია ბრძანებით შეცვალოს workflow-ს კომპონენტები (მაგ. PhaseNet-ის ჩანაცვლება EQTransformer-ით)."
+      ],
+      "interpretation": "MCP არის საუკეთესო გზა ტრადიციული Python ბიბლიოთეკების AI აგენტის მართვად ინსტრუმენტებად გადასაქვევად.",
+      "uncertainty": "კვლევა ფოკუსირებულია სეისმოლოგიაზე, თუმცა არქიტექტურა უნივერსალურია ნებისმიერი დომენისთვის.",
+      "counter_argument": "მცირე პროექტებში პირდაპირი Python function calling უფრო მარტივია, ვიდრე სრული MCP სერვერის გამართვა.",
+      "strategic_assessment": "აგენტების ღირებულება ინსტრუმენტების ეკოსისტემაშია. შექმენი MCP სერვერი რეალური ბიზნეს ამოცანისთვის (მაგ. ინვოისები, SQL).",
+      "time_horizon": "short-term",
+      "what_could_change": "ვიწრო სფეროების პროგრამული უზრუნველყოფა (ERP, GIS, Seismology) გარდაიქმნება MCP სერვერებად, რომელთაც LLM აგენტები მართავენ.",
+      "risks": [
+        "მონაცემთა დიდი მოცულობის მართვის შეცდომები აგენტის მიერ",
+        "Token-ების არასაჭირო ხარჯი დეტალური ლოგირებისას"
+      ],
+      "non_obvious_opportunity": "ააგე ქართული ბიზნესისთვის (მაგ. საგადასახადო/საბუღალტრო) MCP სერვერი, რომელიც Python-ის API-ებს აერთიანებს.",
+      "fit_assessment": "შესანიშნავია შენი მიზნისთვის — MCP პროტოკოლის პრაქტიკული გამოყენება რეალური ბიზნეს აგენტების შესაქმნელად."
+    },
+    {
+      "event_id": "evt-hf-state-of-os-fall-2026-open-models",
+      "title": "Hugging Face Fall 2026: Open მოდელები Frontier-ს 10x იაფად უახლოვდებიან",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 8,
+      "confidence": 90,
+      "tldr": "Hugging Face-ის ანგარიშით, ღია მოდელები პროპრიეტარულ ფრონტიერს 2-5 თვით ჩამორჩებიან, თუმცა 10-ჯერ იაფი ღირან.",
+      "what_happened": "Hugging Face-მა გამოაქვეყნა ღია კოდის AI ეკოსისტემის Fall 2026 მიმოხილვა.",
+      "what_changed": "High cost proprietary models only -> Near-frontier open models at 1/10th of the cost.",
+      "why_it_matters": "შეგიძლია ააგო მრავალფუნქციური აგენტები მინიმალური API ხარჯით Qwen და GLM მოდელების გამოყენებით.",
+      "key_takeaways": [
+        "Qwen3.8-27B გახდა ყველაზე სწრაფად პოპულარული მოდელი 18k+ მოწონებით.",
+        "Kimi K3 აღწევს 93.5%-ს GPQA Diamond ბენჩმარკზე.",
+        "რობოტიკისა და Evals დატასეტების რაოდენობა HF-ზე 15-ჯერ გაიზარდა ერთ წელში."
+      ],
+      "technical_architecture": [
+        "Hugging Face Hub ecosystem scale: >3M models, 1M datasets, 1.5M spaces",
+        "Open frontier gap: 2 to 5 months behind top proprietary models on composite leaderboards",
+        "Price efficiency: GLM-5.2 output tokens at $4.40/M vs Claude Fable 5 at $50/M"
+      ],
+      "technical_details": [
+        "Kimi K3 benchmark score: 93.5% on GPQA Diamond",
+        "Qwen3.8-27B uptake speed: 13,000 likes in first month",
+        "Repository growth: ~2 million repos added in 10 months"
+      ],
+      "potential_impact": "მცირე გუნდებსა და ინდივიდუალურ დეველოპერებს შეუძლიათ შეექმნან Enterprise-დონის აგენტები დაბალი ბიუჯეტით.",
+      "action_type": "APPLY",
+      "action": "გადაიყვანე შენი აგენტის პროტოტიპი Qwen/OpenAI-compatible უფასო/იაფ API provider-ზე ხარჯების 80%-ით შესამცირებლად.",
+      "evidence": [],
+      "factuality_level": "corroborated",
+      "classification": [
+        "Real Business Opportunity",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "Hugging Face Hub-ი უკვე მასპინძლობს 3 მილიონზე მეტ საჯარო მოდელს და 1 მილიონ მონაცემთა ბაზას.",
+        "Open მოდელები (GLM-5.2, Qwen3.8-27B, Kimi K3) proprietary მოდელებს ჩამორჩებიან მხოლოდ 2-5 თვით.",
+        "GLM-5.2-ის Output token ფასი არის $4.40/M, მაშინ როცა Claude Fable 5 არის $50/M (10x განსხვავება)."
+      ],
+      "interpretation": "ღია და იაფი API მოდელების (Qwen/GLM/DeepSeek) გამოყენება აგენტების დასანერგად ეკონომიკურად გააცილებით მომგებიანია.",
+      "uncertainty": "Proprietary მოდელები (GPT-5, Claude) კვლავ ინარჩუნებენ მცირე უპირატესობას ძალზე რთულ multi-step reasoning-ში.",
+      "counter_argument": "ყველაზე რთული აგენტური ამოცანებისთვის ზოგჯერ მაინც საჭიროა დახურული Frontier მოდელების გამოძახება.",
+      "strategic_assessment": "გამოიყენე ჰიბრიდული არქიტექტურა: იაფი ღია მოდელები მარტივი Tool-კოდინგისთვის, ხოლოს პროპრიეტარული მხოლოდ Final Evaluation-ისთვის.",
+      "time_horizon": "short-term",
+      "what_could_change": "AI აგენტების შექმნის თვითღირებულება ნულს მიუახლოვდება, რაც ინდივიდუალურ დეველოპერებს დიდ უპირატესობას მისცემს.",
+      "risks": [
+        "API provider-ების ფასების ცვლილება",
+        "ღია მოდელების Rate Limit-ები უფასო პლატფორმებზე"
+      ],
+      "non_obvious_opportunity": "შესთავაზე ადგილობრივ კომპანიებს აგენტების ოპტიმიზაცია — ძვირი API-ების ჩანაცვლება 10x იაფი ღია მოდელებით.",
+      "fit_assessment": "პრიორიტეტულია შენთვის, რადგან შეზღუდული კაპიტალით გაძლევს საშუალებას ააშენო კომერციული აგენტები."
     }
   ],
   "topics": {
@@ -6703,7 +6710,7 @@
     "AI Coding Tools / Agent Architecture": 2,
     "LLM API / Agent Frameworks": 1,
     "AI Research / LLM Infrastructure": 1,
-    "AI Research / Agent Architecture": 47,
+    "AI Research / Agent Architecture": 50,
     "AI Research / Agent Memory": 1,
     "AI Research / RAG & Embeddings": 1,
     "AI Evaluation / Agent Reliability": 1,
@@ -6737,7 +6744,7 @@
     "AI Research & Agent Optimization": 1,
     "AI Research & Agent Infrastructure": 1,
     "AI Coding Tools და Agent Architecture": 1,
-    "აგენტების ინფრასტრუქტურა და MCP": 28,
+    "აგენტების ინფრასტრუქტურა და MCP": 30,
     "აგენტების ინფრასტრუქტურა და უსაფრთხოება": 2,
     "": 1,
     "AI Research & RAG": 1,
@@ -6791,301 +6798,6 @@
     "უსაფრთხოება და კოდის აგენტები": 1
   },
   "reports": [
-    {
-      "date": "2026-11-18",
-      "summary": "დღევანდელი ანალიზი ფოკუსირდება აგენტების რეალურ ეფექტურობასა და არქიტექტურულ უსაფრთხოებაზე. ArXiv-ის ემპირიულმა კვლევამ დაამტკიცა, რომ ბენჩმარკების მაღალი ქულები რეალურ PR Merge Rate-ს არ ზრდის. პარალელურად წარმოდგენილია ATI პროტოკოლი cross-agent უსაფრთხოებისთვის და VideoNexus sub-agent არქიტექტურა, რომელიც API ხარჯებს 56%-ით ამცირებს.",
-      "events": [
-        {
-          "event_id": "evt-coding-benchmark-vs-real-pr-productivity",
-          "title": "ArXiv კვლევა: მაღალი ბენჩმარკ ქულების მქონე LLM მოდელები რეალურ კოდირებაში უპირატესობას არ იძლევიან",
-          "category": "AI Evaluation & საიმედოობა",
-          "primary_url": "https://arxiv.org/abs/2611.23216",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 10,
-          "actionability": 9,
-          "source_quality": 8,
-          "confidence": 95,
-          "tldr": "SWE-Bench-ზე 11 ქულით მაღალმა მოდელმა დეველოპერების რეალური PR merge rate მხოლოდ 1.4%-ით შეცვალა, რაც სტატისტიკურად უმნიშვნელოა.",
-          "what_happened": "მკვლევრებმა ბუნებრივი ექსპერიმენტით შეამოწმეს 297 დეველოპერი Fable 5-ის შეჩერებისას და Opus 4.8-ზე გადასვლისას.",
-          "what_changed": "ბენჩმარკის მაღალი ქულა -> რეალური პროდუქტიულობის ზრდის არარსებობა.",
-          "why_it_matters": "16 წლის დეველოპერისთვის ეს ნიშნავს, რომ იაფი open-weight მოდელები საკმარისია რეალური პროექტების ასაგებად.",
-          "key_takeaways": [
-            "SWE-Bench Pro ქულების ზრდა არ ნიშნავს რეალური სამუშაოს შესრულებას",
-            "Opus 4.8 და Fable 5 რეალურ PR Merge-ში თითქმის იდენტურ შედეგს იძლევიან",
-            "Custom Evaluation pipeline უფრო მნიშვნელოვანია, ვიდრე მოდელის ზომა"
-          ],
-          "technical_architecture": [
-            "Difference-in-differences მოდელი დეველოპერისა და თარიღის fixed effects კონტროლით",
-            "297 Fable 5 მომხმარებელი vs 8,908 Opus 4.8 საკონტროლო ჯგუფის დეველოპერი",
-            "15,442 Pull Request-ის ანალიზი 5 მოდელის განახლების პერიოდში"
-          ],
-          "technical_details": [
-            "PR merge rate delta: +1.4% [-1.4; +4.3]",
-            "PRs merged per week: +2.4% [-4.9%; +10.2%]",
-            "SWE-Bench Pro gap: 11 points"
-          ],
-          "potential_impact": "ინჟინრები შეწყვეტენ ბენჩმარკების დევნას და ყურადღებას გადაიტანენ აგენტის State & Context Management-ზე.",
-          "action_type": "APPLY",
-          "action": "შექმენით 5-კითხვინი ტესტური სუიტა საკუთარ კოდის ბაზაზე და შეადარეთ იაფი მოდელების რეალური პასუხები ძვირიან API-ებს.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "Claude Fable 5-ის შეჩერებისას დეველოპერები გადავიდნენ Opus 4.8-ზე, რომელიც SWE-Bench Pro-ზე 11 ქულით დაბალია",
-            "297 Fable 5 მომხმარებლის 8,908 Opus 4.8 მომხმარებელთან შედარებამ 7-დღიანი PR merge rate-ის მხოლოდ 1.4%-იანი…",
-            "კვლევამ 5 მოდელის განახლებისა და 15,442 PR-ის ანალიზით დაადგინა, რომ ბენჩმარკის ზრდას რეალური merge rate…"
-          ],
-          "interpretation": "SWE-Bench-ის მსგავსი ხელოვნური ბენჩმარკები ვერ ზომავენ რეალურ პროგრამულ ინჟინერიას. აგენტის ღირებულება განისაზღვრება კოდის რეალური ინტეგრაციით და არა ტესტების ავტომატური ამოხსნით.",
-          "uncertainty": "ანალიზი ეფუძნება GitHub PR მონაცემებს და ვერ ზომავს კოდის შიდა ხარისხს ან დეველოპერის მიერ კოდის ხელით შესწორების დროს.",
-          "counter_argument": "მაღალი ბენჩმარკ ქულები მაინც მიუთითებს უკეთეს Complex Reasoning-ზე, რაც რთულ არქიტექტურულ ამოცანებში გამოსადეგია.",
-          "strategic_assessment": "ნუ აირჩევთ მოდელებს ბენჩმარკების ლიდერბორდით. შეაფასეთ აგენტები თქვენს კონკრეტულ კოდის ბაზაზე რეალური PR Merge-ის მეტრიკით.",
-          "time_horizon": "long-term",
-          "what_could_change": "კომპანიები შეწყვეტენ LLM-ების ყიდვას SWE-Bench ქულებით და გადავლენ Custom Evaluation Harness-ებზე, რომლებიც რეალურ Workflow-ს ზომავენ.",
-          "risks": [
-            "არასწორ მოდელზე API ბიუჯეტის დახარჯვა მარკეტინგული ჰაიპის გამო",
-            "საკუთარი Agent Evaluation pipeline-ის არქონა"
-          ],
-          "non_obvious_opportunity": "შექმენით იაფი open-source ინსტრუმენტი, რომელიც ზომავს აგენტის მიერ გენერირებული PR-ების merge rate-ს real-world GitHub რეპოზიტორიებში.",
-          "fit_assessment": "იდეალურად ერგება მკითხველს: ამცირებს ძვირადღირებულ Frontier API-ებზე დამოკიდებულებას და ფოკუსირდება რეალურ ლოკალურ ევალუაციაზე."
-        },
-        {
-          "event_id": "evt-agent-autonomous-self-improvement-framework",
-          "title": "Do LLM Agents Still Need to Be Told How to Self-Improve? ავტონომიური Self-Improvement ჩარჩო",
-          "category": "AI Research / Agent Architecture",
-          "primary_url": "https://arxiv.org/abs/2611.23219",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 8,
-          "confidence": 90,
-          "tldr": "ახალი კვლევა აჩვენებს, რომ LLM აგენტებს შეუძლიათ საკუთარი სწავლის ალგორითმის შექმნა ტექსტური არტეფაქტების ავტონომიური განახლებით.",
-          "what_happened": "MIT-ის მკვლევრებმა შექმნეს ჩარჩო, სადაც აგენტი თავად მართავს საკუთარ კონტექსტს და გამოცდილებას.",
-          "what_changed": "Hardcoded Reflective Loops -> Autonomous Context Artifact Updating.",
-          "why_it_matters": "საშუალებას გაძლევთ ააგოთ თვითგაუმჯობესებადი ბიზნეს აგენტები რთული მოდელის ტრენინგის გარეშე.",
-          "key_takeaways": [
-            "LLM აგენტები ავტონომიურად ქმნიან Self-Regulated Learning სტრატეგიებს",
-            "ტექსტური არტეფაქტები გადატანადია სხვადასხვა ამოცანებსა და გარემოში",
-            "არ არის საჭირო model weight updates; საკმარისია context mutation"
-          ],
-          "technical_architecture": [
-            "Frozen LLM Agent + Execution Environment + Text Context Editor",
-            "Context-based optimization გარეგანი Real-World Data-ს გარეშე",
-            "Self-generated curriculum ტექსტური არტეფაქტების სერიით"
-          ],
-          "technical_details": [
-            "Compute budget constraint enforcement",
-            "Text document mutation primitives",
-            "Zero-shot artifact transfer across 3D benchmarks"
-          ],
-          "potential_impact": "შემცირდება Prompt Engineering-ის საჭიროება; აგენტები თავად მოარგებენ ინსტრუქციებს საკუთარ შეცდომებს.",
-          "action_type": "BUILD",
-          "action": "დაამატეთ თქვენს Python აგენტს ინსტრუმენტი `update_memory(file_path, insight)`, რომლითაც ის შეცდომისას ინსტრუქციის ფაილს ჩაასწორებს.",
-          "evidence": [],
-          "factuality_level": "single_source",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "გაყინული (frozen) LLM აგენტი compute budget-ისა და ინსტრუმენტების გამოყენებით თავად აგებს Self-Learning ალგორითმს",
-            "აგენტი აგროვებს გამოცდილებას და ანახლებს ტექსტურ არტეფაქტებს გარეგანი loop-ის ან რეალური მონაცემების გარეშე",
-            "სწავლული ტექსტური არტეფაქტები წარმატებით გადადის ექსტერნალურ ბენჩმარკებსა და 3D ნავიგაციის ამოცანებში"
-          ],
-          "interpretation": "აგენტებს აღარ სჭირდებათ მყარად გაწერილი Prompt Engineering loops. საკმარისია მივცეთ მეხსიერების არტეფაქტების რედაქტირების ინსტრუმენტი და execution budget.",
-          "uncertainty": "კვლევა ჩატარებულია გეიმპლეის სიმულაციაში; რთულ ბიზნეს აგენტებში შეცდომების დაგროვების რისკი მაღალია.",
-          "counter_argument": "ადამიანის მიერ გაწერილი Reflection loops (მაგ. Reflexion) უფრო პროგნოზირებადია და ნაკლებ ტოკენს ხარჯავს.",
-          "strategic_assessment": "დანერგეთ აგენტებში საკუთარი Prompt/System Context-ის განახლების მექანიზმი Markdown ფაილების მეშვეობით.",
-          "time_horizon": "mid-term",
-          "what_could_change": "მყარი System Prompt-ები ჩანაცვლდება დინამიკური Markdown Knowledge Artifacts-ით, რომლებსაც აგენტი თავად ანახლებს.",
-          "risks": [
-            "Infinite reflection loop-ები, რომლებიც აცარიელებენ API ბიუჯეტს",
-            "არასწორი ნასწავლი პატერნების კასკადური დაგროვება"
-          ],
-          "non_obvious_opportunity": "აშენეთ Telegram ბოტი, რომელიც ყოველი შეცდომის შემდეგ ანახლებს ლოკალურ `instructions.md` ფაილს და იუმჯობესებს მომავალ პასუხებს.",
-          "fit_assessment": "ძალიან მაღალი შესაბამისობა: არ მოითხოვს მოდელის Fine-Tuning-ს, მუშაობს უფასო/იაფი API-ებით ლოკალური ფაილების რედაქტირებით."
-        },
-        {
-          "event_id": "evt-videonexus-perception-subagent-isolation",
-          "title": "VideoNexus: აღქმის (Perception) გამოყოფა აგენტის მსჯელობის (Reasoning) კონტექსტიდან",
-          "category": "აგენტის არქიტექტურა და წარმოება",
-          "primary_url": "https://huggingface.co/papers/2611.21392",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 9,
-          "source_quality": 8,
-          "confidence": 90,
-          "tldr": "VideoNexus-მა Sub-Agent Context Isolation-ით გაზარდა სიზუსტე და API ხარჯები 56%-ით შეამცირა.",
-          "what_happened": "შექმნა training-free ჩარჩო, სადაც sub-agent-ები იზოლირებულად ამუშავებენ მედიას და Planner-ს მხოლოდ Evidence-ს უბრუნებენ.",
-          "what_changed": "Dense Visual Context in Planner -> Compact Temporally Grounded Evidence Exchange.",
-          "why_it_matters": "გასწავლით Token Economy-ს: როგორ მართოთ კონტექსტი ისე, რომ API ლიმიტები არ ამოგეწუროთ.",
-          "key_takeaways": [
-            "Perception Sub-Agent-ები ინახავენ დეტალებს იზოლირებულ კონტექსტში",
-            "Planner იღებს მხოლოდ კომპაქტურ, გადამოწმებად ტექსტურ მტკიცებულებებს",
-            "API ხარჯები მცირდება 56%-ით, ხოლო სიზუსტე იზრდება 3.6 პუნქტით"
-          ],
-          "technical_architecture": [
-            "Planner + Perception Sub-Agents decoupled system",
-            "Native audio-video processing in isolated sub-contexts",
-            "Iterative search & verification through concise text evidence"
-          ],
-          "technical_details": [
-            "Accuracy on LVBench: 88.6%",
-            "Cost: 44% of baseline ReAct harness cost",
-            "Backbones tested: Gemini 3.8 Flash, Kimi K3"
-          ],
-          "potential_impact": "სტანდარტული გახდება Context Reduction Multi-Agent პატერნები ხარჯების ოპტიმიზაციისთვის.",
-          "action_type": "BUILD",
-          "action": "დაწერეთ Python სკრიპტი, სადაც Worker LLM ამოკლებს დიდ JSON ტექსტს და Main Agent-ს მხოლოდ 3 მთავარ პუნქტს უგზავნის.",
-          "evidence": [],
-          "factuality_level": "corroborated",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "VideoNexus არქიტექტურა გამოყოფს ვიზუალურ აღქმას (Perception Sub-Agents) ცენტრალური Planner-ისგან",
-            "Perception Sub-Agent-ები ამუშავებენ ნატიურ ვიდეოს იზოლირებულ კონტექსტში და Planner-ს უბრუნებენ კომპაქტურ ტექსტურ Evidence-ს",
-            "Gemini 3.8 Flash-ის ბაზაზე მიაღწია 88.6%-იან სიზუსტეს LVBench-ზე API ხარჯების 44%-მდე (56%-იანი ფასდაკლება) შემცირებით"
-          ],
-          "interpretation": "Sub-agent Context Isolation არის ეფექტური პატერნი: დიდი მონაცემების დამუშავება უნდა მოხდეს იზოლირებულ შვილებში, ხოლო Main Agent-ს მხოლოდ რეზიუმე გადაეცეს.",
-          "uncertainty": "მოითხოვს მულტი-აგენტური ორკესტრაციის სწორად გამართვას, რაც ზრდის Asynchronous Execution-ის სირთულეს.",
-          "counter_argument": "Single Long-Context Prompt (მაგ. Gemini 2.5/3.0 2M context) უფრო მარტივი დასაწერია და არ საჭიროებს sub-agent-ების მართვას.",
-          "strategic_assessment": "გამოიყენეთ Sub-Agents დიდი დოკუმენტების ან ლოგების დასამუშავებლად. ნუ ჩატვირთავთ Raw data-ს მთავარი აგენტის კონტექსტში.",
-          "time_horizon": "short-term",
-          "what_could_change": "მრავალსვლიანი აგენტები გადავლენ Hierarchical Token Reduction პატერნზე API ხარჯების რადიკალურად შესამცირებლად.",
-          "risks": [
-            "Sub-agent-ის მიერ კრიტიკული დეტალების გამოტოვება summarization-ის დროს",
-            "მრავალჯერადი API გამოძახების გამო გაზრდილი Time-to-First-Token"
-          ],
-          "non_obvious_opportunity": "შექმენით RAG Pipeline, სადაც Chunk Retriever-ის შემდეგ Sub-agent-ი ფილტრავს და ამოკლებს ტექსტს Main RAG Agent-ისთვის მიწოდებამდე.",
-          "fit_assessment": "ძალიან მნიშვნელოვანია: პირდაპირ აძლევს მკითხველს საშუალებას ააგოს იაფი აგენტები უფასო/იაფი LLM API Tier-ების ფარგლებში."
-        },
-        {
-          "event_id": "evt-agent-trust-infrastructure-ati-security",
-          "title": "Agent Trust Infrastructure (ATI): Federated Identity და Attestation AI აგენტებისთვის",
-          "category": "უსაფრთხოება და ინფრასტრუქტურა",
-          "primary_url": "https://arxiv.org/abs/2611.23202",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 8,
-          "confidence": 90,
-          "tldr": "ATI პროტოკოლი PKI და ZTA სტანდარტებით აგენტების იდენტობას ამოწმებს და შეტევების containment-ს 84%-მდე ზრდის.",
-          "what_happened": "გამოქვეყნდა open-source ATI პაკეტი, რომელიც ახორციელებს Federated Trust-ს მულტი-აგენტურ სისტემებში.",
-          "what_changed": "Unverified Tool Execution -> Cryptographically Signed Workload Tokens.",
-          "why_it_matters": "საშუალებას გაძლევთ დაიცვათ თქვენი Telegram აგენტები მავნე MCP Tool Provider Injection შეტევებისგან.",
-          "key_takeaways": [
-            "ATI უზრუნველყოფს იდენტობის ვერიფიკაციას IETF WIMSE ტოკენებით",
-            "EAT ტოკენები ამოწმებენ Prompt-ისა და Tool Configuration-ის მთლიანობას",
-            "ლატენტურობის დანახარჯი არის მხოლოდ 174 მიკროწამი მოთხოვნაზე"
-          ],
-          "technical_architecture": [
-            "Federated AgentCAs root authority-ს გარეშე",
-            "IETF WIMSE workload tokens + Entity Attestation Tokens (EAT)",
-            "External enforcement layer აგენტის მოდელის შეცვლის გარეშე"
-          ],
-          "technical_details": [
-            "Overhead: ~174 microseconds per request",
-            "Attack containment: 43% -> 84%",
-            "Tested across 8 organizations and 6 agent frameworks"
-          ],
-          "potential_impact": "გახდება სტანდარტი B2B აგენტების კომუნიკაციაში უსაფრთხოების აუდიტის გავლისთვის.",
-          "action_type": "LEARN",
-          "action": "წაიკითხეთ WIMSE და JWT ტოკენების სტრუქტურა და დაამატეთ Bearer token validation თქვენს FastAPI MCP სერვერს.",
-          "evidence": [],
-          "factuality_level": "corroborated",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "ATI არის framework-independent უსაფრთხოების არქიტექტურა, დაფუძნებული PKI-ზე, Zero Trust-სა და Remote Attestation-ზე",
-            "იყენებს IETF WIMSE Workload Token-ებს და Entity Attestation Tokens (EAT) მოდელის, Tool-ისა და System Prompt-ის…",
-            "84%-მდე გაზარდა შეტევების შეიკავება (Attack Containment) 174 მიკროწამის ლატენტურობის დანახარჯით"
-          ],
-          "interpretation": "Cross-organization AI აგენტებს სჭირდებათ ციფრული სერტიფიკატები და Signed Manifests, რათა თავიდან აიცილონ MCP Tool Hijacking და Prompt Injection.",
-          "uncertainty": "მოითხოვს Certificate Authority (AgentCA) ინფრასტრუქტურის გამართვას, რაც მცირე პროექტებისთვის დამატებითი კომპლექსურობაა.",
-          "counter_argument": "მარტივი API Key validation და IP Whitelisting საკმარისია მცირე მულტი-აგენტური სისტემებისთვის.",
-          "strategic_assessment": "ისწავლეთ EAT და JSON Web Tokens (JWT) გამოყენება აგენტის ინსტრუმენტების გამოძახების ავტორიზაციისთვის.",
-          "time_horizon": "mid-term",
-          "what_could_change": "საწარმოო AI აგენტები ვერ შეძლებენ გარეგანი MCP ინსტრუმენტების გამოძახებას Cryptographic Attestation-ის გარეშე.",
-          "risks": [
-            "სერტიფიკატების მართვის კომპლექსურობა",
-            "დაბალი ცნობადობა ტრადიციულ Web Developer საზოგადოებაში"
-          ],
-          "non_obvious_opportunity": "შექმენით მარტივი Python Middleware, რომელიც ამოწმებს MCP სერვერების JWT ხელმოწერას Tool Calling-ის წინ.",
-          "fit_assessment": "ძალიან გამოსადეგია პორტფოლიოსთვის: აჩვენებს Enterprise Security-ს ცოდნას multi-agent არქიტექტურაში."
-        },
-        {
-          "event_id": "evt-repofactory-environment-evolution-loop",
-          "title": "RepoFactory: რეალური GitHub რეპოზიტორიების გარდაქმნა აგენტების საწვრთნელ გარემოდ",
-          "category": "AI Research / Agent Architecture",
-          "primary_url": "https://huggingface.co/papers/2611.21152",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 8,
-          "actionability": 7,
-          "source_quality": 8,
-          "confidence": 85,
-          "tldr": "RepoFactory გარდაქმნის GitHub რეპოზიტორიებს აგენტების სასწავლო გარემოდ Environment Evolution Loop-ის გამოყენებით.",
-          "what_happened": "IQuest-ის მკვლევრებმა შექმნეს ავტომატური პაიპლაინი რეპოზიტორიებიდან 10,159 საწვრთნელი გარემოს დასაგენერირებლად.",
-          "what_changed": "Static Synthetic Benchmarks -> Feedback-Driven Evolving Repository Environments.",
-          "why_it_matters": "გასწავლით, თუ როგორ შექმნათ მყარი ტესტური გარემო საკუთარი კოდირების აგენტების შესამოწმებლად.",
-          "key_takeaways": [
-            "10,159 ვერიფიცირებადი გარემო 17 პროგრამირების დომენში",
-            "Environment Evolution Loop ზრდის ტასკების სასწავლო ღირებულებას",
-            "RepoHorizen-35B-მ აჩვენა +22.6% NL2Repo-Bench-ზე"
-          ],
-          "technical_architecture": [
-            "Repository to Verifiable Environment converter",
-            "Environment Evolution Loop with proxy feedback optimization",
-            "Multiplicative objective: validity * structural coupling * implementation scope"
-          ],
-          "technical_details": [
-            "10,159 synthetic software environments",
-            "NL2Repo-Bench gain: +22.6 percentage points",
-            "Benchmark average gain: +8.5 percentage points"
-          ],
-          "potential_impact": "დაეხმარება AI ინჟინრებს ავტომატურად შექმნან საწარმოო ტესტები აგენტური workflows-ისთვის.",
-          "action_type": "TRY",
-          "action": "გამოიყენეთ Pytest და GitHub Actions, რათა აგენტის მიერ გენერირებული კოდი ავტომატურად შეამოწმოთ სუფთა იზოლირებულ გარემოში.",
-          "evidence": [],
-          "factuality_level": "single_source",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "RepoFactory ავტომატურად გარდაქმნის რეალურ GitHub რეპოზიტორიებს ვერიფიცირებად კოდირების გარემოდ",
-            "Environment Evolution Loop ოპტიმიზაციას უკეთებს გარემოს Validity, Structural Coupling და Scope მეტრიკებით proxy feedback-ის მეშვეობით",
-            "შექმნა 10,159 გარემო 17 პროგრამულ დომენში; RepoHorizen-35B მოდელმა NL2Repo-Bench-ზე +22.6% ზრდა აჩვენა"
-          ],
-          "interpretation": "კოდირების აგენტების შესაფასებლად და წასახალისებლად საჭიროა არა სინთეთიკური ამოცანები, არამედ რეალური Open Source პროექტებისგან შექმნილი Test Harnesses.",
-          "uncertainty": "მოითხოვს დიდ გამოთვლით რესურსს 10,000+ გარემოს გენერირებისთვის.",
-          "counter_argument": "Unit Test-ების ბაზაზე აგებული მარტივი Docker Sandbox-ებიც საკმარისია ლოკალური აგენტის შემოწმებისთვის.",
-          "strategic_assessment": "გამოიყენეთ Open Source პროექტების რეალური PR-ები და Test Suite-ები საკუთარი კოდინგ აგენტის შეფასებისთვის.",
-          "time_horizon": "mid-term",
-          "what_could_change": "კოდირების აგენტების ტესტირება გადავა ავტომატურად გენერირებულ რეპოზიტორიულ გარემოებზე.",
-          "risks": [
-            "დაბალი ხარისხის რეპოზიტორიების გამო მავნე ან არაწორი კოდის პატერნების ნასწავლი გამოსახულება"
-          ],
-          "non_obvious_opportunity": "შექმენით GitHub Action, რომელიც თქვენი პირადი რეპოზიტორიის PR-ებს ავტომატურად გარდაქმნის Benchmark Evaluation Test-ად.",
-          "fit_assessment": "გამოსადეგია აგენტების ევალუაციის პრინციპების გასაგებად და GitHub Actions-თან ინტეგრაციისთვის."
-        }
-      ],
-      "trends": [
-        "ბენჩმარკების კრიზისი: გადასვლა SWE-Bench-დან რეალური PR Merge Rate-ის და Business Task Completion-ის გაზომვაზე",
-        "Context Isolation & Sub-Agent Filtering: დიდი მონაცემების დამუშავების დელეგირება იზოლირებულ Sub-Agent-ებზე ხარჯების 50%+ შემცირებისთვის",
-        "Cryptographic Agent Identity & Attestation: PKI, WIMSE და JWT ტოკენების დანერგვა cross-agent კომუნიკაციასა და MCP Security-ში"
-      ]
-    },
     {
       "date": "2026-11-19",
       "summary": "Google-მა გამოუშვა Gemini 4 Neon 1M context window-ით და 95%-იანი prompt cache ფასდაკლებით. Agentic Harness Engineering Beta და AnyS1 წარმოადგენენ ახალ მიდგომებს აგენტის ტოკენების ხარჯის 40-90%-ით შესამცირებლად. Meta-ს Cap-and-Track აჩვენებს LLM dispatch-ის ოპტიმიზაციას 43%-ით ნაკლები GPU-ს რესურსით.",
@@ -10511,13 +10223,311 @@
         "GPU acceleration shifting from raw model inference to retrieval and search infrastructure.",
         "Focus on grounded visual and screen execution validation for computer use agents."
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "summary": "დღევანდელი ანალიზი ფოკუსირდება აგენტების მეხსიერების ოპტიმიზაციაზე, MCP ეკოსისტემების პრაქტიკულ დანერგვასა და ლოკალურ RAG არქიტექტურაზე. NoteTaker კვლევა გვიჩვენებს, თუ როგორ სწავლობს აგენტი გამოცდილებიდან მეხსიერების განახლების პოლიტიკას RL-ის გამოყენებით. Google-ის Agent Substrate 1.0 და QuakeMind MCP არქიტექტურა იძლევიან მზა შაბლონებს რეალური ბიზნეს აგენტების ასაგებად.",
+      "events": [
+        {
+          "event_id": "evt-notetaker-agent-memory-policy-rl",
+          "title": "NoteTaker: აგენტის მეხსიერების განახლების პოლიტიკის სწავლება RL-ით",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://arxiv.org/abs/2612.06319",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 10,
+          "actionability": 8,
+          "source_quality": 8,
+          "confidence": 90,
+          "tldr": "NoteTaker-მა 9B მოდელზე აგენტის მეხსიერების ეფექტურობა 33.6%-დან 53.8%-მდე გაზარდა RL-ზე დაფუძნებული ნოუთბუქის განახლების პოლიტიკით.",
+          "what_happened": "მკვლევარებმა შექმნეს NoteTaker არქიტექტურა, სადაც აგენტი ავტონომიურად ინახავს და ანახლებს ზოგად გამოცდილებით ცოდნას.",
+          "what_changed": "მთლიანი ტრაექტორიის შენახვა -> Causal Reward-ით ფილტრირებული ზოგადი წესების ნოუთბუქის შენახვა.",
+          "why_it_matters": "შეგიძლია შეამცირო აგენტის API ხარჯები და გაზარდო სიზუსტე ხანგრძლივი დავალებების შესრულებისას.",
+          "key_takeaways": [
+            "Qwen3.5-9B ნოუთბუქ მოდელი აჯობებს ბევრად დიდ გაუმართავ მოდელებს.",
+            "Causal accumulated reward უფრო ეფექტურია, ვიდრე Next-Task reward.",
+            "ზოგადი წესების აბსტრაჰირება ხელს უშლის მეხსიერების გადატვირთვას დეტალებით."
+          ],
+          "technical_architecture": [
+            "Two-stage pipeline: SFT on teacher updates + RL on short task streams",
+            "Base model: Qwen3.5-9B on AppWorld and ALFWorld benchmarks",
+            "Framework: Minimal memory harness leaving model free to extract rules"
+          ],
+          "technical_details": [
+            "Held-out success boost: 33.6% to 53.8%",
+            "Context footprint reduction via structural text updates",
+            "Reward credit assignment from multi-step subsequent task outcomes"
+          ],
+          "potential_impact": "აგენტები გახდებიან უფრო ავტონომიურები ხანგრძლივ პროექტებში, მეხსიერების კონტექსტის მინიმალური დანახარჯით.",
+          "action_type": "BUILD",
+          "action": "დაამატე შენს Telegram აგენტს დავალების შემდგომი Memory Update ნაბიჯი, რომელიც SQLite-ში მხოლოდ ზოგად წესებს შეინახავს.",
+          "evidence": [],
+          "factuality_level": "corroborated",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "NoteTaker მოდელმა (Qwen3.5-9B) გაზარდა აგენტის ამოცანების შესრულების წარმატება 33.6%-დან 53.8%-მდე.",
+            "გამოყენებულია ორეტაპიანი სწავლება: SFT მასწავლებლის ჩანაწერებზე და RL ხანმოკლე ამოცანების სტრიმებზე.",
+            "მეხსიერების განახლების ჯილდო (reward) გამოითვლება შემდგომი ამოცანების შედეგებიდან მიღებული causal credit-ით."
+          ],
+          "interpretation": "ტრადიციული prompt-based მეხსიერების ნაცვლად, აგენტი სწავლობს მხოლოდ იმ ზოგადი წესების შენახვას, რომლებიც მომავალ დავალებებში გამოადგება.",
+          "uncertainty": "RL სწავლება მოითხოვს გარემოს (environment) სიმულაციას და მრავალჯერად შესრულებას, რაც API ხარჯებს ზრდის.",
+          "counter_argument": "მარტივი JSON/SQL მეხსიერება და structured summarization ხშირად საკმარისია საბაზო ბიზნეს აგენტებისთვის.",
+          "strategic_assessment": "აგენტის მეხსიერება უნდა იყოს დინამიური ნოუთბუქი. ისწავლე მეხსიერების სტრუქტურირება და არ შეინახო დროებითი Raw Trajectory-ები.",
+          "time_horizon": "mid-term",
+          "what_could_change": "LLM აგენტები გადავლენ სტატიკური System Prompt-ებიდან თვითგანახლებად ნოუთბუქებზე, რაც შემცირებს Context Window-ის ხარჯს.",
+          "risks": [
+            "Overfitting კონკრეტულ დავალებებზე",
+            "მეხსიერების დაბინძურება არასწორი დასკვნებით",
+            "მაღალი Compute ხარჯი RL ტრეინინგისას"
+          ],
+          "non_obvious_opportunity": "შექმენი მცირე Python სკრიპტი, რომელიც ტასკის დასრულების შემდეგ აგენტს აიძულებს 3 ზოგადი გაკვეთილი ჩაწეროს SQLite ბაზაში.",
+          "fit_assessment": "იდეალურად ერგება შენს მიზანს — აგენტის State და Memory არქიტექტურის გაღრმავება უფასო ლოკალური მოდელებით (Qwen)."
+        },
+        {
+          "event_id": "evt-google-agent-substrate-cncf-100",
+          "title": "Agent Substrate 1.0 GA: აგენტების სესიების snapshotting <500ms-ში CNCF Sandbox-ში",
+          "category": "აგენტების ინფრასტრუქტურა და MCP",
+          "primary_url": "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 9,
+          "confidence": 95,
+          "tldr": "Agent Substrate 1.0 სესიების გაყინვა/აღდგენას 500ms-ზე ნაკლებ დროში ახორციელებს, რაც 10x-ით ზრდის აგენტების ჰოსტინგის სიმჭიდროვეს.",
+          "what_happened": "Google-მა გამოაქვეყნა Agent Substrate 1.0, რომელიც CNCF Sandbox პროექტი გახდა აგენტების state management-ისთვის.",
+          "what_changed": "Always-on agent containers -> Stateful snapshotting & instant compute restore under 500ms.",
+          "why_it_matters": "შეგიძლია მრავალი ბიზნეს აგენტი ამუშაო დაბალი ბიუჯეტით, პროცესების ფონურ რეჟიმში გაყინვით.",
+          "key_takeaways": [
+            "CNCF Sandbox-ში შევიდა Agent Substrate, gVisor და OpenRL.",
+            "სესიების აღდგენა ხდება <500ms-ში warm worker pool-ებზე.",
+            "TPU Sync და disaggregated LLM inference ამცირებს KV cache latency-ს 90%-ით."
+          ],
+          "technical_architecture": [
+            "Agent Substrate 1.0 decouple-ს უკეთებს stateful session-ს active compute-სგან",
+            "GKE Optical Circuit Switching (OCS) dynamic slicing 8000-chip topologies-მდე",
+            "TPU Sync: Open-source native C++ model-state library zero-copy KV cache tiering-ისთვის"
+          ],
+          "technical_details": [
+            "Session restore latency: <500 ms",
+            "Compute density increase: up to 10x",
+            "KV transfer latency reduction: >90%"
+          ],
+          "potential_impact": "აგენტების ინფრასტრუქტურის ხარჯები მკვეთრად შემცირდება, რაც Serverless Agent Deployment-ს სტანდარტად აქცევს.",
+          "action_type": "LEARN",
+          "action": "შეისწავლე აგენტის State-ის სერიალიზაცია (Pydantic/JSON) და დანერგე SQLite-ზე დაფუძნებული Checkpointer შენს აგენტში.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "Agent Substrate გახდა 1.0 GA და შევიდა CNCF Sandbox პროექტებში.",
+            "პლატფორმა ახდენს idle აგენტების სესიების snapshotting-ს და აღადგენს მათ warm worker pool-ზე <500 მილიწამში.",
+            "აღწევს compute სიმჭიდროვის (density) 10x ზრდას ტრადიციულ უწყვეტ კონტეინერებთან შედარებით."
+          ],
+          "interpretation": "აგენტური ინფრასტრუქტურა გადადის Serverless State Engine-ის მოდელზე: აგენტი არ იკავებს CPU/RAM-ს ლოდინის რეჟიმში.",
+          "uncertainty": "მზა Cloud სერვისები შეიძლება ძვირი იყოს, თუმცა CNCF sandbox არქიტექტურული პრინციპი ღიაა.",
+          "counter_argument": "პატარა Telegram ბოტებისთვის საკმარისია უბრალო Python asyncio და ბაზაში State-ის შენახვა (State Pattern).",
+          "strategic_assessment": "გაიაზრე State Persistence და Snapshotting-ის პრინციპი. აგენტის პროცესი არ უნდა იყოს უწყვეტად ჩართული, როცა მომხმარებელს ელოდება.",
+          "time_horizon": "mid-term",
+          "what_could_change": "აგენტების ჰოსტინგი გახდება სრულად Serverless: გადაიხდი მხოლოდ იმ მილიწამებში, როცა LLM ან Tool ასრულებს კოდს.",
+          "risks": [
+            "Cloud vendor lock-in სპეციფიკურ API-ებზე",
+            "სესიის State-ის სერიალიზაციის სირთულე complex memory-ს დროს"
+          ],
+          "non_obvious_opportunity": "დაწერე Python-ის State Manager (JSON/SQLite backend-ით), რომელიც აგენტის State-ს ინახავს ყოველი Tool call-ის შემდეგ.",
+          "fit_assessment": "გამოადგება შენს პორტფოლიოს: გიჩვენებს, როგორ დააპროექტო Production-Ready აგენტები მინიმალური რესურსებით."
+        },
+        {
+          "event_id": "evt-google-on-device-litert-sqlite-vector-rag",
+          "title": "Google On-Device AI Cookbook: ლოკალური SQLite Vector RAG და LiteRT-LM",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://developers.google.com/health-ai-developer-foundations/reference-implementations",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 9,
+          "source_quality": 9,
+          "confidence": 92,
+          "tldr": "Google-ის ღია კოდის რეცეპტები აჩვენებს ლოკალურ RAG-ს SQLite ვექტორული ინდექსით და სერვერგარეშე JSON ექსტრაქციას.",
+          "what_happened": "Google-მა გამოაქვეყნა Apache 2.0 ლიცენზიის მქონე Python Cookbook ლოკალური AI აგენტების არქიტექტურისთვის.",
+          "what_changed": "ძვირი Cloud Vector DB-ები -> ლოკალური SQLite vector indexing cos-similarity ფილტრაციით.",
+          "why_it_matters": "შეგიძლია შექმნა უფასო, ლოკალურად მომუშავე RAG და Document Extraction აგენტები შენი პროექტებისთვის.",
+          "key_takeaways": [
+            "EmbeddingGemma 2 გამოიყენება SQLite ვექტორული ინდექსისთვის.",
+            "დეტერმინისტული Rule-table tool calling უზრუნველყოფს 100%-იან სიზუსტეს წესების დაცვაში.",
+            "Document to JSON extraction მუშაობს ლოკალურ Vision მოდელზე სერვერის გარეშე."
+          ],
+          "technical_architecture": [
+            "LiteRT-LM with 4/8-bit mixed precision (.litertlm) for on-device agentic execution",
+            "Local Vector RAG via SQLite vector index and EmbeddingGemma 2 cosine similarity",
+            "Deterministic Rule-Table Tool Calling mapping text to structured boolean args"
+          ],
+          "technical_details": [
+            "RAM requirement: 12 GB+ for fluid local execution",
+            "Threshold-based abstention when cosine similarity drops below cutoff",
+            "Verbatim table and JSON extraction directly from scanned document images"
+          ],
+          "potential_impact": "შემცირდება Cloud API-ებზე დამოკიდებულება მცირე და საშუალო AI ბიზნეს აპლიკაციებში.",
+          "action_type": "TRY",
+          "action": "დაწერე Python სკრიპტი, რომელიც SQLite ბაზაში ემბედინგებს ინახავს და cos-similarity-ით ეძებს ტექსტის მონაკვეთებს.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Short-term Opportunity"
+          ],
+          "verified_facts": [
+            "Google-მა გამოაქვეყნა ლოკალური რეცეპტები LiteRT-LM (MedGemma 2) და EmbeddingGemma 2 მოდელებზე.",
+            "ლოკალური RAG რეალიზებულია SQLite vector index-ით, Cosine Similarity-ით და threshold-ით აბსტინენციისთვის (abstain).",
+            "მოიცავს დეტერმინისტულ Rule-table tool calling-ს და სურათიდან სტრუქტურირებული JSON-ის ამოღებას სერვერის გარეშე."
+          ],
+          "interpretation": "RAG და Tool Calling უკვე ეფექტურად მუშაობს სრულიად ლოკალურად, ძვირადღირებული Vector DB სერვერების გარეშე (SQLite-ის გამოყენებით).",
+          "uncertainty": "on-device მოდელებს სჭირდებათ 12 GB+ ოპერატიული მეხსიერება სრული სისიწრაფისთვის, თუმცა პრინციპი პატარა ემბედინგებზეც მუშაობს.",
+          "counter_argument": "Cloud API-ები (Gemini/Claude) ჯერ კიდევ ბევრად ჭკვიანია რთულ მსჯელობაში, ვიდრე ლოკალური 4B/8B მოდელები.",
+          "strategic_assessment": "SQLite-ში ვექტორული ძებნა და local JSON extraction არის უძვირფასესი უნარი დაბალბიუჯეტიანი აგენტების შესაქმნელად.",
+          "time_horizon": "short-term",
+          "what_could_change": "მონაცემთა კონფიდენციალური დამუშავება სრულად გადავა On-device/Edge არქიტექტურაზე Cloud API-ების გარეშე.",
+          "risks": [
+            "მეხსიერების ლიმიტი სუსტ მოწყობილობებზე",
+            "ლოკალური მოდელების შედარებით დაბალი JSON compliance"
+          ],
+          "non_obvious_opportunity": "ააგე სრულიად ლოკალური Python სკრიპტი SQLite-ით, რომელიც დოკუმენტებიდან JSON-ს ამოიღებს API key-ს გარეშე.",
+          "fit_assessment": "ზუსტად პასუხობს შენს შეზღუდვებს (ნულოვანი API ხარჯი) და მიზნებს (SQL, RAG, JSON ექსტრაქცია)."
+        },
+        {
+          "event_id": "evt-quakemind-mcp-agent-ecosystem",
+          "title": "QuakeMind: MCP-ზე დაფუძნებული ინსტრუმენტების ეკოსისტემა რთული სამუშაო ნაკადებისთვის",
+          "category": "აგენტების ინფრასტრუქტურა და MCP",
+          "primary_url": "https://arxiv.org/html/2612.03154v1",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 9,
+          "source_quality": 8,
+          "confidence": 88,
+          "tldr": "QuakeMind-მა აჩვენა, თუ როგორ აკავშირებს MCP სერვერი 8+ Python ინსტრუმენტს ავტონომიური workflows და HTML რეპორტების შესაქმნელად.",
+          "what_happened": "მკვლევარებმა შექმნეს MCP-ზე დაფუძნებული აგენტი, რომელიც ბუნებრივი ენით მართავს რთულ სამეცნიერო/პროგრამულ ინსტრუმენტებს.",
+          "what_changed": "ხელით workflow-ების აწყობა და ფორმატების კონვერტაცია -> MCP-ით ორკესტრირებული ავტონომიური აგენტი.",
+          "why_it_matters": "MCP საშუალებას გაძლევს ნებისმიერი არსებული Python ბიბლიოთეკა აქციო აგენტის ინსტრუმენტად მცირე დროში.",
+          "key_takeaways": [
+            "MCP სერვერი უზრუნველყოფს სტანდარტულ ინტერფეისს სპეციალიზებული ხელსაწყოებისთვის.",
+            "აგენტი ავტომატურად ქმნის მუშაობის ჟურნალს (Run directory) და HTML რეპორტს.",
+            "შესაძლებელია ინსტრუმენტების დინამიური ჩანაცვლება ბუნებრივი ენის მოთხოვნით."
+          ],
+          "technical_architecture": [
+            "MCP Architecture: Model Context Protocol server exposing specialized tools",
+            "Standardized Run Directories for intermediate data artifacts and HTML report generation",
+            "Interactive component swapping (PhaseNet to EQTransformer) via language context"
+          ],
+          "technical_details": [
+            "Data ingested: 1.68 GB wave data across 45 stations",
+            "Phases detected: >9,600 arrival events automatically processed",
+            "Output artifacts: HTML analysis report with dynamic figures and catalog comparisons"
+          ],
+          "potential_impact": "სპეციალიზებული დომენური პროგრამების ავტომატიზაცია მკვეთრად დააჩქარებს ინჟინრების პროდუქტიულობას.",
+          "action_type": "BUILD",
+          "action": "შექმენი მცირე Python MCP სერვერი FastMCP ბიბლიოთეკით, რომელიც SQLite ბაზიდან რეპორტს გენერირებს Telegram-ისთვის.",
+          "evidence": [],
+          "factuality_level": "single_source",
+          "classification": [
+            "Real Technical Skill",
+            "Real Business Opportunity"
+          ],
+          "verified_facts": [
+            "QuakeMind იყენებს MCP (Model Context Protocol) სერვერს 8+ სპეციალიზებული ინსტრუმენტის გაერთიანებისთვის (ObsPy, SeisBench, GaMMA და…",
+            "24-საათიან ტესტში აგენტმა ავტონომიურად ჩამოტვირთა 1.68 GB მონაცემები, აღმოაჩინა 9,600+ ფაზა და შექმნა HTML რეპორტი.",
+            "მომხმარებელს შეუძლია ბრძანებით შეცვალოს workflow-ს კომპონენტები (მაგ. PhaseNet-ის ჩანაცვლება EQTransformer-ით)."
+          ],
+          "interpretation": "MCP არის საუკეთესო გზა ტრადიციული Python ბიბლიოთეკების AI აგენტის მართვად ინსტრუმენტებად გადასაქვევად.",
+          "uncertainty": "კვლევა ფოკუსირებულია სეისმოლოგიაზე, თუმცა არქიტექტურა უნივერსალურია ნებისმიერი დომენისთვის.",
+          "counter_argument": "მცირე პროექტებში პირდაპირი Python function calling უფრო მარტივია, ვიდრე სრული MCP სერვერის გამართვა.",
+          "strategic_assessment": "აგენტების ღირებულება ინსტრუმენტების ეკოსისტემაშია. შექმენი MCP სერვერი რეალური ბიზნეს ამოცანისთვის (მაგ. ინვოისები, SQL).",
+          "time_horizon": "short-term",
+          "what_could_change": "ვიწრო სფეროების პროგრამული უზრუნველყოფა (ERP, GIS, Seismology) გარდაიქმნება MCP სერვერებად, რომელთაც LLM აგენტები მართავენ.",
+          "risks": [
+            "მონაცემთა დიდი მოცულობის მართვის შეცდომები აგენტის მიერ",
+            "Token-ების არასაჭირო ხარჯი დეტალური ლოგირებისას"
+          ],
+          "non_obvious_opportunity": "ააგე ქართული ბიზნესისთვის (მაგ. საგადასახადო/საბუღალტრო) MCP სერვერი, რომელიც Python-ის API-ებს აერთიანებს.",
+          "fit_assessment": "შესანიშნავია შენი მიზნისთვის — MCP პროტოკოლის პრაქტიკული გამოყენება რეალური ბიზნეს აგენტების შესაქმნელად."
+        },
+        {
+          "event_id": "evt-hf-state-of-os-fall-2026-open-models",
+          "title": "Hugging Face Fall 2026: Open მოდელები Frontier-ს 10x იაფად უახლოვდებიან",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 8,
+          "confidence": 90,
+          "tldr": "Hugging Face-ის ანგარიშით, ღია მოდელები პროპრიეტარულ ფრონტიერს 2-5 თვით ჩამორჩებიან, თუმცა 10-ჯერ იაფი ღირან.",
+          "what_happened": "Hugging Face-მა გამოაქვეყნა ღია კოდის AI ეკოსისტემის Fall 2026 მიმოხილვა.",
+          "what_changed": "High cost proprietary models only -> Near-frontier open models at 1/10th of the cost.",
+          "why_it_matters": "შეგიძლია ააგო მრავალფუნქციური აგენტები მინიმალური API ხარჯით Qwen და GLM მოდელების გამოყენებით.",
+          "key_takeaways": [
+            "Qwen3.8-27B გახდა ყველაზე სწრაფად პოპულარული მოდელი 18k+ მოწონებით.",
+            "Kimi K3 აღწევს 93.5%-ს GPQA Diamond ბენჩმარკზე.",
+            "რობოტიკისა და Evals დატასეტების რაოდენობა HF-ზე 15-ჯერ გაიზარდა ერთ წელში."
+          ],
+          "technical_architecture": [
+            "Hugging Face Hub ecosystem scale: >3M models, 1M datasets, 1.5M spaces",
+            "Open frontier gap: 2 to 5 months behind top proprietary models on composite leaderboards",
+            "Price efficiency: GLM-5.2 output tokens at $4.40/M vs Claude Fable 5 at $50/M"
+          ],
+          "technical_details": [
+            "Kimi K3 benchmark score: 93.5% on GPQA Diamond",
+            "Qwen3.8-27B uptake speed: 13,000 likes in first month",
+            "Repository growth: ~2 million repos added in 10 months"
+          ],
+          "potential_impact": "მცირე გუნდებსა და ინდივიდუალურ დეველოპერებს შეუძლიათ შეექმნან Enterprise-დონის აგენტები დაბალი ბიუჯეტით.",
+          "action_type": "APPLY",
+          "action": "გადაიყვანე შენი აგენტის პროტოტიპი Qwen/OpenAI-compatible უფასო/იაფ API provider-ზე ხარჯების 80%-ით შესამცირებლად.",
+          "evidence": [],
+          "factuality_level": "corroborated",
+          "classification": [
+            "Real Business Opportunity",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "Hugging Face Hub-ი უკვე მასპინძლობს 3 მილიონზე მეტ საჯარო მოდელს და 1 მილიონ მონაცემთა ბაზას.",
+            "Open მოდელები (GLM-5.2, Qwen3.8-27B, Kimi K3) proprietary მოდელებს ჩამორჩებიან მხოლოდ 2-5 თვით.",
+            "GLM-5.2-ის Output token ფასი არის $4.40/M, მაშინ როცა Claude Fable 5 არის $50/M (10x განსხვავება)."
+          ],
+          "interpretation": "ღია და იაფი API მოდელების (Qwen/GLM/DeepSeek) გამოყენება აგენტების დასანერგად ეკონომიკურად გააცილებით მომგებიანია.",
+          "uncertainty": "Proprietary მოდელები (GPT-5, Claude) კვლავ ინარჩუნებენ მცირე უპირატესობას ძალზე რთულ multi-step reasoning-ში.",
+          "counter_argument": "ყველაზე რთული აგენტური ამოცანებისთვის ზოგჯერ მაინც საჭიროა დახურული Frontier მოდელების გამოძახება.",
+          "strategic_assessment": "გამოიყენე ჰიბრიდული არქიტექტურა: იაფი ღია მოდელები მარტივი Tool-კოდინგისთვის, ხოლოს პროპრიეტარული მხოლოდ Final Evaluation-ისთვის.",
+          "time_horizon": "short-term",
+          "what_could_change": "AI აგენტების შექმნის თვითღირებულება ნულს მიუახლოვდება, რაც ინდივიდუალურ დეველოპერებს დიდ უპირატესობას მისცემს.",
+          "risks": [
+            "API provider-ების ფასების ცვლილება",
+            "ღია მოდელების Rate Limit-ები უფასო პლატფორმებზე"
+          ],
+          "non_obvious_opportunity": "შესთავაზე ადგილობრივ კომპანიებს აგენტების ოპტიმიზაცია — ძვირი API-ების ჩანაცვლება 10x იაფი ღია მოდელებით.",
+          "fit_assessment": "პრიორიტეტულია შენთვის, რადგან შეზღუდული კაპიტალით გაძლევს საშუალებას ააშენო კომერციული აგენტები."
+        }
+      ],
+      "trends": [
+        "Stateful Agent Execution — გადასვლა უწყვეტი პროცესებიდან snapshotting და event-driven აღდგენაზე (<500ms).",
+        "On-Device SQLite Vector RAG — ლოკალური ვექტორული ძებნა და დეტერმინისტული tool calling სერვერების გარეშე.",
+        "Open Model Cost Disruption — ღია მოდელების (Qwen, GLM) მიერ პროპრიეტარული AI-ის ფასების 10x-ით შემცირება."
+      ]
     }
   ],
   "learning_queue": [
-    "GPU sparse retrieval architecture and block-max pruning.",
-    "Reinforcement learning reward design for agent grounding."
+    "State persistence patterns (Pydantic, JSON snapshotting, SQLite checkpointers).",
+    "FastMCP framework Python-ში ლოკალური და დისტანციური MCP სერვერების ასაგებად.",
+    "Cosine similarity და Vector indexing საფუძვლები SQLite-ის გამოყენებით."
   ],
-  "last_run": "2026-12-03T12:20:02.128745+00:00",
+  "last_run": "2026-12-04T18:40:43.402727+00:00",
   "seen_dedup_keys": [
     "arxiv:2609.17708",
     "arxiv:2609.19128",
@@ -10692,12 +10702,14 @@
     "arxiv:2612.01122",
     "arxiv:2611.41901",
     "arxiv:2612.04332",
-    "arxiv:2612.04357"
+    "arxiv:2612.04357",
+    "arxiv:2612.06319",
+    "arxiv:2612.03154"
   ],
   "last_report_files": {
-    "markdown": "data/reports/2026-12-03/report.md",
-    "json": "data/reports/2026-12-03/report.json",
-    "newsletter": "data/reports/2026-12-03/newsletter.md",
-    "social": "data/reports/2026-12-03/social_posts.txt"
+    "markdown": "data/reports/2026-12-04/report.md",
+    "json": "data/reports/2026-12-04/report.json",
+    "newsletter": "data/reports/2026-12-04/newsletter.md",
+    "social": "data/reports/2026-12-04/social_posts.txt"
   }
 }
