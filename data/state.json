@@ -470,7 +470,11 @@
     "https://arxiv.org/html/2612.00802v1",
     "https://aws.amazon.com/blogs/aws/category/artificial-intelligence",
     "https://huggingface.co/papers/2612.04874",
-    "https://arxiv.org/abs/2612.06322"
+    "https://arxiv.org/abs/2612.06322",
+    "https://www.anthropic.com/research/finding-logic-bugs",
+    "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents",
+    "https://aws.amazon.com/products/ergo",
+    "https://github.com/mcp-use/mcp-use/releases"
   ],
   "seen_event_ids": [
     "evt-gpt6-astra-launch",
@@ -864,178 +868,12 @@
     "evt-world-decision-model-sidecar-agent-monitoring",
     "evt-aws-emulator-rust-local-agent-testing",
     "evt-tmin-low-cost-terminal-agent-rl",
-    "evt-agentic-geometric-perception-code-generation"
+    "evt-agentic-geometric-perception-code-generation",
+    "evt-anthropic-logic-bugs-agent-harness",
+    "evt-amazon-ergo-open-weight-agent-model",
+    "evt-mcp-use-213-event-streaming"
   ],
   "events": [
-    {
-      "event_id": "evt-retrace-agent-distillation-workflows",
-      "title": "ReTrace: Tool-Using აგენტების დისტილაცია Planner-Free კოდურ Workflows-ში",
-      "category": "აგენტის არქიტექტურა და ოპტიმიზაცია",
-      "primary_url": "https://arxiv.org/abs/2611.14492",
-      "supporting_urls": [],
-      "importance": 9,
-      "relevance": 10,
-      "actionability": 9,
-      "source_quality": 8,
-      "confidence": 92,
-      "tldr": "ReTrace გარდაქმნის LLM აგენტის ტრესებს planner-free Python კოდად, რაც ლატენტურობას 170s-დან 1.3s-მდე ამცირებს 24%-ით ნაკლები ხარჯით.",
-      "what_happened": "მკვლევარებმა წარადგინეს ReTrace არქიტექტურა, რომელიც natural language SOP-ებს და აგენტის ლოგებს გარდაქმნის შესრულებად rule-based Workflow კოდად.",
-      "what_changed": "მანამდე ყოველი ინსტრუმენტის გამოძახება მოითხოვდა LLM Planner-ს -> ახლა კოდი იღებს გადაწყვეტილებას, ხოლო LLM გამოიყენება მხოლოდ წესების შესადგენად.",
-      "why_it_matters": "შენ შეგიძლია ააგო საწარმოო აგენტები უფასო API tier-ების ლიმიტებში, რადგან LLM გამოძახება ხდება მხოლოდ ერთხელ Workflow-ს შესაქმნელად.",
-      "key_takeaways": [
-        "ReTrace ამცირებს აგენტის latency-ს 170 წამიდან 1.3 წამამდე",
-        "API ხარჯი მცირდება 24%-ით 93.8% task success-ის შენარჩუნებით",
-        "LLM reasoning traces გამოიყენება if/else პირობების შესადგენად"
-      ],
-      "technical_architecture": [
-        "SOP Log Extractor -> Rule Document Compiler -> Executable Python Workflow",
-        "Self-repair loop: 3 rounds of failure repair lifts success to 87.8%"
-      ],
-      "technical_details": [
-        "Python subprocess and AST parsing for workflow generation",
-        "tau2-Bench and SOP-Bench task execution benchmarking",
-        "Rule extraction from agent tool-call reasoning trace strings"
-      ],
-      "potential_impact": "საშუალებას იძლევა საწარმოო პროცესების ავტომატიზაცია განხორციელდეს მილიწამებში, API ხარჯების მინიმუმამდე დაყვანით.",
-      "action_type": "BUILD",
-      "action": "დაწერე Python სკრიპტი, რომელიც შენი Telegram ბოტის JSON traces-ებიდან ამოიღებს ხშირად განმეორებად Tool Calls-ებს და გარდაქმნის if/else ფუნქციებად.",
-      "evidence": [],
-      "factuality_level": "single_source",
-      "classification": [
-        "Real Technical Skill",
-        "Real Business Opportunity",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "ReTrace ამცირებს აგენტის შესრულების დროს 170 წამიდან 1.3 წამამდე tau2-Bench ბენჩმარკზე",
-        "79 საწარმოო SOP პროცედურაზე ReTrace ინარჩუნებს 93.8% წარმატებას 24%-ით ნაკლები API ხარჯით",
-        "სწავლების შეცდომების 3-ეტაპიანი repair პროცესი ზრდის შეასრულების სიზუსტეს 66.7%-იდან 87.8%-მდე"
-      ],
-      "interpretation": "LLM Planner-ის ყოველ ნაბიჯზე გამოძახება ძვირი და ნელია. ReTrace იღებს აგენტის ლოგებს და აგენერირებს ლოგიკურ Python rules-ებს, რაც საწარმოო ბიზნეს-პროცესებს კოდურ ავტომატიზაციად გარდაქმნის.",
-      "uncertainty": "კვლევა ეყრდნობა ფიქსირებულ SOP-ებს; დინამიურ, უცნობ გარემოში სუფთა კოდური Workflow ვერ შეცვლის LLM მსჯელობას.",
-      "counter_argument": "თუ ბიზნეს-პროცესი ხშირად იცვლება, კოდური წესების ხელახალი გენერაცია და repair ციკლი უფრო ძვირი დაჯდება, ვიდრე LLM-ის გამოყენება.",
-      "strategic_assessment": "გამოიყენე ReTrace პატერნი შენს Telegram ბოტებში: ჩაწერე აგენტის traces, ამოიღე განმეორებადი if/else პირობები და შეცვალე LLM Planner-ი სწრაფი Python ლოგიკით.",
-      "time_horizon": "short-term",
-      "what_could_change": "ბიზნეს აგენტების არქიტექტურა გადავა hybrid მოდელზე: LLM გამოიყენება მხოლოდ უცნობი შემთხვევებისთვის, ხოლო ცნობილი SOP სრულდება ლოკალური Python კოდით.",
-      "risks": [
-        "არასაკმარისი traces იწვევს კოდის შეცდომებს ッジ-ქეისებზე",
-        "Repair ციკლისთვის საჭიროა ხელით ეტიკეტირებული მონაცემები"
-      ],
-      "non_obvious_opportunity": "შეგიძლია შექმნა მცირე ბიზნესებისთვის Agent-to-Code დისტილაციის სერვისი: აწყობ დემო აგენტს, აგროვებ ლოგებს და ყიდი 100x უფრო სწრაფ Python script-ს.",
-      "fit_assessment": "იდეალურად ერგება 16 წლის დეველოპერის პროფილს: მოითხოვს მხოლოდ Python fundamentals და ამცირებს API API ხარჯებს 0 დოლარამდე."
-    },
-    {
-      "event_id": "evt-aws-bedrock-haiku-55-strands-agentcore",
-      "title": "AWS AI განახლება: Claude Haiku 5.5 Effort Control-ით, AgentCore და open-source Strands SDK",
-      "category": "LLM APIs და ხელსაწყოები",
-      "primary_url": "https://aws.amazon.com/blogs/machine-learning/icymi-what-landed-for-ai-builders-in-october-2026",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 9,
-      "source_quality": 10,
-      "confidence": 95,
-      "tldr": "AWS Bedrock-ზე ჩაეშვა Claude Haiku 5.5 75%-ით ნაკლები ფასით და Effort Control-ით, GPT-6.1 Terra და open-source Strands agent SDK.",
-      "what_happened": "AWS-მა გამოაქვეყნა 2026 წლის ოქტომბრის AI ინსტრუმენტების განახლება, მათ შორის ახალი იაფი მოდელები subagent-ებისთვის და ღია Agent framework.",
-      "what_changed": "მანამდე მცირე მოდელებს არ ჰქონდათ reasoning effort კონტროლი -> ახლა Haiku 5.5 საშუალებას იძლევა დაარეგულირო ხარჯი და ინტელექტი თითოეულ ეტაპზე.",
-      "why_it_matters": "შეგიძლია შეამცირო შენი აგენტების API ხარჯი 75%-ით და ააგო მულტი-აგენტური იერარქიული სისტემები მინიმალური capital-ით.",
-      "key_takeaways": [
-        "Haiku 5.5 არის 75%-ით იაფი და მოიცავს Effort Controls-ს",
-        "GPT-6.1 Terra ხელმისაწვდომია 1M ტოკენის კონტექსტით",
-        "Strands SDK არის open-source ინსტრუმენტი აგენტების ასაგებად"
-      ],
-      "technical_architecture": [
-        "Orchestrator Model (Opus/Sonnet) -> Subagent Pool (Haiku 5.5 with Effort Tuning)",
-        "Amazon Bedrock AgentCore abstraction over Strands open-source SDK"
-      ],
-      "technical_details": [
-        "1 Million input token context window support on Terra",
-        "Effort parameter tuning (low/medium/high) per execution call",
-        "Nova 2.5 Sonic low-latency speech-to-speech integration"
-      ],
-      "potential_impact": "Multi-agent სისტემების დეპლოის ხარჯი რადიკალურად მცირდება საწარმოო და პერსონალურ პროექტებში.",
-      "action_type": "TRY",
-      "action": "გამოცადე Claude Haiku 5.5 API-ში effort პარამეტრის ცვლილება JSON სტრუქტურირებული output-ის გენერირებისას.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Short-term Opportunity"
-      ],
-      "verified_facts": [
-        "Claude Haiku 5.5 ღირს 75%-ით ნაკლები Claude Haiku 4.5-თან შედარებით და პირველია Haiku სერიიდან effort…",
-        "GPT-6.1 Terra ხელმისაწვდომია Bedrock-ზე 1M ტოკენის კონტექსტით და Sol მოდელზე 3-ჯერ სწრაფი სიჩქარით",
-        "Amazon Bedrock AgentCore და open-source Strands SDK უზრუნველყოფს მოდელ-აგნოსტიკურ აგენტების დეპლოის"
-      ],
-      "interpretation": "Claude Haiku 5.5 ხდება მთავარი ინსტრუმენტი subagent-ების არქიტექტურისთვის, სადაც Opus/Sonnet გეგმავს, ხოლო Haiku ასრულებს იაფად ხარისხის tuning-ის შესაძლებლობით.",
-      "uncertainty": "Bedrock-ის enterprise pricing შესაძლოა მაინც მოითხოვდეს საკრედიტო ბარათს, თუმცა Anthropic Direct API სთავაზობს მსგავს ტარიფებს.",
-      "counter_argument": "მრავალი მცირე მოდელის კასკადური გამოძახება ზოგჯერ ზრდის საერთო ლატენტურობას ერთიან დიდ მოდელთან შედარებით.",
-      "strategic_assessment": "გამოიყენე Haiku 5.5 Effort Control შენს multi-agent სისტემებში: მარტივი ტასკებისთვის დაწიე effort 0-ზე, ხოლო რთულ JSON Tool Call-ებზე გაზარდე.",
-      "time_horizon": "short-term",
-      "what_could_change": "Multi-agent არქიტექტურის ფასი 4-ჯერ შემცირდება, რაც საშუალებას მისცემს დეველოპერებს გააშვან ათობით პარალელური subagent-ი 1 დოლარის ფარგლებში.",
-      "risks": [
-        "Effort Control-ის არასწორმა პარამეტრებმა შეიძლება გამოიწვიოს tool call Schema-ს გაფუჭება",
-        "AWS Bedrock SDK-ს ლიმიტები უფასო tier-ზე"
-      ],
-      "non_obvious_opportunity": "შეგიძლია ააგო Telegram-ის automated research bot, სადაც Haiku 5.5 აჯამებს სტატიებს დაბალი effort-ით, ხოლო ძვირი მოდელი იწერება მხოლოდ საბოლოო ანალიზისთვის.",
-      "fit_assessment": "იდეალურია დაბალი ბიუჯეტის მქონე 16 წლის დეველოპერისთვის: 75%-იანი ფასდაკლება და Effort Control გაძლევს მაქსიმალურ leverage-ს."
-    },
-    {
-      "event_id": "evt-steerdistill-quantized-agent-distillation",
-      "title": "SteerDistill: LLM აგენტების ქვანტიზაცია (W4A16) Closed-Loop Teacher Steering-ით",
-      "category": "აგენტის არქიტექტურა და ოპტიმიზაცია",
-      "primary_url": "https://huggingface.co/papers/2611.13410",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 8,
-      "confidence": 88,
-      "tldr": "SteerDistill საშუალებას იძლევა W4A16 ქვანტიზებულმა აგენტებმა შეინარჩუნონ BF16 სიზუსტე teacher feedback-ის და კონტექსტური დისტილაციის მეშვეობით.",
-      "what_happened": "მკვლევარებმა შექმნეს SteerDistill მეთოდი, სადაც BF16 მოდელი ასწორებს 4-bit სტუდენტი აგენტის შეცდომებს closed-loop გარემოში.",
-      "what_changed": "მანამდე 4-bit ქვანტიზაცია იწვევდა აგენტის Tool Call შეცდომებს -> ახლა SteerDistill ინარჩუნებს ორიგინალ სიზუსტეს 67%-ით ნაკლები სწავლების ხარჯით.",
-      "why_it_matters": "საშუალებას გაძლევს გაშვა რთული აგენტური ლოგიკა იაფ ან ლოკალურ ჰოსტინგზე (მაგ. GitHub Actions ან მცირე VPS) ძვირადღირებული API-ების გარეშე.",
-      "key_takeaways": [
-        "W4A16 აგენტი ინარჩუნებს BF16 მოდელის ეფექტურობას",
-        "67%-ით ნაკლები GPU საათი სჭირდება QeRL baseline-თან შედარებით",
-        "შესრულების ტრაექტორიები უფრო მოკლე და ზუსტია"
-      ],
-      "technical_architecture": [
-        "Frozen BF16 Teacher -> Closed-loop Execution Feedback -> Quantized Student Update",
-        "Context Distillation without teacher prompts during inference"
-      ],
-      "technical_details": [
-        "W4A16 and W2A16 quantization levels evaluated on Qwen3-8B",
-        "Benchmarked across tau2-Bench and BFCL tool calling test suites",
-        "Trajectory compression and locally verified step corrections"
-      ],
-      "potential_impact": "ლოკალური და იაფი აგენტების ეფექტურობა უახლოვდება frontier მოდელების დონეს.",
-      "action_type": "LEARN",
-      "action": "გადახედე SteerDistill-ის GitHub რეპოზიტორიას და გაიაზრე, როგორ გამოიყენება Teacher Execution Feedback აგენტის შეცდომების გამოსასწორებლად.",
-      "evidence": [],
-      "factuality_level": "corroborated",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "SteerDistill W4A16 ქვანტიზაციისას ინარჩუნებს BF16 მოდელის შედეგთან 1 ქულის ფარგლებში ახლოს მყოფ სიზუსტეს",
-        "tau2-Bench ბენჩმარკზე გადააჭარბა QeRL მოდელს 1.84%-ით 67%-ით ნაკლები GPU საათების დახარჯვით",
-        "გამოყენებულია Closed-loop guidance BF16 teacher მოდელიდან სტუდენტის შეცდომების გასასწორებლად"
-      ],
-      "interpretation": "დაბალი ბიტის ქვანტიზაცია (4-bit/2-bit) აფუჭებს აგენტის მიერ გარემოს აღქმას. Teacher-guided correction საშუალებას იძლევა მცირე ლოკალურმა მოდელებმა იმოქმედონ ფლაგმანური მოდელების დონეზე.",
-      "uncertainty": "საჭიროებს BF16 მასწავლებელ მოდელთან წვდომას distillation-ის ეტაპზე, რაც თავდაპირველად მოითხოვს Compute რესურსს.",
-      "counter_argument": "ღრუბლოვანი API-ების ფასის სწრაფი ვარდნის ფონზე, ლოკალური 4-bit მოდელების ტრეინინგი შეიძლება ნაკლებად მომგებიანი იყოს მცირე პროექტებისთვის.",
-      "strategic_assessment": "ისწავლე აგენტების distillation პრინციპები. ლოკალური open-weight მოდელების (Qwen/GLM) ეფექტური მართვა 4-bit რეჟიმში გაძლევს უპირატესობას დაბალბიუჯეტიან პროექტებში.",
-      "time_horizon": "mid-term",
-      "what_could_change": "აგენტური AI გადავა ლოკალურ edge მოწყობილობებზე: 4-bit მოდელები შეძლებენ რთული tool-calling დავალებების შესრულებას სერვერული API-ების გარეშე.",
-      "risks": [
-        "W2A16 ქვანტიზაციისას შესაძლოა მოხდეს reasoning loop-ის გაწყვეტა",
-        "Teacher model-ის ლიცენზიის შეზღუდვები distillation-ზე"
-      ],
-      "non_obvious_opportunity": "შეგიძლია შექმნა ლოკალური Telegram აგენტი, რომელიც მუშაობს უფასო Ollama/Qwen 4-bit მოდელზე და არ მოითხოვს თვიურ API ბილინგს.",
-      "fit_assessment": "მნიშვნელოვანია შენი კარიერული ზრდისთვის: გიჩვენებს, როგორ მუშაობს აგენტების ოპტიმიზაცია API-ების მიღმა, ლოკალურ GPU/CPU გარემოში."
-    },
     {
       "event_id": "evt-continual-arc-agent-harness-limits",
       "title": "Continual-ARC: აგენტების Harness Memory vs წონებზე დაფუძნებული Continual Learning",
@@ -6632,6 +6470,181 @@
       ],
       "non_obvious_opportunity": "შექმენით Python REPL tool MCP სერვერისთვის, სადაც აგენტი თავად დაწერს მონაცემთა დამუშავების ფუნქციებს.",
       "fit_assessment": "ამტკიცებს მომხმარებლის მიმდინარე გზას: Python code creation + Tool calling სჯობნის ფიქსირებულ პ롬პტინგს."
+    },
+    {
+      "event_id": "evt-anthropic-logic-bugs-agent-harness",
+      "title": "Anthropic კვლევა: მარტივი Agent Harness ჯობნის სირთულით გამოირჩეულ Fuzzing ინსტრუმენტებს კოდის ლოგიკური ხარვეზების პოვნაში",
+      "category": "AI Evaluation & საიმედოობა",
+      "primary_url": "https://www.anthropic.com/research/finding-logic-bugs",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 10,
+      "actionability": 9,
+      "source_quality": 10,
+      "confidence": 95,
+      "tldr": "Anthropic-ის კვლევით, მარტივი agentic code review (Claude Code) 11/21 logic bugs-ს პოულობს, ხოლო რთული fuzzing/symbolic execution მეთოდები მარცხდებიან.",
+      "what_happened": "Anthropic-მა შეაფასა LLM-ების უნარი იპოვონ logic bugs კოდში სადაც არ არსებობს ავტომატური bug oracles (როგორც sanitizers).",
+      "what_changed": "მანამდე: ითვლებოდა, რომ აგენტებს სჭირდებათ fuzzers და symbolic execution engine. ახლა: უბრალო agent harness ჯობნის რთულ tooling-ს.",
+      "why_it_matters": "შეგიძლია დაწერო მაღალი ეფექტურობის code audit agent უბრალო Python loop-ით და LLM API-ით, რთული ფრეიმვორკების გარეშე.",
+      "key_takeaways": [
+        "Logic bugs მოითხოვს program invariants-ის გამოყვანას, რასაც LLM კარგად აკეთებს",
+        "Simplicity beats complexity: სტანდარტული agent harness აჯობა რთულ hybrid მეთოდებს",
+        "Claude Code-მა იპოვა 11/21 ბაგი ნულოვანი მინიშნებით (zero hints)"
+      ],
+      "technical_architecture": [
+        "Standard Agentic Harness (Claude Code loop with tool call capabilities)",
+        "Zero-hint prompt pattern focus on implicit invariant inferencing"
+      ],
+      "technical_details": [
+        "Benchmark: 21 historical logic bugs across open-source codebases",
+        "Detection rate: 11/21 (52.3%) for simple agentic review",
+        "Target systems tested: Caliptra, macOS, eBPF, Rust compiler"
+      ],
+      "potential_impact": "ცვლის AI code review არქიტექტურას — უპირატესობა ენიჭება მარტივ reasoning loop-ებს და invariant checking-ს.",
+      "action_type": "BUILD",
+      "action": "დაწერე Python სკრიპტი, რომელიც GitHub Action-ში იღებს git diff-ს და ეძებს ლოგიკურ invariant დარღვევებს LLM API-ს მეშვეობით.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "Anthropic-მა შექმნა 21 ისტორიული ლოგიკური ხარვეზის (logic bug) ბენჩმარკი open-source კოდების ბაზებიდან",
+        "სტანდარტულმა agentic harness-მა (Claude Code) ხელახლა აღმოაჩინა 21-დან 11 logic bug ყოველგვარი მინიშნების გარეშე",
+        "უფრო რთულმა მეთოდებმა (fuzzing და symbolic execution ინტეგრაციით) ვერცერთი ბაგი ვერ აღმოაჩინეს იმავე პირობებში",
+        "Logic bug-ები არ იწვევენ crash-ს ან memory leak-ს, ამიტომ ტრადიციული sanitizer-ები მათ ვერ პოულობენ"
+      ],
+      "interpretation": "LLM აგენტების არქიტექტურაში სიმარტივე სჯობნის ზედმეტად ინჟინერირებულ (over-engineered) ინსტრუმენტებს. აგენტის უნარი გამოიყვანოს კოდის implicit invariants არის მთავარი ძალა.",
+      "uncertainty": "კვლევა ჩატარდა 21 სპეციფიკურ ბაგზე. რეალურ კოდში logic error detection-ის ღირებულება დამოკიდებულია LLM context-ის ხარისხზე.",
+      "counter_argument": "Fuzzing და symbolic execution კვლავ შეუცვლელია memory safety და crash analysis-ისთვის, სადაც LLM-ს ეშლება.",
+      "strategic_assessment": "ნუ ააგებ რთულ multi-agent harnesses logic evaluation-ისთვის. გამოიყენე მარტივი agent loop მკაფიო prompt invariant-ებით.",
+      "time_horizon": "long-term",
+      "what_could_change": "კოდის ავტომატური review გადავა crash-based scanning-იდან invariant reasoning agent-ებზე, რაც შეამცირებს logic vulnerabilities-ს.",
+      "risks": [
+        "LLM-ს შეიძლება გაეპაროს ხარვეზები, თუ კოდის სრული კონტექსტი არ არის მიწოდებული",
+        "False positives რაოდენობა იზრდება გაურკვეველი invariant-ების შემთხვევაში"
+      ],
+      "non_obvious_opportunity": "შეგიძლია შექმნა Telegram bot / GitHub Action agent, რომელიც pull request-ებზე ეძებს არაფორმალურ logic bugs-ს invariant prompts-ით.",
+      "fit_assessment": "პირდაპირ ემთხვევა შენს მიზანს: მარტივი Python agent loop + structured invariant testing გაძლევს სერიოზულ პორტფოლიოს პროექტს."
+    },
+    {
+      "event_id": "evt-amazon-ergo-open-weight-agent-model",
+      "title": "Amazon Ergo: 1.1T MoE ღია მოდელი აგენტებისა და Software Engineering-ისთვის",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents",
+      "supporting_urls": [
+        "https://aws.amazon.com/products/ergo"
+      ],
+      "importance": 9,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 10,
+      "confidence": 95,
+      "tldr": "Amazon-მა გამოაშვა Ergo, 1.1T MoE open weight მოდელი, რომელიც 400+ tok/s სიჩქარით და $1/$3 pricing-ით უზრუნველყოფს იაფ agentic workflows-ს.",
+      "what_happened": "AWS-მა წარადგინა open weight მოდელი Amazon Ergo, რომელიც სპეციალიზებულია Software Engineering და agentic workflows-ზე.",
+      "what_changed": "მანამდე: ძვირი proprietary მოდელები. ახლა: 1.1T MoE open weight მოდელი 1M context window-ით და $1/1M input ტარიფით.",
+      "why_it_matters": "შეგიძლია გააშვა რთული agentic loops და code analysis დავალებები 10-ჯერ უფრო იაფად, ვიდრე Opus ან GPT-4 class მოდელებით.",
+      "key_takeaways": [
+        "55B active parameters per token უზრუნველყოფს სწრაფ ინფერენსს",
+        "1M context window და $0.03 prompt caching ამცირებს განმეორებით ხარჯს",
+        "ხელმისაწვდომია Hugging Face-ზე და Amazon Bedrock-ზე"
+      ],
+      "technical_architecture": [
+        "1.1T total parameters Mixture-of-Experts (MoE) transformer",
+        "55B active parameters per token",
+        "1M context window, 128K max output capability"
+      ],
+      "technical_details": [
+        "Generating 400 output tokens per second standard mode",
+        "Turbo mode hits 2200 output tokens per second",
+        "Price: $1/1M input, $3/1M output, $0.03/1M cached input"
+      ],
+      "potential_impact": "მკვეთრად ამცირებს ბარიერს ავტონომიური coding agent-ების და ხანგრძლივი execution loops-ის შესაქმნელად.",
+      "action_type": "TRY",
+      "action": "შეამოწმე Amazon Ergo-ს API Bedrock-ის free tier/credits-ით ან შეადარე მისი Python code generation ხარისხი OpenRouter/Bedrock-ზე.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value",
+        "Short-term Opportunity"
+      ],
+      "verified_facts": [
+        "Amazon Ergo არის 1.1T total parameters MoE მოდელი 55B active parameters per token",
+        "აქვს 1M token context window და 128K max output tokens",
+        "გენერაციის სიჩქარე Bedrock-ზე არის 400 tok/s, Turbo mode-ში 2200 tok/s",
+        "ფასი Bedrock-ზე: $1/1M input, $3/1M output, $0.03/1M cached input tokens",
+        "მოდელის weight-ების ჩამოტვირთვა შესაძლებელია Hugging Face-დან"
+      ],
+      "interpretation": "Amazon Ergo აქვეითებს მაღალი ხარისხის coding agent-ების ოპერაციულ ხარჯებს. open weight ხელმისაწვდომობა საშუალებას იძლევა ლოკალური quantize ან დაბალბიუჯეტიანი API ტესტირებისთვის.",
+      "uncertainty": "Ergo-ს ლოკალური გაშვება მოითხოვს მრავალ-GPU ინფრასტრუქტურას 1.1T ზომის გამო, თუმცა API ფასი ძალზე დაბალია.",
+      "counter_argument": "Bedrock-ის დაბალი API ფასი შესაძლოა მოიცავდეს დროებით სუბსიდირებას launch პერიოდში.",
+      "strategic_assessment": "გამოიყენე Ergo-ს დაბალი API ტარიფი ხანგრძლივი agentic execution loops-ის შესაფასებლად მცირე ბიუჯეტით.",
+      "time_horizon": "mid-term",
+      "what_could_change": "დაბალი latency და დაბალი token cost შეამცირებს multi-step agentic workflows-ის ღირებულებას 10-ჯერ.",
+      "risks": [
+        "1.1T მოდელის ლოკალური ჰოსტინგი შეუძლებელია პერსონალურ კომპიუტერზე",
+        "API rate limits Turbo mode-სთვის ჯერ კიდევ შეზღუდულია"
+      ],
+      "non_obvious_opportunity": "Ergo-ს 1M context და cached input pricing ($0.03/1M) იდეალურია დიდი კოდების ბაზების persistent RAG/Context caching-ისთვის.",
+      "fit_assessment": "ზუსტად ერგება დაბალბიუჯეტიან პროფილს. იძლევა საშუალებას გაეშვას რთული multi-step agent loops მინიმალური API ხარჯით."
+    },
+    {
+      "event_id": "evt-mcp-use-213-event-streaming",
+      "title": "mcp-use 2.13 Release: Event Streaming და ასინქრონული Webhook-ების მხარდაჭერა MCP-ში",
+      "category": "აგენტების ინფრასტრუქტურა და MCP",
+      "primary_url": "https://github.com/mcp-use/mcp-use/releases",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 10,
+      "actionability": 9,
+      "source_quality": 8,
+      "confidence": 90,
+      "tldr": "mcp-use 2.13-მა დაამატა server.event() და event streaming, რაც MCP აგენტებს ასინქრონული event-driven არქიტექტურის საშუალებას აძლევს.",
+      "what_happened": "mcp-use ბიბლიოთეკამ გამოაშვა ვერსია 2.13 event streaming და webhook handling გაუმჯობესებებით.",
+      "what_changed": "მანამდე: MCP ძირითადად სინქრონული tool calling იყო. ახლა: აგენტებს შეუძლიათ ასინქრონული event-ების მიღება და დამუშავება.",
+      "why_it_matters": "ბიზნეს აგენტებს სჭირდებათ real-time push შეტყობინებების მიღება (მაგ. ახალი კლიენტის შეტყობინება) და არა მხოლოდ ლოდინი.",
+      "key_takeaways": [
+        "server.event() საშუალებას იძლევა მოვლენების emit-ის eventId-ით",
+        "Webhook inbox-ების მდგრადობა გაუმჯობესდა სერვერის რესტარტისას",
+        "მზადდება საფუძველი real-time event-driven agent loops-ისთვის"
+      ],
+      "technical_architecture": [
+        "Event-driven Model Context Protocol (MCP) extension",
+        "Webhook Inbox persistence layer with dialect error code handling (-32023)"
+      ],
+      "technical_details": [
+        "mcp-use release v2.13.1",
+        "server.event() API with emit(data, { eventId })",
+        "@mcp-use/inspector v20.4.1"
+      ],
+      "potential_impact": "ზენისწორებს MCP აგენტების უნარს იმუშაონ რეალურ დროში ასინქრონულ ბიზნეს გარემოში.",
+      "action_type": "TRY",
+      "action": "გამოიკვლიე mcp-use-ის event streaming დოკუმენტაცია და შექმენი მინიმალური Python/Node MCP server event emitter.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Short-term Opportunity"
+      ],
+      "verified_facts": [
+        "გამოვიდა mcp-use 2.13.1 და @mcp-use/inspector 20.4.1",
+        "დაემატა server.event() ფუნქციონალი emit(data, { eventId }) მხარდაჭერით",
+        "მოგვარდა webhook inbox-ების შენახვისა და აღდგენის ხარვეზები (error -32023 handling)"
+      ],
+      "interpretation": "Model Context Protocol (MCP) გადადის მხოლოდ request-response ინსტრუმენტების გამოძახებიდან real-time event streaming-ზე, რაც აუცილებელია ბიზნეს აგენტებისთვის.",
+      "uncertainty": "MCP event streaming-ის ოფიციალური დიალექტის სტანდარტიზაცია ჯერ კიდევ მიმდინარეობს სხვადასხვა SDK-ში.",
+      "counter_argument": "Standard Webhooks და WebSocket-ები უკვე აკეთებენ ამას; MCP-ის დამატებითი შრე ზოგჯერ ზრდის სირთულეს.",
+      "strategic_assessment": "გამოიყენე MCP event streaming რეალურ დროში მომუშავე Telegram bot აგენტების ასაგებად (მაგ. push notification -> agent step).",
+      "time_horizon": "short-term",
+      "what_could_change": "აგენტები გახდებიან რეაქტიულები (event-driven) და არა მხოლოდ polling-ზე დაფუძნებულები.",
+      "risks": [
+        "MCP event dialect ცვლილებები მომავალ ვერსიებში",
+        "Webhook endpoint-ის უსაფრთხოების მართვის საჭიროება"
+      ],
+      "non_obvious_opportunity": "შეგიძლია ააგო MCP server Telegram bot-ისთვის, რომელიც push events-ით ატყობინებს აგენტს ახალ შეტყობინებებს.",
+      "fit_assessment": "იდეალურია შენი MCP სწავლის ეტაპისთვის. ასინქრონული event handling აუცილებელი უნარია რეალური ბიზნეს აგენტებისთვის."
     }
   ],
   "topics": {
@@ -6705,7 +6718,7 @@
     "AI Coding Tools / Agent Architecture": 2,
     "LLM API / Agent Frameworks": 1,
     "AI Research / LLM Infrastructure": 1,
-    "AI Research / Agent Architecture": 52,
+    "AI Research / Agent Architecture": 53,
     "AI Research / Agent Memory": 1,
     "AI Research / RAG & Embeddings": 1,
     "AI Evaluation / Agent Reliability": 1,
@@ -6739,7 +6752,7 @@
     "AI Research & Agent Optimization": 1,
     "AI Research & Agent Infrastructure": 1,
     "AI Coding Tools და Agent Architecture": 1,
-    "აგენტების ინფრასტრუქტურა და MCP": 31,
+    "აგენტების ინფრასტრუქტურა და MCP": 32,
     "აგენტების ინფრასტრუქტურა და უსაფრთხოება": 2,
     "": 1,
     "AI Research & RAG": 1,
@@ -6752,7 +6765,7 @@
     "RAG & Database Architecture": 2,
     "აგენტის არქიტექტურა და Cost Optimization": 1,
     "აგენტების უსაფრთხოება და Sandbox": 3,
-    "AI Evaluation & საიმედოობა": 34,
+    "AI Evaluation & საიმედოობა": 35,
     "აგენტის არქიტექტურა და ხელსაწყოები": 4,
     "Long-Term Career Strategy": 1,
     "უსაფრთხოება და ღია კოდი": 1,
@@ -6793,302 +6806,6 @@
     "უსაფრთხოება და კოდის აგენტები": 1
   },
   "reports": [
-    {
-      "date": "2026-11-20",
-      "summary": "დღევანდელი ანალიზი ფოკუსირდება აგენტების არქიტექტურულ საიმედოობაზე, კოდის ავტომატურ ვერიფიკაციასა და RAG/ინდექსაციის ოპტიმიზაციაზე. Google-ის Sashiko პროექტმა აჩვენა, რომ კოდის გენერირებაზე მნიშვნელოვანი ინვარიანტების ვერიფიკაციაა, ხოლოს BMW Group-მა agent harness-ის სტანდარტული შრეების პატერნი გაასაჯაროვა. TideCache და DiskANN კვლევები კი LLM serving-ისა და vector retrieval latency-ის მკვეთრ ოპტიმიზაციას გვთავაზობენ.",
-      "events": [
-        {
-          "event_id": "evt-sashiko-gemini-code-review",
-          "title": "Google-ის Sashiko: open-source აგენტური კოდის მიმოხილვის არქიტექტურა და ინვარიანტების ვერიფიკაცია",
-          "category": "AI Research / Agent Architecture",
-          "primary_url": "https://cloud.google.com/blog/products/application-development/lessons-from-building-sashiko-an-agentic-code-review-system",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 10,
-          "actionability": 9,
-          "source_quality": 9,
-          "confidence": 95,
-          "tldr": "Google-მა Linux Foundation-ს გადასცა Sashiko — Gemini-ზე დაფუძნებული აგენტური კოდის მიმოხილვის სისტემა, რომელიც ფოკუსირებულია არა კოდის წერაზე, არამედ სისტემური ინვარიანტების ვერიფიკაციაზე.",
-          "what_happened": "Google-ის ინჟინრებმა შექმნეს open-source agentic code review სისტემა Sashiko Linux kernel-ისთვის.",
-          "what_changed": "მონოლითური LLM prompt-ები შეიცვალა ეტაპობრივი ვერიფიკაციის აგენტური ციკლით, რომელიც Fuzzer-ების შედეგებს და კოდის კონტექსტს აანალიზებს.",
-          "why_it_matters": "შენთვის ეს ნიშნავს, რომ კოდინგ-აგენტის შექმნისას პრიორიტეტი უნდა მიანიჭო ავტომატურ ტესტირებასა და Static Checking ინსტრუმენტების გამოძახებას.",
-          "key_takeaways": [
-            "კოდის გენერირებაზე მეტად ბოთლის ყელს წარმოადგენს კოდის მიმოხილვა",
-            "LLM-ს უჭირს კოდის ცვლილების მიღმა არსებული სისტემური კონტექსტის გათვალისწინება",
-            "საჭიროა ინსტრუმენტების კომბინაცია: ენობრივი მოდელი + დეტერმინისტული Fuzzer-ები"
-          ],
-          "technical_architecture": [
-            "Gemini API backbone context integration",
-            "Syzkaller and Linux build bot execution hooks",
-            "Static invariant verification loop layer"
-          ],
-          "technical_details": [
-            "35M lines code index",
-            "85K annual patch intake",
-            "Multi-stage invariant checking workflow"
-          ],
-          "potential_impact": "შემცირდება open-source პროექტების maintainer-ების დატვირთვა და აგენტური კოდის უსაფრთხოების რისკები.",
-          "action_type": "BUILD",
-          "action": "ააგე GitHub Action workflow, რომელიც PR-ის შექმნისას ruff და mypy ანალიზის შედეგებს უფასო LLM API-ს გადასცემს ვერიფიკაციისთვის.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "Google AI-მ Linux Foundation-ს გადასცა open-source აგენტური სისტემა Sashiko",
-            "Linux kernel მოიცავს 35 მილიონზე მეტ კოდის სტრიქონს და წლიურად 85,000 ცვლილებას",
-            "Sashiko იყენებს Gemini მოდელს კოდში memory leak, deadlock და race condition-ების აღმოსაჩენად"
-          ],
-          "interpretation": "კოდის გენერირების სიჩქარე ქმნის მიმოხილვის ბოთლის ყელს; აგენტების მთავარი ღირებულება შეიცვალა კოდის წერიდან სისტემური ინვარიანტების შემოწმებასა და ვერიფიკაციაზე.",
-          "uncertainty": "LLM-ზე დაფუძნებული რევიუერები ხშირად არ ხარჯავენ საკმარის გამოთვლით ძალისხმევას (effort) რთულ გვერდით ეფექტებზე.",
-          "counter_argument": "სტატიკური ანალიზატორები და Fuzzer-ები (როგორიცაა Syzkaller) უფრო იაფია და არ ახასიათებთ ჰალუცინაციები რუტინული შეცდომების პოვნაში.",
-          "strategic_assessment": "ფოკუსირდი ისეთი აგენტების აგებაზე, რომლებიც კოდს კი არ გენერირებენ, არამედ static analysis ინსტრუმენტებით ამოწმებენ საზღვრებს და invariant-ებს.",
-          "time_horizon": "mid-term",
-          "what_could_change": "კოდის წერა გახდება უფასო, ხოლო აგენტური PR-ვერიფიკაცია და უსაფრთხოების აუდიტი გახდება დეველოპერის მთავარი სამუშაო პროცესი.",
-          "risks": [
-            "ცრუ დადებითი შეტყობინებების (AI slop) ზრდა maintainer-ებისთვის",
-            "მაღალი API ხარჯი დიდი კოდის ბაზის კონტექსტის გაანალიზებისას"
-          ],
-          "non_obvious_opportunity": "შექმენი მცირე open-source MCP სერვერი, რომელიც Python კოდის გაშვებამდე Pyright-ის და Ruff-ის ანალიზის შედეგებს აწვდის აგენტს.",
-          "fit_assessment": "იდეალურად ერგება 16 წლის დეველოპერს: აჩვენებს, თუ როგორ იწერება რეალური საწარმოო კოდის შემოწმების აგენტური ლოგიკა."
-        },
-        {
-          "event_id": "evt-bmw-agent-harness-architecture",
-          "title": "BMW Group-ის არქიტექტურა: 1,300 მიკროსერვისისა და ასობით აგენტის მართვის Agent Harness პატერნი",
-          "category": "აგენტის არქიტექტურა და წარმოება",
-          "primary_url": "https://aws.amazon.com/blogs/machine-learning/how-the-bmw-group-governs-hundreds-of-agents-across-thousands-of-developers",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 10,
-          "confidence": 90,
-          "tldr": "BMW-მ გამოაქვეყნა თავისი Enterprise Agent Harness არქიტექტურა, რომელიც LLM-ის გარშემო runtime შრეს ქმნის execution loop-ის, tool dispatch-ის და memory-ს ასახსნელად.",
-          "what_happened": "BMW-მ წარმოადგინა 12,500 დეველოპერზე აგენტების მართვის framework-agnostic Agent Harness შრის პატერნი.",
-          "what_changed": "აგენტის ლოგიკის პირდაპირ პრომპტში წერიდან გადავიდნენ IaC (Infrastructure as Code) პრინციპით გარემოცულ externalized harness შრეზე.",
-          "why_it_matters": "როგორც დამოუკიდებელი ინჟინერი, ისწავლი კოდის სწორ სტრუქტურირებას: LLM + tool dispatch + state memory-ს გამოყოფას.",
-          "key_takeaways": [
-            "Agent Harness არის runtime შრე LLM-ის გარშემო",
-            "მართვა და უსაფრთხოება უნდა იყოს externalized ინტეგრაციის შრეზე",
-            "მრავალ-აგენტური არქიტექტურა მოითხოვს თავსებადობის სტანდარტებს"
-          ],
-          "technical_architecture": [
-            "Runtime Layer around LLM core",
-            "Externalized auth and rate-limiting proxy",
-            "Infrastructure as Code deployment modules"
-          ],
-          "technical_details": [
-            "500M lines of vehicle code base",
-            "1,300+ cloud microservices",
-            "Framework-agnostic tool dispatch loop"
-          ],
-          "potential_impact": "საკუთარ პროექტებში შეძლებ შექმნა სტანდარტიზებული აგენტის ციკლები framework lock-in-ის გარეშე.",
-          "action_type": "BUILD",
-          "action": "დაწერე მინიმალური Python class `AgentHarness`, რომელიც მართავს tool dispatch-ს, retry ლოგიკას და state history-ს.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "BMW R&D მოიცავს 12,500 დეველოპერს და 500 მილიონ სტრიქონ კოდს",
-            "BMW Connected Vehicle backend შედგება 1,300-ზე მეტი მიკროსერვისისგან",
-            "Agent Harness წარმოადგენს LLM-ის გარშემო არსებულ runtime შრეს execution loop-ით, tool dispatch-ითა და memory management-ით"
-          ],
-          "interpretation": "აგენტების მასშტაბირებისას მთავარია არა კონკრეტული LLM framework, არამედ იზოლირებული agent harness შრე externalized governance-ით.",
-          "uncertainty": "კონკრეტული latency და ხარჯების ციფრები 1,300 მიკროსერვისზე მრავალ-აგენტური დელეგირებისას არ არის მითითებული.",
-          "counter_argument": "მცირე პროექტებში agent harness შრის ზედმეტად აბსტრაჰირება ქმნის არასაჭირო Boilerplate კოდს და ზრდის დებიუგის დროს.",
-          "strategic_assessment": "გამოყავი აგენტის ლოგიკაში LLM-ის გამოძახება, tool dispatch და მეხსიერება ცალკე Python Harness შრედ.",
-          "time_horizon": "long-term",
-          "what_could_change": "Enterprise AI გადავა მონოლითური აგენტებიდან კომპოზიტურ micro-agent არქიტექტურაზე, სადაც უსაფრთხოება proxy შრეზე კონტროლდება.",
-          "risks": [
-            "არქიტექტურის გადატვირთვა მცირე პროექტებისთვის",
-            "API rate limiting შიდა მიკროსერვისებთან კომუნიკაციისას"
-          ],
-          "non_obvious_opportunity": "შექმენი lightweight Python Agent Harness შაბლონი GitHub-ზე, რომელიც მოიცავს JSON schema tool validation-სა და rate limit proxy-ს.",
-          "fit_assessment": "გაძლევს ცოდნას, თუ როგორ იგება ინდუსტრიული აგენტური სისტემები, რაც გამოგარჩევს პორტფოლიოს წარდგენისას."
-        },
-        {
-          "event_id": "evt-diskann-beam-search-vector-index",
-          "title": "DiskANN Adaptive Beam Search ოპტიმიზაცია: SSD-ზე დაფუძნებული Vector Index Latency-ის 29.6%-ით შემცირება",
-          "category": "AI Research / Agent Architecture",
-          "primary_url": "https://arxiv.org/abs/2611.26609",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 8,
-          "confidence": 90,
-          "tldr": "ახალმა Beam Predictor-მა DiskANN ვექტორულ ინდექსებზე SSD-ზე მოძიების latency 29.6%-ით შეამცირა 100M ელემენტიან ბაზებში.",
-          "what_happened": "მკვლევრებმა წარადგინეს Adaptive Beam Search-ის გაუმჯობესებული ვარიანტი DiskANN გრაფული ვექტორული ინდექსებისთვის.",
-          "what_changed": "კლასიკური ფიქსირებული Beam Search შეიცვალა დინამიური Predictor-ით, რომელიც ამცირებს SSD-დან წაკითხვის ოპერაციებს.",
-          "why_it_matters": "დაბალბიუჯეტიანი RAG სისტემების აგებისას RAM ძვირია; DiskANN საშუალებას გაძლევს დიდი ვექტორული ბაზები იაფ SSD-ზე ამუშაო.",
-          "key_takeaways": [
-            "SSD-ზე დაფუძნებული ვექტორული ძიება იძლევა უზარმაზარ ფინანსურ დაზოგვას",
-            "Beam Predictor ამცირებს Latency-ს 29.6%-ით იგივე Recall-ის პირობებში",
-            "RAG-ის წარმადობა დამოკიდებულია გრაფის HNSW/DiskANN პარამეტრების მართვაზე"
-          ],
-          "technical_architecture": [
-            "Indyk-Xu alpha-reachable graph structure",
-            "Feature-based Adaptive Beam Predictor",
-            "SSD-resident index memory mapping"
-          ],
-          "technical_details": [
-            "29.6% query latency drop on SSD",
-            "23.7% fewer distance calculations",
-            "Tested on 100M point ANN benchmarks"
-          ],
-          "potential_impact": "შესაძლებელი გახდება მილიონობით დოკუმენტის ძიება იაფ VPS სერვერებზე SSD ინდექსაციით.",
-          "action_type": "LEARN",
-          "action": "შეისწავლე HNSW და DiskANN ინდექსების განსხვავება და გამოსცადე LanceDB ან Qdrant-ის Disk-based storage რეჟიმი Python-ში.",
-          "evidence": [],
-          "factuality_level": "single_source",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "DiskANN, HNSW და NSG წარმოადგენენ Approximate Nearest-Neighbor (ANN) ძიების წამყვან გრაფულ სტრუქტურებს",
-            "ახალმა Beam Predictor-მა შეამცირა SSD-ზე განთავსებული ინდექსების latency 29.6%-ით 100-მილიონიან ბენჩმარკებზე",
-            "მეხსიერებაში (RAM) მან შეამცირა მანძილის გამოთვლების რაოდენობა 23.7%-მდე Classical Beam Search-თან შედარებით"
-          ],
-          "interpretation": "RAG და ვექტორული ბაზების მასშტაბირება ძვირადღირებული RAM-ის ნაცვლად SSD Disk-based indexing-ით უფრო ეფექტური ხდება Beam Predictor ოპტიმიზაციით.",
-          "uncertainty": "ოპტიმიზაცია ძირითადად ვლინდება 100M+ ვექტორიან მასშტაბებზე; მცირე RAG ბაზებზე (10k ვექტორი) სხვაობა მცირეა.",
-          "counter_argument": "In-memory HNSW ან Flat index უზრუნველყოფს უფრო მარტივ იმპლემენტაციას მცირე პროექტებისთვის.",
-          "strategic_assessment": "გაიგე ვექტორული ბაზების (DiskANN/HNSW) შიდა მუშაობის პრინციპი, რადგან ეფექტური RAG მოითხოვს ინდექსების სწორ შეჩევას.",
-          "time_horizon": "long-term",
-          "what_could_change": "მილიარდიანი RAG ცოდნის ბაზების შენახვა შესაძლებელი გახდება დაბალბიუჯეტიან SSD სერვერებზე უმცირესი latency-ით.",
-          "risks": [
-            "SSD I/O ბოთლის ყელი არასწორი Graph layout-ის დროს",
-            "Beam Predictor-ის დამატებითი გამოთვლითი overhead"
-          ],
-          "non_obvious_opportunity": "გამოიყენე DiskANN / LanceDB SSD-ზე დაფუძნებული ინდექსები Telegram ბოტების RAG ბაზებისთვის ხარჯების მინიმუმამდე დასაყვანად.",
-          "fit_assessment": "პირდაპირ ეხმარება SQL -> RAG გადასვლის ეტაპზე მყოფ 16 წლის დეველოპერს ვექტორული ინდექსაციის სიღრმისეულ გაგებაში."
-        },
-        {
-          "event_id": "evt-sok-llm-vulnerability-research",
-          "title": "SoK კვლევა: open-weight მოდელების ავტონომიურობა უსაფრთხოების ხარვეზების აღმოჩენასა და პაჩინგში",
-          "category": "AI Research / Agent Architecture",
-          "primary_url": "https://arxiv.org/abs/2611.26601",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 7,
-          "source_quality": 8,
-          "confidence": 90,
-          "tldr": "SoK კვლევამ დაადგინა, რომ open-weight აგენტები უკვე იპოვიან და აპატჩებენ რეალურ კრიტიკულ ხარვეზებს ადამიანის ჩარევის გარეშე.",
-          "what_happened": "მკვლევრებმა გააანალიზეს აგენტების მიერ პროგრამული უსაფრთხოების ხარვეზების აღმოჩენის დონე და 2026 წლის მონაცემები.",
-          "what_changed": "დახურული მოდელების ექსკლუზიური capability შეიცვალა ღია open-weight მოდელების მიერ ანალოგიური ავტონომიის მიღწევით.",
-          "why_it_matters": "უსაფრთხოების აუდიტის აგენტები არის რეალური ბიზნეს შესაძლებლობა და არა უბრალოდ სადემონსტრაციო ბოტი.",
-          "key_takeaways": [
-            "2026-ში გასაჯაროებული ხარვეზების რაოდენობა გაორმაგდა",
-            "Open-weight მოდელები აღწევენ ავტონომიური პაჩინგის მაღალ დონეს",
-            "აუცილებელია აგენტების იზოლირებულ ქვიშის ყუთებში (Sandbox) გაშვება"
-          ],
-          "technical_architecture": [
-            "Autonomy Level Evaluation Framework for Vuln Research",
-            "Isolated Execution Sandbox for dynamic analysis",
-            "Open-weight model fine-tuning logic"
-          ],
-          "technical_details": [
-            "2x increase in disclosed vulnerabilities in 2026",
-            "Decade-old zero-day bugs automated discovery",
-            "Level 3-4 autonomy rating achieved"
-          ],
-          "potential_impact": "კოდის უსაფრთხოების აუდიტის ღირებულება მკვეთრად შემცირდება, ხოლო ავტომატური Security Patching გახდება სტანდარტი.",
-          "action_type": "BUILD",
-          "action": "ააგე Python სკრიპტი, რომელიც Bandit ან Semgrep-ის შედეგებს იღებს და LLM-ის გამოყენებით ავტომატურ Security Patch PR-ს ამზადებს.",
-          "evidence": [],
-          "factuality_level": "corroborated",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "2026 წელს საჯაროდ გასაჩივრებული კრიტიკული უსაფრთხოების ხარვეზების რაოდენობა ორჯერ გაიზარდა",
-            "Open-weight მოდელებმა მიაღწიეს დახურული frontier მოდელების ტოლფას ავტონომიას vulnerability discovery-ში",
-            "ათწლეულის მანძილზე არსებული ხარვეზები პოპულარულ open-source კოდში რამდენჯერმე უფრო ხშირად იპოვება აგენტების მიერ"
-          ],
-          "interpretation": "ავტონომიური უსაფრთხოების აგენტები უკვე რეალობაა; კოდის უსაფრთხოების ავტომატური აუდიტი ხდება აგენტური ინჟინერიის ერთ-ერთი ყველაზე მაღალანაზღაურებადი სფერო.",
-          "uncertainty": "ხარვეზის აღმოჩენიდან რეალურ ატაკამდე ან ფიქსამდე დროის შუალედი (time-to-fix) ჯერჯერობით მკვეთრად არ შემცირებულა.",
-          "counter_argument": "აგენტები ჯერ კიდევ გენერირებენ ბევრ ცრუ განგაშს (false positives), რაც აფერხებს უსაფრთხოების ჯგუფებს.",
-          "strategic_assessment": "ისწავლე აგენტებისთვის უსაფრთხოების იზოლირებული Sandbox გარემოების შექმნა და Static/Dynamic Audit ინსტრუმენტების ინტეგრაცია.",
-          "time_horizon": "mid-term",
-          "what_could_change": "ყველა GitHub რეპოზიტორიას დასჭირდება ავტონომიური Security Agent, რომელიც 24/7 რეჟიმში შეამოწმებს შემოსულ PR-ებს ხარვეზებზე.",
-          "risks": [
-            "Indirect prompt injection შეტევები აგენტურ განხილვებზე",
-            "API ხარჯები დიდი რეპოზიტორიების სკანირებისას"
-          ],
-          "non_obvious_opportunity": "შექმენი სერვისი ადგილობრივი კომპანიებისთვის: ავტონომიური აგენტი, რომელიც ამოწმებს API ენდპოინტების უსაფრთხოებასა და OWASP Top 10 ხარვეზებს.",
-          "fit_assessment": "აძლევს 16 წლის დეველოპერს პრაქტიკულ იდეას: აგენტური Security Audit ინსტრუმენტები უდიდეს პორტფოლიურ ღირებულებას ქმნის."
-        },
-        {
-          "event_id": "evt-tidecache-hybrid-llm-serving",
-          "title": "TideCache: SGLang-ის KV Cache ოპტიმიზაცია hybrid მოდელებისთვის და აგენტების 2.04x წარმადობა",
-          "category": "ინფრასტრუქტურა და ოპტიმიზაცია",
-          "primary_url": "https://arxiv.org/abs/2611.26619",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 8,
-          "actionability": 7,
-          "source_quality": 8,
-          "confidence": 88,
-          "tldr": "TideCache-მა SGLang-ში KV Cache-ის ფენობრივი სტრიმინგით აგენტების ინტერაქციის ტურნები 2.04x-ით გაზარდა და TTFT დაყოვნება 3-ჯერ შეამცირა.",
-          "what_happened": "მკვლევრებმა წარადგინეს TideCache SGLang-ისთვის hybrid LLM-ების KV მეხსიერების ეფექტურად დასამართად.",
-          "what_changed": "სტატიკური GPU მეხსიერების გამოყოფა შეიცვალა Layer-wise prefetch-ით და Host-GPU გამჭვირვალე Cache Pool-ით.",
-          "why_it_matters": "აგენტურ სისტემებში ათობით ტურნის შესრულებისას latency და მეხსიერება კრიტიკულია; ეს ტექნოლოგია ღია მოდელების გაშვებას ამარტივებს.",
-          "key_takeaways": [
-            "Layer-wise prefetching ამცირებს HBM მეხსიერების დატვირთვას",
-            "აგენტის P50 TTFT უმჯობესდება 1.4-3.05-ჯერ",
-            "SGLang-ის დონეზე ოპტიმიზაცია ზრდის ერთდროული აგენტების რაოდენობას"
-          ],
-          "technical_architecture": [
-            "Transparent Cache Pool over fixed virtual addresses",
-            "Cache Streamer for layer-wise KV prefetching",
-            "Request Scheduler based on queue state"
-          ],
-          "technical_details": [
-            "2.04x agent turn scaling",
-            "20-59% P50 per-token latency reduction",
-            "Tested on NVIDIA GB300 and GH200"
-          ],
-          "potential_impact": "ღია მოდელებით აგენტების serving გახდება ბევრად უფრო კონკურენტუნარიანი commercial API-ებთან შედარებით.",
-          "action_type": "LEARN",
-          "action": "წაიკითხე SGLang-ის Prompt Caching დოკუმენტაცია და გაიგე, თუ როგორ მუშაობს Prefix Cache აგენტის განმეორებად მოთხოვნებზე.",
-          "evidence": [],
-          "factuality_level": "single_source",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "TideCache დანერგილია SGLang-ში და შეფასებულია GH200/GB300 სუპერჩიპებზე",
-            "სისტემა ახორციელებს 2.04x მეტ agent turn-ს იმავე GPU მეხსიერებაში",
-            "ამცირებს აგენტის P50 Time-to-First-Token (TTFT) მაჩვენებელს 1.40--3.05x-ით"
-          ],
-          "interpretation": "Hybrid LLM არქიტექტურებში Layer-wise streaming და transparent cache pooling დრამატულად ამცირებს აგენტური ციკლების დაყოვნებას.",
-          "uncertainty": "საჭიროებს სპეციფიკურ ჰიბრიდულ მოდელებს და GPU/CPU superchip ინფრასტრუქტურას მაქსიმალური ეფექტისთვის.",
-          "counter_argument": "API-ზე დაფუძნებული დეველოპერებისთვის KV cache მართვა ღრუბლოვანი პროვაიდერის შიდა შავ ყუთშია და პირდაპირ მიუწვდომელია.",
-          "strategic_assessment": "გაიაზრე KV Caching-ისა და Prompt Caching-ის მექანიზმები, რათა API-ს გამოყენებისას შეამცირო TTFT და ტოკენების ხარჯი.",
-          "time_horizon": "mid-term",
-          "what_could_change": "აგენტების მულტი-ტურნიანი ინტერაქცია გახდება 2-3-ჯერ სწრაფი და იაფი open-weight მოდელების ლოკალურად/ღრუბელში გაშვებისას.",
-          "risks": [
-            "აპარატურული შეზღუდვები მცირე GPU რესურსებზე",
-            "SGLang backend-ის ხშირი განახლებები"
-          ],
-          "non_obvious_opportunity": "გამოიყენე SGLang / vLLM პრინციპები (Prompt prefix sharing) საკუთარი RAG pipeline-ების კონტექსტის დალაგებისას.",
-          "fit_assessment": "ეხმარება 16 წლის ინჟინერს გაიგოს, თუ რატომ არის Prompt Caching და KV Management აგენტის რეალური წარმადობის საფუძველი."
-        }
-      ],
-      "trends": [
-        "აგენტების არქიტექტურის გადასვლა კოდის გენერირებიდან ავტომატურ ვერიფიკაციასა და ინვარიანტების შემოწმებაზე (Sashiko პატერნი).",
-        "Enterprise Agent Harness-ის სტანდარტიზაცია: LLM execution loop-ის, tool dispatch-ის და memory management-ის გამოყოფა ცალკე runtime შრედ.",
-        "RAG და LLM Serving-ის ოპტიმიზაცია KV Cache pooling-ით (TideCache) და SSD Graph-based indexing-ით (DiskANN)."
-      ]
-    },
     {
       "date": "2026-11-21",
       "summary": "Google-მა გამოაქვეყნა Envoy Agentic Stack L8/L9 პროქსის არქიტექტურა MCP და LLM ტრაფიკისთვის, ხოლო OpenAI-მ გამოაქვეყნა კოდირების აგენტების რეალური წარმადობის ემპირიული მონაცემები. პარალელურად, API Key უსაფრთხოების ახალი სტანდარტები და LLM Judge-ების ვალიდაციის სტატისტიკური ჩარჩოები აჩვენებს, თუ როგორ შენდება საწარმოო დონის საიმედო აგენტები.",
@@ -10452,14 +10169,200 @@
         "Local Zero-Cost Infrastructure Emulation: ლოკალური ემულატორები (AWS Emulator) უზრუნველყოფენ უფასო ტესტირებას",
         "Code-as-Reasoning: რთულ დომენურ ამოცანებში აგენტები იყენებენ Python კოდის გენერაციას Direct Prompting-ის სანაცვლოდ"
       ]
+    },
+    {
+      "date": "2026-12-06",
+      "summary": "Amazon-მა წარადგინა Amazon Ergo, 1.1T MoE ღია მოდელი Software Engineering და agentic workflows-ისთვის. Anthropic-ის ახალმა კვლევამ აჩვენა, რომ მარტივი agentic harness სჯობნის რთულ fuzzing ინსტრუმენტებს კოდის ლოგიკური ხარვეზების პოვნაში. mcp-use 2.13-მა დაამატა event streaming და ასინქრონული webhook მხარდაჭერა MCP პროტოკოლისთვის.",
+      "events": [
+        {
+          "event_id": "evt-anthropic-logic-bugs-agent-harness",
+          "title": "Anthropic კვლევა: მარტივი Agent Harness ჯობნის სირთულით გამოირჩეულ Fuzzing ინსტრუმენტებს კოდის ლოგიკური ხარვეზების პოვნაში",
+          "category": "AI Evaluation & საიმედოობა",
+          "primary_url": "https://www.anthropic.com/research/finding-logic-bugs",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 10,
+          "actionability": 9,
+          "source_quality": 10,
+          "confidence": 95,
+          "tldr": "Anthropic-ის კვლევით, მარტივი agentic code review (Claude Code) 11/21 logic bugs-ს პოულობს, ხოლო რთული fuzzing/symbolic execution მეთოდები მარცხდებიან.",
+          "what_happened": "Anthropic-მა შეაფასა LLM-ების უნარი იპოვონ logic bugs კოდში სადაც არ არსებობს ავტომატური bug oracles (როგორც sanitizers).",
+          "what_changed": "მანამდე: ითვლებოდა, რომ აგენტებს სჭირდებათ fuzzers და symbolic execution engine. ახლა: უბრალო agent harness ჯობნის რთულ tooling-ს.",
+          "why_it_matters": "შეგიძლია დაწერო მაღალი ეფექტურობის code audit agent უბრალო Python loop-ით და LLM API-ით, რთული ფრეიმვორკების გარეშე.",
+          "key_takeaways": [
+            "Logic bugs მოითხოვს program invariants-ის გამოყვანას, რასაც LLM კარგად აკეთებს",
+            "Simplicity beats complexity: სტანდარტული agent harness აჯობა რთულ hybrid მეთოდებს",
+            "Claude Code-მა იპოვა 11/21 ბაგი ნულოვანი მინიშნებით (zero hints)"
+          ],
+          "technical_architecture": [
+            "Standard Agentic Harness (Claude Code loop with tool call capabilities)",
+            "Zero-hint prompt pattern focus on implicit invariant inferencing"
+          ],
+          "technical_details": [
+            "Benchmark: 21 historical logic bugs across open-source codebases",
+            "Detection rate: 11/21 (52.3%) for simple agentic review",
+            "Target systems tested: Caliptra, macOS, eBPF, Rust compiler"
+          ],
+          "potential_impact": "ცვლის AI code review არქიტექტურას — უპირატესობა ენიჭება მარტივ reasoning loop-ებს და invariant checking-ს.",
+          "action_type": "BUILD",
+          "action": "დაწერე Python სკრიპტი, რომელიც GitHub Action-ში იღებს git diff-ს და ეძებს ლოგიკურ invariant დარღვევებს LLM API-ს მეშვეობით.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "Anthropic-მა შექმნა 21 ისტორიული ლოგიკური ხარვეზის (logic bug) ბენჩმარკი open-source კოდების ბაზებიდან",
+            "სტანდარტულმა agentic harness-მა (Claude Code) ხელახლა აღმოაჩინა 21-დან 11 logic bug ყოველგვარი მინიშნების გარეშე",
+            "უფრო რთულმა მეთოდებმა (fuzzing და symbolic execution ინტეგრაციით) ვერცერთი ბაგი ვერ აღმოაჩინეს იმავე პირობებში",
+            "Logic bug-ები არ იწვევენ crash-ს ან memory leak-ს, ამიტომ ტრადიციული sanitizer-ები მათ ვერ პოულობენ"
+          ],
+          "interpretation": "LLM აგენტების არქიტექტურაში სიმარტივე სჯობნის ზედმეტად ინჟინერირებულ (over-engineered) ინსტრუმენტებს. აგენტის უნარი გამოიყვანოს კოდის implicit invariants არის მთავარი ძალა.",
+          "uncertainty": "კვლევა ჩატარდა 21 სპეციფიკურ ბაგზე. რეალურ კოდში logic error detection-ის ღირებულება დამოკიდებულია LLM context-ის ხარისხზე.",
+          "counter_argument": "Fuzzing და symbolic execution კვლავ შეუცვლელია memory safety და crash analysis-ისთვის, სადაც LLM-ს ეშლება.",
+          "strategic_assessment": "ნუ ააგებ რთულ multi-agent harnesses logic evaluation-ისთვის. გამოიყენე მარტივი agent loop მკაფიო prompt invariant-ებით.",
+          "time_horizon": "long-term",
+          "what_could_change": "კოდის ავტომატური review გადავა crash-based scanning-იდან invariant reasoning agent-ებზე, რაც შეამცირებს logic vulnerabilities-ს.",
+          "risks": [
+            "LLM-ს შეიძლება გაეპაროს ხარვეზები, თუ კოდის სრული კონტექსტი არ არის მიწოდებული",
+            "False positives რაოდენობა იზრდება გაურკვეველი invariant-ების შემთხვევაში"
+          ],
+          "non_obvious_opportunity": "შეგიძლია შექმნა Telegram bot / GitHub Action agent, რომელიც pull request-ებზე ეძებს არაფორმალურ logic bugs-ს invariant prompts-ით.",
+          "fit_assessment": "პირდაპირ ემთხვევა შენს მიზანს: მარტივი Python agent loop + structured invariant testing გაძლევს სერიოზულ პორტფოლიოს პროექტს."
+        },
+        {
+          "event_id": "evt-amazon-ergo-open-weight-agent-model",
+          "title": "Amazon Ergo: 1.1T MoE ღია მოდელი აგენტებისა და Software Engineering-ისთვის",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents",
+          "supporting_urls": [
+            "https://aws.amazon.com/products/ergo"
+          ],
+          "importance": 9,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 10,
+          "confidence": 95,
+          "tldr": "Amazon-მა გამოაშვა Ergo, 1.1T MoE open weight მოდელი, რომელიც 400+ tok/s სიჩქარით და $1/$3 pricing-ით უზრუნველყოფს იაფ agentic workflows-ს.",
+          "what_happened": "AWS-მა წარადგინა open weight მოდელი Amazon Ergo, რომელიც სპეციალიზებულია Software Engineering და agentic workflows-ზე.",
+          "what_changed": "მანამდე: ძვირი proprietary მოდელები. ახლა: 1.1T MoE open weight მოდელი 1M context window-ით და $1/1M input ტარიფით.",
+          "why_it_matters": "შეგიძლია გააშვა რთული agentic loops და code analysis დავალებები 10-ჯერ უფრო იაფად, ვიდრე Opus ან GPT-4 class მოდელებით.",
+          "key_takeaways": [
+            "55B active parameters per token უზრუნველყოფს სწრაფ ინფერენსს",
+            "1M context window და $0.03 prompt caching ამცირებს განმეორებით ხარჯს",
+            "ხელმისაწვდომია Hugging Face-ზე და Amazon Bedrock-ზე"
+          ],
+          "technical_architecture": [
+            "1.1T total parameters Mixture-of-Experts (MoE) transformer",
+            "55B active parameters per token",
+            "1M context window, 128K max output capability"
+          ],
+          "technical_details": [
+            "Generating 400 output tokens per second standard mode",
+            "Turbo mode hits 2200 output tokens per second",
+            "Price: $1/1M input, $3/1M output, $0.03/1M cached input"
+          ],
+          "potential_impact": "მკვეთრად ამცირებს ბარიერს ავტონომიური coding agent-ების და ხანგრძლივი execution loops-ის შესაქმნელად.",
+          "action_type": "TRY",
+          "action": "შეამოწმე Amazon Ergo-ს API Bedrock-ის free tier/credits-ით ან შეადარე მისი Python code generation ხარისხი OpenRouter/Bedrock-ზე.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value",
+            "Short-term Opportunity"
+          ],
+          "verified_facts": [
+            "Amazon Ergo არის 1.1T total parameters MoE მოდელი 55B active parameters per token",
+            "აქვს 1M token context window და 128K max output tokens",
+            "გენერაციის სიჩქარე Bedrock-ზე არის 400 tok/s, Turbo mode-ში 2200 tok/s",
+            "ფასი Bedrock-ზე: $1/1M input, $3/1M output, $0.03/1M cached input tokens",
+            "მოდელის weight-ების ჩამოტვირთვა შესაძლებელია Hugging Face-დან"
+          ],
+          "interpretation": "Amazon Ergo აქვეითებს მაღალი ხარისხის coding agent-ების ოპერაციულ ხარჯებს. open weight ხელმისაწვდომობა საშუალებას იძლევა ლოკალური quantize ან დაბალბიუჯეტიანი API ტესტირებისთვის.",
+          "uncertainty": "Ergo-ს ლოკალური გაშვება მოითხოვს მრავალ-GPU ინფრასტრუქტურას 1.1T ზომის გამო, თუმცა API ფასი ძალზე დაბალია.",
+          "counter_argument": "Bedrock-ის დაბალი API ფასი შესაძლოა მოიცავდეს დროებით სუბსიდირებას launch პერიოდში.",
+          "strategic_assessment": "გამოიყენე Ergo-ს დაბალი API ტარიფი ხანგრძლივი agentic execution loops-ის შესაფასებლად მცირე ბიუჯეტით.",
+          "time_horizon": "mid-term",
+          "what_could_change": "დაბალი latency და დაბალი token cost შეამცირებს multi-step agentic workflows-ის ღირებულებას 10-ჯერ.",
+          "risks": [
+            "1.1T მოდელის ლოკალური ჰოსტინგი შეუძლებელია პერსონალურ კომპიუტერზე",
+            "API rate limits Turbo mode-სთვის ჯერ კიდევ შეზღუდულია"
+          ],
+          "non_obvious_opportunity": "Ergo-ს 1M context და cached input pricing ($0.03/1M) იდეალურია დიდი კოდების ბაზების persistent RAG/Context caching-ისთვის.",
+          "fit_assessment": "ზუსტად ერგება დაბალბიუჯეტიან პროფილს. იძლევა საშუალებას გაეშვას რთული multi-step agent loops მინიმალური API ხარჯით."
+        },
+        {
+          "event_id": "evt-mcp-use-213-event-streaming",
+          "title": "mcp-use 2.13 Release: Event Streaming და ასინქრონული Webhook-ების მხარდაჭერა MCP-ში",
+          "category": "აგენტების ინფრასტრუქტურა და MCP",
+          "primary_url": "https://github.com/mcp-use/mcp-use/releases",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 10,
+          "actionability": 9,
+          "source_quality": 8,
+          "confidence": 90,
+          "tldr": "mcp-use 2.13-მა დაამატა server.event() და event streaming, რაც MCP აგენტებს ასინქრონული event-driven არქიტექტურის საშუალებას აძლევს.",
+          "what_happened": "mcp-use ბიბლიოთეკამ გამოაშვა ვერსია 2.13 event streaming და webhook handling გაუმჯობესებებით.",
+          "what_changed": "მანამდე: MCP ძირითადად სინქრონული tool calling იყო. ახლა: აგენტებს შეუძლიათ ასინქრონული event-ების მიღება და დამუშავება.",
+          "why_it_matters": "ბიზნეს აგენტებს სჭირდებათ real-time push შეტყობინებების მიღება (მაგ. ახალი კლიენტის შეტყობინება) და არა მხოლოდ ლოდინი.",
+          "key_takeaways": [
+            "server.event() საშუალებას იძლევა მოვლენების emit-ის eventId-ით",
+            "Webhook inbox-ების მდგრადობა გაუმჯობესდა სერვერის რესტარტისას",
+            "მზადდება საფუძველი real-time event-driven agent loops-ისთვის"
+          ],
+          "technical_architecture": [
+            "Event-driven Model Context Protocol (MCP) extension",
+            "Webhook Inbox persistence layer with dialect error code handling (-32023)"
+          ],
+          "technical_details": [
+            "mcp-use release v2.13.1",
+            "server.event() API with emit(data, { eventId })",
+            "@mcp-use/inspector v20.4.1"
+          ],
+          "potential_impact": "ზენისწორებს MCP აგენტების უნარს იმუშაონ რეალურ დროში ასინქრონულ ბიზნეს გარემოში.",
+          "action_type": "TRY",
+          "action": "გამოიკვლიე mcp-use-ის event streaming დოკუმენტაცია და შექმენი მინიმალური Python/Node MCP server event emitter.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Short-term Opportunity"
+          ],
+          "verified_facts": [
+            "გამოვიდა mcp-use 2.13.1 და @mcp-use/inspector 20.4.1",
+            "დაემატა server.event() ფუნქციონალი emit(data, { eventId }) მხარდაჭერით",
+            "მოგვარდა webhook inbox-ების შენახვისა და აღდგენის ხარვეზები (error -32023 handling)"
+          ],
+          "interpretation": "Model Context Protocol (MCP) გადადის მხოლოდ request-response ინსტრუმენტების გამოძახებიდან real-time event streaming-ზე, რაც აუცილებელია ბიზნეს აგენტებისთვის.",
+          "uncertainty": "MCP event streaming-ის ოფიციალური დიალექტის სტანდარტიზაცია ჯერ კიდევ მიმდინარეობს სხვადასხვა SDK-ში.",
+          "counter_argument": "Standard Webhooks და WebSocket-ები უკვე აკეთებენ ამას; MCP-ის დამატებითი შრე ზოგჯერ ზრდის სირთულეს.",
+          "strategic_assessment": "გამოიყენე MCP event streaming რეალურ დროში მომუშავე Telegram bot აგენტების ასაგებად (მაგ. push notification -> agent step).",
+          "time_horizon": "short-term",
+          "what_could_change": "აგენტები გახდებიან რეაქტიულები (event-driven) და არა მხოლოდ polling-ზე დაფუძნებულები.",
+          "risks": [
+            "MCP event dialect ცვლილებები მომავალ ვერსიებში",
+            "Webhook endpoint-ის უსაფრთხოების მართვის საჭიროება"
+          ],
+          "non_obvious_opportunity": "შეგიძლია ააგო MCP server Telegram bot-ისთვის, რომელიც push events-ით ატყობინებს აგენტს ახალ შეტყობინებებს.",
+          "fit_assessment": "იდეალურია შენი MCP სწავლის ეტაპისთვის. ასინქრონული event handling აუცილებელი უნარია რეალური ბიზნეს აგენტებისთვის."
+        }
+      ],
+      "trends": [
+        "Open weight მოდელების ეფექტურობის მკვეთრი ზრდა Software Engineering და Agent workflows-ში (Amazon Ergo)",
+        "აგენტების არქიტექტურაში გადასვლა უბრალო, მინიმალისტურ harness-ებზე რთული framework-ების ნაცვლად (Anthropic findings)",
+        "MCP (Model Context Protocol) გაფართოება event-driven და ასინქრონული streaming არქიტექტურისკენ"
+      ]
     }
   ],
   "learning_queue": [
-    "Pydantic-ის და JSON Schema-ს სიღრმისეული გამოყენება LLM Output Validation-ისთვის",
-    "Agent State Persistence და Snapshotting SQLite Checkpointer-ების მეშვეობით",
-    "Reward Hacking-ის პრევენცია და Evaluator LLM Rubric-ების დიზაინი"
+    "Implicit Program Invariants — როგორ ვაიძულოთ LLM იაზროვნოს კოდის შექმნილ წესებზე crash oracles-ის გარეშე (Anthropic paper)",
+    "MCP Server Event Streaming — server.event() და Webhook architecture აგენტების ასინქრონული კავშირისთვის",
+    "Amazon Bedrock / OpenRouter-ზე open weight მოდელების Prompt Caching და Latency ოპტიმიზაცია"
   ],
-  "last_run": "2026-12-05T18:37:31.930947+00:00",
+  "last_run": "2026-12-06T18:30:25.568303+00:00",
   "seen_dedup_keys": [
     "arxiv:2609.17708",
     "arxiv:2609.19128",
@@ -10642,9 +10545,9 @@
     "arxiv:2612.06322"
   ],
   "last_report_files": {
-    "markdown": "data/reports/2026-12-05/report.md",
-    "json": "data/reports/2026-12-05/report.json",
-    "newsletter": "data/reports/2026-12-05/newsletter.md",
-    "social": "data/reports/2026-12-05/social_posts.txt"
+    "markdown": "data/reports/2026-12-06/report.md",
+    "json": "data/reports/2026-12-06/report.json",
+    "newsletter": "data/reports/2026-12-06/newsletter.md",
+    "social": "data/reports/2026-12-06/social_posts.txt"
   }
 }
