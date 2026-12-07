@@ -474,7 +474,12 @@
     "https://www.anthropic.com/research/finding-logic-bugs",
     "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents",
     "https://aws.amazon.com/products/ergo",
-    "https://github.com/mcp-use/mcp-use/releases"
+    "https://github.com/mcp-use/mcp-use/releases",
+    "https://developers.google.com/workspace/guides/configure-mcp-servers",
+    "https://arxiv.org/html/2612.06859v1",
+    "https://github.com/akitaonrails/ai-memory",
+    "https://arxiv.org/html/2612.04826v1",
+    "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
   ],
   "seen_event_ids": [
     "evt-gpt6-astra-launch",
@@ -871,303 +876,14 @@
     "evt-agentic-geometric-perception-code-generation",
     "evt-anthropic-logic-bugs-agent-harness",
     "evt-amazon-ergo-open-weight-agent-model",
-    "evt-mcp-use-213-event-streaming"
+    "evt-mcp-use-213-event-streaming",
+    "evt-google-workspace-mcp-servers-ga",
+    "evt-looplab-self-adaptive-agent-oracle-gap",
+    "evt-ai-memory-cross-agent-handoff",
+    "evt-mcp-overreach-gateway-security",
+    "evt-anthropic-capabilities-pretraining-loss-rl"
   ],
   "events": [
-    {
-      "event_id": "evt-continual-arc-agent-harness-limits",
-      "title": "Continual-ARC: აგენტების Harness Memory vs წონებზე დაფუძნებული Continual Learning",
-      "category": "AI Research / Agent Architecture",
-      "primary_url": "https://arxiv.org/abs/2611.14505",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 8,
-      "actionability": 7,
-      "source_quality": 8,
-      "confidence": 89,
-      "tldr": "Continual-ARC ავლენს, რომ აგენტის Harness-ში მეხსიერების შენახვა ვერ უზრუნველყოფს გენერალიზაციას წონების განახლების ან მკაცრი ინსტრუქციების გარეშე.",
-      "what_happened": "დაინერგა Continual-ARC ბენჩმარკი, რომელმაც შეადარა memory-based აგენტები და weight-based სწავლება ARC ამოცანების უწყვეტ ნაკადზე.",
-      "what_changed": "მანამდე ითვლებოდა, რომ long-term memory harness საკმარისი იყო აგენტის განვითარებისთვის -> კვლევამ აჩვენა harness-ის ლიმიტები უცნობ ამოცანებზე.",
-      "why_it_matters": "აგენტების დაპროექტებისას ყურადღება უნდა გადაიტანო ზუსტ ეფექტურ State-ზე და არა უსასრულო ტექსტური ისტორიის შენახვაზე.",
-      "key_takeaways": [
-        "Harness persistence ვერ აუმჯობესებს გენერალიზაციას unseen tasks-ზე",
-        "Simple demonstration caching ხშირად სჯობნის რთულ agent memory harness-ებს",
-        "წონების განახლება (weight-based learning) აუცილებელია durable skill-ისთვის"
-      ],
-      "technical_architecture": [
-        "Task Stream -> Agent Harness Persistence Layer -> Feedback Budget Scorer",
-        "Frozen LLM Backbones (Qwen3.5-9B, GLM-5.3 Flash) vs Weight Fine-Tuning"
-      ],
-      "technical_details": [
-        "Continual task evaluation across three ARC-AGI benchmark editions",
-        "Feedback budget scoring based on demonstration requests and execution retries",
-        "Comparison of prompt induction vs weight imitation baselines"
-      ],
-      "potential_impact": "ცვლის AI ინჟინრების მიდგომას აგენტების long-term state-ისა და continual learning არქიტექტურის მიმართ.",
-      "action_type": "LEARN",
-      "action": "წაიკითხე Continual-ARC სტატიის Abstract და გაიაზრე, რატომ სჯობნის სტრუქტურირებული State Caching უბრალო Chat Memory-ს.",
-      "evidence": [],
-      "factuality_level": "single_source",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "Continual-ARC აფასებს აგენტების უნარების ათვისებას ARC-AGI-ს 3 გამოცემის საფუძველზე",
-        "აგენტის harness-ში მეხსიერების (persistence) შენარჩუნება ვერ აუმჯობესებს უცნობ დავალებებზე გენერალიზაციას explicit guidance-ის გარეშე",
-        "მეხსიერებაზე დაფუძნებული აგენტები ჩამოუვარდებიან უბრალო demonstration caching-ს და წონების სწავლებაზე დაფუძნებულ მეთოდებს"
-      ],
-      "interpretation": "მხოლოდ Prompt Context-ში ან Vector DB-ში ისტორიის შენახვა (Harness Persistence) საკმარისი არ არის აგენტის დასასწავლად. ნამდვილი გენერალიზაცია მოითხოვს fine-tuning-ს ან მკაცრად სტრუქტურირებულ ექსპერტულ ინსტრუქციებს.",
-      "uncertainty": "ბენჩმარკი იყენებს ARC-AGI ამოცანებს, რომლებიც აბსტრაქტულია; ბიზნეს ტასკებზე Harness Memory შესაძლოა უკეთ მუშაობდეს.",
-      "counter_argument": "კარგად დაპროექტებულმა RAG და Graph Memory არქიტექტურამ შესაძლოა ჩაანაცვლოს წონების ცვლილება ბიზნეს აპლიკაციების 90%-ში.",
-      "strategic_assessment": "ნუ დაეყრდნობი მხოლოდ \"აგენტის მეხსიერებას\" პროμπტში. გამოიყენე მკაცრი Tool Rules, სქემები და სტრუქტურირებული State Machine-ები აგენტის საიმედოობისთვის.",
-      "time_horizon": "long-term",
-      "what_could_change": "მომავლის აგენტური არქიტექტურები გადავლენ Test-Time Weight Adaptation-ზე (წონების სწრაფ განახლებაზე) უბრალო Context Ingestion-ის ნაცვლად.",
-      "risks": [
-        "Context Window-ის გადატვირთვა უსარგებლო historical traces-ით",
-        "მეხსიერების დეგრადაცია დროთა განმავლობაში (Memory Drift)"
-      ],
-      "non_obvious_opportunity": "შეგიძლია შექმნა hybrid სისტემა, სადაც აგენტი წარმატებულ traces-ებს ინახავს SQLite-ში და იყენებს მათ Few-Shot Prompt-ების დინამიურ სელექტორად.",
-      "fit_assessment": "ეხმარება 16 წლის AI ინჟინერს თავიდან აიცილოს პოპულარული ილუზია, თითქოს \"Agent Memory\" პრობლემას უბრალო chat history ინახავს."
-    },
-    {
-      "event_id": "evt-gemini-4-hydrogen-orchestration",
-      "title": "Google Gemini 4 Hydrogen: დაბალხარჯიანი მოდელი და Antigravity Orchestrator მულტი-აგენტებისთვის",
-      "category": "LLM APIs და ხელსაწყოები",
-      "primary_url": "https://deepmind.google/blog/introducing-gemini-4-hydrogen",
-      "supporting_urls": [
-        "https://simonwillison.net/2026/Nov/12/llm-gemini"
-      ],
-      "importance": 9,
-      "relevance": 10,
-      "actionability": 10,
-      "source_quality": 10,
-      "confidence": 95,
-      "tldr": "Google-მა გამოუშვა Gemini 4 Hydrogen — სწრაფი, დაბალხარჯიანი მოდელი, რომელიც AI Studio-ს უფასო Tier-შია და multi-agent worker-ის როლს ასრულებს.",
-      "what_happened": "Google-მა წარადგინა Gemini 4 Hydrogen $1.50/$7.50 ტარიფით და ჩართო AI Studio უფასო წვდომაში.",
-      "what_changed": "მანამდე: Flash 3.8 დაბალი Terminal-Bench ქულით (18.2%). ახლა: 57% წარმატება და 2.5x ლატენტურობის გაუმჯობესება.",
-      "why_it_matters": "შეგიძლია ააგო რთული multi-agent პაიპლაინები ტოკენების ხარჯების გარეშე Google AI Studio API key-ით.",
-      "key_takeaways": [
-        "1M context window ფიქსირებული ტარიფით $1.50 / $7.50",
-        "57% Terminal-Bench 4.1 ქულა default high thinking რეჟიმში",
-        "Orchestration პატერნი: Carbon გეგმავს, Hydrogen ასრულებს და ტესტავს"
-      ],
-      "technical_architecture": [
-        "1M context window input/output support",
-        "Terminal-Bench 4.1: 57% accuracy",
-        "Antigravity Orchestrator dynamic switching"
-      ],
-      "technical_details": [
-        "Input: $1.50 per 1M tokens",
-        "Output: $7.50 per 1M tokens",
-        "Default thinking index score: 51"
-      ],
-      "potential_impact": "მცირე ბიუჯეტის მქონე დეველოპერებს აძლევს საშუალებას გააშვან 24/7 ავტონომიური აგენტები მინიმალური ხარჯით.",
-      "action_type": "TRY",
-      "action": "ინტეგრაცია გაუკეთე Gemini 4 Hydrogen-ს google-genai Python SDK-ით და გამოსცადე ტესტების ავტომატური ვერიფიკაციის Worker აგენტად.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Short-term Opportunity"
-      ],
-      "verified_facts": [
-        "Gemini 4 Hydrogen ღირს $1.50/M input და $7.50/M output ტოკენი 1M context window-ზე",
-        "Google AI Studio-ს უფასო Tier-ში ხელმისაწვდომია agentic workflows-ისთვის",
-        "Terminal-Bench 4.1-ზე ქულა გაიზარდა 57%-მდე, ხოლო სისწრაფე 2.5-ჯერ მაღალია Gemini 3.8 Flash-თან შედარებით"
-      ],
-      "interpretation": "Hydrogen შექმნილია როგორც იაფი worker/verifier აგენტი, ხოლო Carbon/Argon ასრულებენ high-level coordinator-ის როლს multi-model workflows-ში.",
-      "uncertainty": "Google Antigravity Orchestrator-ის ავტომატური switching ლოგიკა ჯერ კიდევ დახურულ ეკოსისტემაზეა მიბმული.",
-      "counter_argument": "15-ჯერ უფრო ძვირია Haiku 5.5-თან შედარებით, თუ Google AI Studio-ს უფასო კვოტით არ სარგებლობ.",
-      "strategic_assessment": "გამოიყენე Hydrogen როგორც უფასო Worker/Verifier აგენტი შენს Telegram bot-ებში Code Execution და Validation ეტაპებზე.",
-      "time_horizon": "short-term",
-      "what_could_change": "მულტი-მოდელური არქიტექტურა (Orchestrator + Fast Workers) გახდება სტანდარტი, სადაც ტოკენების ხარჯი 24%-ით მცირდება.",
-      "risks": [
-        "Google AI Studio Rate Limits უფასო Tier-ზე",
-        "ფასების მოსალოდნელი ზრდა დეკემბრიდან",
-        "დამოკიდებულება Gemini API-ს სპეციფიკურ SDK-ზე"
-      ],
-      "non_obvious_opportunity": "შეგიძლია შექმნა ლოკალური Orchestrator Python-ში, სადაც Carbon გეგმავს არქიტექტურას, ხოლო Hydrogen ამოწმებს კოდის ტესტებს.",
-      "fit_assessment": "იდეალურად ერგება შენს 0-ბიუჯეტიან პროექტებს — იღებ 1M context window-ს და სწრაფ tool execution-ს უფასოდ."
-    },
-    {
-      "event_id": "evt-alphaproof-code-signal-verification",
-      "title": "Google DeepMind AlphaProof Code: Signal-ის კოდის ფორმალური ვერიფიკაცია Lean 4-ით",
-      "category": "AI Research / Agent Architecture",
-      "primary_url": "https://deepmind.google/blog/introducing-alphaproof-code",
-      "supporting_urls": [
-        "https://deepmind.google/documents/36/Formal_Verification_of_Signal_4.pdf"
-      ],
-      "importance": 9,
-      "relevance": 8,
-      "actionability": 7,
-      "source_quality": 10,
-      "confidence": 95,
-      "tldr": "DeepMind-ის AlphaProof Code აგენტებმა Lean 4-ში მათემატიკურად დაამტკიცეს Signal-ის კოდის უსაფრთხოება machine-code დონეზე.",
-      "what_happened": "Gemini Carbon-ზე მომუშავე აგენტებმა 4 კვირაში formally verify გაუკეთეს Signal კრიპტოგრაფიულ პროტოკოლს.",
-      "what_changed": "მანამდე: ფორმალურ ვერიფიკაციას წლები სჭირდებოდა და მხოლოდ დიზაინის დონეზე ხდებოდა. ახლა: AI ამოწმებს რეალურ machine code-ს.",
-      "why_it_matters": "კოდის ავტონომიური ვერიფიკაცია ხდება AI Software Engineering-ის უმაღლესი სტანდარტი.",
-      "key_takeaways": [
-        "6M+ სტრიქონი Lean 4 proof კოდი გენერირებული აგენტების მიერ",
-        "libsignal-ის AArch64 machine-code დონის ვერიფიკაცია",
-        "ადამიანის ჩართულობა შემცირდა 1%-მდე (მხოლოდ სპესიფიკაციის აუდიტი)"
-      ],
-      "technical_architecture": [
-        "Multi-LLM agentic framework powered by Gemini Carbon",
-        "Formal semantics of AArch64 machine code",
-        "Lean 4 proof kernel verification step"
-      ],
-      "technical_details": [
-        "4 weeks verification timeframe vs years of human labor",
-        "6,000,000+ lines of generated Lean code",
-        "1% human audit footprint"
-      ],
-      "potential_impact": "აყალიბებს ახალ სტანდარტს კრიტიკული ინფრასტრუქტურის, კრიპტოგრაფიის და AI აგენტების კოდის უსაფრთხოებისთვის.",
-      "action_type": "TRACK",
-      "action": "წაიკითხე AlphaProof Code-ის სტატიის შესავალი და გაეცანი Lean 4-ის ძირითად კონცეფციას GitHub-ზე.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Long-Term Career Value",
-        "Real Technical Skill"
-      ],
-      "verified_facts": [
-        "AlphaProof Code-მა formally verify გაუკეთა libsignal-ის (Signal protocol) AArch64 machine-code-ს Lean 4-ში",
-        "აგენტურმა სისტემამ Gemini Carbon-ის ბაზაზე გენერირება გაუკეთა 6 მილიონზე მეტ სტრიქონ Lean 4 დამტკიცების კოდს",
-        "ადამიანმა ექსპერტებმა გადაამოწმეს კოდის ბაზის მხოლოდ 1%, დანარჩენი Lean-ის ავტომატურმა კერნელმა შეამოწმა 4 კვირაში"
-      ],
-      "interpretation": "AI აგენტებს შეუძლიათ არამხოლოდ კოდის წერა, არამედ რთული პროგრამული უზრუნველყოფის მათემატიკური უსაფრთხოების დამტკიცება (Formal Verification).",
-      "uncertainty": "Lean 4-ში სპესიფიკაციების დაწერა ჯერ კიდევ მოითხოვს მაღალი დონის მათემატიკურ/კრიპტოგრაფიულ ექსპერტიზას.",
-      "counter_argument": "6 მილიონი სტრიქონი Lean კოდის გენერირება უზარმაზარ compute-ს მოითხოვს და ჩვეულებრივი დეველოპერისთვის ჯერ მიუწვდომელია.",
-      "strategic_assessment": "გაიაზრე Formal Verification-ის კონცეფცია. AI-ით კოდის გენერაციის ეპოქაში, Lean და ვერიფიკაციის აგენტები გახდება კრიტიკული უსაფრთხოებისთვის.",
-      "time_horizon": "long-term",
-      "what_could_change": "პროგრამული უზრუნველყოფის ტესტირება unit ტესტებიდან გადავა AI-ზე დაფუძნებულ მათემატიკურ ფორმალურ დამტკიცებაზე.",
-      "risks": [
-        "Formal specification-ის არასწორად დაწერა ადამიანის მიერ",
-        "უზარმაზარი Compute ხარჯი multi-million line Lean proof-ებისთვის",
-        "Lean 4 ექსპერტების ნაკლებობა ინდუსტრიაში"
-      ],
-      "non_obvious_opportunity": "შეგიძლია შეისწავლო Lean 4-ის საფუძვლები, რაც 3-5 წლის პერსპექტივაში Formal Verification Agent Engineer-ის იშვიათ უნარს მოგცემს.",
-      "fit_assessment": "გრძელვადიანი კარიერული ღირებულება: 16 წლის ასაკში ამ ტრენდის გაგება მოგცემს უპირატესობას ტრადიციულ დეველოპერებთან."
-    },
-    {
-      "event_id": "evt-litellm-bedrock-llm-gateway",
-      "title": "LiteLLM + OpenAI Gateway პატერნი: Virtual Keys და Token Budgets აგენტების მართვისთვის",
-      "category": "აგენტების ინფრასტრუქტურა და MCP",
-      "primary_url": "https://aws.amazon.com/blogs/machine-learning/building-a-self-service-llm-gateway-with-amazon-bedrock-and-litellm",
-      "supporting_urls": [
-        "https://simonwillison.net/2026/Nov/11/llm"
-      ],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 9,
-      "source_quality": 10,
-      "confidence": 90,
-      "tldr": "AWS-მა და LiteLLM-მა აჩვენეს LLM Gateway არქიტექტურა Virtual Keys-ით, სადაც აგენტების API ხარჯები და ლიმიტები ცენტრალიზებულად კონტროლდება.",
-      "what_happened": "გამოქვეყნდა LiteLLM Gateway არქიტექტურის სახელმძღვანელო OpenAI-compatible API-ის გასაშლელად Bedrock/Gemini backend-ით.",
-      "what_changed": "მანამდე: ყოველ აგენტს ჰქონდა პირდაპირი API Key. ახლა: Proxy სერვერი აკონტროლებს Spend limits, Key Rotation-ს და Caching-ს.",
-      "why_it_matters": "შეგიძლია დაიცვა შენი API ბიუჯეტი აგენტების უსასრულო loop-ებისგან Virtual Key budget-ების დაწესებით.",
-      "key_takeaways": [
-        "OpenAI-compatible unified API ენდპოინტი LiteLLM Proxy-ით",
-        "Virtual API Keys ინდივიდუალური Spend Limits და RPM/TPM ლიმიტებით",
-        "ავტომატური Fallback პროვაიდერებს შორის (მაგ. Gemini -> Groq -> Bedrock)"
-      ],
-      "technical_architecture": [
-        "LiteLLM Proxy container on Docker/Fargate",
-        "PostgreSQL for Virtual Key state & spend logic",
-        "CloudWatch/Valkey for caching and metrics"
-      ],
-      "technical_details": [
-        "Security fix in LiteLLM v0.37.2",
-        "RPM / TPM dynamic rate-limiting",
-        "OpenAI-compatible chat/completions schema"
-      ],
-      "potential_impact": "გაძლევს საშუალებას შექმნა უსაფრთხო, Multi-tenant AI სერვისები API ხარჯების სრული კონტროლით.",
-      "action_type": "BUILD",
-      "action": "გააშვი LiteLLM Proxy ლოკალურად Docker-ში, დააყენე Virtual Key $1 limit-ით და მიაბი შენი Telegram Bot აგენტი ამ proxy-ს.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Real Business Opportunity"
-      ],
-      "verified_facts": [
-        "LiteLLM Proxy სერვერი ქმნის OpenAI-compatible API-ს ნებისმიერი LLM პროვაიდერისთვის (Bedrock, Gemini, Groq, Ollama)",
-        "მხარს უჭერს Virtual Keys-ს, RPM/TPM ლიმიტებს და spend tracking-ს PostgreSQL/Valkey ბაზებით",
-        "LiteLLM v0.37.2-ში გასწორდა OpenAI API key-ის გაჟონვის უსაფრთხოების ხარვეზი extra-openai-models.yaml-ში"
-      ],
-      "interpretation": "LiteLLM Gateway აუცილებელი ინფრასტრუქტურული შრეა აგენტური სისტემებისთვის, რათა თავიდან ავიცილოთ API ბიუჯეტის ამოწურვა და Key-ების გაჟონვა.",
-      "uncertainty": "LiteLLM Proxy-ს დამატებითი Docker/Fargate ინფრასტრუქტურა სჭირდება მუდმივ ჰოსტინგზე.",
-      "counter_argument": "უბრალო Telegram ბოტებისთვის ლოკალური Python wrapper-იც საკმარისია და ცალკე proxy სერვერი ოვერჰედს ამატებს.",
-      "strategic_assessment": "დააკონფიგურირე ლოკალური LiteLLM Proxy Docker-ში შენი ყველა აგენტისთვის, რომ აკონტროლო API Spend Limit და RPM/TPM კვოტები.",
-      "time_horizon": "mid-term",
-      "what_could_change": "LLM Gateway გახდება აუცილებელი Middleware ნებისმიერი production აგენტისთვის, სადაც fallback და key rotation ავტომატურია.",
-      "risks": [
-        "LiteLLM-ის არასწორად კონფიგურირებულ სერვერზე API Key გაჟონვა",
-        "დამატებითი network latency proxy შრის გამო",
-        "Valkey/Redis კეშის გამართვის საჭიროება"
-      ],
-      "non_obvious_opportunity": "შეგიძლია შესთავაზო მცირე ბიზნესებს AI Gateway-ს აწყობა, სადაც მათ თანამშრომლებს ექნებათ პერსონალური Token Limit-ები.",
-      "fit_assessment": "ზუსტად შეესაბამება შენს მიზანს — სწავლობ საწარმოო არქიტექტურას (API Gateway, PostgreSQL, virtual keys) დაბალი ხარჯით."
-    },
-    {
-      "event_id": "evt-so-arena-system-one-reliability",
-      "title": "SO-Arena ბენჩმარკი: decision reliability vs accuracy Fast LLM აგენტებში",
-      "category": "AI Evaluation & საიმედოობა",
-      "primary_url": "https://huggingface.co/papers/2611.15777",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 8,
-      "confidence": 88,
-      "tldr": "SO-Arena ბენჩმარკმა აჩვენა, რომ მაღალი accuracy არ ნიშნავს საიმედო გადაწყვეტილებებს: საუკეთესო მოდელი საიმედოობით მე-7 ადგილზეა.",
-      "what_happened": "NUS-ის მკვლევარებმა გამოაქვეყნეს SO-Arena, რომელიც 21 მოდელის decision reliability-ს და stability-ს ზომავს Sandbox-ში.",
-      "what_changed": "მანამდე: მოდელებს ვაფასებდით მხოლოდ Accuracy %-ით. ახლა: ზომავენ სტაბილურობას ოპციების შეცვლისას და პასუხის არარსებობის ცნობას.",
-      "why_it_matters": "შენი Tool-calling აგენტი შეიძლება ჩაიშალოს, თუ ინსტრუმენტების სია სხვანაირად მიეწოდება — ეს კვლევა გასწავლის ამის პრევენციას.",
-      "key_takeaways": [
-        "Accuracy vs Reliability: მაღალი ქულა არ ნიშნავს სტაბილურ აგენტს",
-        "Decision Stability: პასუხის ცვლილება ოპციების რიგითობის შეცვლისას",
-        "Missing-answer recognition: აგენტის უნარი აღიაროს, რომ შესაბამისი tool არ აქვს"
-      ],
-      "technical_architecture": [
-        "11 evaluation domains in sandboxed interactive context",
-        "5 capability families for System One models",
-        "Decision stability & missing-answer metrics"
-      ],
-      "technical_details": [
-        "21 model variants benchmarked",
-        "Iterative sandbox execution environment",
-        "Reliability rank mismatch (Top accuracy = Rank 7 reliability)"
-      ],
-      "potential_impact": "ცვლის აგენტების ტესტირების მეთოდოლოგიას საწარმოო დონის საიმედოობის მისაღწევად.",
-      "action_type": "LEARN",
-      "action": "დაწერე Python ტესტი შენი Telegram აგენტისთვის: მიაწოდე Tool-ების სია შეცვლილი რიგითობით და გაზომე არჩეული Tool-ის სტაბილურობა.",
-      "evidence": [],
-      "factuality_level": "corroborated",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "SO-Arena აფასებს 21 System One (სწრაფ) მოდელს 11 დომენში Decision Reliability-ს მიხედვით",
-        "ყველაზე მაღალი Accuracy-ს მქონე მოდელი Decision Reliability-ით მხოლოდ 7-ე ადგილზეა",
-        "ტესტირება მოიცავს decision stability-ს (ოპციების მიმდევრობის შეცვლა) და missing-answer recognition-ს"
-      ],
-      "interpretation": "მაღალი benchmark accuracy არ ნიშნავს, რომ სწრაფი LLM აგენტი საიმედოდ მიიღებს გადაწყვეტილებას რეალურ Sandbox გარემოში.",
-      "uncertainty": "ბენჩმარკი ფოკუსირებულია System One (non-extended thinking) მოდელებზე, CoT მოდელები განსხვავებულად იქცევიან.",
-      "counter_argument": "თუ აგენტს აქვს მყარი Structured Output (JSON Schema) და Retries, Option Instability-ს გავლენა მცირდება.",
-      "strategic_assessment": "ნუ ენდობი მხოლოდ benchmark accuracy-ს. აგენტების შეფასებისას შეამოწმე Decision Stability — იცვლის თუ არა აგენტი პასუხს ოპციების რიგითობის შეცვლისას.",
-      "time_horizon": "long-term",
-      "what_could_change": "აგენტების Evaluator ინსტრუმენტები გადავლენ Accuracy-დან Decision Reliability და Stability მეტრიკებზე.",
-      "risks": [
-        "აგენტის მიერ არასწორი Tool Call-ის არჩევა ოპციების რიგითობის გამო",
-        "Missing-answer შემთხვევებში ჰალუცინაციური tool-ის გამოძახება",
-        "ტესტირების ნაკლებობა პროდაქშენში"
-      ],
-      "non_obvious_opportunity": "შეგიძლია შექმნა მცირე Evaluation Script, რომელიც ამოწმებს შენი Tool Calling აგენტის სტაბილურობას 3 სხვადასხვა prompt format-ზე.",
-      "fit_assessment": "გეხმარება AI Evaluation მოდულის ათვისებაში — სწავლობ, როგორ გახადო შენი ბიზნეს აგენტები საიმედო და პროგნოზირებადი."
-    },
     {
       "event_id": "evt-claude-fable-52-release",
       "title": "Anthropic Claude Fable 5.2 და Mythos 5.2: 30%-ით სწრაფი Execution და Effort Control",
@@ -6645,6 +6361,292 @@
       ],
       "non_obvious_opportunity": "შეგიძლია ააგო MCP server Telegram bot-ისთვის, რომელიც push events-ით ატყობინებს აგენტს ახალ შეტყობინებებს.",
       "fit_assessment": "იდეალურია შენი MCP სწავლის ეტაპისთვის. ასინქრონული event handling აუცილებელი უნარია რეალური ბიზნეს აგენტებისთვის."
+    },
+    {
+      "event_id": "evt-google-workspace-mcp-servers-ga",
+      "title": "Google Workspace Remote MCP Server-ების ოფიციალური გაშვება და კონფიგურაცია",
+      "category": "აგენტების ინფრასტრუქტურა და MCP",
+      "primary_url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 10,
+      "actionability": 10,
+      "source_quality": 9,
+      "confidence": 95,
+      "tldr": "Google-მა გამოაშვა ოფიციალური Remote MCP Server-ები Google Workspace სერვისებისთვის. ეს იძლევა საშუალებას აგენტებმა უსაფრთხოდ მართონ Gmail, Drive, Calendar და Tasks.",
+      "what_happened": "Google-მა გამოაქვეყნა Workspace Remote MCP Server-ების კონფიგურაციის ოფიციალური სახელმძღვანელო OAuth 2.0 ინტეგრაციით.",
+      "what_changed": "Custom REST API Integration -> Standardized Remote MCP Protocols for Google Enterprise Tools.",
+      "why_it_matters": "საშუალებას გაძლევთ შექმნათ მზა ბიზნეს აგენტები Google Cloud-ის უფასო Tier-ის გამოყენებით.",
+      "key_takeaways": [
+        "ცალკეული Remote MCP Server თითოეული Workspace პროდუქტისთვის",
+        "OAuth 2.0 AI-agent Client-ის მხარდაჭერა Google Cloud-ში",
+        "პირდაპირი ინტეგრაცია Claude Code, Antigravity და Custom MCP Client-ებთან"
+      ],
+      "technical_architecture": [
+        "Remote MCP Server Standard",
+        "OAuth 2.0 User Credentials",
+        "gwscli Command Line Utility"
+      ],
+      "technical_details": [
+        "OAuth 2.0 Scopes Validation",
+        "gcloud Components Update CLI",
+        "JSON-RPC Transport Layer"
+      ],
+      "potential_impact": "მკვეთრად ამცირებს Enterprise Automation აგენტების დეველოპმენტის დრო და ხარჯებს.",
+      "action_type": "BUILD",
+      "action": "გააშვეთ Google Workspace MCP სერვერი Google Cloud-ის უფასო პროექტში და დააკავშირეთ Telegram ბოტთან.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Real Business Opportunity",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "Google-მა გამოაშვა Remote MCP Server-ები Gmail, Drive, Docs, Sheets, Calendar, Chat და Tasks-ისთვის",
+        "ავტორიზაცია ხორციელდება OAuth 2.0 AI-agent client-ით Google Cloud Project-ის მეშვეობით",
+        "MCP Client-ები, როგორიცაა Claude და Antigravity, პირდაპირ უკავშირდებიან Remote Server-ებს"
+      ],
+      "interpretation": "Google Workspace-ის MCP სერვერები საშუალებას იძლევა აშენდეს რეალური ბიზნეს აგენტები კომპანიების ყოველდღიური პროცესების ავტომატიზაციისთვის უფასო ინფრასტრუქტურით.",
+      "uncertainty": "ზოგიერთი ინსტრუმენტი ჯერ კიდევ Preview რეჟიმშია და შესაძლოა დროებით მიუწვდომელი იყოს.",
+      "counter_argument": "OAuth 2.0 Token Management და Scope Permissions მოითხოვს ყურადღებას უსაფრთხოების რისკების გამო.",
+      "strategic_assessment": "დააკავშირეთ Google Workspace MCP სერვერები ლოკალურ აგენტთან რეალური Workflow-ების ავტომატიზაციისთვის.",
+      "time_horizon": "short-term",
+      "what_could_change": "ბიზნეს პროცესების ავტომატიზაცია გადავა Custom API სკრიპტებიდან სტანდარტიზებულ MCP ინტეგრაციებზე.",
+      "risks": [
+        "OAuth 2.0 Token Refresh და Expiration მართვა",
+        "მომხმარებლის მონაცემების ზედმეტი Scope-ების გაზიარება"
+      ],
+      "non_obvious_opportunity": "მცირე ბიზნესებისთვის ავტონომიური Telegram-to-Google Workspace ასისტენტების აწყობა ნულოვანი ბიუჯეტით.",
+      "fit_assessment": "იდეალურად ერგება 16 წლის დეველოპერს რეალური ბიზნეს აგენტების პორტფოლიოს შესაქმნელად."
+    },
+    {
+      "event_id": "evt-looplab-self-adaptive-agent-oracle-gap",
+      "title": "LoopLab: ლოკალური მოდელების Self-Adaptive Execution Loop და Oracle Gap",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://arxiv.org/html/2612.06859v1",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 9,
+      "actionability": 9,
+      "source_quality": 8,
+      "confidence": 92,
+      "tldr": "LoopLab-ის კვლევამ აჩვენა, რომ ლოკალური 122B მოდელი 8-რაუნდიანი Execution Loop-ით ჯობნის Single-Pass Frontier მოდელებს, თუმცა აწყდება Oracle Gap-ის პრობლემას.",
+      "what_happened": "Deakin University-მ წარადგინა LoopLab harness, სადაც შეაფასა ლოკალური მოდელების Self-Adaptive კოდის რევიზია AstroVisBench-ზე.",
+      "what_changed": "Single-Pass Prompting -> Max 8-Round Execution Feedback Loop with Best-State Selection.",
+      "why_it_matters": "ამცირებს ძვირადღირებულ API-ებზე დამოკიდებულებას და გიჩვენებთ, როგორ ააგოთ ეფექტური Self-Adaptive Harness.",
+      "key_takeaways": [
+        "122B მოდელი 8 რაუნდში აღწევს SOTA Frontier მოდელების სიზუსტეს",
+        "მე-8 რაუნდის შემდეგ გაუმჯობესების მარჟა ნულდება",
+        "Best-Round Selection ზრდის Error-Free შედეგებს 22.9%-ით"
+      ],
+      "technical_architecture": [
+        "LoopLab Agent Harness",
+        "Execution Feedback Evaluator",
+        "Best-State Commit Logic"
+      ],
+      "technical_details": [
+        "Revision Budget Cap <= 8",
+        "Oracle Gap Range 8.8%-35.7%",
+        "qwen3.5:122b vs qwen3.8:27b"
+      ],
+      "potential_impact": "აბსოლუტურად ცვლის კოდინგ აგენტების არქიტექტურას იაფი ლოკალური ინფრასტრუქტურის სასარგებლოდ.",
+      "action_type": "APPLY",
+      "action": "დაამატეთ თქვენს Python Agent Loop-ს 8-რაუნდიანი ლიმიტი და Best-Round State-ის შენახვის ლოგიკა.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "LoopLab-ის 8-რაუნდიანი Self-Adaptive Loop-ით Qwen 3.5 122B გაუტოლდა Gemini 3.1 Pro-ს და Claude Opus 5-ს",
+        "მე-8 რაუნდის შემდეგ Iterative Refinement-ით გაუმჯობესება სტატისტიკურად მნიშვნელოვანი აღარ არის",
+        "გამოვლინდა Oracle Gap (8.8%-35.7%): კოდი გაშვა შეცდომის გარეშე, თუმცა შედეგი მეცნიერულად მცდარი იყო"
+      ],
+      "interpretation": "ლოკალური ღია მოდელები იაფი Execution Feedback Loop-ით ჯობნიან Single-Pass Frontier მოდელებს, თუმცა საჭიროებენ Domain Verification Checker-ებს.",
+      "uncertainty": "Oracle Gap-ის შევსება ვერ ხდება მხოლოდ კოდის გაშვების ტესტებით (Runtime Exceptions).",
+      "counter_argument": "Best-Round Selection (და არა ბოლო რაუნდი) ზრდის Output Accuracy-ს 15.8%-ით დამატებითი ხარჯის გარეშე.",
+      "strategic_assessment": "შეზღუდეთ Agent Execution Refinement Loop 8 რაუნდამდე და დანერგეთ Best-Round Commit ლოგიკა.",
+      "time_horizon": "short-term",
+      "what_could_change": "ძვირი Frontier LLM-ების ნაცვლად აგენტები გამოიყენებენ იაფ Local/Open-Weight Models + Execution Feedback Harness-ს.",
+      "risks": [
+        "Infinite Execution Loops და ტოკენების გადახარჯვა",
+        "Silent Semantic Errors (Oracle Gap) ვალიდაციის გარეშე"
+      ],
+      "non_obvious_opportunity": "Domain-specific Output Verifier-ების შექმნა Python კოდინგ აგენტებისთვის.",
+      "fit_assessment": "გაძლევთ საშუალებას იაფ ლოკალურ მოდელებზე ან OpenRouter API-ზე ააგოთ ძლიერი Agentic Harness."
+    },
+    {
+      "event_id": "evt-ai-memory-cross-agent-handoff",
+      "title": "ai-memory: Cross-Harness გრძელვადიანი მეხსიერების პროტოკოლი კოდინგ აგენტებისთვის",
+      "category": "აგენტების ინფრასტრუქტურა და MCP",
+      "primary_url": "https://github.com/akitaonrails/ai-memory",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 9,
+      "source_quality": 8,
+      "confidence": 88,
+      "tldr": "შექმნილია open-source ინსტრუმენტი ai-memory, რომელიც ინახავს და გადასცემს გრძელვადიან მეხსიერებას 20-ზე მეტ კოდინგ აგენტს შორის (Claude Code, Codex, Cursor).",
+      "what_happened": "გამოქვეყნდა ai-memory პროტოკოლი, რომელიც საშუალებას იძლევა შეწყვიტოთ მუშაობა ერთ აგენტში და გააგრძელოთ მეორეში კონტექსტის დაკარგვის გარეშე.",
+      "what_changed": "Siloed Vendor Memory -> Standardized Cross-Harness Typed Handoff Protocol.",
+      "why_it_matters": "ზოგავს ტოკენებსა და დროს; საშუალებას გაძლევთ მონაცვლეობით გამოიყენოთ სხვადასხვა AI მოდელები და CLI ინსტრუმენტები.",
+      "key_takeaways": [
+        "თავსებადია 20+ Agent Harness-თან",
+        "Typed Protocol უზრუნველყოფს Handoff-ის ზუსტ გადაცემას",
+        "Cross-Project Profile ინახავს დეველოპერის პრეფერენციებს"
+      ],
+      "technical_architecture": [
+        "Cross-Harness Memory Protocol",
+        "Typed Handoff State Machine",
+        "Local Projection Sandbox"
+      ],
+      "technical_details": [
+        "ai-memory run codex CLI Command",
+        "Typed Session Ownership Claim",
+        "Local Transcript Privacy Protection"
+      ],
+      "potential_impact": "ხსნის Vendor Lock-in-ს AI კოდინგ ინსტრუმენტების ბაზარზე.",
+      "action_type": "TRY",
+      "action": "დააინსტალირეთ ai-memory ლოკალურად და გამოსცადეთ Handoff Claude Code-სა და Codex/Cursor-ს შორის.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Short-term Opportunity"
+      ],
+      "verified_facts": [
+        "ai-memory მხარს უჭერს 20-ზე მეტ Agent Harness-ს (Claude Code, Codex, Cursor, Gemini CLI, OpenCode)",
+        "Handoffs წარმოადგენს ტიპიზირებულ პროტოკოლს (Typed Protocol) ცალკეული მფლობელით (Owner), სადაც Session გადადის დანაკარგის გარეშე",
+        "პლატფორმა იყენებს ლოკალურ დროებით პროექციას (Temporary Local Projection) კონფიდენციალურობის დასაცავად"
+      ],
+      "interpretation": "სხვადასხვა AI ინსტრუმენტებს შორის კონტექსტის გაზიარება ხდება სტანდარტიზებული, Open-Source Memory Layer-ის მეშვეობით.",
+      "uncertainty": "სხვადასხვა Agent Vendor-ების API განახლებებმა შესაძლოა დროებით დაარღვიოს Integration Hooks.",
+      "counter_argument": "ადგილობრივი პროფილის ფაილები და Typed Protocols უზრუნველყოფენ Vendor-Independent არქიტექტურას.",
+      "strategic_assessment": "გამოიყენეთ ai-memory სხვადასხვა კოდინგ აგენტებს შორის მუშაობის გასაგრძელებლად ხელახალი განმარტებების გარეშე.",
+      "time_horizon": "short-term",
+      "what_could_change": "მრავალ-აგენტიანი სამუშაო ნაკადები აღარ იქნებიან ჩაკეტილი ერთი Vendor-ის (მაგ. Cursor) ეკოსისტემაში.",
+      "risks": [
+        "Session State Corruption სხვადასხვა Harness-ის კონფლიქტისას",
+        "ლოკალური კონტექსტური ფაილების გაბერვა"
+      ],
+      "non_obvious_opportunity": "საკუთარი Agent CLI Tools-ების ინტეგრაცია ai-memory პროტოკოლთან GitHub-ზე პორტფოლიოსთვის.",
+      "fit_assessment": "იდეალური ინსტრუმენტი მცირე ბიუჯეტით მრავალი უფასო/Open CLI აგენტის ერთად გამოსაყენებლად."
+    },
+    {
+      "event_id": "evt-mcp-overreach-gateway-security",
+      "title": "OverReach: MCP Tool Calls-ის უსაფრთხოების ხარვეზები Authorization Gateway-ებში",
+      "category": "აგენტის არქიტექტურა და უსაფრთხოება",
+      "primary_url": "https://arxiv.org/html/2612.04826v1",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 8,
+      "confidence": 90,
+      "tldr": "კვლევამ აჩვენა, რომ ნებადართულმა MCP Tool Call-ებმა შესაძლოა გაჟონოს სხვა მომხმარებლის კერძო მონაცემები Backend-ის მიერ დაკავშირებული ობიექტების დაბრუნებისას.",
+      "what_happened": "მკვლევარებმა გამოავლინეს OverReach ხარვეზი MCP Gateway-ებში (ToolHive, agentgateway), სადაც ავტორიზებული მოთხოვნა პრივიเลგიურ მონაცემებს აბრუნებს.",
+      "what_changed": "Argument-Only Inspection -> Dual-Sided Verification (Request Validation + Response Sanitization).",
+      "why_it_matters": "Multi-user ბიზნეს აგენტების აგებისას მონაცემების გაჟონვა უდიდესი რისკია; ეს კვლევა იძლევა პრაქტიკულ გადაჭრის გზას.",
+      "key_takeaways": [
+        "MCP Gateway-ები ვერ იცავენ Backend Relational Object-ების გაჟონვისგან",
+        "Project Token-ები ეფექტურად ბლოკავენ Cross-Project Side Effects-ს",
+        "Placeholder Injection აგენტს ინფორმირებულს ტოვებს მონაცემების გაჟონვის გარეშე"
+      ],
+      "technical_architecture": [
+        "MCP Security Gateway",
+        "Response Proxy Filter",
+        "Scoped Identity Tokens"
+      ],
+      "technical_details": [
+        "OverReach Detection Oracle",
+        "Placeholder Object Replacement",
+        "Project-Scoped Token Constraints"
+      ],
+      "potential_impact": "ხდება ახალი სტანდარტი Enterprise MCP Deployments და Agent Guardrails-ისთვის.",
+      "action_type": "LEARN",
+      "action": "შეისწავლეთ OverReach პატერნი და დაამატეთ Response Sanitization Middleware თქვენს MCP სერვერში.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "MCP Gateway-ები (ToolHive, agentgateway) ამოწმებენ მხოლოდ ინსტრუმენტის სახელსა და არგუმენტებს, მაგრამ არა პასუხის შინაარსს",
+        "Gitea-ზე ჩატარებულ ტესტებში 10-იდან 10 შემთხვევაში აგენტმა მიიღო სხვა მომხმარებლის კერძო მონაცემები get_blocked_by გამოძახებით",
+        "Project-scoped Token-ების გამოყენებამ GitLab-ზე სრულად აღკვეთა Cross-Project მონაცემების გაჟონვა"
+      ],
+      "interpretation": "მხოლოდ Tool Calling-ის არგუმენტების შემოწმება საკმარისი არ არის; აგენტის უსაფრთხოებისთვის აუცილებელია Response-side Filtering და Least-Privilege Scoping.",
+      "uncertainty": "Response Filtering-მა შესაძლოა გამოიწვიოს LLM აგენტის მიერ არსებული დამოკიდებულებების უარყოფა (False Negatives).",
+      "counter_argument": "Placeholder-ების ჩასმა გაჟონილი ობიექტების ნაცვლად ინარჩუნებს აგენტის მსჯელობის ლოგიკას მონაცემების დაფარვით.",
+      "strategic_assessment": "დანერგეთ Response Sanitize Filter და Project Scoped Credentials თქვენს MCP Gateway არქიტექტურაში.",
+      "time_horizon": "mid-term",
+      "what_could_change": "MCP არქიტექტურა გადავა Request Verification-იდან Response Inspection და Placeholder Injection სტანდარტებზე.",
+      "risks": [
+        "Response-side Regex/Filter-ების მიერ ვალიდური მონაცემების წაშლა",
+        "LLM აგენტის Hallucination მონაცემების ნაკლებობის გამო"
+      ],
+      "non_obvious_opportunity": "MCP Security Audit და Sanitization Proxy Middleware-ის შექმნა open-source ეკოსისტემისთვის.",
+      "fit_assessment": "აუცილებელი ცოდნა უსაფრთხო Production-Ready აგენტების ასაგებად, რაც გამოგარჩევთ სხვა დეველოპერებისგან."
+    },
+    {
+      "event_id": "evt-anthropic-capabilities-pretraining-loss-rl",
+      "title": "Anthropic: Pretraining Loss vs RL Capability Scaling და Frontier Pacing",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 7,
+      "actionability": 6,
+      "source_quality": 10,
+      "confidence": 95,
+      "tldr": "Anthropic-მა გამოაქვეყნა მოდელების Pretraining Loss მრუდი და განმარტა, რომ რეალური Agentic Capability იზრდება RL ეტაპზე.",
+      "what_happened": "ჯარედ კაპლანმა უპასუხა OpenAI-ს და წარმოადგინა Anthropic-ის ხედვა Frontier Models Capabilities pacing-ის შესახებ.",
+      "what_changed": "Focus on Pretraining Compute -> Focus on Post-Training RL Efficiency & ECI Metrics.",
+      "why_it_matters": "ადასტურებს, რომ ალგორითმული პროგრესი და RL მეთოდები უფრო მნიშვნელოვანია, ვიდრე უბრალოდ უზარმაზარი Compute.",
+      "key_takeaways": [
+        "Pretraining Loss ვერ ზომავს RL-ის მიერ მიღწეულ შესაძლებლობებს",
+        "Claude 2026 მოდელები იყენებენ <1e26 FLOPs Compute-ს",
+        "RL Scaling არის Capability Improvement-ის მთავარი დრაივერი"
+      ],
+      "technical_architecture": [
+        "Pretraining Loss Curve Analysis",
+        "Post-Training RL Alignment",
+        "Epoch Capabilities Index (ECI)"
+      ],
+      "technical_details": [
+        "FLOPs Boundary < 1e26",
+        "Goodharting Susceptibility in Loss",
+        "Perplexity Compression Metric"
+      ],
+      "potential_impact": "განსაზღვრავს AI Safety და Scaling Policy-ების მომავალს მომდევნო 3-5 წლის განმავლობაში.",
+      "action_type": "LEARN",
+      "action": "წაიკითხეთ Anthropic-ის სტატია და გაანალიზეთ ECI მეტრიკის მნიშვნელობა Agent Post-Training პროცესში.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "Anthropic-ის Chief Science Officer-მა ჯარედ კაპლანმა გამოაქვეყნა Claude მოდელების Pretraining Loss Trend",
+        "დიდი მასშტაბის Reinforcement Learning (RL) ზრდის ECI შესაძლებლობებს Pretraining Loss-ის ცვლილების გარეშე",
+        "2026 წლის Claude მოდელების უმეტესობა გაწვრთნილია <1e26 FLOPs გამოთვლითი სიმძლავრით"
+      ],
+      "interpretation": "მოდელების რეალური შესაძლებლობების ნახტომი ხდება Post-Training RL ეტაპზე და არა მხოლოდ Pretraining Compute-ის გაზრდით.",
+      "uncertainty": "მოდელების Pacing Framework-ების შეთანხმება Frontier Lab-ებს შორის ჯერ კიდევ განხილვის პროცესშია.",
+      "counter_argument": "Pretraining Loss-ის შეზღუდვამ შესაძლოა ლაბორატორიები აიძულოს გადავიდნენ უფრო აგრესიულ RL Scaling-ზე.",
+      "strategic_assessment": "ფოკუსირდით Post-Training, Reinforcement Learning და Prompting Harnesses-ზე და არა მხოლოდ მოდელის ზომაზე.",
+      "time_horizon": "long-term",
+      "what_could_change": "მოდელების შეფასების სტანდარტები გადავა Loss Perplexity-იდან Epoch Capabilities Index (ECI) და RL Benchmarks-ზე.",
+      "risks": [
+        "RL Optimization-ის დროს Goodhart's Law-ის ეფექტი",
+        "Recursive Self-Improvement-ის კონტროლის დაკარგვა"
+      ],
+      "non_obvious_opportunity": "RL-driven Harness Validation Environment-ების შექმნა აგენტების შესაფასებლად.",
+      "fit_assessment": "ეხმარება ფუნდამენტური AI Scaling Dynamics-ის გაგებაში, რაც აუცილებელია გრძელვადიანი AI ინჟინრისთვის."
     }
   ],
   "topics": {
@@ -6718,7 +6720,7 @@
     "AI Coding Tools / Agent Architecture": 2,
     "LLM API / Agent Frameworks": 1,
     "AI Research / LLM Infrastructure": 1,
-    "AI Research / Agent Architecture": 53,
+    "AI Research / Agent Architecture": 55,
     "AI Research / Agent Memory": 1,
     "AI Research / RAG & Embeddings": 1,
     "AI Evaluation / Agent Reliability": 1,
@@ -6752,7 +6754,7 @@
     "AI Research & Agent Optimization": 1,
     "AI Research & Agent Infrastructure": 1,
     "AI Coding Tools და Agent Architecture": 1,
-    "აგენტების ინფრასტრუქტურა და MCP": 32,
+    "აგენტების ინფრასტრუქტურა და MCP": 34,
     "აგენტების ინფრასტრუქტურა და უსაფრთხოება": 2,
     "": 1,
     "AI Research & RAG": 1,
@@ -6795,7 +6797,7 @@
     "AI Research / Self-Improvement": 1,
     "აგენტების არქიტექტურა და ინფრასტრუქტურა": 1,
     "აგენტის არქიტექტურა და Open Source": 2,
-    "აგენტის არქიტექტურა და უსაფრთხოება": 10,
+    "აგენტის არქიტექტურა და უსაფრთხოება": 11,
     "აგენტების ინფრასტრუქტურა და Open Source": 3,
     "აგენტის არქიტექტურა და კონტექსტი": 1,
     "AI Research / Robot Learning": 1,
@@ -6806,303 +6808,6 @@
     "უსაფრთხოება და კოდის აგენტები": 1
   },
   "reports": [
-    {
-      "date": "2026-11-21",
-      "summary": "Google-მა გამოაქვეყნა Envoy Agentic Stack L8/L9 პროქსის არქიტექტურა MCP და LLM ტრაფიკისთვის, ხოლო OpenAI-მ გამოაქვეყნა კოდირების აგენტების რეალური წარმადობის ემპირიული მონაცემები. პარალელურად, API Key უსაფრთხოების ახალი სტანდარტები და LLM Judge-ების ვალიდაციის სტატისტიკური ჩარჩოები აჩვენებს, თუ როგორ შენდება საწარმოო დონის საიმედო აგენტები.",
-      "events": [
-        {
-          "event_id": "evt-envoy-agentic-stack-mcp-routing",
-          "title": "Google Cloud Envoy Agentic Stack: L8/L9 პროქსი MCP და Agent-to-Agent ტრაფიკისთვის",
-          "category": "აგენტების ინფრასტრუქტურა და MCP",
-          "primary_url": "https://cloud.google.com/blog/products/networking/the-envoy-agentic-stack-routing-models-tokens-and-mcp",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 10,
-          "actionability": 9,
-          "source_quality": 9,
-          "confidence": 95,
-          "tldr": "Google-მა Envoy-ს დაამატა L8/L9 შრეები MCP პროტოკოლისა და LLM ტოკენების ბიუჯეტირებისთვის.",
-          "what_happened": "Envoy proxy გახდა ღია სტანდარტი AI ტრაფიკის, MCP ინსტრუმენტებისა და Agent-to-Agent (A2A) კომუნიკაციის მარშრუტიზაციისთვის.",
-          "what_changed": "L7 Header-ზე დაფუძნებული როუტინგიდან გადავედით L8 Payload inspection-ზე, სადაც ტოკენების ბიუჯეტი და Tool execution პოლიტიკა ავტომატურად კონტროლდება.",
-          "why_it_matters": "აგენტების შექმნისას API ხარჯების კონტროლი და MCP ინსტრუმენტების უსაფრთხოება პროქსი დონეზე წყდება.",
-          "key_takeaways": [
-            "LLM ტრაფიკი მოითხოვს Token-aware rate limiting-ს და არა Request per minute-ს",
-            "Layer 8 მართავს MCP JSON-RPC 2.0 და A2A პროტოკოლების პეილოდებს",
-            "Stateful session affinity აუცილებელია multi-turn reasoning loops-ისთვის"
-          ],
-          "technical_architecture": [
-            "Envoy L8 Proxy Layer: JSON-RPC 2.0 / gRPC payload parser",
-            "Token Rate Limiter: Context window size calculation filter",
-            "MCP Guardrail: Tool-level execution access control"
-          ],
-          "technical_details": [
-            "L8 Routing: inspects tool_name execute_sql inside body",
-            "Token Budgeting: tracks input/output token usage real-time",
-            "Protocol: JSON-RPC 2.0 over HTTP/2 and gRPC"
-          ],
-          "potential_impact": "შემცირდება აგენტების მიერ ბიუჯეტის უეცარი ამოწურვა და გაიზარდება MCP ინსტრუმენტების უსაფრთხოება.",
-          "action_type": "LEARN",
-          "action": "გაეცანი MCP JSON-RPC payload სტრუქტურას და დაწერე Middleware, რომელიც აგენტის Tool Calling მოთხოვნებში ტოკენებს ითვლის.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "Envoy-მ დაამატა Layer 8 (MCP, A2A, JSON-RPC) და Layer 9 (UCP, Agent SDK) ტრაფიკის მართვა",
-            "ტრადიციული L7 პროქსი ვერ არჩევს 500K token prompt-ს მოკლე მოთხოვნისგან",
-            "ახალი არქიტექტურა ახორციელებს token-level rate limiting-ს და tool execution boundaries-ს"
-          ],
-          "interpretation": "LLM და MCP ტრაფიკის მართვა გადადის ქსელურ პროქსი შრეზე, რაც აგენტების არქიტექტურას უფრო უსაფრთხოს და მასშტაბირებადს ხდის.",
-          "uncertainty": "Open-source Envoy AI ფილტრების სრული ოპტიმიზაცია და მცირე პროექტებში დანერგვის სირთულე.",
-          "counter_argument": "მცირე აგენტური სისტემებისთვის Envoy პროქსის დამატება ზედმეტ ინფრასტრუქტურულ სირთულეს და დაყოვნებას ქმნის.",
-          "strategic_assessment": "ისწავლე L8 payload inspection და Token-budget rate limiting პრინციპები, რადგან საწარმოო აგენტები ამ შრეს მოითხოვენ.",
-          "time_horizon": "mid-term",
-          "what_could_change": "LLM API Gateway-ები ჩანაცვლდება Envoy-ზე დაფუძნებული ღია სტანდარტებით, რომლებიც MCP და A2A პროტოკოლებს პირდაპირ პროქსი დონეზე გაფილტრავენ.",
-          "risks": [
-            "Envoy-ს კონფიგურაციის სირთულე",
-            "დამატებითი Latency სესიურ მულტი-ტურნ ლუპებში"
-          ],
-          "non_obvious_opportunity": "შექმენი მცირე Python/FastAPI reverse proxy, რომელიც MCP JSON-RPC მოთხოვნებიდან Tool Name-ს და Token Budget-ს წაიკითხავს.",
-          "fit_assessment": "იდეალურად ერგება მომხმარებლის მიზანს — ისწავლოს MCP ინფრასტრუქტურა და აგენტების პროტოკოლების მართვა."
-        },
-        {
-          "event_id": "evt-openai-research-acceleration-jagged-frontier",
-          "title": "OpenAI ემპირიული ანგარიში: კოდირების აგენტების ეფექტურობა და Jagged Frontier",
-          "category": "AI Research / Agent Architecture",
-          "primary_url": "https://openai.com/index/research-acceleration-jagged-frontier",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 10,
-          "confidence": 95,
-          "tldr": "OpenAI-ს მონაცემებით, აგენტები 2-4 საათიან დავალებებს 46%-ით ასრულებენ, თუმცა Inference კოდზე მხოლოდ 25%-იანი წარმატება აქვთ.",
-          "what_happened": "OpenAI-მ გამოაქვეყნა კვლევა, თუ როგორ აჩქარებენ კოდირების აგენტები რეალურ R&D ციკლს.",
-          "what_changed": "აგენტები აღარ არიან უბრალოდ autocomplete — ისინი ავტონომიურად მართავენ ტესტებსა და მონიტორინგს, თუმცა არქიტექტურულად სუსტები არიან.",
-          "why_it_matters": "აგენტური ინჟინერიის სწორი მიმართულებაა მონიტორინგის და ლოგების ანალიზის ავტომატიზაცია.",
-          "key_takeaways": [
-            "მონიტორინგის ავტომატიზაცია 79%-იანი ეფექტურობით ყველაზე საიმედო სცენარია",
-            "Inference და Serving stack-ის წერა კვლავ ადამიანის ჩართულობას მოითხოვს (25%)",
-            "აგენტების გამოყენება უთანაბროა (Jagged Frontier) — სჭიროა მკაცრი Scope control"
-          ],
-          "technical_architecture": [
-            "Autonomous Task Loop: Execution -> Verification -> Logging",
-            "Human-in-the-loop Gatekeeper for inference code stack",
-            "API Usage Tracking Engine for high-tier agents"
-          ],
-          "technical_details": [
-            "Task uplift: 23% to 46% for 2-4h work",
-            "Sub-task breakdown: 79% monitoring vs 25% inference code",
-            "Daily usage ceiling: median $2,400 to 90th percentile $23K"
-          ],
-          "potential_impact": "შემცირდება დროის დანახარჯი დებორდინგსა და ლოგების ანალიზზე, თუ აგენტს სწორ ფუნქციას მივცემთ.",
-          "action_type": "BUILD",
-          "action": "ააგე GitHub Action სკრიპტი, რომელიც ჩაფლავებული Integration Test-ების ლოგებს LLM API-ს გადასცემს და Root Cause-ს აბრუნებს.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "2-4 საათიანი კვლევითი დავალებების ავტონომიური შესრულება გაიზარდა 23%-იდან 46%-მდე",
-            "აგენტების წარმატება: 79% training monitoring-ზე, 35% launch-ზე, 25% inference კოდის წერაზე",
-            "მკვლევარების 90-ე პერსენტილის დღიური API ხარჯი $23,000-ს აღწევს"
-          ],
-          "interpretation": "კოდინგ-აგენტები შესანიშნავია მონიტორინგსა და სტანდარტულ სკრიპტებში, მაგრამ რთულ არქიტექტურულ და საინფერენსო კოდზე ადამიანის ჩართულობა კვლავ კრიტიკულია.",
-          "uncertainty": "შედეგები ეფუძნება OpenAI-ს შიდა ინფრასტრუქტურას და frontier მოდელების უსასრულო ბიუჯეტს.",
-          "counter_argument": "მაღალი წარმატების მაჩვენებლები მიღწეულია ძვირადღირებული compute-ის ხარჯზე, რაც ხელმიუწვდომელია მცირე დეველოპერებისთვის.",
-          "strategic_assessment": "ფოკუსირდი აგენტების შექმნაზე, რომლებიც მეთვალყურეობას და მონიტორინგს აკეთებენ (79% success rate), ნაცვლად რთული კოდის გენერაციისა.",
-          "time_horizon": "short-term",
-          "what_could_change": "პროგრამული უზრუნველყოფის ინჟინრიაში დეველოპერის როლი გადავა კოდის წერიდან აგენტების მონიტორინგსა და ვერიფიკაციაზე.",
-          "risks": [
-            "მაღალი API ხარჯები უსასრულო ლუპების დროს",
-            "დაბალი ეფექტურობა ლოკალურ Inference stacks-ზე"
-          ],
-          "non_obvious_opportunity": "შექმენი დაბალხარჯიანი Telegram ბოტი, რომელიც GitHub Actions CI/CD ლოგებს აანალიზებს და ავტომატურ ფიქსებს სთავაზობს.",
-          "fit_assessment": "ეხმარება 16 წლის დეველოპერს გაიგოს, თუ სად აქვს აგენტს რეალური უპირატესობა და სად სჭირდება ადამიანის კონტროლი."
-        },
-        {
-          "event_id": "evt-google-cloud-api-key-security-adc",
-          "title": "Google Cloud პრაქტიკული სახელმძღვანელო: API Key-ების უსაფრთხოება და ADC მიგრაცია",
-          "category": "უსაფრთხოება და ინფრასტრუქტურა",
-          "primary_url": "https://cloud.google.com/blog/topics/developers-practitioners/how-to-fix-your-teams-api-keys",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 10,
-          "source_quality": 9,
-          "confidence": 95,
-          "tldr": "Google-მა გამოაქვეყნა გზამკვლევი API Key-ებიდან Application Default Credentials-ზე გადასასვლელად და გაჟონვის თავიდან ასაცილებლად.",
-          "what_happened": "წარმოდგენილია პრაქტიკული ინსტრუმენტები და CI/CD სკანერი API key-ების გაჟონვის აღმოსაჩენად და Secret Manager-ში გადასაყვანად.",
-          "what_changed": "ნედლი API key-ების .env ფაილებში შენახვა იცვლება Service Account-ებითა და ავტომატური spend limit-ებით.",
-          "why_it_matters": "ნებისმიერი AI პროექტი, რომელიც პროდაქშენში მიდის, პირველ რიგში უსაფრთხო Credential Management-ს მოითხოვს.",
-          "key_takeaways": [
-            "API Key არ უნდა იყოს შენახული Git რეპოზიტორიაში ან კლიენტის კოდში",
-            "გამოიყენე Application Default Credentials (ADC) ლოკალური დეველოპმენტისთვის",
-            "დაამატე Secret Manager და Spending Caps ყველა AI API პროვაიდერთან"
-          ],
-          "technical_architecture": [
-            "CI/CD Secret Scanner: regex filter for Google/OpenAI key patterns",
-            "Application Default Credentials (ADC) authentication flow",
-            "GCP Secret Manager integration with least-privilege IAM"
-          ],
-          "technical_details": [
-            "Scanner CLI: python -m api_key_scanner in GitHub Actions",
-            "Auth model: Service Account JSON / ADC vs Bearer token",
-            "Spend caps: Project-level quota limits and alerts"
-          ],
-          "potential_impact": "თავიდან აიცილებ გაჟონილი გასაღებების გამო ფინანსურ ზარალს და ისწავლი enterprise security-ს.",
-          "action_type": "APPLY",
-          "action": "დაამატე python-based API key scanner შენს GitHub რეპოზიტორიას pre-commit hook-ად.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Short-term Opportunity"
-          ],
-          "verified_facts": [
-            "ნედლი API Key არის Bearer Token spending limits-ის გარეშე, რომელიც ადვილად სკანირდება საჯარო რეპოზიტორიებიდან",
-            "გამოშენებულია open-source სკანერი CI/CD-ში API Key-ების გაჟონვის აღმოსაჩენად",
-            "რეკომენდებულია მიგრაცია Application Default Credentials (ADC) და Service Account-ებზე"
-          ],
-          "interpretation": "საწარმოო AI პროექტებში API Key-ების ჰარდკოდინგი კრიტიკული რისკია; აუცილებელია Secret Manager-ის და OAuth/ADC პატერნების გამოყენება.",
-          "uncertainty": "დამწყები დეველოპერებისთვის Service Account-ების და IAM როლების გამართვა ზრდის საწყის სირთულეს.",
-          "counter_argument": "სტუდენტურ და პროტოტიპულ პროექტებში direct API keys უფრო სწრაფია და რთული IAM იერარქია დროს კარგავს.",
-          "strategic_assessment": "ჩასვი ავტომატური API Key სკანერი შენს GitHub Actions pipeline-ში, რომ აირიდო ბიუჯეტის გაჟონვა.",
-          "time_horizon": "short-term",
-          "what_could_change": "API პროვაიდერები ეტაპობრივად გააუქმებენ static API keys-ს და გადავლენ short-lived OAuth token-ებსა და workload identity federation-ზე.",
-          "risks": [
-            "გაჟონილი API key-ით რამდენიმე წუთში ათასობით დოლარის დანახარჯი",
-            "CI/CD pipeline-ის ჩაფლავება არასწორი Secret scoping-ის გამო"
-          ],
-          "non_obvious_opportunity": "შექმენი უფასო pre-commit hook / GitHub Action, რომელიც ქართველი დეველოპერებისთვის Gemini და OpenAI Key-ების გაჟონვას ბლოკავს.",
-          "fit_assessment": "კრიტიკული უნარი 16 წლის დეველოპერისთვის — იცავს უფასო Tier API ბალანსს და აჩვენებს პროფესიონალურ Security შეგნებას."
-        },
-        {
-          "event_id": "evt-altra-test-llm-judge-validation",
-          "title": "AltRA-Test: LLM Judge-ების ვალიდაციის ახალი სტატისტიკური ტესტი",
-          "category": "AI Evaluation & საიმედოობა",
-          "primary_url": "https://huggingface.co/papers/2611.26073",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 8,
-          "confidence": 90,
-          "tldr": "HF-ზე გამოქვეყნდა AltRA-Test — სტატისტიკური ტესტი, რომელიც ადგენს, ჩაანაცვლებს თუ არა LLM Judge ადამიან ანოტატორს 100 ნიმუშზე.",
-          "what_happened": "ტექნიონის მკვლევრებმა წარადგინეს ბੂტსტრეპ-ტესტი, რომელიც ადარებს Inter-Annotator Agreement (IAA) მაჩვენებლებს.",
-          "what_changed": "LLM-ის, როგორც მსაჯის (Judge) გამოყენება ხდება სტატისტიკურად დასაბუთებული და არა სუბიექტური დაშვება.",
-          "why_it_matters": "აგენტებისა და RAG სისტემების შეფასებისას აუცილებელია ვიცოდეთ, რამდენად სანდოა ავტომატური Evaluator.",
-          "key_takeaways": [
-            "საკმარისია ~100 ტესტური ნიმუში LLM Judge-ის სავალიდაციოდ",
-            "არ მოითხოვს, რომ ყველა ნივთი ერთსა და იმავე ადამიანს ჰქონდეს შეფასებული",
-            "LLM შეფასებები ამართლებს შემთხვევების დაახლოებით ნახევარში — ტასკზეა დამოკიდებული"
-          ],
-          "technical_architecture": [
-            "Resampled mixed human-LLM bootstrap panel",
-            "Inter-annotator agreement (IAA) non-inferiority check",
-            "Statistical test of asymptotic level alpha"
-          ],
-          "technical_details": [
-            "Sample requirement: ~100 items with k annotations",
-            "Models tested: 18 LLMs across 20 datasets",
-            "Baseline requirement: 3 human annotations per subset item"
-          ],
-          "potential_impact": "გაიზრდება AI სისტემების საიმედოობა და შემცირდება ჰალუცინაციური შეფასებების რისკი.",
-          "action_type": "TRY",
-          "action": "გამოიყენე 20-30 ხელით შეფასებული პასუხი შენი აგენტისთვის და შეადარე შენი LLM Evaluator-ის ქულები ადამიანის ქულებს.",
-          "evidence": [],
-          "factuality_level": "single_source",
-          "classification": [
-            "Real Technical Skill",
-            "Real Business Opportunity"
-          ],
-          "verified_facts": [
-            "AltRA-Test ამოწმებს, შეუძლია თუ არა LLM-ს ადამიანის ჩანაცვლება აპროქსიმაციული ანოტაციისას",
-            "ტესტს არ სჭირდება საერთო ანოტატორები ყველა მონაცემზე, საკმარისია ~100 ელემენტი",
-            "შეფასებულია 18 LLM და 5 პრომპტინგის ტექნიკა 20 სხვადასხვა მონაცემთა ბაზაზე"
-          ],
-          "interpretation": "LLM-as-a-Judge არქიტექტურის დანერგვამდე აუცილებელია სტატისტიკური შემოწმება, ეთანხმება თუ არა LLM ადამიანურ შეფასებებს.",
-          "uncertainty": "ტესტი მოითხოვს მცირე რაოდენობის ადამიანურ ანოტაციებს (3 ანოტაცია თითო ელემენტზე baseline-ისთვის).",
-          "counter_argument": "ბიზნეს აგენტების უმეტესობას არ აქვს ადამიანური ანოტაციების ბაზა AltRA-Test-ის ჩასატარებლად.",
-          "strategic_assessment": "შექმენი მცირე Validation Pipeline, რომელიც შენს RAG ან Agent Evaluator LLM-ს ამოწმებს რეალურ მონაცემებზე.",
-          "time_horizon": "short-term",
-          "what_could_change": "ავტომატური LLM Evaluation ინსტრუმენტები დანერგავენ AltRA-Test-ს, რათა მომხმარებელს უთხრან, უსაფრთხოა თუ არა LLM Judge-ის ნდობა.",
-          "risks": [
-            "ცრუ ნდობა LLM Judge-ის მიმართ სტატისტიკური ტესტის გარეშე",
-            "ადამიანური ანოტაციების ნაკლებობა საწყის ეტაპზე"
-          ],
-          "non_obvious_opportunity": "შეთავაზე ადგილობრივ კომპანიებს LLM Evaluator Audit — შეამოწმე მათი AI სისტემების შეფასების სიზუსტე AltRA-Test-ით.",
-          "fit_assessment": "ძალიან პრაქტიკულია: 16 წლის დეველოპერს აძლევს მკაცრ ინსტრუმენტს თავისი აგენტების ხარისხის დასამტკიცებლად."
-        },
-        {
-          "event_id": "evt-llm-self-consistency-correlated-reasoning",
-          "title": "LLM საიმედოობის კვლევა: Self-Consistency სერტიფიკაცია კორელირებული მსჯელობისას",
-          "category": "AI Evaluation & საიმედოობა",
-          "primary_url": "https://arxiv.org/abs/2611.26592",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 8,
-          "actionability": 7,
-          "source_quality": 8,
-          "confidence": 90,
-          "tldr": "კვლევამ დაამტკიცა, რომ LLM-ის მრავალჯერადი sampling ერთი და იმავე პრომპტით არ ზრდის საიმედოობას კორელირებული მსჯელობის გამო.",
-          "what_happened": "მკვლევრებმა აჩვენეს, რომ Self-Consistency ტესტები ცდება, როდესაც LLM-ის მსჯელობის ბიჯები ერთმანეთთან კორელირებულია.",
-          "what_changed": "ერთ პრომპტზე მრავალი Rollout-ის გაშვების ნაცვლად, აუცილებელია Prompt-level გადანაწილება და მრავალფეროვანი პრეფიქსები.",
-          "why_it_matters": "აგენტების შეფასებისას და უმრავლესობით გადაწყვეტილების მიღებისას ტოკენების ხარჯი ოპტიმალურად უნდა განაწილდეს.",
-          "key_takeaways": [
-            "ერთსა და იმავე პრომპტზე 5-ზე მეტი rollout-ის გაკეთება ტოკენების კარგვაა",
-            "კორელაცია (rho) ზღუდავს ეფექტურ შერჩევას 1/rho დონეზე",
-            "Prompt-level e-process უზრუნველყოფს მართებულ სერტიფიკაციას"
-          ],
-          "technical_architecture": [
-            "Self-Consistency Evaluator with Intraclass Correlation (ICC) tracking",
-            "Prompt-level E-Process Accumulator",
-            "Multi-prompt Diversity Allocator"
-          ],
-          "technical_details": [
-            "Correlation metrics: rho=0.435 (GSM8K), rho=0.480 (AIME)",
-            "Effective sample size saturation: 1/rho limit",
-            "Single-unit error rate: 24% false cross on AIME vs 0% prompt-level"
-          ],
-          "potential_impact": "შემცირდება აგენტების Evaluation ხარჯები 50%+ -ით სწორი სემპლინგის არქიტექტურის წყალობით.",
-          "action_type": "LEARN",
-          "action": "წაიკითხე სემპლინგის სტრატეგიები და შეამოწმე შენს LLM loop-ში უცვლელი პრომპტით 5-ზე მეტჯერ ხომ არ იძახებ მოდელს.",
-          "evidence": [],
-          "factuality_level": "single_source",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "მსჯელობის Rollout-ები ხშირად დადებითად კორელირებულია (rho=0.43-0.48 GSM8K/AIME-ზე), რაც ურღვევს დამოუკიდებლობის დაშვებას",
-            "ერთ პრომპტზე დამატებითი Rollout-ები ვერ აღადგენს პოპულაციურ ვალიდობას ეფექტური შერჩევის ზომის ლიმიტის (1/rho) გამო",
-            "Prompt-level e-process პროცედურა აღადგენს ვალიდობას 1 rollout per prompt სტრატეგიით"
-          ],
-          "interpretation": "Self-Consistency (მრავალჯერადი პასუხის გენერირება და უმრავლესობის არჩევა) ერთი პრომპტის ფარგლებში ცდომილებას იძლევა, თუ კორელაცია არ არის გათვალისწინებული.",
-          "uncertainty": "კვლევა ძირითადად მათემატიკურ და მსჯელობის (GSM8K/AIME) ბენჩმარკებზეა ჩატარებული.",
-          "counter_argument": "პრაქტიკულ ბიზნეს აგენტებში მარტივი Majority Voting ხშირად საკმარისია და რთული e-process სტატისტიკა საჭირო არ არის.",
-          "strategic_assessment": "თუ აგენტში Self-Consistency-ს იყენებ, ნუ დახარჯავ ტოკენებს 10-ჯერ ერთსა და იმავე პრომპტზე — გამოიყენე Prompt Diversity.",
-          "time_horizon": "mid-term",
-          "what_could_change": "LLM Evaluation ჩარჩოები (LangSmith, Ragas) გადავლენ Prompt-level e-process ვალიდაციაზე ცრუ საიმედოობის თავიდან ასაცილებლად.",
-          "risks": [
-            "ტოკენების უსარგებლო ხარჯვა ერთ პრომპტზე მრავალჯერადი sampling-ისას",
-            "ცრუ დარწმუნებულობა აგენტის პასუხის სიზუსტეში"
-          ],
-          "non_obvious_opportunity": "დაწერე Python utility, რომელიც აგენტის სემპლინგისას პასუხების კორელაციას და ეფექტურ შერჩევის ზომას (1/rho) ითვლის.",
-          "fit_assessment": "ეხმარება მომხმარებელს გაიგოს Agent Evaluation-ისა და Self-Consistency-ს რეალური სტატისტიკური შეზღუდვები."
-        }
-      ],
-      "trends": [
-        "LLM და MCP ტრაფიკის ქსელურ (Envoy Proxy L8/L9) დონეზე მართვა და ტოკენების ბიუჯეტირება",
-        "კოდინგ-აგენტების სპეციალიზაცია: მაღალი ეფექტურობა მონიტორინგში (79%) და დაბალი ინფერენსის კოდირებაში (25%)",
-        "API Security-ს მკაცრი სტანდარტიზაცია: მიგრაცია static keys-იდან ADC და Service Account-ებზე",
-        "LLM-as-a-Judge და Self-Consistency შეფასების მათემატიკური და სტატისტიკური ვალიდაცია"
-      ]
-    },
     {
       "date": "2026-11-22",
       "summary": "დღევანდელი ანალიზი ფოკუსირდება აგენტების ხარჯების შემცირებასა და არქიტექტურულ ეფექტურობაზე. AWS-მა გამოაქვეყნა დეტერმინისტული წესებისა და LLM მსჯელობის ჰიბრიდული ჩარჩო, ხოლო Pro2 Agent-ის კვლევამ აჩვენა, რომ Problem State არქიტექტურა MLE-Bench-ზე რეკორდულ 76%-იან შედეგს აღწევს. Google-მა წარადგინა Google Calendar Remote MCP სერვერი, ხოლოს LangSmith-მა აგენტების API ხარჯების GitHub PR შედეგებზე მიბმის სისტემა გააშვა.",
@@ -10355,14 +10060,312 @@
         "აგენტების არქიტექტურაში გადასვლა უბრალო, მინიმალისტურ harness-ებზე რთული framework-ების ნაცვლად (Anthropic findings)",
         "MCP (Model Context Protocol) გაფართოება event-driven და ასინქრონული streaming არქიტექტურისკენ"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "summary": "Google-მა ოფიციალური Google Workspace Remote MCP Server-ები გამოაქვეყნა, რაც ბიზნეს აგენტების შექმნას უფასო API-ებით ამარტივებს. ახალმა კვლევებმა აჩვენა MCP Gateway-ების OverReach უსაფრთხოების ხარვეზი და Local Model-ების 8-რაუნდიანი Self-Adaptive Execution Loop-ის ეფექტურობა. ასევე წარმოდგენილია ai-memory პროტოკოლი კოდინგ აგენტების Cross-Harness მეხსიერებისთვის.",
+      "events": [
+        {
+          "event_id": "evt-google-workspace-mcp-servers-ga",
+          "title": "Google Workspace Remote MCP Server-ების ოფიციალური გაშვება და კონფიგურაცია",
+          "category": "აგენტების ინფრასტრუქტურა და MCP",
+          "primary_url": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 10,
+          "actionability": 10,
+          "source_quality": 9,
+          "confidence": 95,
+          "tldr": "Google-მა გამოაშვა ოფიციალური Remote MCP Server-ები Google Workspace სერვისებისთვის. ეს იძლევა საშუალებას აგენტებმა უსაფრთხოდ მართონ Gmail, Drive, Calendar და Tasks.",
+          "what_happened": "Google-მა გამოაქვეყნა Workspace Remote MCP Server-ების კონფიგურაციის ოფიციალური სახელმძღვანელო OAuth 2.0 ინტეგრაციით.",
+          "what_changed": "Custom REST API Integration -> Standardized Remote MCP Protocols for Google Enterprise Tools.",
+          "why_it_matters": "საშუალებას გაძლევთ შექმნათ მზა ბიზნეს აგენტები Google Cloud-ის უფასო Tier-ის გამოყენებით.",
+          "key_takeaways": [
+            "ცალკეული Remote MCP Server თითოეული Workspace პროდუქტისთვის",
+            "OAuth 2.0 AI-agent Client-ის მხარდაჭერა Google Cloud-ში",
+            "პირდაპირი ინტეგრაცია Claude Code, Antigravity და Custom MCP Client-ებთან"
+          ],
+          "technical_architecture": [
+            "Remote MCP Server Standard",
+            "OAuth 2.0 User Credentials",
+            "gwscli Command Line Utility"
+          ],
+          "technical_details": [
+            "OAuth 2.0 Scopes Validation",
+            "gcloud Components Update CLI",
+            "JSON-RPC Transport Layer"
+          ],
+          "potential_impact": "მკვეთრად ამცირებს Enterprise Automation აგენტების დეველოპმენტის დრო და ხარჯებს.",
+          "action_type": "BUILD",
+          "action": "გააშვეთ Google Workspace MCP სერვერი Google Cloud-ის უფასო პროექტში და დააკავშირეთ Telegram ბოტთან.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Real Business Opportunity",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "Google-მა გამოაშვა Remote MCP Server-ები Gmail, Drive, Docs, Sheets, Calendar, Chat და Tasks-ისთვის",
+            "ავტორიზაცია ხორციელდება OAuth 2.0 AI-agent client-ით Google Cloud Project-ის მეშვეობით",
+            "MCP Client-ები, როგორიცაა Claude და Antigravity, პირდაპირ უკავშირდებიან Remote Server-ებს"
+          ],
+          "interpretation": "Google Workspace-ის MCP სერვერები საშუალებას იძლევა აშენდეს რეალური ბიზნეს აგენტები კომპანიების ყოველდღიური პროცესების ავტომატიზაციისთვის უფასო ინფრასტრუქტურით.",
+          "uncertainty": "ზოგიერთი ინსტრუმენტი ჯერ კიდევ Preview რეჟიმშია და შესაძლოა დროებით მიუწვდომელი იყოს.",
+          "counter_argument": "OAuth 2.0 Token Management და Scope Permissions მოითხოვს ყურადღებას უსაფრთხოების რისკების გამო.",
+          "strategic_assessment": "დააკავშირეთ Google Workspace MCP სერვერები ლოკალურ აგენტთან რეალური Workflow-ების ავტომატიზაციისთვის.",
+          "time_horizon": "short-term",
+          "what_could_change": "ბიზნეს პროცესების ავტომატიზაცია გადავა Custom API სკრიპტებიდან სტანდარტიზებულ MCP ინტეგრაციებზე.",
+          "risks": [
+            "OAuth 2.0 Token Refresh და Expiration მართვა",
+            "მომხმარებლის მონაცემების ზედმეტი Scope-ების გაზიარება"
+          ],
+          "non_obvious_opportunity": "მცირე ბიზნესებისთვის ავტონომიური Telegram-to-Google Workspace ასისტენტების აწყობა ნულოვანი ბიუჯეტით.",
+          "fit_assessment": "იდეალურად ერგება 16 წლის დეველოპერს რეალური ბიზნეს აგენტების პორტფოლიოს შესაქმნელად."
+        },
+        {
+          "event_id": "evt-looplab-self-adaptive-agent-oracle-gap",
+          "title": "LoopLab: ლოკალური მოდელების Self-Adaptive Execution Loop და Oracle Gap",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://arxiv.org/html/2612.06859v1",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 9,
+          "actionability": 9,
+          "source_quality": 8,
+          "confidence": 92,
+          "tldr": "LoopLab-ის კვლევამ აჩვენა, რომ ლოკალური 122B მოდელი 8-რაუნდიანი Execution Loop-ით ჯობნის Single-Pass Frontier მოდელებს, თუმცა აწყდება Oracle Gap-ის პრობლემას.",
+          "what_happened": "Deakin University-მ წარადგინა LoopLab harness, სადაც შეაფასა ლოკალური მოდელების Self-Adaptive კოდის რევიზია AstroVisBench-ზე.",
+          "what_changed": "Single-Pass Prompting -> Max 8-Round Execution Feedback Loop with Best-State Selection.",
+          "why_it_matters": "ამცირებს ძვირადღირებულ API-ებზე დამოკიდებულებას და გიჩვენებთ, როგორ ააგოთ ეფექტური Self-Adaptive Harness.",
+          "key_takeaways": [
+            "122B მოდელი 8 რაუნდში აღწევს SOTA Frontier მოდელების სიზუსტეს",
+            "მე-8 რაუნდის შემდეგ გაუმჯობესების მარჟა ნულდება",
+            "Best-Round Selection ზრდის Error-Free შედეგებს 22.9%-ით"
+          ],
+          "technical_architecture": [
+            "LoopLab Agent Harness",
+            "Execution Feedback Evaluator",
+            "Best-State Commit Logic"
+          ],
+          "technical_details": [
+            "Revision Budget Cap <= 8",
+            "Oracle Gap Range 8.8%-35.7%",
+            "qwen3.5:122b vs qwen3.8:27b"
+          ],
+          "potential_impact": "აბსოლუტურად ცვლის კოდინგ აგენტების არქიტექტურას იაფი ლოკალური ინფრასტრუქტურის სასარგებლოდ.",
+          "action_type": "APPLY",
+          "action": "დაამატეთ თქვენს Python Agent Loop-ს 8-რაუნდიანი ლიმიტი და Best-Round State-ის შენახვის ლოგიკა.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "LoopLab-ის 8-რაუნდიანი Self-Adaptive Loop-ით Qwen 3.5 122B გაუტოლდა Gemini 3.1 Pro-ს და Claude Opus 5-ს",
+            "მე-8 რაუნდის შემდეგ Iterative Refinement-ით გაუმჯობესება სტატისტიკურად მნიშვნელოვანი აღარ არის",
+            "გამოვლინდა Oracle Gap (8.8%-35.7%): კოდი გაშვა შეცდომის გარეშე, თუმცა შედეგი მეცნიერულად მცდარი იყო"
+          ],
+          "interpretation": "ლოკალური ღია მოდელები იაფი Execution Feedback Loop-ით ჯობნიან Single-Pass Frontier მოდელებს, თუმცა საჭიროებენ Domain Verification Checker-ებს.",
+          "uncertainty": "Oracle Gap-ის შევსება ვერ ხდება მხოლოდ კოდის გაშვების ტესტებით (Runtime Exceptions).",
+          "counter_argument": "Best-Round Selection (და არა ბოლო რაუნდი) ზრდის Output Accuracy-ს 15.8%-ით დამატებითი ხარჯის გარეშე.",
+          "strategic_assessment": "შეზღუდეთ Agent Execution Refinement Loop 8 რაუნდამდე და დანერგეთ Best-Round Commit ლოგიკა.",
+          "time_horizon": "short-term",
+          "what_could_change": "ძვირი Frontier LLM-ების ნაცვლად აგენტები გამოიყენებენ იაფ Local/Open-Weight Models + Execution Feedback Harness-ს.",
+          "risks": [
+            "Infinite Execution Loops და ტოკენების გადახარჯვა",
+            "Silent Semantic Errors (Oracle Gap) ვალიდაციის გარეშე"
+          ],
+          "non_obvious_opportunity": "Domain-specific Output Verifier-ების შექმნა Python კოდინგ აგენტებისთვის.",
+          "fit_assessment": "გაძლევთ საშუალებას იაფ ლოკალურ მოდელებზე ან OpenRouter API-ზე ააგოთ ძლიერი Agentic Harness."
+        },
+        {
+          "event_id": "evt-ai-memory-cross-agent-handoff",
+          "title": "ai-memory: Cross-Harness გრძელვადიანი მეხსიერების პროტოკოლი კოდინგ აგენტებისთვის",
+          "category": "აგენტების ინფრასტრუქტურა და MCP",
+          "primary_url": "https://github.com/akitaonrails/ai-memory",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 9,
+          "source_quality": 8,
+          "confidence": 88,
+          "tldr": "შექმნილია open-source ინსტრუმენტი ai-memory, რომელიც ინახავს და გადასცემს გრძელვადიან მეხსიერებას 20-ზე მეტ კოდინგ აგენტს შორის (Claude Code, Codex, Cursor).",
+          "what_happened": "გამოქვეყნდა ai-memory პროტოკოლი, რომელიც საშუალებას იძლევა შეწყვიტოთ მუშაობა ერთ აგენტში და გააგრძელოთ მეორეში კონტექსტის დაკარგვის გარეშე.",
+          "what_changed": "Siloed Vendor Memory -> Standardized Cross-Harness Typed Handoff Protocol.",
+          "why_it_matters": "ზოგავს ტოკენებსა და დროს; საშუალებას გაძლევთ მონაცვლეობით გამოიყენოთ სხვადასხვა AI მოდელები და CLI ინსტრუმენტები.",
+          "key_takeaways": [
+            "თავსებადია 20+ Agent Harness-თან",
+            "Typed Protocol უზრუნველყოფს Handoff-ის ზუსტ გადაცემას",
+            "Cross-Project Profile ინახავს დეველოპერის პრეფერენციებს"
+          ],
+          "technical_architecture": [
+            "Cross-Harness Memory Protocol",
+            "Typed Handoff State Machine",
+            "Local Projection Sandbox"
+          ],
+          "technical_details": [
+            "ai-memory run codex CLI Command",
+            "Typed Session Ownership Claim",
+            "Local Transcript Privacy Protection"
+          ],
+          "potential_impact": "ხსნის Vendor Lock-in-ს AI კოდინგ ინსტრუმენტების ბაზარზე.",
+          "action_type": "TRY",
+          "action": "დააინსტალირეთ ai-memory ლოკალურად და გამოსცადეთ Handoff Claude Code-სა და Codex/Cursor-ს შორის.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Short-term Opportunity"
+          ],
+          "verified_facts": [
+            "ai-memory მხარს უჭერს 20-ზე მეტ Agent Harness-ს (Claude Code, Codex, Cursor, Gemini CLI, OpenCode)",
+            "Handoffs წარმოადგენს ტიპიზირებულ პროტოკოლს (Typed Protocol) ცალკეული მფლობელით (Owner), სადაც Session გადადის დანაკარგის გარეშე",
+            "პლატფორმა იყენებს ლოკალურ დროებით პროექციას (Temporary Local Projection) კონფიდენციალურობის დასაცავად"
+          ],
+          "interpretation": "სხვადასხვა AI ინსტრუმენტებს შორის კონტექსტის გაზიარება ხდება სტანდარტიზებული, Open-Source Memory Layer-ის მეშვეობით.",
+          "uncertainty": "სხვადასხვა Agent Vendor-ების API განახლებებმა შესაძლოა დროებით დაარღვიოს Integration Hooks.",
+          "counter_argument": "ადგილობრივი პროფილის ფაილები და Typed Protocols უზრუნველყოფენ Vendor-Independent არქიტექტურას.",
+          "strategic_assessment": "გამოიყენეთ ai-memory სხვადასხვა კოდინგ აგენტებს შორის მუშაობის გასაგრძელებლად ხელახალი განმარტებების გარეშე.",
+          "time_horizon": "short-term",
+          "what_could_change": "მრავალ-აგენტიანი სამუშაო ნაკადები აღარ იქნებიან ჩაკეტილი ერთი Vendor-ის (მაგ. Cursor) ეკოსისტემაში.",
+          "risks": [
+            "Session State Corruption სხვადასხვა Harness-ის კონფლიქტისას",
+            "ლოკალური კონტექსტური ფაილების გაბერვა"
+          ],
+          "non_obvious_opportunity": "საკუთარი Agent CLI Tools-ების ინტეგრაცია ai-memory პროტოკოლთან GitHub-ზე პორტფოლიოსთვის.",
+          "fit_assessment": "იდეალური ინსტრუმენტი მცირე ბიუჯეტით მრავალი უფასო/Open CLI აგენტის ერთად გამოსაყენებლად."
+        },
+        {
+          "event_id": "evt-mcp-overreach-gateway-security",
+          "title": "OverReach: MCP Tool Calls-ის უსაფრთხოების ხარვეზები Authorization Gateway-ებში",
+          "category": "აგენტის არქიტექტურა და უსაფრთხოება",
+          "primary_url": "https://arxiv.org/html/2612.04826v1",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 8,
+          "confidence": 90,
+          "tldr": "კვლევამ აჩვენა, რომ ნებადართულმა MCP Tool Call-ებმა შესაძლოა გაჟონოს სხვა მომხმარებლის კერძო მონაცემები Backend-ის მიერ დაკავშირებული ობიექტების დაბრუნებისას.",
+          "what_happened": "მკვლევარებმა გამოავლინეს OverReach ხარვეზი MCP Gateway-ებში (ToolHive, agentgateway), სადაც ავტორიზებული მოთხოვნა პრივიเลგიურ მონაცემებს აბრუნებს.",
+          "what_changed": "Argument-Only Inspection -> Dual-Sided Verification (Request Validation + Response Sanitization).",
+          "why_it_matters": "Multi-user ბიზნეს აგენტების აგებისას მონაცემების გაჟონვა უდიდესი რისკია; ეს კვლევა იძლევა პრაქტიკულ გადაჭრის გზას.",
+          "key_takeaways": [
+            "MCP Gateway-ები ვერ იცავენ Backend Relational Object-ების გაჟონვისგან",
+            "Project Token-ები ეფექტურად ბლოკავენ Cross-Project Side Effects-ს",
+            "Placeholder Injection აგენტს ინფორმირებულს ტოვებს მონაცემების გაჟონვის გარეშე"
+          ],
+          "technical_architecture": [
+            "MCP Security Gateway",
+            "Response Proxy Filter",
+            "Scoped Identity Tokens"
+          ],
+          "technical_details": [
+            "OverReach Detection Oracle",
+            "Placeholder Object Replacement",
+            "Project-Scoped Token Constraints"
+          ],
+          "potential_impact": "ხდება ახალი სტანდარტი Enterprise MCP Deployments და Agent Guardrails-ისთვის.",
+          "action_type": "LEARN",
+          "action": "შეისწავლეთ OverReach პატერნი და დაამატეთ Response Sanitization Middleware თქვენს MCP სერვერში.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "MCP Gateway-ები (ToolHive, agentgateway) ამოწმებენ მხოლოდ ინსტრუმენტის სახელსა და არგუმენტებს, მაგრამ არა პასუხის შინაარსს",
+            "Gitea-ზე ჩატარებულ ტესტებში 10-იდან 10 შემთხვევაში აგენტმა მიიღო სხვა მომხმარებლის კერძო მონაცემები get_blocked_by გამოძახებით",
+            "Project-scoped Token-ების გამოყენებამ GitLab-ზე სრულად აღკვეთა Cross-Project მონაცემების გაჟონვა"
+          ],
+          "interpretation": "მხოლოდ Tool Calling-ის არგუმენტების შემოწმება საკმარისი არ არის; აგენტის უსაფრთხოებისთვის აუცილებელია Response-side Filtering და Least-Privilege Scoping.",
+          "uncertainty": "Response Filtering-მა შესაძლოა გამოიწვიოს LLM აგენტის მიერ არსებული დამოკიდებულებების უარყოფა (False Negatives).",
+          "counter_argument": "Placeholder-ების ჩასმა გაჟონილი ობიექტების ნაცვლად ინარჩუნებს აგენტის მსჯელობის ლოგიკას მონაცემების დაფარვით.",
+          "strategic_assessment": "დანერგეთ Response Sanitize Filter და Project Scoped Credentials თქვენს MCP Gateway არქიტექტურაში.",
+          "time_horizon": "mid-term",
+          "what_could_change": "MCP არქიტექტურა გადავა Request Verification-იდან Response Inspection და Placeholder Injection სტანდარტებზე.",
+          "risks": [
+            "Response-side Regex/Filter-ების მიერ ვალიდური მონაცემების წაშლა",
+            "LLM აგენტის Hallucination მონაცემების ნაკლებობის გამო"
+          ],
+          "non_obvious_opportunity": "MCP Security Audit და Sanitization Proxy Middleware-ის შექმნა open-source ეკოსისტემისთვის.",
+          "fit_assessment": "აუცილებელი ცოდნა უსაფრთხო Production-Ready აგენტების ასაგებად, რაც გამოგარჩევთ სხვა დეველოპერებისგან."
+        },
+        {
+          "event_id": "evt-anthropic-capabilities-pretraining-loss-rl",
+          "title": "Anthropic: Pretraining Loss vs RL Capability Scaling და Frontier Pacing",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 7,
+          "actionability": 6,
+          "source_quality": 10,
+          "confidence": 95,
+          "tldr": "Anthropic-მა გამოაქვეყნა მოდელების Pretraining Loss მრუდი და განმარტა, რომ რეალური Agentic Capability იზრდება RL ეტაპზე.",
+          "what_happened": "ჯარედ კაპლანმა უპასუხა OpenAI-ს და წარმოადგინა Anthropic-ის ხედვა Frontier Models Capabilities pacing-ის შესახებ.",
+          "what_changed": "Focus on Pretraining Compute -> Focus on Post-Training RL Efficiency & ECI Metrics.",
+          "why_it_matters": "ადასტურებს, რომ ალგორითმული პროგრესი და RL მეთოდები უფრო მნიშვნელოვანია, ვიდრე უბრალოდ უზარმაზარი Compute.",
+          "key_takeaways": [
+            "Pretraining Loss ვერ ზომავს RL-ის მიერ მიღწეულ შესაძლებლობებს",
+            "Claude 2026 მოდელები იყენებენ <1e26 FLOPs Compute-ს",
+            "RL Scaling არის Capability Improvement-ის მთავარი დრაივერი"
+          ],
+          "technical_architecture": [
+            "Pretraining Loss Curve Analysis",
+            "Post-Training RL Alignment",
+            "Epoch Capabilities Index (ECI)"
+          ],
+          "technical_details": [
+            "FLOPs Boundary < 1e26",
+            "Goodharting Susceptibility in Loss",
+            "Perplexity Compression Metric"
+          ],
+          "potential_impact": "განსაზღვრავს AI Safety და Scaling Policy-ების მომავალს მომდევნო 3-5 წლის განმავლობაში.",
+          "action_type": "LEARN",
+          "action": "წაიკითხეთ Anthropic-ის სტატია და გაანალიზეთ ECI მეტრიკის მნიშვნელობა Agent Post-Training პროცესში.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "Anthropic-ის Chief Science Officer-მა ჯარედ კაპლანმა გამოაქვეყნა Claude მოდელების Pretraining Loss Trend",
+            "დიდი მასშტაბის Reinforcement Learning (RL) ზრდის ECI შესაძლებლობებს Pretraining Loss-ის ცვლილების გარეშე",
+            "2026 წლის Claude მოდელების უმეტესობა გაწვრთნილია <1e26 FLOPs გამოთვლითი სიმძლავრით"
+          ],
+          "interpretation": "მოდელების რეალური შესაძლებლობების ნახტომი ხდება Post-Training RL ეტაპზე და არა მხოლოდ Pretraining Compute-ის გაზრდით.",
+          "uncertainty": "მოდელების Pacing Framework-ების შეთანხმება Frontier Lab-ებს შორის ჯერ კიდევ განხილვის პროცესშია.",
+          "counter_argument": "Pretraining Loss-ის შეზღუდვამ შესაძლოა ლაბორატორიები აიძულოს გადავიდნენ უფრო აგრესიულ RL Scaling-ზე.",
+          "strategic_assessment": "ფოკუსირდით Post-Training, Reinforcement Learning და Prompting Harnesses-ზე და არა მხოლოდ მოდელის ზომაზე.",
+          "time_horizon": "long-term",
+          "what_could_change": "მოდელების შეფასების სტანდარტები გადავა Loss Perplexity-იდან Epoch Capabilities Index (ECI) და RL Benchmarks-ზე.",
+          "risks": [
+            "RL Optimization-ის დროს Goodhart's Law-ის ეფექტი",
+            "Recursive Self-Improvement-ის კონტროლის დაკარგვა"
+          ],
+          "non_obvious_opportunity": "RL-driven Harness Validation Environment-ების შექმნა აგენტების შესაფასებლად.",
+          "fit_assessment": "ეხმარება ფუნდამენტური AI Scaling Dynamics-ის გაგებაში, რაც აუცილებელია გრძელვადიანი AI ინჟინრისთვის."
+        }
+      ],
+      "trends": [
+        "Google Workspace და Enterprise ინფრასტრუქტურის სრული გადასვლა Remote MCP Server სტანდარტზე",
+        "MCP Security: Gateway verification-იდან Response-Side Inspection-ზე გადასვლა OverReach რისკების გამო",
+        "Local Models + 8-Round Self-Adaptive Loops-ის მიერ Frontier Models-ის ჩანაცვლება Execution tasks-ში",
+        "Cross-Harness Long-Term Memory პროტოკოლების პოპულარიზაცია CLI აგენტებში"
+      ]
     }
   ],
   "learning_queue": [
-    "Implicit Program Invariants — როგორ ვაიძულოთ LLM იაზროვნოს კოდის შექმნილ წესებზე crash oracles-ის გარეშე (Anthropic paper)",
-    "MCP Server Event Streaming — server.event() და Webhook architecture აგენტების ასინქრონული კავშირისთვის",
-    "Amazon Bedrock / OpenRouter-ზე open weight მოდელების Prompt Caching და Latency ოპტიმიზაცია"
+    "Google Cloud OAuth 2.0 AI-agent Client-ის კონფიგურაცია Remote MCP Server-ებისთვის",
+    "OverReach Vulnerability Patterns და Sanitization Techniques MCP Gateway-ებში",
+    "LoopLab Self-Adaptive Execution Pattern და Best-Round Commit Logic-ის იმპლემენტაცია Python-ში"
   ],
-  "last_run": "2026-12-06T18:30:25.568303+00:00",
+  "last_run": "2026-12-07T23:33:31.651067+00:00",
   "seen_dedup_keys": [
     "arxiv:2609.17708",
     "arxiv:2609.19128",
@@ -10542,12 +10545,14 @@
     "arxiv:2612.03154",
     "arxiv:2612.00802",
     "arxiv:2612.04874",
-    "arxiv:2612.06322"
+    "arxiv:2612.06322",
+    "arxiv:2612.06859",
+    "arxiv:2612.04826"
   ],
   "last_report_files": {
-    "markdown": "data/reports/2026-12-06/report.md",
-    "json": "data/reports/2026-12-06/report.json",
-    "newsletter": "data/reports/2026-12-06/newsletter.md",
-    "social": "data/reports/2026-12-06/social_posts.txt"
+    "markdown": "data/reports/2026-12-07/report.md",
+    "json": "data/reports/2026-12-07/report.json",
+    "newsletter": "data/reports/2026-12-07/newsletter.md",
+    "social": "data/reports/2026-12-07/social_posts.txt"
   }
 }
