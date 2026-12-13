@@ -502,7 +502,9 @@
     "https://arxiv.org/abs/2612.17333",
     "https://arxiv.org/abs/2612.17319",
     "https://openai.com/index/introducing-gpt-6-3-astra",
-    "https://www.anthropic.com/news/risk-report-updates"
+    "https://www.anthropic.com/news/risk-report-updates",
+    "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning",
+    "https://aws.amazon.com/blogs/machine-learning/building-a-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedrock-agentcore"
   ],
   "seen_event_ids": [
     "evt-gpt6-astra-launch",
@@ -926,123 +928,11 @@
     "evt-mini-frontier-lab-rsi-benchmark",
     "evt-opsd-thinking-collapse-paper",
     "evt-openai-gpt-6-3-astra-release",
-    "evt-anthropic-model-7-rd-risk-update"
+    "evt-anthropic-model-7-rd-risk-update",
+    "evt-aws-rl-db-agents-mcp-optimization",
+    "evt-aws-bedrock-agentcore-idp-eval"
   ],
   "events": [
-    {
-      "event_id": "evt-agent-autonomous-self-improvement-framework",
-      "title": "Do LLM Agents Still Need to Be Told How to Self-Improve? ავტონომიური Self-Improvement ჩარჩო",
-      "category": "AI Research / Agent Architecture",
-      "primary_url": "https://arxiv.org/abs/2611.23219",
-      "supporting_urls": [],
-      "importance": 9,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 8,
-      "confidence": 90,
-      "tldr": "ახალი კვლევა აჩვენებს, რომ LLM აგენტებს შეუძლიათ საკუთარი სწავლის ალგორითმის შექმნა ტექსტური არტეფაქტების ავტონომიური განახლებით.",
-      "what_happened": "MIT-ის მკვლევრებმა შექმნეს ჩარჩო, სადაც აგენტი თავად მართავს საკუთარ კონტექსტს და გამოცდილებას.",
-      "what_changed": "Hardcoded Reflective Loops -> Autonomous Context Artifact Updating.",
-      "why_it_matters": "საშუალებას გაძლევთ ააგოთ თვითგაუმჯობესებადი ბიზნეს აგენტები რთული მოდელის ტრენინგის გარეშე.",
-      "key_takeaways": [
-        "LLM აგენტები ავტონომიურად ქმნიან Self-Regulated Learning სტრატეგიებს",
-        "ტექსტური არტეფაქტები გადატანადია სხვადასხვა ამოცანებსა და გარემოში",
-        "არ არის საჭირო model weight updates; საკმარისია context mutation"
-      ],
-      "technical_architecture": [
-        "Frozen LLM Agent + Execution Environment + Text Context Editor",
-        "Context-based optimization გარეგანი Real-World Data-ს გარეშე",
-        "Self-generated curriculum ტექსტური არტეფაქტების სერიით"
-      ],
-      "technical_details": [
-        "Compute budget constraint enforcement",
-        "Text document mutation primitives",
-        "Zero-shot artifact transfer across 3D benchmarks"
-      ],
-      "potential_impact": "შემცირდება Prompt Engineering-ის საჭიროება; აგენტები თავად მოარგებენ ინსტრუქციებს საკუთარ შეცდომებს.",
-      "action_type": "BUILD",
-      "action": "დაამატეთ თქვენს Python აგენტს ინსტრუმენტი `update_memory(file_path, insight)`, რომლითაც ის შეცდომისას ინსტრუქციის ფაილს ჩაასწორებს.",
-      "evidence": [],
-      "factuality_level": "single_source",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "გაყინული (frozen) LLM აგენტი compute budget-ისა და ინსტრუმენტების გამოყენებით თავად აგებს Self-Learning ალგორითმს",
-        "აგენტი აგროვებს გამოცდილებას და ანახლებს ტექსტურ არტეფაქტებს გარეგანი loop-ის ან რეალური მონაცემების გარეშე",
-        "სწავლული ტექსტური არტეფაქტები წარმატებით გადადის ექსტერნალურ ბენჩმარკებსა და 3D ნავიგაციის ამოცანებში"
-      ],
-      "interpretation": "აგენტებს აღარ სჭირდებათ მყარად გაწერილი Prompt Engineering loops. საკმარისია მივცეთ მეხსიერების არტეფაქტების რედაქტირების ინსტრუმენტი და execution budget.",
-      "uncertainty": "კვლევა ჩატარებულია გეიმპლეის სიმულაციაში; რთულ ბიზნეს აგენტებში შეცდომების დაგროვების რისკი მაღალია.",
-      "counter_argument": "ადამიანის მიერ გაწერილი Reflection loops (მაგ. Reflexion) უფრო პროგნოზირებადია და ნაკლებ ტოკენს ხარჯავს.",
-      "strategic_assessment": "დანერგეთ აგენტებში საკუთარი Prompt/System Context-ის განახლების მექანიზმი Markdown ფაილების მეშვეობით.",
-      "time_horizon": "mid-term",
-      "what_could_change": "მყარი System Prompt-ები ჩანაცვლდება დინამიკური Markdown Knowledge Artifacts-ით, რომლებსაც აგენტი თავად ანახლებს.",
-      "risks": [
-        "Infinite reflection loop-ები, რომლებიც აცარიელებენ API ბიუჯეტს",
-        "არასწორი ნასწავლი პატერნების კასკადური დაგროვება"
-      ],
-      "non_obvious_opportunity": "აშენეთ Telegram ბოტი, რომელიც ყოველი შეცდომის შემდეგ ანახლებს ლოკალურ `instructions.md` ფაილს და იუმჯობესებს მომავალ პასუხებს.",
-      "fit_assessment": "ძალიან მაღალი შესაბამისობა: არ მოითხოვს მოდელის Fine-Tuning-ს, მუშაობს უფასო/იაფი API-ებით ლოკალური ფაილების რედაქტირებით."
-    },
-    {
-      "event_id": "evt-videonexus-perception-subagent-isolation",
-      "title": "VideoNexus: აღქმის (Perception) გამოყოფა აგენტის მსჯელობის (Reasoning) კონტექსტიდან",
-      "category": "აგენტის არქიტექტურა და წარმოება",
-      "primary_url": "https://huggingface.co/papers/2611.21392",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 9,
-      "source_quality": 8,
-      "confidence": 90,
-      "tldr": "VideoNexus-მა Sub-Agent Context Isolation-ით გაზარდა სიზუსტე და API ხარჯები 56%-ით შეამცირა.",
-      "what_happened": "შექმნა training-free ჩარჩო, სადაც sub-agent-ები იზოლირებულად ამუშავებენ მედიას და Planner-ს მხოლოდ Evidence-ს უბრუნებენ.",
-      "what_changed": "Dense Visual Context in Planner -> Compact Temporally Grounded Evidence Exchange.",
-      "why_it_matters": "გასწავლით Token Economy-ს: როგორ მართოთ კონტექსტი ისე, რომ API ლიმიტები არ ამოგეწუროთ.",
-      "key_takeaways": [
-        "Perception Sub-Agent-ები ინახავენ დეტალებს იზოლირებულ კონტექსტში",
-        "Planner იღებს მხოლოდ კომპაქტურ, გადამოწმებად ტექსტურ მტკიცებულებებს",
-        "API ხარჯები მცირდება 56%-ით, ხოლო სიზუსტე იზრდება 3.6 პუნქტით"
-      ],
-      "technical_architecture": [
-        "Planner + Perception Sub-Agents decoupled system",
-        "Native audio-video processing in isolated sub-contexts",
-        "Iterative search & verification through concise text evidence"
-      ],
-      "technical_details": [
-        "Accuracy on LVBench: 88.6%",
-        "Cost: 44% of baseline ReAct harness cost",
-        "Backbones tested: Gemini 3.8 Flash, Kimi K3"
-      ],
-      "potential_impact": "სტანდარტული გახდება Context Reduction Multi-Agent პატერნები ხარჯების ოპტიმიზაციისთვის.",
-      "action_type": "BUILD",
-      "action": "დაწერეთ Python სკრიპტი, სადაც Worker LLM ამოკლებს დიდ JSON ტექსტს და Main Agent-ს მხოლოდ 3 მთავარ პუნქტს უგზავნის.",
-      "evidence": [],
-      "factuality_level": "corroborated",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "VideoNexus არქიტექტურა გამოყოფს ვიზუალურ აღქმას (Perception Sub-Agents) ცენტრალური Planner-ისგან",
-        "Perception Sub-Agent-ები ამუშავებენ ნატიურ ვიდეოს იზოლირებულ კონტექსტში და Planner-ს უბრუნებენ კომპაქტურ ტექსტურ Evidence-ს",
-        "Gemini 3.8 Flash-ის ბაზაზე მიაღწია 88.6%-იან სიზუსტეს LVBench-ზე API ხარჯების 44%-მდე (56%-იანი ფასდაკლება) შემცირებით"
-      ],
-      "interpretation": "Sub-agent Context Isolation არის ეფექტური პატერნი: დიდი მონაცემების დამუშავება უნდა მოხდეს იზოლირებულ შვილებში, ხოლო Main Agent-ს მხოლოდ რეზიუმე გადაეცეს.",
-      "uncertainty": "მოითხოვს მულტი-აგენტური ორკესტრაციის სწორად გამართვას, რაც ზრდის Asynchronous Execution-ის სირთულეს.",
-      "counter_argument": "Single Long-Context Prompt (მაგ. Gemini 2.5/3.0 2M context) უფრო მარტივი დასაწერია და არ საჭიროებს sub-agent-ების მართვას.",
-      "strategic_assessment": "გამოიყენეთ Sub-Agents დიდი დოკუმენტების ან ლოგების დასამუშავებლად. ნუ ჩატვირთავთ Raw data-ს მთავარი აგენტის კონტექსტში.",
-      "time_horizon": "short-term",
-      "what_could_change": "მრავალსვლიანი აგენტები გადავლენ Hierarchical Token Reduction პატერნზე API ხარჯების რადიკალურად შესამცირებლად.",
-      "risks": [
-        "Sub-agent-ის მიერ კრიტიკული დეტალების გამოტოვება summarization-ის დროს",
-        "მრავალჯერადი API გამოძახების გამო გაზრდილი Time-to-First-Token"
-      ],
-      "non_obvious_opportunity": "შექმენით RAG Pipeline, სადაც Chunk Retriever-ის შემდეგ Sub-agent-ი ფილტრავს და ამოკლებს ტექსტს Main RAG Agent-ისთვის მიწოდებამდე.",
-      "fit_assessment": "ძალიან მნიშვნელოვანია: პირდაპირ აძლევს მკითხველს საშუალებას ააგოს იაფი აგენტები უფასო/იაფი LLM API Tier-ების ფარგლებში."
-    },
     {
       "event_id": "evt-agent-trust-infrastructure-ati-security",
       "title": "Agent Trust Infrastructure (ATI): Federated Identity და Attestation AI აგენტებისთვის",
@@ -6684,6 +6574,121 @@
       ],
       "non_obvious_opportunity": "ისწავლე AI Safety Evaluation ინსტრუმენტები (მაგ. Prompt Injection Detection), რათა შესთავაზო ბიზნესებს აგენტების აუდიტი.",
       "fit_assessment": "გვაძლევს კონტექსტს ინდუსტრიის მიმართულებაზე: AI Security ხდება უმთავრესი უნარი AI ინჟინრისთვის."
+    },
+    {
+      "event_id": "evt-aws-rl-db-agents-mcp-optimization",
+      "title": "AWS: მცირე DB აგენტების RL-ით ოპტიმიზაცია და MCP Tool-ებად ინტეგრაცია",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 10,
+      "actionability": 9,
+      "source_quality": 10,
+      "confidence": 95,
+      "tldr": "AWS-მა აჩვენა, რომ 27B მოდელის RL-ით გაწვრთნა SQL ამოცანებზე და MCP Tool-ად გამოძახება ტოკენების ხარჯს 75%-ით ამცირებს.",
+      "what_happened": "AWS-მა AgentCore RL Toolkit-ის გამოყენებით Qwen3.6-27B მოდელი მოარგო SQL და GraphQL ბაზებთან მუშაობას და განათავსა MCP Tool-ის სახით.",
+      "what_changed": "მონოლითური LLM prompting -> სპეციალიზებული იაფი DB აგენტი, რომელიც MCP პროტოკოლით უკავშირდება მთავარ ორკესტრატორს.",
+      "why_it_matters": "დაბალბიუჯეტიანი დეველოპერისთვის ეს არის გზა ააშენოს 75%-ით იაფი ბიზნეს აგენტები რთულ მონაცემთა ბაზებზე.",
+      "key_takeaways": [
+        "Qwen3.6-27B-ის სიზუსტე RL-ის შემდეგ გაიზარდა 47.8%-დან 73.2%-მდე",
+        "მთავარი მოდელის Token usage შემცირდა 75%-ით MCP Tool დელეგაციით",
+        "DuckDB და GraphQL ინტერფეისები უზრუნველყოფენ სწრაფ ლოკალურ ტესტირებას"
+      ],
+      "technical_architecture": [
+        "Sub-agent: Qwen3.6-27B fine-tuned via AgentCore RL Toolkit (ART)",
+        "Protocol: Model Context Protocol (MCP) server integration",
+        "Query Engine: DuckDB SQL engine for tabular evaluation"
+      ],
+      "technical_details": [
+        "Accuracy jump: 47.8% to 73.2%",
+        "Token reduction: 75% savings on orchestrator LLM",
+        "Evaluated tasks: 138 DB benchmark questions"
+      ],
+      "potential_impact": "შესაძლებელს ხდის მაღალი წარმადობის SQL/DB ბიზნეს აგენტების შექმნას მინიმალურ საოპერაციო ბიუჯეტში.",
+      "action_type": "BUILD",
+      "action": "ააგე მცირე FastAPI/Python MCP server, რომელიც DuckDB SQL მოთხოვნებს შეასრულებს და მთავარ agent loop-ს დაუკავშირდება.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Real Business Opportunity",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "RL-მა Qwen3.6-27B DB აგენტების სიზუსტე 47.8%-დან 73.2%-მდე გაზარდა 138 სატესტო კითხვაზე",
+        "მთავარი LLM-ის (Codex/GPT Astra) token usage შემცირდა 75%-ით MCP-ით დელეგირებისას",
+        "მონაცემთა ბაზების მოთხოვნები სრულდება DuckDB SQL და GraphQL API ინტერფეისებით"
+      ],
+      "interpretation": "დიდი LLM-ის მიერ SQL/DB მოთხოვნების პირდაპირი მართვა ძვირია; სპეციალიზებული მცირე აგენტების MCP-ით გამოძახება ქმნის იაფ და საიმედო multi-agent არქიტექტურას.",
+      "uncertainty": "RL-ით გაწვრთნილი სპეციალიზებული მოდელის generalize უნარი ახალ, უცნობ DB სქემებზე ჯერ კიდევ შეზღუდულია.",
+      "counter_argument": "მცირე მოდელების RL fine-tuning მოითხოვს ხარისხიან სატრენინგო dataset-ს, რაც ყოველთვის ხელმისაწვდომი არ არის.",
+      "strategic_assessment": "გამოიყენე multi-agent დელეგირების პატერნი: ძირითად LLM-ს მიეცი მხოლოდ ორკესტრაცია, ხოლო რთული SQL/API მოთხოვნები გადაეცი იაფ sub-agent-ებს MCP-ის საშუალებით.",
+      "time_horizon": "mid-term",
+      "what_could_change": "მონაცემთა ბაზებთან მომუშავე monolithic agent-ებს ჩაანაცვლებს იაფი, specialized MCP sub-agent-ების ქსელი.",
+      "risks": [
+        "არასაკმარისი სატრენინგო SQL მაგალითები",
+        "MCP Server latency ბევრი sub-agent-ის გამო"
+      ],
+      "non_obvious_opportunity": "შექმენი მცირე open-source Python MCP server, რომელიც SQL query execution-ს ლოკალურად დააზღვევს deterministic verifier-ით.",
+      "fit_assessment": "იდეალურად ერგება მომხმარებელს: საშუალებას იძლევა უფასო/იაფი API-ებით აიგოს რთული DB ბიზნეს აგენტები."
+    },
+    {
+      "event_id": "evt-aws-bedrock-agentcore-idp-eval",
+      "title": "AWS AgentCore IDP: დოკუმენტების ვალიდაციის დინამიური ევალუაციის ფრეიმვორკი",
+      "category": "AI Evaluation & საიმედოობა",
+      "primary_url": "https://aws.amazon.com/blogs/machine-learning/building-a-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedrock-agentcore",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 9,
+      "source_quality": 10,
+      "confidence": 90,
+      "tldr": "AWS-მა წარადგინა დოკუმენტების ვალიდაციის ფრეიმვორკი, სადაც ბიზნეს წესები JSON recipe-ით იწერება და MCP Tool-ებით მოწმდება.",
+      "what_happened": "AWS-მა შექმნა სერვერლეს არქიტექტურა, სადაც AI agent-ები JSON recipe-ის საფუძველზე ავტონომიურად იძახებენ MCP validation tool-ებს დოკუმენტების შესამოწმებლად.",
+      "what_changed": "მყარი კოდით დაწერილი rule engine-ები -> დინამიური JSON recipes + MCP validation tools.",
+      "why_it_matters": "საშუალებას გაძლევს შექმნა რეალური ბიზნეს აგენტი (მაგ. ინვოისების დამუშავება), რომელიც არ დაუშვებს ლოგიკურ შეცდომებს.",
+      "key_takeaways": [
+        "JSON recipe საშუალებას იძლევა ახალი წესები დაემატოს კოდის ხელახალი redeploy-ის გარეშე",
+        "Lambda ფუნქციები MCP tool-ებად გარდაიქმნება IAM ავტორიზაციით",
+        "Evaluation control plane უზრუნველყოფს აგენტის ნაბიჯების უწყვეტ მონიტორინგს"
+      ],
+      "technical_architecture": [
+        "Validation Layer: Post-processing evaluation via JSON schemas",
+        "Gateway: AgentCore Gateway converting AWS Lambda to MCP tools",
+        "Monitoring: AgentCore Evaluation traces for accuracy scoring"
+      ],
+      "technical_details": [
+        "Rule definition: Declarative JSON recipes for validation constraints",
+        "Tool discovery: Autonomous MCP tool mapping based on rules",
+        "Integrations: JSON/Text extractors to downstream DB"
+      ],
+      "potential_impact": "ზრდის AI დოკუმენტების დამუშავების საიმედოობას და ხსნის ბიზნეს პროცესების ავტომატიზაციის შესაძლებლობებს.",
+      "action_type": "APPLY",
+      "action": "დაამატე Pydantic-ზე დაფუძნებული validation step შენს Telegram bot pipeline-ში, რომელიც LLM JSON output-ს ბიზნეს წესებზე შეამოწმებს.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Real Business Opportunity"
+      ],
+      "verified_facts": [
+        "დოკუმენტების ვალიდაციის წესები განისაზღვრება JSON recipe ფორმატში კოდის შეცვლის გარეშე",
+        "AWS Lambda ფუნქციები ავტომატურად გარდაიქმნება MCP tool-ებად AgentCore Gateway-ს მეშვეობით",
+        "AgentCore Evaluations ამოწმებს აგენტის trace-ებს ლოგიკური შეცდომების აღმოსაჩენად"
+      ],
+      "interpretation": "ბიზნეს აგენტებს სჭირდებათ extraction-ის შემდგომი determininstic validation layer, რათა არასწორი LLM output-ები downstream ბიზნეს სისტემებში არ მოხვდეს.",
+      "uncertainty": "AgentCore Gateway-ს ნაწილი AWS enterprise სერვისებზეა დამოკიდებული, თუმცა JSON recipe პატერნი ლოკალურ open-source პროექტებშიც გადაიტანება.",
+      "counter_argument": "მარტივი regex/pydantic ვალიდაცია უფრო სწრაფია, ვიდრე agentic evaluation layer-ის დამატება.",
+      "strategic_assessment": "დაწერე Pydantic/JSON Schema-ზე დაფუძნებული validation engine, რომელიც LLM extraction-ის შემდეგ ამოწმებს ბიზნეს წესებს და იძლევა pass/fail score-ს.",
+      "time_horizon": "short-term",
+      "what_could_change": "hardcoded rule engine-ები ჩანაცვლდება დინამიური, natural language/JSON recipe-ზე დაფუძნებული validation agent-ებით.",
+      "risks": [
+        "დამატებითი latency ვალიდაციის ეტაპზე",
+        "არასაკმარისად მკაცრი validation rules JSON-ში"
+      ],
+      "non_obvious_opportunity": "შექმენი საჯარო GitHub შაბლონი Telegram bot-ისთვის, რომელიც მიღებულ ინვოისებს Pydantic validation-ით ამოწმებს.",
+      "fit_assessment": "პრაქტიკული ინსტრუმენტი ბიზნეს აგენტების საიმედოობის გასაზრდელად zero-cost ინფრასტრუქტურაზე."
     }
   ],
   "topics": {
@@ -6757,7 +6762,7 @@
     "AI Coding Tools / Agent Architecture": 2,
     "LLM API / Agent Frameworks": 1,
     "AI Research / LLM Infrastructure": 1,
-    "AI Research / Agent Architecture": 64,
+    "AI Research / Agent Architecture": 65,
     "AI Research / Agent Memory": 1,
     "AI Research / RAG & Embeddings": 1,
     "AI Evaluation / Agent Reliability": 1,
@@ -6804,7 +6809,7 @@
     "RAG & Database Architecture": 2,
     "აგენტის არქიტექტურა და Cost Optimization": 1,
     "აგენტების უსაფრთხოება და Sandbox": 3,
-    "AI Evaluation & საიმედოობა": 39,
+    "AI Evaluation & საიმედოობა": 40,
     "აგენტის არქიტექტურა და ხელსაწყოები": 4,
     "Long-Term Career Strategy": 1,
     "უსაფრთხოება და ღია კოდი": 1,
@@ -6846,185 +6851,6 @@
     "კარიერა და Open Source": 1
   },
   "reports": [
-    {
-      "date": "2026-11-26",
-      "summary": "AWS-მა წარმოადგინა WAF API და AI Security მართული წესები MCP და LLM Endpoint-ების დასაცავად. Konductor გთავაზობთ multi-agent SDLC ავტომატიზაციას კოდის დამოუკიდებელი შემოწმებით. აგრეთვე, MemoryAgentBench ზომავს LLM აგენტების გრძელვადიან მეხსიერებას მრავალჯერადი დიალოგის დროს.",
-      "events": [
-        {
-          "event_id": "evt-aws-konductor-multiagent-sdlc",
-          "title": "GitHub - aws-solutions/konductor: Open-Source AI Agent Framework მრავალაგენტიანი SDLC ავტომატიზაციისთვის",
-          "category": "აგენტის არქიტექტურა და წარმოება",
-          "primary_url": "https://github.com/aws-solutions/konductor",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 10,
-          "actionability": 9,
-          "source_quality": 8,
-          "confidence": 95,
-          "tldr": "AWS-მა გამოუშვა Konductor — open-source მრავალაგენტიანი ჩარჩო, რომელიც აერთიანებს PM, Architect, Developer და QA აგენტებს.",
-          "what_happened": "AWS Solutions-მა გამოაქვეყნა konductor რეპოზიტორია, რომელიც ავტომატიზებს კოდის წერის მთელ ციკლს სპეციალიზებული აგენტებით.",
-          "what_changed": "ადრე დეველოპერი手动 ატარებდა კოდს სხვადასხვა ჩატებს შორის, ხოლო ახლა ორკესტრატორი ავტომატურად გადასცემს არტეფაქტებს აგენტებს შორის.",
-          "why_it_matters": "გაძლევს მზა არქიტექტურულ პატერნს, თუ როგორ უნდა დააკავშირო რამდენიმე AI აგენტი ერთმანეთთან სერიოზული ამოცანების შესასრულებლად.",
-          "key_takeaways": [
-            "Konductor აერთიანებს პპროდუქტ მენეჯერს, არქიტექტორს, დეველოპერს და QA ინჟინერს ერთ სისტემაში.",
-            "თითოეული ფაზის შედეგი გადის დამოუკიდებელ შემოწმებას (Reviewer).",
-            "არ საჭიროებს დამატებით ინფრასტრუქტურას; ეფუძნება Kiro და Claude Code რუნტაიმებს."
-          ],
-          "technical_architecture": [
-            "orchestrator მართავს კონტექსტს და გადასცემს ამოცანებს სპეციალიზებულ სუბ-აგენტებს.",
-            "გამოიყენებს 79 სკილსა და 19 სტანდარტულ ოპერაციულ პროცედურას (SOPs)."
-          ],
-          "technical_details": [
-            "აერთიანებს k-product-manager, k-architect, k-developer და k-quality-assurance როლებს.",
-            "ავტომატურად ამოწმებს 50 ხაზზე მეტ კოდის ცვლილებებს ლინტერითა და ტესტებით."
-          ],
-          "potential_impact": "დეველოპერები შეძლებენ მოთხოვნიდან დასრულებულ რავილეველ კოდამდე მისვლას ხელით ჩარევის გარეშე, მინიმალური შეცდომებით.",
-          "action_type": "BUILD",
-          "action": "გადადგი კონდუქტორის რეპოზიტორია GitHub-იდან, შეისწავლე მისი AGENTS.md სტრუქტურა და აღწერე ერთი პატარა აგენტი შენი პერსონალური პროექტისთვის.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value",
-            "Real Business Opportunity"
-          ],
-          "verified_facts": [
-            "Konductor არის AWS Solutions-ის მიერ გამოშვებული open-source AI agent framework პროგრამული უზრუნველყოფის სასიცოცხლო ციკლის (SDLC)…",
-            "სისტემა შეიცავს სპეციალიზებულ აგენტებს: Product Manager, Architect, Developer და QA Engineer.",
-            "ორკესტრატორი ანაწილებს ამოცანებს და ამოწმებს თითოეულ ფაზას დამოუკიდებელი მიმოხილვით (Reviewer)."
-          ],
-          "interpretation": "ერთგენერატორიანი კოდირების ასისტენტების ეპოქა მთავრდება; რეალური პროდუქტიული ინჟინერია მოითხოვს მრავალაგენტიან ორკესტრაციას, სადაც როლები და შემოწმებები მკაცრად გამიჯნულია.",
-          "uncertainty": "კოდის ავტომატური გენერაციის დროს შესაძლებელია მრავალშრიანი აგენტების ტოკენების ხარჯი ძალიან მაღალი იყოს რეალური მცირე პროექტებისთვის.",
-          "counter_argument": "კოდის გენერაციისას მრავალი აგენტის ჩართვა ზრდის ლატენტობას და აძნელებს დებაგინგს, როცა შეცდომა ორკესტრაციის რომელიღაც შრეში იკარგება.",
-          "strategic_assessment": "გააანალიზე Konductor-ის არქიტექტურა GitHub-ზე. ეს არის ზუსტად ის პატერნი, რომელიც შენ შეგიძლია გამოიყენო საკუთარი აგენტური სისტემების ასაგებად უფასო API-ებით.",
-          "time_horizon": "mid-term",
-          "what_could_change": "პროგრამული უზრუნველყოფის დეველოპმენტში ადამიანის როლი გადაინაცვლებს ორკესტრაციასა და არქიტექტურულ ვერიფიკაციაზე, ხოლო კოდის წერას სრულად შეასრულებენ აგენტური გუნდები.",
-          "risks": [
-            "ტოკენების მაღალი მოხმარება რავალაგენტიანი ციკლის დროს",
-            "აგენტებს შორის კომუნიკაციის შეცდომები კომპლექსურ დავალებებზე"
-          ],
-          "non_obvious_opportunity": "შეგიძლია გამოიყენო Konductor-ის სტრუქტურული პატერნი შენივე თავისუფალი LLM მოდელებით (Llama/Qwen) და შექმნა მსუბუქი ლოკალური SDLC ორკესტრატორი.",
-          "fit_assessment": "ძალიან უხდება შენს მიზნებს, რადგან სწავლობ agent loops და state მართვას; Konductor არის საუკეთესო ღია კოდის არქიტექტურული ნიმუში შესასწავლად."
-        },
-        {
-          "event_id": "evt-aws-waf-ai-security-mcp",
-          "title": "AWS WAF AI Security და API Portal: MCP და LLM Endpoint-ების დაცვის მართული წესები",
-          "category": "აგენტების ინფრასტრუქტურა და MCP",
-          "primary_url": "https://aws.amazon.com/blogs/security/introducing-api-and-ai-security-on-aws-from-discovery-to-protection",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 10,
-          "confidence": 98,
-          "tldr": "AWS-მა გამოუშვა WAF API და AI Security მართული წესები MCP სერვერებისა და LLM Endpoint-ების დასაცავად.",
-          "what_happened": "AWS-მა წარმოადგინა API Portal და WAF მართული წესები API-ებისა და AI სერვერების აღმოსაჩენად და დასაცავად.",
-          "what_changed": "მანამდე MCP სერვერები დაცვის გარეშე იდგა Load Balancer-ების უკან, ხოლო ახლა ხელმისაწვდომია ავტომატური აღმოჩენა და უსაფრთხოების ფილტრაცია.",
-          "why_it_matters": "შენ სწავლობ MCP პროტოკოლს და აგენტების მშენებლობას; აგენტების უსაფრთხოების ცოდნა გაძლევს უპირატესობას.",
-          "key_takeaways": [
-            "API Portal ავტომატურად პოულობს LLM და MCP სერვერებს ორგანიზაციაში.",
-            "AWS WAF AI Security იცავს AI Endpoint-ებს არასანქცირებული გამოძახებისგან.",
-            "MCP და A2A კლიენტები კითხულობენ სერვერის ინსტრუქციებს tools/list პროტოკოლით."
-          ],
-          "technical_architecture": [
-            "API Portal ინტეგრირებულია Amazon API Gateway-თან და AWS Organizations-თან.",
-            "AWS WAF managed rule groups ამუშავებენ ტრაფიკს Application Load Balancer-ის წინ."
-          ],
-          "technical_details": [
-            "MCP კლიენტები იყენებენ tools/list მეთოდს ხელსაწყოების აღმოსაჩენად.",
-            "A2A სერვერები აქვეყნებენ Agent Card ფაილებს ავტომატური აღმოჩენისთვის."
-          ],
-          "potential_impact": "საოპერაციო გუნდები მიიღებენ ავტომატურ ხილვადობას AI ენდპოინტებზე, რაც ამცირებს იატაკქვეშა MCP სერვერების რისკებს.",
-          "action_type": "LEARN",
-          "action": "შეისწავლე როგორ მუშაობს MCP სერვერის tools/list პროტოკოლი და დაწერე Python სკრიპტი, რომელიც ამოწმებს შენი MCP სერვერის ენდპოინტების უსაფრთხოებას.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value",
-            "Real Business Opportunity"
-          ],
-          "verified_facts": [
-            "AWS-მა გამოუშვა API Portal რეგიონალური და ორგანიზაციული API და AI Endpoint-ების აღმოსაჩენად.",
-            "AWS WAF-ს დაემატა ორი ახალი მართული წესების ჯგუფი: API Security და AI Security.",
-            "AI სერვერები, როგორიცაა MCP და Agent2Agent (A2A), მუშაობენ Bedrock და EKS გარემოში."
-          ],
-          "interpretation": "AI აგენტების და MCP სერვერების მასობრივი გამოყენება ქმნის ახალ ევოლუციურ ზედაპირს უსაფრთხოების რისკებისთვის, რაც მოითხოვს ტრადიციული API WAF-ის გადასვლას AI-aware პროქსი და Gateway არქიტექტურაზე.",
-          "uncertainty": "უცნობია, რამდენად შეძლებს მართული წესების პაკეტი მორგებას ღია კოდის და თვითნაკეთი MCP სერვერების უნიკალურ JSON-RPC სტრუქტურებზე.",
-          "counter_argument": "მცირე პროექტებისთვის AWS WAF-ის სრული სტეკის გამართვა ძვირია და დეველოპერები უფრო მარტივ, ღია კოდის პროქსი გადაწყვეტილებებს ირჩევენ.",
-          "strategic_assessment": "ისწავლე MCP და Agent Gateway უსაფრთხოება ახლავე. აგენტების ეპოქაში ის ვინც უსაფრთხო და კონტროლირებად ინტეგრაციას აწყობს, ყველაზე ძვირადღირებული ინჟინერია.",
-          "time_horizon": "mid-term",
-          "what_could_change": "AI აგენტების ტრაფიკი გახდება ძირითადი ქსელური დატვირთვა, ხოლო MCP სერვერების ავტორიზაცია და Rate Limiting გახდება სტანდარტული ინფრასტრუქტურული მოთხოვნა.",
-          "risks": [
-            "ღრუბლოვანი WAF სერვისების მაღალი თვიური ხარჯები",
-            "MCP სერვერების დინამიური სქემების არასწორი ფილტრაცია"
-          ],
-          "non_obvious_opportunity": "შეგიძლია ააგო მსუბუქი, ღია კოდის MCP Proxy მცირე კომპანიებისთვის, რომლებიც ვერ იყენებენ ძვირიან AWS WAF სერვისებს.",
-          "fit_assessment": "იდეალურია შენი მიზნისთვის, რადგან MCP და აგენტების უსაფრთხოება არის ზუსტად ის სფერო, სადაც ტრადიციულ დეველოპერებს ცოდნა აკლია."
-        },
-        {
-          "event_id": "evt-memoryagentbench-evaluating-memory",
-          "title": "GitHub - HUST-AI-HYZ/MemoryAgentBench: ICLR 2026 ბენჩმარკი LLM აგენტების გრძელვადიანი მეხსიერების შესაფასებლად",
-          "category": "AI Evaluation & საიმედოობა",
-          "primary_url": "https://github.com/HUST-AI-HYZ/MemoryAgentBench",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 8,
-          "confidence": 95,
-          "tldr": "MemoryAgentBench (ICLR 2026) აფასებს აგენტების მეხსიერებას 4 კრიტერიუმით: ძიება, ტესტ-დროს სწავლება, გრძელი კონტექსტი და კონფლიქტების მოგვარება.",
-          "what_happened": "გამოქვეყნდა MemoryAgentBench რეპოზიტორია, რომელიც ტესტავს აგენტების მეხსიერების უნარებს Letta, Mem0 და Cognee ბიბლიოთეკების გამოყენებით.",
-          "what_changed": "ადრე აგენტების მეხსიერება იზომებოდა მარტივი RAG ტესტებით, ხოლო ახლა გამოიყენება მრავალსვლიანი ინკრემენტული დიალოგური სცენარები.",
-          "why_it_matters": "აგენტი, რომელსაც არ ახსოვს მომხმარებლის წინა ინსტრუქციები, არის უბრალოდ ჩვეულებრივი ჩატი. მეხსიერება არის ბიზნეს აგენტების საფუძველი.",
-          "key_takeaways": [
-            "მოიცავს 4 ძირითად კომპეტენციას: Accurate Retrieval, Test-Time Learning, Long-Range Understanding, Conflict Resolution.",
-            "ინტეგრირებულია Lettal და Mem0 ღია კოდის მეხსიერების ჩარჩოებთან.",
-            "იყენებს 'inject once, query multiple times' დიზაინის ფილოსოფიას ეფექტურობისთვის."
-          ],
-          "technical_architecture": [
-            "მუშაობს Python 3.10 და PyTorch გარემოში.",
-            "იყენებს Cognee და Letta არქიტექტურებს გრძელვადიანი მეხსიერების ინდექსირებისთვის."
-          ],
-          "technical_details": [
-            "მოითხოვს torch და numpy პაკეტებს (numpy<2 ვერსია კონფლიქტების თავიდან ასაცილებლად).",
-            "შეიცავს EventQA და FactConsolidation ახალ სინთეზურ დიალოგურ სატესტო ნაკრებებს."
-          ],
-          "potential_impact": "დეველოპერები შეძლებენ ობიექტურად გაზომონ და გააუმჯობესონ თავიანთი აგენტების მეხსიერების საიმედოობა.",
-          "action_type": "TRY",
-          "action": "დააკლონე MemoryAgentBench რეპოზიტორია და გაუშვი მისი საბაზისო ტესტი ადგილობრივად Mem0 ბიბლიოთეკის ინტეგრაციით.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value",
-            "Real Technical Skill"
-          ],
-          "verified_facts": [
-            "MemoryAgentBench არის ICLR 2026 კონფერენციაზე მიღებული ბენჩმარკი LLM აგენტების მეხსიერების შესაფასებლად.",
-            "ბენჩმარკი აფასებს ოთხ ძირითად კომპეტენციას: Accurate Retrieval (AR), Test-Time Learning (TTL), Long-Range Understanding (LRU) და…",
-            "პროექტი ინტეგრირებულია ცნობილ მეხსიერების ბიბლიოთეკებთან: Letta, Mem0 და Cognee."
-          ],
-          "interpretation": "აგენტების მთავარი შეზღუდვა დღეს არის არა ზოგადი ინტელექტი, არამედ გრძელვადიანი მეხსიერების მართვა მრავალჯერადი დიალოგების დროს. მეხსიერების არქიტექტურა ხდება აგენტების ინჟინერიის ცენტრი.",
-          "uncertainty": "ბენჩმარკის შედეგები ძლიერ არის დამოკიდებული გამოყენებულ LLM მოდელზე, რაც ართულებს სუფთა მეხსიერების ალგორითმის ეფექტურობის იზოლირებას.",
-          "counter_argument": "დღევანდელი კონტექსტური ფანჯრების ზრდა (მაგალითად 1M-token) ნაწილობრივ ხსნის გრძელვადიანი მეხსიერების პრობლემას და ხდის რთულ ვექტორულ მეხსიერებას ზედმეტს.",
-          "strategic_assessment": "გაეცანი MemoryAgentBench-ის კოდს და შეისწავლე როგორ მუშაობს Mem0 ან Cognee ბიბლიოთეკები. აგენტებს, რომლებსაც შენ აგებ, სჭირდებათ მყარი მეხსიერების შრე.",
-          "time_horizon": "mid-term",
-          "what_could_change": "სტატიკური RAG სისტემები შეიცვლება დინამიური აგენტური მეხსიერების მართვის სისტემებით, რომლებიც ავტომატურად ახლებენ ფაქტებს და წყვეტენ კონფლიქტებს.",
-          "risks": [
-            "მეხსიერების ბაზების სინქრონიზაციის სირთულეები",
-            "დღევანდელი მეხსიერების ჩარჩოების მაღალი დამოკიდებულება ძვირიან LLM მოდელებზე"
-          ],
-          "non_obvious_opportunity": "შეგიძლია შეიმუშაო ძალიან მსუბუქი, SQLite-ზე დაფუძნებული მახსოვრობის მოდული შენი აგენტებისთვის, რომელიც არ საჭიროებს მძიმე ბიბლიოთეკებს.",
-          "fit_assessment": "ძალიან გეხმარება, რადგან შენ გადმოიარე SQL და ახლა მოძრაობ tool calling-იდან agent loops და state მართვისკენ."
-        }
-      ],
-      "trends": [
-        "AI აგენტების უსაფრთხოება და Gateway არქიტექტურა ხდება კორპორატიული სტანდარტი",
-        "მრავალაგენტიანი ორკესტრაცია (Multi-Agent SDLC) ანაცვლებს ერთჯერად ჩატის ასისტენტებს",
-        "აგენტების გრძელვადიანი მეხსიერება და კონფლიქტების მოგვარება იზომება მკაცრი ბენჩმარკებით"
-      ]
-    },
     {
       "date": "2026-11-27",
       "summary": "დღევანდელი ანალიზი ფოკუსირდება კოდირების აგენტების რეალურ ეფექტურობაზე, დიფ-რიალიტი ბენჩმარკებსა და ვიზუალური მსჯელობის პროგრამულ მეთოდებზე. SWE-bench Verified კვლევამ აჩვენა, რომ კოდინგ აგენტების მეტი ცვლილება ტესტებსა (61%) და დოკუმენტაციას (13%) ეთმობა, ხოლო ავტომატური ტესტირებით diff-ის გაწმენდა (pruning) კოდის ხარისხს მკვეთრად ზრდის. პარალელურად, მტკიცდება, რომ ვიზუალური ამოცანების ამოხსნა Python კოდის გენერაციით 0.923 სიზუსტეს აღწევს და ვიდეო/სურათების გენერაციულ მოდელებს სჯობნის.",
@@ -10468,14 +10294,140 @@
         "External Sandbox და HTTP Proxy პატერნები იცავენ ლოკალურ აგენტებს Prompt Injection-ისგან",
         "Frontier მოდელების ფასი Agentic Coding-ზე 10x-ით მცირდება (GPT-6.3 Astra)"
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "summary": "დღევანდელი ანალიზი ფოკუსირებულია აგენტების არქიტექტურის ხარჯეფექტურობასა და საიმედოობაზე. AWS-ის ახალი კვლევით, სპეციალიზებული 27B მოდელების RL-ით გაწვრთნა და MCP tool-ებად ქცევა მთავარ LLM-ს ტოკენების ხარჯს 75%-ით უმცირებს. პარალელურად, Google-ის AI Edge Single-Pass Decision API საშუალებას იძლევა ლოკალური მარშრუტიზაცია უფასოდ, მილიწამებში შესრულდეს.",
+      "events": [
+        {
+          "event_id": "evt-aws-rl-db-agents-mcp-optimization",
+          "title": "AWS: მცირე DB აგენტების RL-ით ოპტიმიზაცია და MCP Tool-ებად ინტეგრაცია",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 10,
+          "actionability": 9,
+          "source_quality": 10,
+          "confidence": 95,
+          "tldr": "AWS-მა აჩვენა, რომ 27B მოდელის RL-ით გაწვრთნა SQL ამოცანებზე და MCP Tool-ად გამოძახება ტოკენების ხარჯს 75%-ით ამცირებს.",
+          "what_happened": "AWS-მა AgentCore RL Toolkit-ის გამოყენებით Qwen3.6-27B მოდელი მოარგო SQL და GraphQL ბაზებთან მუშაობას და განათავსა MCP Tool-ის სახით.",
+          "what_changed": "მონოლითური LLM prompting -> სპეციალიზებული იაფი DB აგენტი, რომელიც MCP პროტოკოლით უკავშირდება მთავარ ორკესტრატორს.",
+          "why_it_matters": "დაბალბიუჯეტიანი დეველოპერისთვის ეს არის გზა ააშენოს 75%-ით იაფი ბიზნეს აგენტები რთულ მონაცემთა ბაზებზე.",
+          "key_takeaways": [
+            "Qwen3.6-27B-ის სიზუსტე RL-ის შემდეგ გაიზარდა 47.8%-დან 73.2%-მდე",
+            "მთავარი მოდელის Token usage შემცირდა 75%-ით MCP Tool დელეგაციით",
+            "DuckDB და GraphQL ინტერფეისები უზრუნველყოფენ სწრაფ ლოკალურ ტესტირებას"
+          ],
+          "technical_architecture": [
+            "Sub-agent: Qwen3.6-27B fine-tuned via AgentCore RL Toolkit (ART)",
+            "Protocol: Model Context Protocol (MCP) server integration",
+            "Query Engine: DuckDB SQL engine for tabular evaluation"
+          ],
+          "technical_details": [
+            "Accuracy jump: 47.8% to 73.2%",
+            "Token reduction: 75% savings on orchestrator LLM",
+            "Evaluated tasks: 138 DB benchmark questions"
+          ],
+          "potential_impact": "შესაძლებელს ხდის მაღალი წარმადობის SQL/DB ბიზნეს აგენტების შექმნას მინიმალურ საოპერაციო ბიუჯეტში.",
+          "action_type": "BUILD",
+          "action": "ააგე მცირე FastAPI/Python MCP server, რომელიც DuckDB SQL მოთხოვნებს შეასრულებს და მთავარ agent loop-ს დაუკავშირდება.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Real Business Opportunity",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "RL-მა Qwen3.6-27B DB აგენტების სიზუსტე 47.8%-დან 73.2%-მდე გაზარდა 138 სატესტო კითხვაზე",
+            "მთავარი LLM-ის (Codex/GPT Astra) token usage შემცირდა 75%-ით MCP-ით დელეგირებისას",
+            "მონაცემთა ბაზების მოთხოვნები სრულდება DuckDB SQL და GraphQL API ინტერფეისებით"
+          ],
+          "interpretation": "დიდი LLM-ის მიერ SQL/DB მოთხოვნების პირდაპირი მართვა ძვირია; სპეციალიზებული მცირე აგენტების MCP-ით გამოძახება ქმნის იაფ და საიმედო multi-agent არქიტექტურას.",
+          "uncertainty": "RL-ით გაწვრთნილი სპეციალიზებული მოდელის generalize უნარი ახალ, უცნობ DB სქემებზე ჯერ კიდევ შეზღუდულია.",
+          "counter_argument": "მცირე მოდელების RL fine-tuning მოითხოვს ხარისხიან სატრენინგო dataset-ს, რაც ყოველთვის ხელმისაწვდომი არ არის.",
+          "strategic_assessment": "გამოიყენე multi-agent დელეგირების პატერნი: ძირითად LLM-ს მიეცი მხოლოდ ორკესტრაცია, ხოლო რთული SQL/API მოთხოვნები გადაეცი იაფ sub-agent-ებს MCP-ის საშუალებით.",
+          "time_horizon": "mid-term",
+          "what_could_change": "მონაცემთა ბაზებთან მომუშავე monolithic agent-ებს ჩაანაცვლებს იაფი, specialized MCP sub-agent-ების ქსელი.",
+          "risks": [
+            "არასაკმარისი სატრენინგო SQL მაგალითები",
+            "MCP Server latency ბევრი sub-agent-ის გამო"
+          ],
+          "non_obvious_opportunity": "შექმენი მცირე open-source Python MCP server, რომელიც SQL query execution-ს ლოკალურად დააზღვევს deterministic verifier-ით.",
+          "fit_assessment": "იდეალურად ერგება მომხმარებელს: საშუალებას იძლევა უფასო/იაფი API-ებით აიგოს რთული DB ბიზნეს აგენტები."
+        },
+        {
+          "event_id": "evt-aws-bedrock-agentcore-idp-eval",
+          "title": "AWS AgentCore IDP: დოკუმენტების ვალიდაციის დინამიური ევალუაციის ფრეიმვორკი",
+          "category": "AI Evaluation & საიმედოობა",
+          "primary_url": "https://aws.amazon.com/blogs/machine-learning/building-a-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedrock-agentcore",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 9,
+          "source_quality": 10,
+          "confidence": 90,
+          "tldr": "AWS-მა წარადგინა დოკუმენტების ვალიდაციის ფრეიმვორკი, სადაც ბიზნეს წესები JSON recipe-ით იწერება და MCP Tool-ებით მოწმდება.",
+          "what_happened": "AWS-მა შექმნა სერვერლეს არქიტექტურა, სადაც AI agent-ები JSON recipe-ის საფუძველზე ავტონომიურად იძახებენ MCP validation tool-ებს დოკუმენტების შესამოწმებლად.",
+          "what_changed": "მყარი კოდით დაწერილი rule engine-ები -> დინამიური JSON recipes + MCP validation tools.",
+          "why_it_matters": "საშუალებას გაძლევს შექმნა რეალური ბიზნეს აგენტი (მაგ. ინვოისების დამუშავება), რომელიც არ დაუშვებს ლოგიკურ შეცდომებს.",
+          "key_takeaways": [
+            "JSON recipe საშუალებას იძლევა ახალი წესები დაემატოს კოდის ხელახალი redeploy-ის გარეშე",
+            "Lambda ფუნქციები MCP tool-ებად გარდაიქმნება IAM ავტორიზაციით",
+            "Evaluation control plane უზრუნველყოფს აგენტის ნაბიჯების უწყვეტ მონიტორინგს"
+          ],
+          "technical_architecture": [
+            "Validation Layer: Post-processing evaluation via JSON schemas",
+            "Gateway: AgentCore Gateway converting AWS Lambda to MCP tools",
+            "Monitoring: AgentCore Evaluation traces for accuracy scoring"
+          ],
+          "technical_details": [
+            "Rule definition: Declarative JSON recipes for validation constraints",
+            "Tool discovery: Autonomous MCP tool mapping based on rules",
+            "Integrations: JSON/Text extractors to downstream DB"
+          ],
+          "potential_impact": "ზრდის AI დოკუმენტების დამუშავების საიმედოობას და ხსნის ბიზნეს პროცესების ავტომატიზაციის შესაძლებლობებს.",
+          "action_type": "APPLY",
+          "action": "დაამატე Pydantic-ზე დაფუძნებული validation step შენს Telegram bot pipeline-ში, რომელიც LLM JSON output-ს ბიზნეს წესებზე შეამოწმებს.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Real Business Opportunity"
+          ],
+          "verified_facts": [
+            "დოკუმენტების ვალიდაციის წესები განისაზღვრება JSON recipe ფორმატში კოდის შეცვლის გარეშე",
+            "AWS Lambda ფუნქციები ავტომატურად გარდაიქმნება MCP tool-ებად AgentCore Gateway-ს მეშვეობით",
+            "AgentCore Evaluations ამოწმებს აგენტის trace-ებს ლოგიკური შეცდომების აღმოსაჩენად"
+          ],
+          "interpretation": "ბიზნეს აგენტებს სჭირდებათ extraction-ის შემდგომი determininstic validation layer, რათა არასწორი LLM output-ები downstream ბიზნეს სისტემებში არ მოხვდეს.",
+          "uncertainty": "AgentCore Gateway-ს ნაწილი AWS enterprise სერვისებზეა დამოკიდებული, თუმცა JSON recipe პატერნი ლოკალურ open-source პროექტებშიც გადაიტანება.",
+          "counter_argument": "მარტივი regex/pydantic ვალიდაცია უფრო სწრაფია, ვიდრე agentic evaluation layer-ის დამატება.",
+          "strategic_assessment": "დაწერე Pydantic/JSON Schema-ზე დაფუძნებული validation engine, რომელიც LLM extraction-ის შემდეგ ამოწმებს ბიზნეს წესებს და იძლევა pass/fail score-ს.",
+          "time_horizon": "short-term",
+          "what_could_change": "hardcoded rule engine-ები ჩანაცვლდება დინამიური, natural language/JSON recipe-ზე დაფუძნებული validation agent-ებით.",
+          "risks": [
+            "დამატებითი latency ვალიდაციის ეტაპზე",
+            "არასაკმარისად მკაცრი validation rules JSON-ში"
+          ],
+          "non_obvious_opportunity": "შექმენი საჯარო GitHub შაბლონი Telegram bot-ისთვის, რომელიც მიღებულ ინვოისებს Pydantic validation-ით ამოწმებს.",
+          "fit_assessment": "პრაქტიკული ინსტრუმენტი ბიზნეს აგენტების საიმედოობის გასაზრდელად zero-cost ინფრასტრუქტურაზე."
+        }
+      ],
+      "trends": [
+        "Sub-agent specialization: დიდი LLM-ების ჩანაცვლებს იაფი, RL-ით გაწვრთნილი სპეციალიზებული მოდელები MCP პროტოკოლით",
+        "Zero-cost local routing: ლოკალური Single-pass decision მოდელების გამოყენება API ხარჯების დასაზოგად",
+        "Deterministic graph workflows: აგენტების გადაყვანა მყარ გრაფულ არქიტექტურებზე (Nodes/Edges/State)"
+      ]
     }
   ],
   "learning_queue": [
-    "Decoupled Sandbox Architecture: როგორ გაამოძრაო აგენტის Reasoning Loop Docker/gVisor კონტეინერის გარეთ",
-    "HTTP Allow-list Proxy კონფიგურაცია API Key-ების ავტომატური ინექციისთვის",
-    "Agent Evaluation Frameworks: როგორ დაწერო Deterministic Fail-to-Pass ტესტები აგენტისთვის"
+    "Agent Evaluation & Tracing: Pydantic-ზე დაფუძნებული სტრუქტურული ვალიდაცია და Custom Verifier-ების დაწერა",
+    "MCP Server Development: Python-ში საკუთარი MCP Server-ის აწყობა და Sub-agent architecture-ის აგება",
+    "Graph Workflows: LangGraph State Graph-ის პრინციპები (Nodes, Edges, Conditional Routing)"
   ],
-  "last_run": "2026-12-12T03:02:58.672677+00:00",
+  "last_run": "2026-12-13T01:47:28.950310+00:00",
   "seen_dedup_keys": [
     "arxiv:2609.17708",
     "arxiv:2609.19128",
@@ -10670,9 +10622,9 @@
     "arxiv:2612.17319"
   ],
   "last_report_files": {
-    "markdown": "data/reports/2026-12-12/report.md",
-    "json": "data/reports/2026-12-12/report.json",
-    "newsletter": "data/reports/2026-12-12/newsletter.md",
-    "social": "data/reports/2026-12-12/social_posts.txt"
+    "markdown": "data/reports/2026-12-13/report.md",
+    "json": "data/reports/2026-12-13/report.json",
+    "newsletter": "data/reports/2026-12-13/newsletter.md",
+    "social": "data/reports/2026-12-13/social_posts.txt"
   }
 }
