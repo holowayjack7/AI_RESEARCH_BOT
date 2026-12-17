@@ -524,7 +524,12 @@
     "https://aws.amazon.com/blogs/security/introducing-security-architect-agent-for-aws-an-mcp-server-for-aws-sra-alignment",
     "https://arxiv.org/abs/2612.25099",
     "https://huggingface.co/blog/MemTensor/the-best-agent-for-your-next-task-might-not-be-the",
-    "https://openai.com/index/enterprise-ai-in-2027"
+    "https://openai.com/index/enterprise-ai-in-2027",
+    "https://cloud.google.com/blog/products/ai-machine-learning/how-pyltech-automated-its-project-delivery-governance-with-the-gemini-agent",
+    "https://arxiv.org/abs/2612.27211",
+    "https://arxiv.org/abs/2612.27149",
+    "https://arxiv.org/abs/2612.27115",
+    "https://arxiv.org/abs/2612.27227"
   ],
   "seen_event_ids": [
     "evt-gpt6-astra-launch",
@@ -969,296 +974,14 @@
     "evt-aws-security-architect-agent-mcp",
     "evt-cpglm-deterministic-rule-agent-architecture",
     "evt-memtensor-cross-agent-skill-persistence",
-    "evt-openai-enterprise-agentic-tokens-shift"
+    "evt-openai-enterprise-agentic-tokens-shift",
+    "evt-pyltech-gemini-mcp-governance",
+    "evt-pcbunit-circuit-board-agent-eval",
+    "evt-ppi-corpus-mining-llm-bias-correction",
+    "evt-thinkmorph-miha-visual-tool-use",
+    "evt-weight-space-sampling-lm-perturbation"
   ],
   "events": [
-    {
-      "event_id": "evt-pro2-agent-problem-state-mle-bench-record",
-      "title": "Pro2 Agent არქიტექტურა: Problem-State წარმოდგენა და 76%-იანი სარეკორდო შედეგი MLE-Bench-ზე",
-      "category": "AI Research / Agent Architecture",
-      "primary_url": "https://arxiv.org/html/2611.25357v1",
-      "supporting_urls": [],
-      "importance": 9,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 8,
-      "confidence": 90,
-      "tldr": "ახალმა Pro2 Agent-მა MLE-Bench-ზე 76%-იანი სარეკორდო შედეგი აჩვენა კოდის ნაცვლად პრობლემებისა და ჰიპოთეზების ცალკე State-ად გამოყოფით.",
-      "what_happened": "მკვლევარებმა შექმნეს Pro2 Agent, რომელიც ავტონომიური AI R&D-ს დროს ინახავს ექსპლიციტურ Problem State-ს და ჰიპოთეზების მატრიცას.",
-      "what_changed": "აგენტი აღარ ეყრდნობა მხოლოდ კოდის ფაილების იტერაციულ რედაქტირებას, არამედ ფორმალურად ცდის და ანახლებს პრობლემების გადაჭრის ჰიპოთეზებს.",
-      "why_it_matters": "საშუალებას გაძლევთ ააგოთ უფრო ჭკვიანი კოდინგ და R&D აგენტები, რომლებიც უაზროდ არ გაიმეორებენ მცდარ ცდებს.",
-      "key_takeaways": [
-        "გამოყავით Problem State (პრობლემები, ჰიპოთეზები) Code State-ისგან",
-        "ჩაატარეთ კონტროლირებადი ჰიპოთეზების ტესტირება ყოველ იტერაციაზე",
-        "შეინახეთ ექსპერიმენტების ისტორია სტრუქტურირებული კვლევითი ჩანაწერების სახით"
-      ],
-      "technical_architecture": [
-        "Explicit Problem State Structure: Identified Bottlenecks & Candidate Solutions",
-        "Controlled Hypothesis Testing Framework for Code Refactoring",
-        "Benchmark Performance: 76.0% medal rate on MLE-Bench (48h budget)"
-      ],
-      "technical_details": [
-        "Problem-to-Solution Mapping",
-        "Iterative Hypothesis Matrix",
-        "MLE-Bench 76.0% Record"
-      ],
-      "potential_impact": "ავტონომიური კოდინგ და R&D აგენტების ეფექტურობისა და პრობლემების გადაჭრის სიზუსტის მკვეთრი ზრდა.",
-      "action_type": "LEARN",
-      "action": "შექმენით LangGraph State Object, სადაც კოდის გარდა ცალკე dictionary-ში შეინახავთ მიმდინარე შეცდომების სიასა და ნაცად ჰიპოთეზებს.",
-      "evidence": [],
-      "factuality_level": "corroborated",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "Pro2 Agent გადადის Codebase-centric State-იდან ექსპლიციტურ Problem State არქიტექტურაზე",
-        "მიაღწია 70.7% medal rate-ს 24-საათიან ბიუჯეტში და 76.0%-ს 48-საათიან ბიუჯეტში MLE-Bench-ზე",
-        "Problem State ინახავს იდენტიფიცირებულ დაბრკოლებებს, სავარაუდო ჰიპოთეზებსა და ექსპერიმენტების შედეგების ისტორიას"
-      ],
-      "interpretation": "მხოლოდ კოდის იტერაციული ცვლილება აგენტებს არასწორ ლოკალურ ოპტიმუმში ჭედავს; პრობლემის სტრუქტურის ცალკე State-ად შენახვა აგენტურ R&D-ს ახალ დონეზე წევს.",
-      "uncertainty": "48-საათიანი ავტონომიური ციკლი მოითხოვს მნიშვნელოვან Compute რესურსებს და API ბიუჯეტს.",
-      "counter_argument": "Problem State-ის შენარჩუნება ზრდის Context Window-ს ტოკენების რაოდენობას და სტრუქტურირებული პრომპტების მართვის სირთულეს.",
-      "strategic_assessment": "დაანერგეთ Problem Graph ან Hypothesis State თქვენს Agent Loops-ში, ნაცვლად იმისა, რომ აგენტს მხოლოდ Code modifications შეასრულებინოთ.",
-      "time_horizon": "mid-term",
-      "what_could_change": "ავტონომიური AI R&D აგენტები შეძლებენ რთული ML ექსპერიმენტების ჩატარებას ადამიანის ჩარევის გარეშე, ჰიპოთეზების მართვის გზით.",
-      "risks": [
-        "მაღალი API ხარჯები ხანგრძლივი 24-48 საათიანი ექსპერიმენტული ციკლებისას",
-        "არასწორი ჰიპოთეზების გენერირებისას აგენტი შეიძლება არასწორი მიმართულებით წავიდეს"
-      ],
-      "non_obvious_opportunity": "შეიძლება Pro2-ის Problem State პატერნის გამოყენება Web Scraping ან Data Extraction აგენტებში, სადაც საიტის სტრუქტურული ბლოკები პრობლემებად აღერიცხება.",
-      "fit_assessment": "ძალიან მნიშვნელოვანია აგენტების არქიტექტურის გასაგებად. აჩვენებს, თუ როგორ უნდა იმართოს აგენტის მეხსიერება და State."
-    },
-    {
-      "event_id": "evt-langsmith-coding-agents-spend-by-outcome-pr",
-      "title": "LangSmith Agent Platform: კოდინგ აგენტების ROI და ხარჯების მართვა GitHub PR შედეგების მიხედვით",
-      "category": "AI Evaluation & საიმედოობა",
-      "primary_url": "https://www.langchain.com/blog/langsmith-coding-agents-roi",
-      "supporting_urls": [
-        "https://www.langchain.com/blog/we-rebuilt-langsmith-around-the-agent"
-      ],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 9,
-      "source_quality": 8,
-      "confidence": 90,
-      "tldr": "LangSmith-მა დაამატა კოდინგ აგენტების Spend-by-Outcome ფუნქცია, რომელიც API ხარჯებს პირდაპირ მიბმულ GitHub Pull Request-ებთან ზომავს.",
-      "what_happened": "LangSmith-მა განაახლა პლატფორმა აგენტების გარშემო და დაამატა მეთრიკები, რომლებიც აჩვენებს, რა დაჯდა თითოეული merged Pull Request.",
-      "what_changed": "მხოლოდ Trace-ის დონეზე ტოკენების თვლის ნაცვლად, ახლა შესაძლებელია დავინახოთ, რამდენი API ბიუჯეტი დაიხარჯა შედეგის გარეშე.",
-      "why_it_matters": "გეხმარებათ გაიგოთ თქვენი აგენტების რეალური ROI და არ დახარჯოთ API ბიუჯეტი უშედეგო Agent Loop-ებზე.",
-      "key_takeaways": [
-        "LangSmith აკავშირებს GitHub PR/GitLab MR-ებს აგენტის Tracing Thread-ებთან",
-        "ითვლის ზუსტ API ხარჯს თითოეულ წარმატებულ PR-ზე",
-        "საშუალებას იძლევა შედარდეს სხვადასხვა LLM მოდელის ROI კოდირებისას"
-      ],
-      "technical_architecture": [
-        "Outcome-Linked Agent Tracing Architecture",
-        "Agent ID Central Registry with Unified Dev/Staging/Prod Traces",
-        "GitHub/GitLab Webhook Integration for PR Lifecycle Cost Attribution"
-      ],
-      "technical_details": [
-        "Thread-to-PR Cost Mapper",
-        "Cost Per Merged PR Metric",
-        "LangSmith Tracing SDK"
-      ],
-      "potential_impact": "აგენტების ტოკენური ხარჯების გამჭვირვალობა და უშედეგო LLM გამოძახებების იდენტიფიცირება.",
-      "action_type": "TRY",
-      "action": "ინტეგრირეთ LangSmith Python SDK თქვენს კოდინგ აგენტში და დააყენეთ GitHub Webhook ტოკენების ხარჯის თვალსაყურებლად.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Short-term Opportunity"
-      ],
-      "verified_facts": [
-        "LangSmith-მა გამოაშვა სპეციალიზებული ეკრანი კოდინგ აგენტებისთვის, რომელიც API spend-ს პირდაპირ აკავშირებს GitHub PR და GitLab…",
-        "სისტემა ითვლის ზუსტ ხარჯს გამარჯვებულ (merged) PR-ებზე და ზარალს იმ Thread-ებზე, რომლებმაც PR ვერ შექმნეს",
-        "LangSmith გადაკეთდა Agent-Centric პლატფორმად, სადაც ყოველ აგენტს აქვს უნიკალური Agent ID, Dashboard და Tracing"
-      ],
-      "interpretation": "ტოკენების რაოდენობაზე ყურება აღარ არის საკმარისი; აგენტების შეფასება ხდება რეალური ბიზნეს შედეგით (Cost per Merged PR).",
-      "uncertainty": "LangSmith-ის სრული პლატფორმა ფასიანია, თუმცა Free Tier საკმარისია ინდივიდუალური დეველოპერებისთვის.",
-      "counter_argument": "GitHub Pull Request არ არის ერთადერთი საზომი; აგენტმა შეიძლება ბევრი სასარგებლო Refactoring გააკეთოს PR-ის გახსნის გარეშეც.",
-      "strategic_assessment": "გამოიყენეთ Langsmith Tracing თქვენს open-source აგენტებში, რომ ზუსტად გაზომოთ API ხარჯი თითოეულ წარმატებულ დავალებაზე.",
-      "time_horizon": "short-term",
-      "what_could_change": "კომპანიები შეწყვეტენ აგენტების დანერგვას Unit Cost / Outcome-ის გაზომვის გარეშე. ROI მეთრიკები გახდება აუცილებელი.",
-      "risks": [
-        "არასწორად კონფიგურირებულმა აგენტმა შეიძლება გახსნას ბევრი დაბალი ხარისხის PR",
-        "LangSmith API Key-ის ინტეგრაციის დამატებითი Latency"
-      ],
-      "non_obvious_opportunity": "შექმენით Open-Source GitHub Action script, რომელიც ითვლის OpenAI API billing dashboard-იდან კონკრეტული PR-ის ტოკენების ხარჯს.",
-      "fit_assessment": "აძლევს პორტფოლიოსთვის მნიშვნელოვან უნარს: აჩვენოს არა მხოლოდ აგენტის აგება, არამედ მისი ხარჯეფექტურობის გაზომვა (ROI)."
-    },
-    {
-      "event_id": "evt-aws-devops-agentcore-mcp-gateway-security",
-      "title": "AWS Bedrock AgentCore Gateway: MCP სერვერების უსაფრთხოება და ცენტრალიზებული ავტორიზაცია",
-      "category": "აგენტების ინფრასტრუქტურა და MCP",
-      "primary_url": "https://aws.amazon.com/blogs/devops/secure-mcp-integrations-for-aws-devops-agent-with-amazon-bedrock-agentcore",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 10,
-      "confidence": 95,
-      "tldr": "AWS-მა აჩვენა Bedrock AgentCore Gateway არქიტექტურა, რომელიც MCP სერვერების უსაფრთხოებას, ავტორიზაციასა და აუდიტს ცენტრალიზებულად მართავს.",
-      "what_happened": "AWS DevOps Agent-მა დაამატა AgentCore Gateway შრე, რომელიც MCP ინსტრუმენტების ავტორიზაციასა და credential rotation-ს ერთიანად უზრუნველყოფს.",
-      "what_changed": "თითოეული MCP სერვერის ცალ-ცალკე დაცვის ნაცვლად, ყველა MCP ინსტრუმენტი გადის ერთიან Security & Observability Gateway პროქსიში.",
-      "why_it_matters": "საწარმოო დონის აგენტების შექმნისას აუცილებელია იცოდეთ, როგორ დაიცვათ MCP სერვერები API Key-ების გაჟონვისგან.",
-      "key_takeaways": [
-        "AgentCore Gateway მართავს MCP ინსტრუმენტების ავტორიზაციას და წვდომას",
-        "უზრუნველყოფს ცენტრალიზებულ Audit Log-ებს ყოველ Tool Call-ზე",
-        "იძლევა MCP სერვერების დინამიური გათიშვის (Revocation) საშუალებას"
-      ],
-      "technical_architecture": [
-        "Bedrock AgentCore Gateway Proxy Pattern for MCP Tools",
-        "Unified Credential Rotation & OAuth Access Control",
-        "Centralized Observability & Audit logging via CloudWatch"
-      ],
-      "technical_details": [
-        "MCP Auth Token Interception",
-        "Central API Key Vault",
-        "Zero-Trust Tool Isolation"
-      ],
-      "potential_impact": "MCP სერვერების უსაფრთხოების ხარვეზებისა და API Key-ების გაჟონვის რისკის მინიმუმამდე დაყვანა.",
-      "action_type": "LEARN",
-      "action": "წაიკითხეთ Gateway Pattern-ის სტრუქტურა AWS-ის სტატიაში და დახაზეთ თქვენი MCP სერვერების Auth Architecture.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "AWS DevOps Agent იყენებს Bedrock AgentCore Gateway-ს MCP ინსტრუმენტების ცენტრალიზებული მართვისა და უსაფრთხოებისთვის",
-        "AgentCore Gateway უზრუნველყოფს ერტიან Authentication-ს, Credential Rotation-ს, Audit Logging-ს და Private Connectivity-ს ყველა MCP სერვერისთვის",
-        "მრავალი MCP სერვერის მიერთებისას უსაფრთხოების გუნდებს აღარ სჭირდებათ თითოეული ინსტრუმენტისთვის ცალკე Auth პროტოკოლის მართვა"
-      ],
-      "interpretation": "წარმოებაში აგენტების გაყვანისას მთავარი ბოთლის ყელი უსაფრთხოებაა; Gateway pattern აუცილებელია MCP ინსტრუმენტების წვდომის გასაკონტროლებლად.",
-      "uncertainty": "Bedrock AgentCore Gateway არის AWS-ზე ჩაკეტილი სერვისი, რაც Multi-cloud არქიტექტურაში დამატებით შრეს მოითხოვს.",
-      "counter_argument": "მცირე პროექტებისთვის ცალკე Gateway Proxy-ს დამატება არქიტექტურას ზედმეტად ართულებს.",
-      "strategic_assessment": "გაიაზრეთ MCP Gateway Pattern: აგენტსა და MCP სერვერებს შორის ყოველთვის უნდა არსებობდეს Auth/Audit Proxy შრე.",
-      "time_horizon": "mid-term",
-      "what_could_change": "Enterprise აგენტების უსაფრთხოება მოითხოვს API Gateway / Service Mesh მიდგომებს MCP ტრაფიკის გაშიფვრისა და აუდიტისთვის.",
-      "risks": [
-        "ცენტრალიზებული Gateway ხდება Single Point of Failure",
-        "დამატებითი Latency პროქსი შრის გამო"
-      ],
-      "non_obvious_opportunity": "შექმენით მსუბუქი Open-Source Python MCP Proxy (FastAPI-ზე), რომელიც local MCP სერვერების API Key-ებს და Access Control-ს მართავს.",
-      "fit_assessment": "ეხმარება 16 წლის ინჟინერს გაიგოს, თუ როგორ მუშაობს საწარმოო (Enterprise) აგენტების უსაფრთხოების არქიტექტურა."
-    },
-    {
-      "event_id": "evt-agentark-multiagent-distillation",
-      "title": "AgentArk Framework: Multi-Agent დებატებისა და მსჯელობის დისტილაცია ერთ იაფ LLM აგენტში",
-      "category": "აგენტის არქიტექტურა და ოპტიმიზაცია",
-      "primary_url": "https://arxiv.org/html/2602.03955",
-      "supporting_urls": [],
-      "importance": 9,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 8,
-      "confidence": 90,
-      "tldr": "AgentArk-მა წარადგინა ჩარჩო, რომელიც multi-agent დებატებისა და self-correction-ის ლოგიკას ერთ მოდელში ასახავს, რაც ინფერენსის ხარჯს მკვეთრად ამცირებს.",
-      "what_happened": "CMU-ს და Amazon-ის მკვლევარებმა შექმნეს AgentArk, რომელიც multi-agent სისტემების მსჯელობას ინფერენსიდან Fine-tuning შრეში გადაიტანს.",
-      "what_changed": "მრავალი აგენტის API ზარების ნაცვლად -> ერთი დისტილირებული მოდელი ინარჩუნებს self-correction და reasoning უნარებს.",
-      "why_it_matters": "დაბალბიუჯეტიანი დეველოპერებისთვის ეს ნიშნავს რთული აგენტური ლოგიკის გაშვებას მცირე API ხარჯებით.",
-      "key_takeaways": [
-        "Process-aware distillation ინარჩუნებს აგენტის თვითშეფასების უნარს",
-        "კვადრატული Latency და API ხარჯი მცირდება წრფივ კონსტანტამდე",
-        "ღია კოდი ხელმისაწვდომია GitHub-ზე პრაქტიკული ექსპერიმენტებისთვის"
-      ],
-      "technical_architecture": [
-        "Reasoning-enhanced fine-tuning შრე",
-        "Trajectory-based augmentation მეთოდოლოგია",
-        "Process-aware trace distillation"
-      ],
-      "technical_details": [
-        "Single LLM agent weights",
-        "Multi-turn conversation trace distillation",
-        "Fine-tuning pipeline"
-      ],
-      "potential_impact": "შესაძლებლობას იძლევა 10x-ით შემცირდეს კომპლექსური აგენტური სისტემების საოპერაციო ხარჯი.",
-      "action_type": "LEARN",
-      "action": "გაეცანი AgentArk-ის რეპოზიტორიას GitHub-ზე და შეისწავლე აგენტის მსჯელობის ტრაექტორიების (trajectory trace) შენახვის ფორმატი.",
-      "evidence": [],
-      "factuality_level": "single_source",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "AgentArk იყენებს სამ იერარქიულ დისტილაციის სტრატეგიას multi-agent დინამიკისთვის",
-        "მრავალ-აგენტიანი სისტემის დებატების და კრიტიკის ლოგიკა გადადის ერთი მოდელის წონებში",
-        "ღია კოდი და ექსპერიმენტული კოდი ხელმისაწვდომია AIFrontierLab GitHub რეპოზიტორიაში"
-      ],
-      "interpretation": "Multi-agent დებატების ინფერენსის დროს გაშვება ძვირია. AgentArk ამტკიცებს, რომ მსჯელობის ტრაექტორიების fine-tuning-ით მცირე 4B-8B მოდელი იღებს მრავალი აგენტის ეფექტურობას.",
-      "uncertainty": "დისტილირებული მოდელის გენერალიზაციის უნარი სრულიად ახალ უცნობ დომენებში საჭიროებს დამატებით შემოწმებას.",
-      "counter_argument": "Fine-tuning პროცესი მოითხოვს ხარისხიანი multi-agent ტრაექტორიების წინასწარ გენერირებას, რაც თავიდან ძვირი ჯდება.",
-      "strategic_assessment": "გამოიყენე AgentArk-ის მიდგომა: გააშვი multi-agent დებატები ერთხელ dataset-ის შესაქმნელად, ხოლო production-ში გააშვი ერთი fine-tuned მოდელი.",
-      "time_horizon": "mid-term",
-      "what_could_change": "მრავალ-აგენტიანი სისტემების მაღალი Latency და API ხარჯი ჩანაცვლდება ეფექტური Single-Agent სერვერული ინფერენსით.",
-      "risks": [
-        "Data collection ხარჯი საწყის ეტაპზე",
-        "Overfitting კონკრეტულ სცენარებზე"
-      ],
-      "non_obvious_opportunity": "შეგიძლია შექმნა მცირე ქართულენოვანი ბიზნეს აგენტი, რომელიც ძვირი multi-agent მსჯელობის ლოგიკას იაფ open-weight მოდელში ინახავს.",
-      "fit_assessment": "იდეალურია დაბალი ბიუჯეტის პირობებში: საშუალებას გაძლევს იაფი მოდელებით მიაღწიო ძვირი multi-agent სისტემების სიზუსტეს."
-    },
-    {
-      "event_id": "evt-openshell-cncf-agent-runtime-sandbox",
-      "title": "OpenShell: CNCF პროექტი AI აგენტების ქერნელ-დონის იზოლაციისა და პოლიტიკის ვერიფიკაციისთვის",
-      "category": "უსაფრთხოება და ინფრასტრუქტურა",
-      "primary_url": "https://github.com/ai-openshell/openshell",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 9,
-      "source_quality": 8,
-      "confidence": 95,
-      "tldr": "OpenShell გადავიდა CNCF-ში და უზრუნველყოფს AI აგენტების ქერნელ-დონის იზოლაციას და პოლიტიკის ფორმალურ ვერიფიკაციას.",
-      "what_happened": "OpenShell-მა გამოაშვა 0.1.x ვერსია CNCF ეგიდით, რომელიც აკონტროლებს აგენტების ყველა Syscall-ს, ფაილურ წვდომას და ქსელურ მოთხოვნას.",
-      "what_changed": "Prompt-ზე დაფუძნებული შეზღუდვები -> Linux Kernel level enforcement და Formal Verification.",
-      "why_it_matters": "აგენტს არასოდეს არ უნდა მიეცეს პირდაპირი API key ან უშეზღუდო OS წვდომა წარმოებაში.",
-      "key_takeaways": [
-        "Kernel-level isolation იცავს მონაცემებს და სეკრეტებს",
-        "Formal Verification ამოწმებს პოლიტიკის ცვლილების რისკებს",
-        "Agents არ ხედავენ რეალურ Credential-ებს, სერვერი ამატებს მათ Approved proxy-ზე"
-      ],
-      "technical_architecture": [
-        "Kernel instrumentation engine",
-        "Formal policy verification module",
-        "Approved API proxy layer"
-      ],
-      "technical_details": [
-        "Rust runtime crates",
-        "ebpf network filtering",
-        "policy declarators"
-      ],
-      "potential_impact": "ხდება სტანდარტული ინფრასტრუქტურული შრე ავტონომიური AI აგენტების უსაფრთხო გაშვებისთვის.",
-      "action_type": "TRY",
-      "action": "ჩამოტვირთე OpenShell GitHub-იდან და შეამოწმე მისი policy file-ის სტრუქტურა ლოკალური Python CLI აგენტისთვის.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "OpenShell გახდა CNCF (Cloud Native Computing Foundation) ოფიციალური პროექტი",
-        "გამოიყენებს Linux Kernel instrumentation-ს system call, file access და network დაცვისთვის",
-        "იყენებს formal verification-ს აგენტის access policy ცვლილებების უსაფრთხოების შესამოწმებლად"
-      ],
-      "interpretation": "ავტონომიური აგენტების გაშვება მოითხოვს OS დონის გარანტიებს. OpenShell წყვეტს credentials-ის გაჟონვისა და არასანქცირებული Network ზარების პრობლემას.",
-      "uncertainty": "ლოკალური ქერნელ-დონის სენდბოქსინგის კონფიგურაცია Windows/Mac პლატფორმებზე შეიძლება მოითხოვდეს დამატებით ლაივ-გარემოს.",
-      "counter_argument": "Docker კონტეინერები საკმარისია საბაზისო იზოლაციისთვის, მაგრამ ვერ უზრუნველყოფენ formal policy verification-ს.",
-      "strategic_assessment": "ნუ ენდობი მხოლოდ Prompt-ის ინსტრუქციებს. გამოიყენე OpenShell-ის მსგავსი OS/Kernel Sandbox პატერნები აგენტების CLI ინსტრუმენტების გასაშვებად.",
-      "time_horizon": "long-term",
-      "what_could_change": "აგენტების უსაფრთხოების სტანდარტი გადაინაცვლებს LLM Guardrails-იდან Linux Kernel-ის დონის Hard Security Policy-ზე.",
-      "risks": [
-        "კონფიგურაციის სირთულე",
-        "Kernel-level OS დამოკიდებულებები"
-      ],
-      "non_obvious_opportunity": "შეგიძლია შექმნა უსაფრთხო Agent Hosting სერვისი მცირე ბიზნესებისთვის, სადაც აგენტები იზოლირებულად ასრულებენ Python კოდს.",
-      "fit_assessment": "გაძლევს პრაქტიკულ ცოდნას, თუ როგორ აშენებენ უსაფრთხო Agent Harness-ს Enterprise დონეზე Linux ინსტრუმენტებით."
-    },
     {
       "event_id": "evt-grok-bot-proactive-turn-security-failure",
       "title": "Grok Bot-ის უსაფრთხოების ხარვეზი: ფონური Proactive Turn-ების რისკები და ინსტრუმენტების კონტროლი",
@@ -6717,6 +6440,282 @@
       ],
       "non_obvious_opportunity": "შექმენი multi-agent parallel test runner მცირე Open Source პროექტებისთვის GitHub Actions-ში.",
       "fit_assessment": "ადასტურებს, რომ single-prompt developer skills იაფდება და საჭიროა agent orchestration-ის სწავლა."
+    },
+    {
+      "event_id": "evt-pyltech-gemini-mcp-governance",
+      "title": "Pyl.Tech: ბიზნეს აგენტის არქიტექტურა MCP სერვერებითა და დეტერმინისტული ლოგიკით",
+      "category": "აგენტის არქიტექტურა და წარმოება",
+      "primary_url": "https://cloud.google.com/blog/products/ai-machine-learning/how-pyltech-automated-its-project-delivery-governance-with-the-gemini-agent",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 10,
+      "actionability": 9,
+      "source_quality": 9,
+      "confidence": 95,
+      "tldr": "Pyl.Tech-მა შექმნა Gemini აგენტი MCP სერვერებით, რომელმაც 6%-ით შეამცირა ფინანსური დანაკარგი და ინჟინრებს 8 საათი დაუზოგა.",
+      "what_happened": "Pyl.Tech-მა დააკავშირა 20-ზე მეტი ERP, CRM და Jira სისტემა Gemini აგენტთან Cloud Run-ზე გაშვებული MCP სერვერებით.",
+      "what_changed": "ხელით ცხრილების შემოწმება -> ავტომატური ყოველკვირეული მონიტორინგი დეტერმინისტული Python გამოთვლებით.",
+      "why_it_matters": "აჩვენებს ზუსტ არქიტექტურას, თუ როგორ უნდა აშენდეს რეალური enterprise აგენტი LLM შეცდომების გარეშე.",
+      "key_takeaways": [
+        "LLM-ს არასოდეს მიანდო მათემატიკური გამოთვლები ბიზნეს აგენტში",
+        "გამოიყენე MCP სერვერები არსებული API-ების უსაფრთხო Wrapper-ად",
+        "მართვის წესები შეფუთე ხელახლა გამოყენებად Skill ინსტრუქციებად"
+      ],
+      "technical_architecture": [
+        "Gemini Agent + MCP Servers on Google Cloud Run",
+        "BigQuery & Python background worker routines",
+        "HubSpot, Jira, BigQuery, Workspace API integration"
+      ],
+      "technical_details": [
+        "Zero backend orchestration code",
+        "6 percent margin leakage prevented",
+        "20 plus data sources integrated"
+      ],
+      "potential_impact": "შესაძლებელს ხდის მცირე დეველოპერებისთვის კომპანიებს მიაწოდონ მაღალი ღირებულების ავტომატური აგენტები.",
+      "action_type": "BUILD",
+      "action": "შექმენი Python FastAPI სერვერი MCP პროტოკოლით, რომელიც Telegram აგენტს SQLite ბაზასთან დააკავშირებს.",
+      "evidence": [],
+      "factuality_level": "single_source",
+      "classification": [
+        "Real Technical Skill",
+        "Real Business Opportunity",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "Pyl.Tech-მა დაიცვა პროექტების მარჟის 6% პირველ 3 კვირაში",
+        "ინჟინერიის დირექტორს კვირაში 8 საათი დაეზოგა",
+        "დაკავშირდა 20-ზე მეტი მონაცემთა წყარო MCP სერვერების მეშვეობით Cloud Run-ზე",
+        "LLM არ ასრულებს ფინანსურ გამოთვლებს; მათ BigQuery და Python ლოგიკა მართავს"
+      ],
+      "interpretation": "ბიზნეს აგენტის საიმედოობა მიიღწევა LLM ორკესტრაციისა და დეტერმინისტული გამოთვლითი ფენის მკვეთრი გამიჯვნით.",
+      "uncertainty": "უცნობია, როგორ უმკლავდება აგენტი API endpoints-ის ცვლილებებს ხანგრძლივ პერსპექტივაში.",
+      "counter_argument": "მცირე გუნდებისთვის 20+ MCP სერვერის cloud run-ზე მართვა ამატებს ინფრასტრუქტურულ overhead-ს.",
+      "strategic_assessment": "აშენე ბიზნეს აგენტები Gemini API-სა და MCP-ის ბაზაზე, სადაც LLM მხოლოდ ინსტრუქციებს იღებს, ხოლო გამოთვლებს Python აკეთებს.",
+      "time_horizon": "mid-term",
+      "what_could_change": "კომპანიები ჩაანაცვლებენ ძვირადღირებულ ERP/CRM მართვის Dashboard-ებს ბრძანებებზე დაფუძნებული MCP აგენტებით.",
+      "risks": [
+        "MCP endpoints-ის არასტაბილურობა",
+        "API rate-limits ბიზნეს სისტემებში"
+      ],
+      "non_obvious_opportunity": "შესთავაზე ადგილობრივ კომპანიებს Timesheet და Scope-creep მონიტორინგის Telegram აგენტი მინიმალური ინფრასტრუქტურით.",
+      "fit_assessment": "იდეალურად ერგება მომხმარებელს: იყენებს Python-ს, SQL-ს და MCP-ს რეალური ბიზნეს პრობლემის გადასაჭრელად."
+    },
+    {
+      "event_id": "evt-pcbunit-circuit-board-agent-eval",
+      "title": "PCBUnit: აგენტების ავტონომიური ტესტირების Harness გარეგანი წესებით",
+      "category": "AI Evaluation & საიმედოობა",
+      "primary_url": "https://arxiv.org/abs/2612.27211",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 8,
+      "confidence": 90,
+      "tldr": "PCBUnit-ის ჩარჩომ დაამტკიცა, რომ აგენტის შედეგის შეფასება გარეგანმა Harness-მა უნდა აწარმოოს შეცდომების 0.1%-მდე დასაყვანად.",
+      "what_happened": "მკვლევარებმა შექმნეს PCBUnit Harness, რომელიც აგენტს აძლევს საშუალებას დაწეროს სიმულაცია, მაგრამ შედეგს დეტერმინისტულად ამოწმებს.",
+      "what_changed": "LLM self-grading -> გარეგანი ფიზიკური და ლოგიკური საზღვრების ავტომატური შემოწმება.",
+      "why_it_matters": "საშუალებას გაძლევს ააგო პროდაქშენ-მზა აგენტები, რომლებიც არ დაუშვებენ კრიტიკულ შეცდომებს.",
+      "key_takeaways": [
+        "არასოდეს მისცე აგენტს უფლება თავად შეაფასოს საკუთარი ნამუშევარი",
+        "ტესტის კრიტერიუმები ამოიღე ოფიციალური დოკუმენტაციიდან",
+        "გამოიყენე ვალიდატორები შეცდომების ზღვრის (error band) გამოასათვლელად"
+      ],
+      "technical_architecture": [
+        "Decoupled Agent Simulation and Verification Harness",
+        "Physics-based limit checker and error-band calculator"
+      ],
+      "technical_details": [
+        "2.8x more component checks executed",
+        "Risk coverage reduced from 82% to 0.1%"
+      ],
+      "potential_impact": "ზრდის აგენტური სისტემების საიმედოობას რთულ ტექნიკურ და სამრეწველო ამოცანებში.",
+      "action_type": "LEARN",
+      "action": "დაწერე Python Unit Test Harness, რომელიც LLM-ის მიერ გენერირებულ JSON Output-ს Pydantic V2-ით ამოწმებს.",
+      "evidence": [],
+      "factuality_level": "single_source",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "PCBUnit-მა შეამოწმა 2.8-ჯერ მეტი ნაწილი, ვიდრე საბაზო აგენტმა",
+        "ტესტირების შეცდომის რისკი 82%-დან 0.1%-მდე შეამცირა",
+        "შეფასების სისტემა გამოყოფს აგენტს საკუთარი შედეგის შეფასებისგან"
+      ],
+      "interpretation": "აგენტის მიერ დაწერილი კოდის ან დიზაინის შეფასება უნდა ხდებოდეს გარეგანი დეტერმინისტული Harness-ით და არა თავად LLM-ით.",
+      "uncertainty": "შემოწმებულია მხოლოდ 15 ღია ტექნიკურ დაფაზე (circuit boards).",
+      "counter_argument": "სპეციფიკური სიმულატორების Harness-ის წერას დიდი დრო სჭირდება მარტივი პროექტებისთვის.",
+      "strategic_assessment": "ნუ ენდობი აგენტის Self-Evaluation-ს. ყოველთვის ააგე დამოუკიდებელი Test Harness Python-ის Pydantic და Sandbox გარემოში.",
+      "time_horizon": "long-term",
+      "what_could_change": "პროგრამული უზრუნველყოფის ტესტირება სრულად გადავა AI Agent Unit-Test Harness-ებზე.",
+      "risks": [
+        "Datasheet parsing შეცდომები",
+        "სიმულაციის მაღალი გამოთვლითი რესურსი"
+      ],
+      "non_obvious_opportunity": "შექმენი Python Testing Harness LLM-ის მიერ გენერირებული SQL მოთხოვნების დასატესტად.",
+      "fit_assessment": "გეხმარება გაიგო, რატომ არის აუცილებელი Evaluation Harness-ის აგება საიმედო აგენტების შესაქმნელად."
+    },
+    {
+      "event_id": "evt-ppi-corpus-mining-llm-bias-correction",
+      "title": "Prediction-Powered Inference (PPI): LLM-ის ცდომილების კორექცია მცირე მონაცემებით",
+      "category": "AI Evaluation & საიმედოობა",
+      "primary_url": "https://arxiv.org/abs/2612.27149",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 8,
+      "actionability": 7,
+      "source_quality": 8,
+      "confidence": 85,
+      "tldr": "PPI მეთოდი იყენებს 100 ექსპერტულ მაგალითს LLM კლასიფიკაციის შეცდომების გასასწორებლად და ზუსტი სტატისტიკის მისაღებად.",
+      "what_happened": "მკვლევარებმა წარადგინეს Prediction-Powered Inference ფრეიმვორკი LLM-ის მიერ დამუშავებული ტექსტებიდან ზუსტი მონაცემების მისაღებად.",
+      "what_changed": "უბრალო LLM pseudo-label counting -> მათემატიკურად დამოწმებული ნდობის ინტერვალები.",
+      "why_it_matters": "საშუალებას გაძლევს იაფი LLM-ებით დაამუშაო ათასობით დოკუმენტი და მიიღო 95%-ით ზუსტი შედეგი.",
+      "key_takeaways": [
+        "LLM-ის ავტომატური Label-ები ყოველთვის შეიცავს bias-ს",
+        "100 ხელით გადამოწმებული მაგალითი საკმარისია bias-ის მოსაშორებლად",
+        "Cross-fitting აუცილებელია მონაცემთა გაჟონვის თავიდან ასაცილებლად"
+      ],
+      "technical_architecture": [
+        "Prediction-Powered Inference (PPI) pipeline",
+        "Cross-fitting framework for out-of-sample calibration"
+      ],
+      "technical_details": [
+        "100 expert labels required",
+        "95 percent empirical coverage guaranteed",
+        "15-21 percent narrower confidence intervals"
+      ],
+      "potential_impact": "ზრდის LLM-ზე დაფუძნებული მონაცემთა ანალიზის სიზუსტეს მინიმალური ხარჯებით.",
+      "action_type": "LEARN",
+      "action": "გაეცანი Prediction-Powered Inference-ის პრინციპს Python-ის scipy/numpy ბიბლიოთეკებით LLM Output-ის დასათვლელად.",
+      "evidence": [],
+      "factuality_level": "single_source",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "PPI იყენებს მხოლოდ ~100 ექსპერტულ label-ს LLM-ის სისტემური bias-ის მოსაშორებლად",
+        "95%-იანი ნომინალური ინტერვალები აღწევს 0.91-0.96 რეალურ დაფარვას",
+        "Cross-fitting აცილებს კალიბრაციის მონაცემების გაჟონვას (calibration leakage)"
+      ],
+      "interpretation": "LLM-ის მიერ ტექსტების კლასიფიკაცია ყოველთვის შეიცავს შეცდომებს; PPI იძლევა მათემატიკურ გარანტიას მცირე მონაცემებით.",
+      "uncertainty": "მოითხოვს წარმომადგენლობით ექსპერტულ შერჩევას (representative expert sampling).",
+      "counter_argument": "მცირე ბიზნეს ამოცანებისთვის უბრალო Few-Shot Prompting შეიძლება საკმარისი აღმოჩნდეს.",
+      "strategic_assessment": "გამოიყენე PPI სტატისტიკური RAG და მონაცემთა დამუშავების სისტემებში LLM pseudo-labels-ის დასაკალიბრებლად.",
+      "time_horizon": "mid-term",
+      "what_could_change": "მონაცემთა ანალიტიკა LLM-ებით გახდება მათემატიკურად ვალიდური და მისაღები სამედიცინო/ფინანსურ სექტორში.",
+      "risks": [
+        "არაწარმომადგენლობითი შერჩევისას კორექცია ფუჭდება"
+      ],
+      "non_obvious_opportunity": "შექმენი მცირე Python ბიბლიოთეკა, რომელიც LLM-ის მიერ დაგენერირებულ კლასიფიკაციებს PPI-ით დააკალიბრებს.",
+      "fit_assessment": "საჭიროა RAG და Data Extraction სისტემების საიმედოობის ასამაღლებლად მცირე ბიუჯეტით."
+    },
+    {
+      "event_id": "evt-thinkmorph-miha-visual-tool-use",
+      "title": "ThinkMorph-MiHa: ინსტრუმენტების გამოძახებისა და გენერაციის გაერთიანება",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://arxiv.org/abs/2612.27115",
+      "supporting_urls": [],
+      "importance": 7,
+      "relevance": 8,
+      "actionability": 8,
+      "source_quality": 8,
+      "confidence": 85,
+      "tldr": "ThinkMorph-MiHa მოდელმა დაამტკიცა, რომ ინსტრუმენტის ჩაფლავებისას ალტერნატიულ გზაზე გადართვა სიზუსტეს 44.7%-დან 65.2%-მდე ზრდის.",
+      "what_happened": "მკვლევარებმა შექმნეს მოდელი, რომელიც აერთიანებს შიდა აზროვნებასა და გარეგან ინსტრუმენტებს და შეცდომისას იცვლის ტაქტიკას.",
+      "what_changed": "ერთპროცესიანი Tool execution -> დინამიური მარშრუტიზაცია და Fallback ჩაფლავებისას.",
+      "why_it_matters": "გასწავლის, თუ როგორ უნდა ააგო აგენტი, რომელიც პირველი შეცდომის შემდეგ არ ჩერდება.",
+      "key_takeaways": [
+        "არასოდეს დაეყრდნო მხოლოდ ერთ ინსტრუმენტს ან გზას",
+        "შეცდომის დაფიქსირებისას აგენტმა უნდა შეიცვალოს ინსტრუმენტის ტიპი",
+        "Fallback სტრატეგია ზრდის აგენტის წარმატების შანსს 20%+ ით"
+      ],
+      "technical_architecture": [
+        "ThinkMorph-MiHa dynamic routing backbone",
+        "Supervised fine-tuning with trajectory switching"
+      ],
+      "technical_details": [
+        "Accuracy increase from 44.7 to 65.2 percent",
+        "Unified visual generation and tool use"
+      ],
+      "potential_impact": "ზრდის ავტონომიური აგენტების გამძლეობას რთული დავალებების შესრულებისას.",
+      "action_type": "APPLY",
+      "action": "დაამატე retry/fallback ლოგიკა შენს Python Agent-ში, რომელიც Tool Execution Error-ისას შეცვლილი Prompt-ით სცდის ხელახლა.",
+      "evidence": [],
+      "factuality_level": "single_source",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "ThinkMorph-MiHa აერთიანებს შიდა გენერაციას და გარეგან Tool-ებს ერთ მოდელში",
+        "პირველი ვიზუალური ნაბიჯის ჩაფლავებისას მარშრუტის შეცვლამ სიზუსტე 44.7%-დან 65.2%-მდე გაზარდა"
+      ],
+      "interpretation": "აგენტურ არქიტექტურაში ჩაფლავების მექანიზმი (fallback strategy) ინსტრუმენტის ტიპის შეცვლით მკვეთრად ზრდის წარმატებას.",
+      "uncertainty": "მოითხოვს მულტიმოდალურ მოდელებს და დამატებით სწავლებას.",
+      "counter_argument": "მარტივი ტექსტური აგენტებისთვის ორივე გზის ერთდროულად მხარდაჭერა ზრდის Prompt-ის ზომას.",
+      "strategic_assessment": "დანერგე Fallback Routing შენს agentic loop-ში: თუ ტექსტური Prompt ვერ პასუხობს, გადაერთე ეფექტურ Tool Calling-ზე.",
+      "time_horizon": "mid-term",
+      "what_could_change": "მულტიმოდალური აგენტები ავტომატურად აირჩევენ კოდის გაშვებასა და სურათის გენერაციას შორის ამოცანის მიხედვით.",
+      "risks": [
+        "Latency-ს ზრდა fallback-ის დროს"
+      ],
+      "non_obvious_opportunity": "გამოიყენე დინამიური Tool Switch Telegram ბოტში: როცა LLM-ს უჭირს პასუხი, გადაამისამართე ხისტი კოდის ფუნქციაზე.",
+      "fit_assessment": "გეხმარება აგენტური ციკლების (agentic loops) საიმედოობის გაზრდაში Fallback სტრატეგიით."
+    },
+    {
+      "event_id": "evt-weight-space-sampling-lm-perturbation",
+      "title": "Sampling LM by Perturbing Weights: ენობრივი მოდელების სემპლინგი წონების შეცვლით",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://arxiv.org/abs/2612.27227",
+      "supporting_urls": [],
+      "importance": 7,
+      "relevance": 7,
+      "actionability": 6,
+      "source_quality": 8,
+      "confidence": 85,
+      "tldr": "ახალი კვლევა აჩვენებს, რომ LLM-ის წონების 0.01%-ის ცვლილება იძლევა პასუხების დივერსიფიკაციას ტემპერატურის შეცვლის გარეშე.",
+      "what_happened": "მკვლევარებმა წარადგინეს Weight-space sampling, რომელიც ტოკენების ნაცვლად ცვლის მოდელის ნორმალიზაციის შრეების წონებს.",
+      "what_changed": "Token-space softmax sampling -> Weight perturbation top-1 prediction.",
+      "why_it_matters": "ღრმად განმარტავს, თუ როგორ იქმნება პასუხების ვარიაციები LLM-ებში.",
+      "key_takeaways": [
+        "წონების შეცვლა იძლევა ტემპერატურის ანალოგიურ ეფექტს",
+        "ნორმალიზაციის შრეები (<0.01%) აკონტროლებენ ვარიაციის დიდ ნაწილს",
+        "Test-time scaling შესაძლებელია წონების პერტურბაციით"
+      ],
+      "technical_architecture": [
+        "Weight-Space Sampling with Gaussian perturbations",
+        "Layer-norm parameter targeting (<0.01% parameter count)"
+      ],
+      "technical_details": [
+        "0.01 percent parameters perturbed",
+        "Matches token-space sampling accuracy on code and math"
+      ],
+      "potential_impact": "შექმნის ახალ გზებს ლოკალური მოდელების ეფექტური სემპლინგისთვის.",
+      "action_type": "TRACK",
+      "action": "ადევნე თვალი Weight-space sampling-ის ბიბლიოთეკების გამოჩენას Hugging Face-ზე.",
+      "evidence": [],
+      "factuality_level": "single_source",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "მოდელის წონების მცირე პერტურბაცია იძლევა ტოკენების სემპლინგის ანალოგიურ ვარიაციას",
+        "მხოლოდ normalization layers-ის წონების შეცვლა (<0.01% პარამეტრები) საკმარისია ვარიაციის მისაღებად",
+        "კოდის და მათემატიკის ტესტებში აღწევს Token-space sampling-ის ტოლფას სიზუსტეს"
+      ],
+      "interpretation": "LLM-ის პასუხების დივერსიფიკაცია შესაძლებელია არა მხოლოდ ტემპერატურის გაზრდით, არამედ წონების მცირე ცვლილებით test-time-ზე.",
+      "uncertainty": "მოითხოვს მოდელის წონებზე წვდომას (Open-Source მოდელები) და მიუწვდომელია Closed API-ებში.",
+      "counter_argument": "API მოდელ მომხმარებლებისთვის ტემპერატურის პარამეტრი გაცილებით იაფი და მარტივი გამოსაყენებელია.",
+      "strategic_assessment": "ადევნე თვალი Open-Weight მოდელების მოდიფიკაციის ტექნიკებს; ეს გამოდგება ლოკალური ინფერენსის ოპტიმიზაციისთვის.",
+      "time_horizon": "long-term",
+      "what_could_change": "ლოკალური აგენტები გამოიყენებენ Weight Perturbation-ს მრავალფეროვანი იდეების გენერირებისთვის ტოკენების გადახდის გარეშე.",
+      "risks": [
+        "მხოლოდ Open-Weights მოდელებზე მუშაობს"
+      ],
+      "non_obvious_opportunity": "გამოიყენე ეს ცოდნა Open-Source მოდელების (Qwen/Llama) fine-tuning და inference ქცევის უკეთ გასაგებად.",
+      "fit_assessment": "საინტერესოა LLM-ის შიდა არქიტექტურის გასაგებად, თუმცა ნაკლებად გამოიყენება უფასო API-ების პირობებში."
     }
   ],
   "topics": {
@@ -6790,7 +6789,7 @@
     "AI Coding Tools / Agent Architecture": 2,
     "LLM API / Agent Frameworks": 1,
     "AI Research / LLM Infrastructure": 1,
-    "AI Research / Agent Architecture": 71,
+    "AI Research / Agent Architecture": 73,
     "AI Research / Agent Memory": 1,
     "AI Research / RAG & Embeddings": 1,
     "AI Evaluation / Agent Reliability": 1,
@@ -6837,7 +6836,7 @@
     "RAG & Database Architecture": 2,
     "აგენტის არქიტექტურა და Cost Optimization": 1,
     "აგენტების უსაფრთხოება და Sandbox": 3,
-    "AI Evaluation & საიმედოობა": 42,
+    "AI Evaluation & საიმედოობა": 44,
     "აგენტის არქიტექტურა და ხელსაწყოები": 4,
     "Long-Term Career Strategy": 1,
     "უსაფრთხოება და ღია კოდი": 1,
@@ -6863,7 +6862,7 @@
     "აგენტის არქიტექტურა და საიმედოობა": 1,
     "Open Source AI & Model Architecture": 1,
     "აგენტის არქიტექტურა და ინფრასტრუქტურა": 2,
-    "აგენტის არქიტექტურა და წარმოება": 18,
+    "აგენტის არქიტექტურა და წარმოება": 19,
     "AI Research / Self-Improvement": 1,
     "აგენტების არქიტექტურა და ინფრასტრუქტურა": 1,
     "აგენტის არქიტექტურა და Open Source": 2,
@@ -6879,127 +6878,6 @@
     "კარიერა და Open Source": 1
   },
   "reports": [
-    {
-      "date": "2026-12-03",
-      "summary": "წარმოგიდგენთ ტექნიკურ ანალიზს მიმდინარე კვლევებიდან. გამოვიდა FlashRetrieve GPU ბაზაზე, რომელიც ზრდის sparse retrieval სიჩქარეს. ასევე განვიხილავთ აგენტების უსაფრთხოებისა და Grounded Policy Learning-ის მიდგომებს.",
-      "events": [
-        {
-          "event_id": "evt-flashretrieve-gpu-sparse-retrieval",
-          "title": "FlashRetrieve: Ultrafast and High-Throughput Sparse Retrieval using GPU Acceleration",
-          "category": "AI Research / Agent Architecture",
-          "primary_url": "https://arxiv.org/abs/2612.04332",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 8,
-          "confidence": 95,
-          "tldr": "FlashRetrieve brings GPU-accelerated sparse retrieval, achieving 39 microseconds per query for BM25.",
-          "what_happened": "Researchers introduced FlashRetrieve, a GPU-based exact top-k sparse retrieval engine using block-max pruning.",
-          "what_changed": "CPU-bound sparse search -> GPU-accelerated sparse search at scale.",
-          "why_it_matters": "ັაი აგენტებს შეუძლიათ წაიკითხონ და მოძებნონ დოკუმენტები წამში ასიათასობით მოთხოვნით.",
-          "key_takeaways": [
-            "Achieves 39 microseconds per query on BM25.",
-            "Handles SPLADE-v3 sparse representations.",
-            "Scales to 134M passages with host memory offloading."
-          ],
-          "technical_architecture": [
-            "Dynamic block-max pruning algorithm.",
-            "Shared-memory score accumulation on GPU.",
-            "Global top-k threshold shared across parallel workers."
-          ],
-          "technical_details": [
-            "150k queries per second throughput on batches.",
-            "1.7 GB postings offloaded to host memory for large datasets."
-          ],
-          "potential_impact": "Removes retrieval latency bottlenecks for autonomous research agents.",
-          "action_type": "TRY",
-          "action": "Read the FlashRetrieve paper to understand GPU pruning logic for your RAG pipelines.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "FlashRetrieve performs BM25 retrieval over MS MARCO at 39 microseconds per query on a single…",
-            "It supports SPLADE-v3 at 78 microseconds per query with GPU acceleration.",
-            "It achieves nearly 150k queries per second when batched."
-          ],
-          "interpretation": "GPU-accelerated sparse retrieval can remove bottlenecks in high-frequency RAG agent loops.",
-          "uncertainty": "Consumer GPU memory limits for massive 100M+ passages require offloading.",
-          "counter_argument": "Standard vector DBs are already fast enough for small personal agent projects.",
-          "strategic_assessment": "Integrate high-speed sparse retrieval principles into local RAG pipelines to cut agent latency.",
-          "time_horizon": "mid-term",
-          "what_could_change": "RAG latency constraints in production multi-agent systems will dramatically drop.",
-          "risks": [
-            "VRAM consumption overhead.",
-            "Complexity of host memory offloading."
-          ],
-          "non_obvious_opportunity": "Enables real-time keyword + sparse search inside lightweight local agent memory systems.",
-          "fit_assessment": "Directly relevant for building ultra-fast RAG tools without expensive cloud infrastructure."
-        },
-        {
-          "event_id": "evt-grounded-policy-learning-cuas",
-          "title": "Grounded Policy Learning for Computer Use Agents",
-          "category": "AI Evaluation & საიმედოობა",
-          "primary_url": "https://arxiv.org/abs/2612.04357",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 8,
-          "confidence": 95,
-          "tldr": "Grounded Policy Learning (GPL) fixes computer use agent hallucinations by rewarding actual screen grounding.",
-          "what_happened": "Researchers proposed GPL, rewarding agents for actions matching the current screen via counterfactual state pairs.",
-          "what_changed": "Instruction-based action prediction -> Screen-grounded reinforcement learning policy.",
-          "why_it_matters": "აგენტები აღარ აჭერენ ღილაკებს ბრმად, არამედ ამოწმებენ ეკრანის რეალურ მდგომარეობას.",
-          "key_takeaways": [
-            "Prevents agents from acting without reading current screens.",
-            "Improves OSWorld success rates significantly.",
-            "Introduces screen sensitivity index for evaluation."
-          ],
-          "technical_architecture": [
-            "Counterfactual state pair generation framework.",
-            "Reinforcement learning reward based on screen matching."
-          ],
-          "technical_details": [
-            "Tested on Qwen3.5-9B and UI-Venus-2-9B models.",
-            "Uses 1K AgentNet demonstrations."
-          ],
-          "potential_impact": "Builds more reliable desktop agents that avoid catastrophic mis-clicks.",
-          "action_type": "BUILD",
-          "action": "Add an explicit visual check assertion in your agent loop before executing any click or type tool.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Real Business Opportunity"
-          ],
-          "verified_facts": [
-            "Grounded Policy Learning (GPL) uses reinforcement learning to reward CUAs for screen-matched actions.",
-            "GPL improves OSWorld-Verified success rate from 37.6% to 48.0% on Qwen3.5-9B.",
-            "Introduces CUASense benchmark and screen sensitivity index."
-          ],
-          "interpretation": "Computer use agents fail because they hallucinate actions based on instructions instead of checking UI state.",
-          "uncertainty": "Counterfactual state pair generation requires extra compute overhead during training.",
-          "counter_argument": "Standard prompting and reflection loops can fix UI blindness without RL training.",
-          "strategic_assessment": "Incorporate explicit screen state verification steps into your desktop automation agent loops.",
-          "time_horizon": "mid-term",
-          "what_could_change": "Desktop automation agents will rely on visual grounding checks rather than blind execution.",
-          "risks": [
-            "High compute cost for counterfactual data generation.",
-            "Fragility across different OS layouts."
-          ],
-          "non_obvious_opportunity": "",
-          "fit_assessment": "Essential reading if you build desktop or browser automation agents."
-        }
-      ],
-      "trends": [
-        "GPU acceleration shifting from raw model inference to retrieval and search infrastructure.",
-        "Focus on grounded visual and screen execution validation for computer use agents."
-      ]
-    },
     {
       "date": "2026-12-04",
       "summary": "დღევანდელი ანალიზი ფოკუსირდება აგენტების მეხსიერების ოპტიმიზაციაზე, MCP ეკოსისტემების პრაქტიკულ დანერგვასა და ლოკალურ RAG არქიტექტურაზე. NoteTaker კვლევა გვიჩვენებს, თუ როგორ სწავლობს აგენტი გამოცდილებიდან მეხსიერების განახლების პოლიტიკას RL-ის გამოყენებით. Google-ის Agent Substrate 1.0 და QuakeMind MCP არქიტექტურა იძლევიან მზა შაბლონებს რეალური ბიზნეს აგენტების ასაგებად.",
@@ -10593,14 +10471,301 @@
         "Vendor-Agnostic Agent Memory & Skill Persistence-ის პრიორიტეტიზაცია მოდელების სწრაფი ჩანაცვლების ფონზე",
         "Hybrid Agent Architecture: დეტერმინისტული Python validation-ისა და LLM extraction-ის გაერთიანება"
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "summary": "დღევანდელი ბრიფინგი ფოკუსირებულია ბიზნეს აგენტების პრაქტიკულ არქიტექტურასა და დეტერმინისტულ ვალიდაციაზე. Pyl.Tech-მა დაამტკიცა, რომ MCP სერვერებისა და Python/SQL გამოთვლების განცალკევებით შესაძლებელია პროექტების მარჟის 6%-ით დაცვა. პარალელურად, PCBUnit და Prediction-Powered Inference (PPI) წარმოადგენენ აგენტების ავტონომიური შეფასებისა და LLM bias-ის კორექციის ახალ სტანდარტებს.",
+      "events": [
+        {
+          "event_id": "evt-pyltech-gemini-mcp-governance",
+          "title": "Pyl.Tech: ბიზნეს აგენტის არქიტექტურა MCP სერვერებითა და დეტერმინისტული ლოგიკით",
+          "category": "აგენტის არქიტექტურა და წარმოება",
+          "primary_url": "https://cloud.google.com/blog/products/ai-machine-learning/how-pyltech-automated-its-project-delivery-governance-with-the-gemini-agent",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 10,
+          "actionability": 9,
+          "source_quality": 9,
+          "confidence": 95,
+          "tldr": "Pyl.Tech-მა შექმნა Gemini აგენტი MCP სერვერებით, რომელმაც 6%-ით შეამცირა ფინანსური დანაკარგი და ინჟინრებს 8 საათი დაუზოგა.",
+          "what_happened": "Pyl.Tech-მა დააკავშირა 20-ზე მეტი ERP, CRM და Jira სისტემა Gemini აგენტთან Cloud Run-ზე გაშვებული MCP სერვერებით.",
+          "what_changed": "ხელით ცხრილების შემოწმება -> ავტომატური ყოველკვირეული მონიტორინგი დეტერმინისტული Python გამოთვლებით.",
+          "why_it_matters": "აჩვენებს ზუსტ არქიტექტურას, თუ როგორ უნდა აშენდეს რეალური enterprise აგენტი LLM შეცდომების გარეშე.",
+          "key_takeaways": [
+            "LLM-ს არასოდეს მიანდო მათემატიკური გამოთვლები ბიზნეს აგენტში",
+            "გამოიყენე MCP სერვერები არსებული API-ების უსაფრთხო Wrapper-ად",
+            "მართვის წესები შეფუთე ხელახლა გამოყენებად Skill ინსტრუქციებად"
+          ],
+          "technical_architecture": [
+            "Gemini Agent + MCP Servers on Google Cloud Run",
+            "BigQuery & Python background worker routines",
+            "HubSpot, Jira, BigQuery, Workspace API integration"
+          ],
+          "technical_details": [
+            "Zero backend orchestration code",
+            "6 percent margin leakage prevented",
+            "20 plus data sources integrated"
+          ],
+          "potential_impact": "შესაძლებელს ხდის მცირე დეველოპერებისთვის კომპანიებს მიაწოდონ მაღალი ღირებულების ავტომატური აგენტები.",
+          "action_type": "BUILD",
+          "action": "შექმენი Python FastAPI სერვერი MCP პროტოკოლით, რომელიც Telegram აგენტს SQLite ბაზასთან დააკავშირებს.",
+          "evidence": [],
+          "factuality_level": "single_source",
+          "classification": [
+            "Real Technical Skill",
+            "Real Business Opportunity",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "Pyl.Tech-მა დაიცვა პროექტების მარჟის 6% პირველ 3 კვირაში",
+            "ინჟინერიის დირექტორს კვირაში 8 საათი დაეზოგა",
+            "დაკავშირდა 20-ზე მეტი მონაცემთა წყარო MCP სერვერების მეშვეობით Cloud Run-ზე",
+            "LLM არ ასრულებს ფინანსურ გამოთვლებს; მათ BigQuery და Python ლოგიკა მართავს"
+          ],
+          "interpretation": "ბიზნეს აგენტის საიმედოობა მიიღწევა LLM ორკესტრაციისა და დეტერმინისტული გამოთვლითი ფენის მკვეთრი გამიჯვნით.",
+          "uncertainty": "უცნობია, როგორ უმკლავდება აგენტი API endpoints-ის ცვლილებებს ხანგრძლივ პერსპექტივაში.",
+          "counter_argument": "მცირე გუნდებისთვის 20+ MCP სერვერის cloud run-ზე მართვა ამატებს ინფრასტრუქტურულ overhead-ს.",
+          "strategic_assessment": "აშენე ბიზნეს აგენტები Gemini API-სა და MCP-ის ბაზაზე, სადაც LLM მხოლოდ ინსტრუქციებს იღებს, ხოლო გამოთვლებს Python აკეთებს.",
+          "time_horizon": "mid-term",
+          "what_could_change": "კომპანიები ჩაანაცვლებენ ძვირადღირებულ ERP/CRM მართვის Dashboard-ებს ბრძანებებზე დაფუძნებული MCP აგენტებით.",
+          "risks": [
+            "MCP endpoints-ის არასტაბილურობა",
+            "API rate-limits ბიზნეს სისტემებში"
+          ],
+          "non_obvious_opportunity": "შესთავაზე ადგილობრივ კომპანიებს Timesheet და Scope-creep მონიტორინგის Telegram აგენტი მინიმალური ინფრასტრუქტურით.",
+          "fit_assessment": "იდეალურად ერგება მომხმარებელს: იყენებს Python-ს, SQL-ს და MCP-ს რეალური ბიზნეს პრობლემის გადასაჭრელად."
+        },
+        {
+          "event_id": "evt-pcbunit-circuit-board-agent-eval",
+          "title": "PCBUnit: აგენტების ავტონომიური ტესტირების Harness გარეგანი წესებით",
+          "category": "AI Evaluation & საიმედოობა",
+          "primary_url": "https://arxiv.org/abs/2612.27211",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 8,
+          "confidence": 90,
+          "tldr": "PCBUnit-ის ჩარჩომ დაამტკიცა, რომ აგენტის შედეგის შეფასება გარეგანმა Harness-მა უნდა აწარმოოს შეცდომების 0.1%-მდე დასაყვანად.",
+          "what_happened": "მკვლევარებმა შექმნეს PCBUnit Harness, რომელიც აგენტს აძლევს საშუალებას დაწეროს სიმულაცია, მაგრამ შედეგს დეტერმინისტულად ამოწმებს.",
+          "what_changed": "LLM self-grading -> გარეგანი ფიზიკური და ლოგიკური საზღვრების ავტომატური შემოწმება.",
+          "why_it_matters": "საშუალებას გაძლევს ააგო პროდაქშენ-მზა აგენტები, რომლებიც არ დაუშვებენ კრიტიკულ შეცდომებს.",
+          "key_takeaways": [
+            "არასოდეს მისცე აგენტს უფლება თავად შეაფასოს საკუთარი ნამუშევარი",
+            "ტესტის კრიტერიუმები ამოიღე ოფიციალური დოკუმენტაციიდან",
+            "გამოიყენე ვალიდატორები შეცდომების ზღვრის (error band) გამოასათვლელად"
+          ],
+          "technical_architecture": [
+            "Decoupled Agent Simulation and Verification Harness",
+            "Physics-based limit checker and error-band calculator"
+          ],
+          "technical_details": [
+            "2.8x more component checks executed",
+            "Risk coverage reduced from 82% to 0.1%"
+          ],
+          "potential_impact": "ზრდის აგენტური სისტემების საიმედოობას რთულ ტექნიკურ და სამრეწველო ამოცანებში.",
+          "action_type": "LEARN",
+          "action": "დაწერე Python Unit Test Harness, რომელიც LLM-ის მიერ გენერირებულ JSON Output-ს Pydantic V2-ით ამოწმებს.",
+          "evidence": [],
+          "factuality_level": "single_source",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "PCBUnit-მა შეამოწმა 2.8-ჯერ მეტი ნაწილი, ვიდრე საბაზო აგენტმა",
+            "ტესტირების შეცდომის რისკი 82%-დან 0.1%-მდე შეამცირა",
+            "შეფასების სისტემა გამოყოფს აგენტს საკუთარი შედეგის შეფასებისგან"
+          ],
+          "interpretation": "აგენტის მიერ დაწერილი კოდის ან დიზაინის შეფასება უნდა ხდებოდეს გარეგანი დეტერმინისტული Harness-ით და არა თავად LLM-ით.",
+          "uncertainty": "შემოწმებულია მხოლოდ 15 ღია ტექნიკურ დაფაზე (circuit boards).",
+          "counter_argument": "სპეციფიკური სიმულატორების Harness-ის წერას დიდი დრო სჭირდება მარტივი პროექტებისთვის.",
+          "strategic_assessment": "ნუ ენდობი აგენტის Self-Evaluation-ს. ყოველთვის ააგე დამოუკიდებელი Test Harness Python-ის Pydantic და Sandbox გარემოში.",
+          "time_horizon": "long-term",
+          "what_could_change": "პროგრამული უზრუნველყოფის ტესტირება სრულად გადავა AI Agent Unit-Test Harness-ებზე.",
+          "risks": [
+            "Datasheet parsing შეცდომები",
+            "სიმულაციის მაღალი გამოთვლითი რესურსი"
+          ],
+          "non_obvious_opportunity": "შექმენი Python Testing Harness LLM-ის მიერ გენერირებული SQL მოთხოვნების დასატესტად.",
+          "fit_assessment": "გეხმარება გაიგო, რატომ არის აუცილებელი Evaluation Harness-ის აგება საიმედო აგენტების შესაქმნელად."
+        },
+        {
+          "event_id": "evt-ppi-corpus-mining-llm-bias-correction",
+          "title": "Prediction-Powered Inference (PPI): LLM-ის ცდომილების კორექცია მცირე მონაცემებით",
+          "category": "AI Evaluation & საიმედოობა",
+          "primary_url": "https://arxiv.org/abs/2612.27149",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 8,
+          "actionability": 7,
+          "source_quality": 8,
+          "confidence": 85,
+          "tldr": "PPI მეთოდი იყენებს 100 ექსპერტულ მაგალითს LLM კლასიფიკაციის შეცდომების გასასწორებლად და ზუსტი სტატისტიკის მისაღებად.",
+          "what_happened": "მკვლევარებმა წარადგინეს Prediction-Powered Inference ფრეიმვორკი LLM-ის მიერ დამუშავებული ტექსტებიდან ზუსტი მონაცემების მისაღებად.",
+          "what_changed": "უბრალო LLM pseudo-label counting -> მათემატიკურად დამოწმებული ნდობის ინტერვალები.",
+          "why_it_matters": "საშუალებას გაძლევს იაფი LLM-ებით დაამუშაო ათასობით დოკუმენტი და მიიღო 95%-ით ზუსტი შედეგი.",
+          "key_takeaways": [
+            "LLM-ის ავტომატური Label-ები ყოველთვის შეიცავს bias-ს",
+            "100 ხელით გადამოწმებული მაგალითი საკმარისია bias-ის მოსაშორებლად",
+            "Cross-fitting აუცილებელია მონაცემთა გაჟონვის თავიდან ასაცილებლად"
+          ],
+          "technical_architecture": [
+            "Prediction-Powered Inference (PPI) pipeline",
+            "Cross-fitting framework for out-of-sample calibration"
+          ],
+          "technical_details": [
+            "100 expert labels required",
+            "95 percent empirical coverage guaranteed",
+            "15-21 percent narrower confidence intervals"
+          ],
+          "potential_impact": "ზრდის LLM-ზე დაფუძნებული მონაცემთა ანალიზის სიზუსტეს მინიმალური ხარჯებით.",
+          "action_type": "LEARN",
+          "action": "გაეცანი Prediction-Powered Inference-ის პრინციპს Python-ის scipy/numpy ბიბლიოთეკებით LLM Output-ის დასათვლელად.",
+          "evidence": [],
+          "factuality_level": "single_source",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "PPI იყენებს მხოლოდ ~100 ექსპერტულ label-ს LLM-ის სისტემური bias-ის მოსაშორებლად",
+            "95%-იანი ნომინალური ინტერვალები აღწევს 0.91-0.96 რეალურ დაფარვას",
+            "Cross-fitting აცილებს კალიბრაციის მონაცემების გაჟონვას (calibration leakage)"
+          ],
+          "interpretation": "LLM-ის მიერ ტექსტების კლასიფიკაცია ყოველთვის შეიცავს შეცდომებს; PPI იძლევა მათემატიკურ გარანტიას მცირე მონაცემებით.",
+          "uncertainty": "მოითხოვს წარმომადგენლობით ექსპერტულ შერჩევას (representative expert sampling).",
+          "counter_argument": "მცირე ბიზნეს ამოცანებისთვის უბრალო Few-Shot Prompting შეიძლება საკმარისი აღმოჩნდეს.",
+          "strategic_assessment": "გამოიყენე PPI სტატისტიკური RAG და მონაცემთა დამუშავების სისტემებში LLM pseudo-labels-ის დასაკალიბრებლად.",
+          "time_horizon": "mid-term",
+          "what_could_change": "მონაცემთა ანალიტიკა LLM-ებით გახდება მათემატიკურად ვალიდური და მისაღები სამედიცინო/ფინანსურ სექტორში.",
+          "risks": [
+            "არაწარმომადგენლობითი შერჩევისას კორექცია ფუჭდება"
+          ],
+          "non_obvious_opportunity": "შექმენი მცირე Python ბიბლიოთეკა, რომელიც LLM-ის მიერ დაგენერირებულ კლასიფიკაციებს PPI-ით დააკალიბრებს.",
+          "fit_assessment": "საჭიროა RAG და Data Extraction სისტემების საიმედოობის ასამაღლებლად მცირე ბიუჯეტით."
+        },
+        {
+          "event_id": "evt-thinkmorph-miha-visual-tool-use",
+          "title": "ThinkMorph-MiHa: ინსტრუმენტების გამოძახებისა და გენერაციის გაერთიანება",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://arxiv.org/abs/2612.27115",
+          "supporting_urls": [],
+          "importance": 7,
+          "relevance": 8,
+          "actionability": 8,
+          "source_quality": 8,
+          "confidence": 85,
+          "tldr": "ThinkMorph-MiHa მოდელმა დაამტკიცა, რომ ინსტრუმენტის ჩაფლავებისას ალტერნატიულ გზაზე გადართვა სიზუსტეს 44.7%-დან 65.2%-მდე ზრდის.",
+          "what_happened": "მკვლევარებმა შექმნეს მოდელი, რომელიც აერთიანებს შიდა აზროვნებასა და გარეგან ინსტრუმენტებს და შეცდომისას იცვლის ტაქტიკას.",
+          "what_changed": "ერთპროცესიანი Tool execution -> დინამიური მარშრუტიზაცია და Fallback ჩაფლავებისას.",
+          "why_it_matters": "გასწავლის, თუ როგორ უნდა ააგო აგენტი, რომელიც პირველი შეცდომის შემდეგ არ ჩერდება.",
+          "key_takeaways": [
+            "არასოდეს დაეყრდნო მხოლოდ ერთ ინსტრუმენტს ან გზას",
+            "შეცდომის დაფიქსირებისას აგენტმა უნდა შეიცვალოს ინსტრუმენტის ტიპი",
+            "Fallback სტრატეგია ზრდის აგენტის წარმატების შანსს 20%+ ით"
+          ],
+          "technical_architecture": [
+            "ThinkMorph-MiHa dynamic routing backbone",
+            "Supervised fine-tuning with trajectory switching"
+          ],
+          "technical_details": [
+            "Accuracy increase from 44.7 to 65.2 percent",
+            "Unified visual generation and tool use"
+          ],
+          "potential_impact": "ზრდის ავტონომიური აგენტების გამძლეობას რთული დავალებების შესრულებისას.",
+          "action_type": "APPLY",
+          "action": "დაამატე retry/fallback ლოგიკა შენს Python Agent-ში, რომელიც Tool Execution Error-ისას შეცვლილი Prompt-ით სცდის ხელახლა.",
+          "evidence": [],
+          "factuality_level": "single_source",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "ThinkMorph-MiHa აერთიანებს შიდა გენერაციას და გარეგან Tool-ებს ერთ მოდელში",
+            "პირველი ვიზუალური ნაბიჯის ჩაფლავებისას მარშრუტის შეცვლამ სიზუსტე 44.7%-დან 65.2%-მდე გაზარდა"
+          ],
+          "interpretation": "აგენტურ არქიტექტურაში ჩაფლავების მექანიზმი (fallback strategy) ინსტრუმენტის ტიპის შეცვლით მკვეთრად ზრდის წარმატებას.",
+          "uncertainty": "მოითხოვს მულტიმოდალურ მოდელებს და დამატებით სწავლებას.",
+          "counter_argument": "მარტივი ტექსტური აგენტებისთვის ორივე გზის ერთდროულად მხარდაჭერა ზრდის Prompt-ის ზომას.",
+          "strategic_assessment": "დანერგე Fallback Routing შენს agentic loop-ში: თუ ტექსტური Prompt ვერ პასუხობს, გადაერთე ეფექტურ Tool Calling-ზე.",
+          "time_horizon": "mid-term",
+          "what_could_change": "მულტიმოდალური აგენტები ავტომატურად აირჩევენ კოდის გაშვებასა და სურათის გენერაციას შორის ამოცანის მიხედვით.",
+          "risks": [
+            "Latency-ს ზრდა fallback-ის დროს"
+          ],
+          "non_obvious_opportunity": "გამოიყენე დინამიური Tool Switch Telegram ბოტში: როცა LLM-ს უჭირს პასუხი, გადაამისამართე ხისტი კოდის ფუნქციაზე.",
+          "fit_assessment": "გეხმარება აგენტური ციკლების (agentic loops) საიმედოობის გაზრდაში Fallback სტრატეგიით."
+        },
+        {
+          "event_id": "evt-weight-space-sampling-lm-perturbation",
+          "title": "Sampling LM by Perturbing Weights: ენობრივი მოდელების სემპლინგი წონების შეცვლით",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://arxiv.org/abs/2612.27227",
+          "supporting_urls": [],
+          "importance": 7,
+          "relevance": 7,
+          "actionability": 6,
+          "source_quality": 8,
+          "confidence": 85,
+          "tldr": "ახალი კვლევა აჩვენებს, რომ LLM-ის წონების 0.01%-ის ცვლილება იძლევა პასუხების დივერსიფიკაციას ტემპერატურის შეცვლის გარეშე.",
+          "what_happened": "მკვლევარებმა წარადგინეს Weight-space sampling, რომელიც ტოკენების ნაცვლად ცვლის მოდელის ნორმალიზაციის შრეების წონებს.",
+          "what_changed": "Token-space softmax sampling -> Weight perturbation top-1 prediction.",
+          "why_it_matters": "ღრმად განმარტავს, თუ როგორ იქმნება პასუხების ვარიაციები LLM-ებში.",
+          "key_takeaways": [
+            "წონების შეცვლა იძლევა ტემპერატურის ანალოგიურ ეფექტს",
+            "ნორმალიზაციის შრეები (<0.01%) აკონტროლებენ ვარიაციის დიდ ნაწილს",
+            "Test-time scaling შესაძლებელია წონების პერტურბაციით"
+          ],
+          "technical_architecture": [
+            "Weight-Space Sampling with Gaussian perturbations",
+            "Layer-norm parameter targeting (<0.01% parameter count)"
+          ],
+          "technical_details": [
+            "0.01 percent parameters perturbed",
+            "Matches token-space sampling accuracy on code and math"
+          ],
+          "potential_impact": "შექმნის ახალ გზებს ლოკალური მოდელების ეფექტური სემპლინგისთვის.",
+          "action_type": "TRACK",
+          "action": "ადევნე თვალი Weight-space sampling-ის ბიბლიოთეკების გამოჩენას Hugging Face-ზე.",
+          "evidence": [],
+          "factuality_level": "single_source",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "მოდელის წონების მცირე პერტურბაცია იძლევა ტოკენების სემპლინგის ანალოგიურ ვარიაციას",
+            "მხოლოდ normalization layers-ის წონების შეცვლა (<0.01% პარამეტრები) საკმარისია ვარიაციის მისაღებად",
+            "კოდის და მათემატიკის ტესტებში აღწევს Token-space sampling-ის ტოლფას სიზუსტეს"
+          ],
+          "interpretation": "LLM-ის პასუხების დივერსიფიკაცია შესაძლებელია არა მხოლოდ ტემპერატურის გაზრდით, არამედ წონების მცირე ცვლილებით test-time-ზე.",
+          "uncertainty": "მოითხოვს მოდელის წონებზე წვდომას (Open-Source მოდელები) და მიუწვდომელია Closed API-ებში.",
+          "counter_argument": "API მოდელ მომხმარებლებისთვის ტემპერატურის პარამეტრი გაცილებით იაფი და მარტივი გამოსაყენებელია.",
+          "strategic_assessment": "ადევნე თვალი Open-Weight მოდელების მოდიფიკაციის ტექნიკებს; ეს გამოდგება ლოკალური ინფერენსის ოპტიმიზაციისთვის.",
+          "time_horizon": "long-term",
+          "what_could_change": "ლოკალური აგენტები გამოიყენებენ Weight Perturbation-ს მრავალფეროვანი იდეების გენერირებისთვის ტოკენების გადახდის გარეშე.",
+          "risks": [
+            "მხოლოდ Open-Weights მოდელებზე მუშაობს"
+          ],
+          "non_obvious_opportunity": "გამოიყენე ეს ცოდნა Open-Source მოდელების (Qwen/Llama) fine-tuning და inference ქცევის უკეთ გასაგებად.",
+          "fit_assessment": "საინტერესოა LLM-ის შიდა არქიტექტურის გასაგებად, თუმცა ნაკლებად გამოიყენება უფასო API-ების პირობებში."
+        }
+      ],
+      "trends": [
+        "LLM-ისა და დეტერმინისტული ლოგიკის განცალკევება ბიზნეს აგენტებში",
+        "დამოუკიდებელი Verification Harness-ების გამოყენება აგენტების შეფასებისთვის",
+        "მცირე ექსპერტული მონაცემებით LLM bias-ის მათემატიკური კორექცია (PPI)"
+      ]
     }
   ],
   "learning_queue": [
-    "Google Workspace MCP API Endpoints და OAuth 2.0 Credential Delegation",
-    "Python Asyncio multi-agent coordination და task parallelism patterns",
-    "Pydantic V2 Advanced Validators დეტერმინისტული agent guardrails-ისთვის"
+    "Pydantic V2-ის რთული ვალიდატორები დეტერმინისტული Guardrails-ის ასაგებად",
+    "MCP (Model Context Protocol) სერვერის აგება Python-ში",
+    "Prediction-Powered Inference (PPI) საფუძვლები მონაცემთა კალიბრაციისთვის"
   ],
-  "last_run": "2026-12-16T19:50:36.175294+00:00",
+  "last_run": "2026-12-17T16:17:32.284838+00:00",
   "seen_dedup_keys": [
     "arxiv:2609.17708",
     "arxiv:2609.19128",
@@ -10798,12 +10963,16 @@
     "arxiv:2612.22802",
     "arxiv:2612.24873",
     "arxiv:2612.24877",
-    "arxiv:2612.25099"
+    "arxiv:2612.25099",
+    "arxiv:2612.27211",
+    "arxiv:2612.27149",
+    "arxiv:2612.27115",
+    "arxiv:2612.27227"
   ],
   "last_report_files": {
-    "markdown": "data/reports/2026-12-16/report.md",
-    "json": "data/reports/2026-12-16/report.json",
-    "newsletter": "data/reports/2026-12-16/newsletter.md",
-    "social": "data/reports/2026-12-16/social_posts.txt"
+    "markdown": "data/reports/2026-12-17/report.md",
+    "json": "data/reports/2026-12-17/report.json",
+    "newsletter": "data/reports/2026-12-17/newsletter.md",
+    "social": "data/reports/2026-12-17/social_posts.txt"
   }
 }
