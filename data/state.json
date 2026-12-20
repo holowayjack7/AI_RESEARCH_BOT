@@ -540,7 +540,11 @@
     "https://aws.amazon.com/blogs/devops/top-sessions-from-the-developer-tools-track-at-aws-reinvent-2026",
     "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer",
     "https://openai.com/index/introducing-gpt-live-1-2",
-    "https://arxiv.org/abs/2612.29415"
+    "https://arxiv.org/abs/2612.29415",
+    "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
+    "https://www.anthropic.com/institute/scaling-agents",
+    "https://arxiv.org/abs/2612.29403",
+    "https://arxiv.org/abs/2612.29450"
   ],
   "seen_event_ids": [
     "evt-gpt6-astra-launch",
@@ -1000,237 +1004,13 @@
     "evt-openai-agent-oversight-drift",
     "evt-aws-reinvent-kiro-agentic-scale",
     "evt-google-model-specializer-agent",
-    "evt-openai-gpt-live-duplexkv"
+    "evt-openai-gpt-live-duplexkv",
+    "evt-gemini-decision-2-release",
+    "evt-anthropic-agent-team-scaling-evidence",
+    "evt-prm-eval-curse-of-corpus-ahazard",
+    "evt-geopres-post-hoc-embedding-reduction"
   ],
   "events": [
-    {
-      "event_id": "evt-cot-proxy-distillation",
-      "title": "CoT-Proxy: აგენტის პოლიტიკის დისტილაცია დახურული მოდელებიდან Chain-of-Thought-ის გარეშე",
-      "category": "AI Research / Agent Architecture",
-      "primary_url": "https://arxiv.org/abs/2611.33148",
-      "supporting_urls": [],
-      "importance": 9,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 8,
-      "confidence": 88,
-      "tldr": "CoT-Proxy ამტკიცებს, რომ აგენტის პოლიტიკა დისტილირდება დახურული LLM-ების ტრაექტორიებიდან CoT-ის გარეშე.",
-      "what_happened": "მკვლევარებმა აჩვენეს cross-format transfer, სადაც მოდელი სწავლობს მხოლოდ მასწავლებლის action-ებიდან.",
-      "what_changed": "Full CoT distillation requirement -> Action-only distillation + short CoT summary proxies.",
-      "why_it_matters": "შეგიძლიათ გამოიყენოთ იაფი მოდელები ძვირიანი აგენტების ლოგების საფუძველზე.",
-      "key_takeaways": [
-        "Qwen3-4B AppWorld: 7%-დან 48%-მდე GPT-5.6 Luna დისტილაციით",
-        "დახურული API-ების ფარული CoT აღარ არის ბარიერი",
-        "Cross-format transfer ინარჩუნებს მოდელის საკუთარ reasoning სტილს"
-      ],
-      "technical_architecture": [
-        "Empty reasoning block training",
-        "KL loss replay buffer regularization",
-        "CoT-proxy summary insertion"
-      ],
-      "technical_details": [
-        "SWE-bench Verified: 3% to 28%",
-        "AppWorld Qwen3-4B: 7% to 35%",
-        "Teacher model: GPT-5.6 Luna"
-      ],
-      "potential_impact": "საშუალებას აძლევს დეველოპერებს შექმნან ლოკალური იაფი აგენტები ძვირადღირებული API-ების ხარჯის გარეშე.",
-      "action_type": "LEARN",
-      "action": "შეისწავლეთ Tool Call ტრაექტორიების ლოგირება JSONL ფორმატში მცირე QLoRA fine-tuning-ის მოსამზადებლად.",
-      "evidence": [],
-      "factuality_level": "single_source",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "Qwen3-4B-ის SWE-bench Verified შედეგი გაიზარდა 3%-დან 28%-მდე GPT-5.6 Luna-ს დისტილაციით",
-        "სტუდენტი მოდელი სწავლობს მხოლოდ მასწავლებლის action ტრაექტორიებზე ცარიელი reasoning ბლოკით",
-        "CoT-proxies (მოკლე რეზიუმეები) ზრდის Qwen3-4B-ს AppWorld ქულას 35%-მდე"
-      ],
-      "interpretation": "დახურული მოდელების (GPT-5/Claude) ფარული Chain-of-Thought არ არის დაბრკოლება. აგენტის ინსტრუმენტების გამოძახების ტრაექტორიები საკმარისია პატარა მოდელების საწვრთნელად.",
-      "uncertainty": "Fine-tuning მოითხოვს GPU რესურსს (LoRA/QLoRA), თუმცა მცირე dataset-ზეც ეფექტურია.",
-      "counter_argument": "ძალიან რთულ და არასტანდარტულ ამოცანებზე შიდა CoT მსჯელობის გარეშე დისტილირებული მოდელი სწრაფად იშლება.",
-      "strategic_assessment": "გამოიყენეთ ლოგირებული Tool Call ტრაექტორიები მცირე open-weights მოდელების (Qwen3-4B) Fine-Tuning-ისთვის.",
-      "time_horizon": "mid-term",
-      "what_could_change": "მცირე ადგილობრივ მოდელებს შეეძლებათ იაფად შეასრულონ ძვირიანი API აგენტების ფუნქციები.",
-      "risks": [
-        "Overfitting კონკრეტულ API ინსტრუმენტებზე",
-        "Replay buffer-ის არარსებობისას მოდელის დრიფტი"
-      ],
-      "non_obvious_opportunity": "საწარმოო აგენტების Tool Call ლოგების შეგროვება და 4B მოდელის fine-tuning კონკრეტულ ბიზნეს-პროცესზე.",
-      "fit_assessment": "ეხმარება 16 წლის ინჟინერს იაფი 4B მოდელებისგან მიიღოს ფრონტიერ მოდელების დონის აგენტური action quality."
-    },
-    {
-      "event_id": "evt-google-tasks-mcp-server-ga",
-      "title": "Google Tasks Remote MCP Server Endpoint დეველოპერებისთვის",
-      "category": "აგენტების ინფრასტრუქტურა და MCP",
-      "primary_url": "https://developers.google.com/workspace/tasks/reference/mcp",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 10,
-      "actionability": 10,
-      "source_quality": 9,
-      "confidence": 95,
-      "tldr": "Google-მა გამოაქვეყნა Google Tasks-ის ოფიციალური Remote MCP სერვერი დეველოპერებისთვის.",
-      "what_happened": "Google-მა გააშვა tasksmcp.googleapis.com MCP endpoint, რომელიც აგენტებს აძლევს Google Tasks-ის მართვის საშუალებას.",
-      "what_changed": "Custom REST API client building -> Direct Remote MCP connection.",
-      "why_it_matters": "მზა MCP სերვერების გამოყენება ამცირებს კოდის წერას და ზრდის აგენტის საიმედოობას.",
-      "key_takeaways": [
-        "Endpoint: https://tasksmcp.googleapis.com/mcp/v1",
-        "მოიცავს 8 ძირითად ინსტრუმენტს დავალებების მართვისთვის",
-        "მხარს უჭერს JSON-RPC 2.0 standard-ს"
-      ],
-      "technical_architecture": [
-        "JSON-RPC 2.0 sobre HTTP/SSE",
-        "Google Cloud Auth Proxy",
-        "MCP Tools spec validation"
-      ],
-      "technical_details": [
-        "Endpoint: /mcp/v1",
-        "Self endpoint: /mcp/v1self",
-        "Standard tools: create_task, list_tasks"
-      ],
-      "potential_impact": "ამარტივებს AI ასისტენტების შექმნას Google Workspace ეკოსისტემაში.",
-      "action_type": "BUILD",
-      "action": "გამოცადეთ `curl` მოთხოვნა `tasksmcp.googleapis.com/mcp/v1`-ზე `tools/list` მეთოდით MCP ინსტრუმენტების მისაღებად.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Real Business Opportunity"
-      ],
-      "verified_facts": [
-        "Google Tasks Remote MCP სერვერი ხელმისაწვდომია https://tasksmcp.googleapis.com/mcp/v1-ზე",
-        "მოიცავს ინსტრუმენტებს: create_task, complete_task, delete_task, list_tasks, update_task",
-        "გამოიყენებს JSON-RPC 2.0 პროტოკოლს SSE / HTTP transport-ით"
-      ],
-      "interpretation": "Google-ს გადაჰყავს Workspace API-ები სტანდარტულ Remote MCP პროტოკოლზე, რაც ამარტივებს აგენტების ინტეგრაციას custom OAuth-ის გარეშე.",
-      "uncertainty": "საჭიროებს Google Cloud MCP setup-ს და პროექტის სწორ ავტორიზაციას.",
-      "counter_argument": "Google Tasks API ისედაც არსებობდა REST ფორმატში, MCP შრე უბრალოდ wrapper-ია.",
-      "strategic_assessment": "გამოიყენეთ Google Tasks MCP Endpoint აგენტების დავალებების მართვის უნიფიცირებული ინტეგრაციებისთვის.",
-      "time_horizon": "short-term",
-      "what_could_change": "API-ების ხელით ინტეგრაცია ჩანაცვლდება Remote MCP სერვერების პირდაპირი მიერთებით.",
-      "risks": [
-        "Google Cloud Auth და OAuth scope-ების არასწორი კონფიგურაცია",
-        "Rate limiting მრავალრიცხოვანი ინსტრუმენტების გამოძახებისას"
-      ],
-      "non_obvious_opportunity": "Telegram ბოტის აგებული ასისტენტი, რომელიც ავტომატურად მართავს Google Tasks-ს Remote MCP-ით.",
-      "fit_assessment": "იდეალური პრაქტიკული პროექტია MCP პროტოკოლის შესასწავლად და პორტფოლიოში დასამატებლად."
-    },
-    {
-      "event_id": "evt-autoragbench-rag-agent-benchmark",
-      "title": "AutoRAGBench: აგენტების შეფასება RAG სისტემების ავტონომიურ დეველოპმენტში",
-      "category": "AI Evaluation & საიმედოობა",
-      "primary_url": "https://arxiv.org/html/2611.25582v1",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 7,
-      "source_quality": 8,
-      "confidence": 85,
-      "tldr": "AutoRAGBench აფასებს LLM აგენტების უნარს ავტონომიურად ააგონ და გააუმჯობესონ RAG პაიპლაინები.",
-      "what_happened": "Tsinghua-ს მკვლევარებმა შექმნეს AutoRAGBench აგენტების მიერ RAG სისტემების ავტომატური შექმნის შესაფასებლად.",
-      "what_changed": "Manual RAG tuning -> Agentic iterative experiment loop with pipeline metrics.",
-      "why_it_matters": "RAG არ არის სტატიკური კოდი — ის საჭიროებს იტერაციულ შეფასებას და ოპტიმიზაციას.",
-      "key_takeaways": [
-        "GPT-6.1 Sol + Codex CLI: 56.1 avg score",
-        "Human-SOTA baseline: 44.4 avg score",
-        "არსებული RAG-ის გაუმჯობესება: +16.6 avg points"
-      ],
-      "technical_architecture": [
-        "Open code space environment",
-        "6-hour iterative optimization loop",
-        "Feedback-driven architecture refinement"
-      ],
-      "technical_details": [
-        "GPT-6.1 Sol baseline score: 56.1",
-        "Human baseline: 44.4",
-        "7 Human-RAG improvement tasks"
-      ],
-      "potential_impact": "RAG არქიტექტურის შერჩევა გახდება ავტომატიზებული, რაც დაზოგავს ინჟინრების დროს.",
-      "action_type": "TRY",
-      "action": "შექმენით მარტივი Python skriptი, რომელიც RAG retrieval accuracy-ს გაზომავს და შეადარებს 2 სხვადასხვა chunk size-ს.",
-      "evidence": [],
-      "factuality_level": "single_source",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "AutoRAGBench აფასებს აგენტებს RAG სისტემების ნულიდან აგებასა და იტერაციულ გაუმჯობესებაში",
-        "GPT-6.1 Sol-მა Codex CLI-თან ერთად მიაღწია 56.1 საშუალო ქულას",
-        "ადამიანის მიერ შექმნილი RAG-ის გაუმჯობესებისას აგენტმა საშუალოდ +16.6 ქულით გაზარდა ეფექტურობა"
-      ],
-      "interpretation": "RAG-ის ოპტიმიზაცია (chunking, embedding selection, RRF reranking) ხდება ავტომატიზებადი აგენტური პროცესი.",
-      "uncertainty": "6-საათიანი H800 GPU ბიუჯეტი თითოეულ ამოცანაზე საკმაოდ მაღალია ლოკალური დეველოპმენტისთვის.",
-      "counter_argument": "ავტომატურად გენერირებული RAG პაიპლაინები ხშირად შეიცავს Over-Engineering-ს და ძნელად შესანახ კოდს.",
-      "strategic_assessment": "გამოიყენეთ RAG-ის იტერაციული გაუმჯობესების პრინციპები (retrieval evaluation feedback loop) თქვენს პროექტებში.",
-      "time_horizon": "mid-term",
-      "what_could_change": "RAG-ის ხელით tuning ჩანაცვლდება ავტონომიური ევოლუციური აგენტური ციკლებით.",
-      "risks": [
-        "მაღალი გამოთვლითი ხარჯები ევოლუციური ძიებისას",
-        "Overfitting სატესტო დოკუმენტების ნაკრებზე"
-      ],
-      "non_obvious_opportunity": "სერვისი მცირე ბიზნესისთვის: RAG სისტემის ავტომატური ბენჩმარკინგი და პარამეტრების ოპტიმიზაცია.",
-      "fit_assessment": "ეხმარება გაიგოს, თუ როგორ მუშაობს RAG-ის ავტომატური შეფასება და იტერაციული ოპტიმიზაცია."
-    },
-    {
-      "event_id": "evt-iclworld-agent-benchmark",
-      "title": "ICLWorld: აგენტების In-Context სწავლისა და წესების დაცვის ბენჩმარკი",
-      "category": "AI Evaluation & საიმედოობა",
-      "primary_url": "https://huggingface.co/papers/2611.32649",
-      "supporting_urls": [],
-      "importance": 7,
-      "relevance": 8,
-      "actionability": 7,
-      "source_quality": 8,
-      "confidence": 85,
-      "tldr": "ICLWorld აჩვენებს დიდ აცდენას აგენტების მიერ ინსტრუქციის გაგებასა და რეალურ action-ის შესრულებას შორის.",
-      "what_happened": "ახალმა ბენჩმარკმა აჩვენა, რომ ფრონტიერ მოდელებიც კი (GPT-6 Astra) ხშირად არღვევენ წესებს მოქმედებისას.",
-      "what_changed": "Rule understanding assumption -> Execution verification required.",
-      "why_it_matters": "აგენტების აგებისას მხოლოდ prompt-ის იმედად ყოფნა იწვევს სისტემურ ხარვეზებს.",
-      "key_takeaways": [
-        "Computer-use success: 82%, Robot-use success: 27%",
-        "98% Rule QA accuracy vs 20% Task completion accuracy",
-        "სუსტი მოდელები კარგავენ ეფექტურობას ვიდეო ინსტრუქციებისას"
-      ],
-      "technical_architecture": [
-        "UIverse unified harness framework",
-        "Online interactive evaluation",
-        "3-level generalization protocol"
-      ],
-      "technical_details": [
-        "160 evaluation tasks",
-        "30 custom environments",
-        "Claude Opus 5.5 task rate: 82%"
-      ],
-      "potential_impact": "აიძულებს დეველოპერებს დანერგონ დეტერმინისტული Execution Guardrails აგენტებში.",
-      "action_type": "LEARN",
-      "action": "დაამატეთ Output Parser / State Guardrail თქვენს agent loop-ში, რომელიც შეამოწმებს ინსტრუმენტის არგუმენტებს შესრულებამდე.",
-      "evidence": [],
-      "factuality_level": "single_source",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "ICLWorld აფასებს 160 ამოცანას 30 გარემოში ციფრულ და ფიზიკურ (Computer vs Robot) ამოცანებში",
-        "Claude Opus 5.5 და GPT-6 Astra აღწევენ 82% და 76% წარმატებას Computer Use-ში, მაგრამ მხოლოდ…",
-        "GPT-6 Astra პასუხობს წესების კითხვების 98%-ს სწორად, მაგრამ ამოცანების მხოლოდ 20%-ს ასრულებს"
-      ],
-      "interpretation": "არსებობს უზარმაზარი უზუსტობა აგენტის მიერ წესის ცოდნასა (perception/reasoning) და წესის მიხედვით მოქმედებას (action execution) შორის.",
-      "uncertainty": "ბენჩმარკი ძირითადად ფოკუსირებულია multi-modal video/text in-context learning-ზე.",
-      "counter_argument": "Computer-use ამოცანები უფრო ზუსტად არის structured ვიდრე ფიზიკური გარემო, ამიტომ სხვადსხვაობა ბუნებრივია.",
-      "strategic_assessment": "ნუ ენდობით აგენტის ტექსტურ დასტურს, რომ მან გაიგო წესი — აუცილებელია Action Verification Loop-ის ჩასმა.",
-      "time_horizon": "long-term",
-      "what_could_change": "აგენტების არქიტექტურა გადავა Action Verification-ზე და არა მხოლოდ System Prompt validation-ზე.",
-      "risks": [
-        "Prompt-ში წესების ჩამატება არ გარანტირებს მათ შესრულებას execution დონეზე",
-        "ვიდეო ინსტრუქციების გაგების დაბალი საიმედოობა სუსტ მოდელებში"
-      ],
-      "non_obvious_opportunity": "აგენტების არქიტექტურაში Guardrail State Machine-ის დამატება, რომელიც ბლოკავს არასწორ Action-ს execution-მდე.",
-      "fit_assessment": "მნიშვნელოვანი გაკვეთილია აგენტის საიმედოობის შესასწავლად — ცოდნა != შესრულებას."
-    },
     {
       "event_id": "evt-aws-konductor-multiagent-sdlc",
       "title": "GitHub - aws-solutions/konductor: Open-Source AI Agent Framework მრავალაგენტიანი SDLC ავტომატიზაციისთვის",
@@ -6740,6 +6520,239 @@
       ],
       "non_obvious_opportunity": "ხმოვანი აგენტებისთვის ლოკალური voice activity detection (VAD) დამატება, რათა API-ს ტოკენები სიჩუმეში არ დაიხარჯოს.",
       "fit_assessment": "ტექნიკურად საინტერესოა, თუმცა ბიუჯეტური შეზღუდვის გამო API-ზე დაკვირვება ჯობს მის მასიურ გამოყენებას."
+    },
+    {
+      "event_id": "evt-gemini-decision-2-release",
+      "title": "Gemini Decision 2: იაფი და ულტრა-სწრაფი Decision Model აგენტების მარშრუტიზაციისა და ევალუაციისთვის",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 10,
+      "actionability": 9,
+      "source_quality": 10,
+      "confidence": 95,
+      "tldr": "Google-მა გამოუშვა Gemini Decision 2, რომელიც 120-170ms-ში იღებს ალბათურ გადაწყვეტილებებს 0 დოლარიანი Output Token ხარჯით.",
+      "what_happened": "Google DeepMind-მა გამოაქვეყნა Gemini Decision 2 მოდელი Google AI Studio-სა და Gemini Decisions API-ში.",
+      "what_changed": "ტრადიციული LLM-ით მარშრუტიზაციის ნაცვლად, აგენტს შეუძლია ასობით Rubric Check გაიაროს ერთ step-ზე 150ms latency-ით.",
+      "why_it_matters": "შესაძლებელია რთული Agentic Workflow-ების აგება მინიმალური ბიუჯეტით, სადაც Tool Routing და Output Validation არ მოითხოვს ძვირადღირებულ გენერაციას.",
+      "key_takeaways": [
+        "120-170ms ენდ-თუ-ენდ Latency API-ით",
+        "0 output token fee ნებისმიერი რაოდენობის შეფასებაზე",
+        "256K ტოკენის კონტექსტი დოკუმენტებისა და აგენტის ისტორიის შესამოწმებლად"
+      ],
+      "technical_architecture": [
+        "Single-step direct probability distribution prediction architecture",
+        "256K native multimodal context window",
+        "API endpoint via Google AI Studio Decisions API"
+      ],
+      "technical_details": [
+        "Input pricing: $0.10 / 1M tokens",
+        "Output pricing: $0.00",
+        "End-to-end latency: 120-170 ms",
+        "Decision Index score: 79"
+      ],
+      "potential_impact": "აგენტური აპლიკაციების საოპერაციო ხარჯი (OpEx) შემცირდება 70-90%-ით მარშრუტიზაციისა და ევალუაციის ნაწილში.",
+      "action_type": "BUILD",
+      "action": "ინტეგრირება გაუკეთე Gemini Decision API-ს შენი Telegram აგენტის Tool Selection და Intent Classifier ფენაში.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Real Business Opportunity",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "Artificial Analysis Decision Index-ზე 79 ქულით პირველ ადგილზეა",
+        "API Latency შემცირდა 120-170 მილიწამამდე",
+        "ფასი: $0.10 1M input tokens-ზე და $0 output tokens-ზე",
+        "მხარს უჭერს 256K context window-ს და ნატიურ მულტიმოდალობას"
+      ],
+      "interpretation": "Decision model არ აგენერირებს ტექსტს სიტყვა-სიტყვით, არამედ ალბათურ ქულებს აბრუნებს ერთ ეტაპზე, რაც აგენტების მარშრუტიზაციას და რუბრიკულ შეფასებას 10x იაფს ხდის.",
+      "uncertainty": "არ არის განკუთვნილი თავისუფალი ტექსტის გენერაციისთვის, მხოლოდ სტრუქტურირებული კლასიფიკაციისა და scoring-ისთვის.",
+      "counter_argument": "მცირე LLM-ებს (მაგ. Gemma/LLaMA) ფუნქციების გამოძახებით შეუძლიათ მსგავსი მარშრუტიზაცია, თუმცა მაღალი Latency-ით და Output Token-ების ხარჯით.",
+      "strategic_assessment": "გამოიყენე Gemini Decision API აგენტური სისტემის პირველად როუტერად და Guardrail ევალუატორად Output Token-ების ხარჯის ნულამდე დასაყვანად.",
+      "time_horizon": "short-term",
+      "what_could_change": "აგენტურ არქიტექტურაში ტექსტური LLM-ები ჩანაცვლდება სწრაფი Decision Model-ებით პირველადი ინსტრუმენტის შერჩევისას.",
+      "risks": [
+        "Vendor lock-in Google AI Studio API-ზე",
+        "არასაკმარისი სიზუსტე ზოგად ღია შეკითხვებზე"
+      ],
+      "non_obvious_opportunity": "Telegram ბოტის აგენტში მომხმარებლის განზრახვის (intent) კლასიფიკაცია 150ms-ში უფასო tier-ის ფარგლებში.",
+      "fit_assessment": "იდეალურად ერგება 16 წლის დეველოპერის ბიუჯეტს — ნულოვანი Output Token-ის ხარჯი იძლევა აგენტების იაფად გაშვების საშუალებას."
+    },
+    {
+      "event_id": "evt-anthropic-agent-team-scaling-evidence",
+      "title": "Scaling Agents at Anthropic: მულტი-აგენტური გუნდების ეფექტურობის ემპირიული მტკიცებულებები",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://www.anthropic.com/institute/scaling-agents",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 7,
+      "source_quality": 10,
+      "confidence": 92,
+      "tldr": "Anthropic-მა გამოაქვეყნა მონაცემები, რომ 43,000 შიდა აგენტი ჯგუფურად (10+ აგენტი) 70%-ით სწრაფად ხსნის რთულ დეველოპერულ ამოცანებს.",
+      "what_happened": "Anthropic Institute-მა გამოაქვეყნა კვლევა აგენტების გუნდური მასშტაბირების (Team Scaling Factor) შესახებ.",
+      "what_changed": "ერთადერთი აგენტის მიერ ამოცანის შესრულების ნაცვლად, პარალელური სპეციალიზებული აგენტების გუნდი ამცირებს დროს მცირე დამატებითი Compute-ის ფასად.",
+      "why_it_matters": "მიანიშნებს, რომ მომავლის აგენტური ინჟინერია არის მულტი-აგენტური ორკესტრაცია, State Management და ინსტრუმენტების გაზიარება.",
+      "key_takeaways": [
+        "43,000+ აქტიური აგენტი შიდა პროცესებში",
+        "Team Scaling Factor ზომავს გუნდის მიერ ამოცანის დაჩქარების კოეფიციენტს",
+        "ღია სპეციფიკაციების ამოცანები უკეთ წყდება იერარქიული გუნდებით"
+      ],
+      "technical_architecture": [
+        "Multi-agent team orchestration architecture",
+        "Shared state memory & goal decomposition",
+        "Asynchronous inter-agent execution pipelines"
+      ],
+      "technical_details": [
+        "43k concurrent active agents vs 5.3k human employees",
+        "75% of agents operating in teams >= 10",
+        "Long-running tasks (>1 week human equiv) grew from 4% to 70%"
+      ],
+      "potential_impact": "პროდუქტიულობის მკვეთრი ზრდა რთულ ინჟინრულ R&D პროექტებში.",
+      "action_type": "LEARN",
+      "action": "გადახედე შენს აგენტურ არქიტექტურას და დაყავი ის 2 სპეციალიზებულ აგენტად (Planner + Executor) ერთმანეთთან სტრუქტურირებული JSON-ით.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "Anthropic-ის შიდა პლატფორმაზე ერთდროულად მუშაობს ~43,000 აგენტი (5,300 თანამშრომლის წინააღმდეგ)",
+        "აგენტების 75% მუშაობს 10 ან მეტი აგენტისგან შემდგარ გუნდებში",
+        "1 კვირიანი კოდის წერის ამოცანების წილი გაიზარდა 4%-დან 70%-მდე",
+        "შემოღებულია 'Team Scaling Factor' — მრავალ-აგენტიანი გუნდები იგივე შედეგს აღწევენ ბევრად სწრაფად მცირე კომპიუტაციური დანახარჯით"
+      ],
+      "interpretation": "Single-agent loop-ების ეპოქა სრულდება. ხანგრძლივი და ღია ამოცანებისთვის უპირატესობა ენიჭება სპეციალიზებული აგენტების გუნდურ კოორდინაციას.",
+      "uncertainty": "დიდი გუნდების მართვა მოითხოვს მაღალ API ბიუჯეტს, რაც შეზღუდულია ინდივიდუალური დეველოპერებისთვის.",
+      "counter_argument": "არასწორად დაპროექტებული multi-agent გუნდი იწვევს Infinite Loop-ებს და ტოკენების უსარგებლო წვას ევალუაციის გარეშე.",
+      "strategic_assessment": "ისწავლე აგენტების როლების განაწილება და State-ის გაზიარება LangGraph ან custom Python loops-ით single-prompt-ის ნაცვლად.",
+      "time_horizon": "mid-term",
+      "what_could_change": "პროგრამული უზრუნველყოფის შემუშავება გადავა აგენტთა გუნდების ორკესტრირებასა და მათთვის ტესტების/სპეციფიკაციების წერაზე.",
+      "risks": [
+        "მაღალი API ხარჯი კოორდინაციისას",
+        "აგენტებს შორის კომუნიკაციის ხმაური (Context pollution)"
+      ],
+      "non_obvious_opportunity": "მცირე იაფი მოდელების (მაგ. Decision 2 + open weights) გაერთიანება იერარქიულ multi-agent გუნდად.",
+      "fit_assessment": "გაძლევს სწორ არქიტექტურულ ხედვას: ააშენო იერარქიული აგენტური სისტემები და არა ერთი გიგანტური Prompt."
+    },
+    {
+      "event_id": "evt-prm-eval-curse-of-corpus-ahazard",
+      "title": "Curse of Corpus: PRM Verifier-ების შეფასების ხარვეზები და A[hazard] ახალი მეტრიკა",
+      "category": "AI Evaluation & საიმედოობა",
+      "primary_url": "https://arxiv.org/abs/2612.29403",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 8,
+      "actionability": 7,
+      "source_quality": 8,
+      "confidence": 88,
+      "tldr": "კვლევამ აჩვენა, რომ PRM ევალუაციის სტანდარტული AUROC მეტრიკა მოდელებს პოზიციის გამო უწერს მაღალ ქულას და წარადგინა A[hazard] მეტრიკა.",
+      "what_happened": "arXiv-ზე გამოქვეყნდა ნაშრომი 'Curse of Corpus', სადაც გაანალიზებულია Process Reward Models (PRM) შეფასების ფუნდამენტური ხარვეზი.",
+      "what_changed": "დამტკიცდა, რომ 31B Verifier-ის მაღალი AUROC ქულა ხშირად გამოწვეულია პოზიციური shortcut-ებით და არა რეალური ლოგიკური შემოწმებით.",
+      "why_it_matters": "თუ აგენტის მსჯელობის შემოწმებას არასწორი მეტრიკით აკეთებ, შენი Guardrail აგენტი ფეილდება რეალურ ბიზნეს ლოგიკაზე.",
+      "key_takeaways": [
+        "Dummy classifier-მა ტექსტის გარეშე მიაღწია 0.9228 AUROC-ს",
+        "Absorbing labels ქმნის ხელოვნურ ოპტიმიზაციას პოზიციის მიხედვით",
+        "A[hazard] მეტრიკა აუქმებს პოზიციურ ცდომილებას"
+      ],
+      "technical_architecture": [
+        "A[hazard] metric calculation pipeline for step-level PRMs",
+        "Controlled length and position stratification for verifiers",
+        "Absorbing label bias correction framework"
+      ],
+      "technical_details": [
+        "Position-only baseline AUROC: 0.9228",
+        "31B verifier baseline AUROC: 0.9151",
+        "AUROC raise from absorbing labels: up to +0.3124",
+        "Agreement with human Best-of-8 test: 18/19 pairs for A[hazard]"
+      ],
+      "potential_impact": "მსჯელობის მოდელების (PRM) შეფასების მეთოდოლოგიის სრული გადახედვა ინდუსტრიაში.",
+      "action_type": "LEARN",
+      "action": "წაიკითხე A[hazard]-ის პრინციპი და შეამოწმე შენი აგენტის Output Evaluator რეალურ შეცდომებზე და არა მხოლოდ პასუხის სიგრძეზე.",
+      "evidence": [],
+      "factuality_level": "corroborated",
+      "classification": [
+        "Real Technical Skill",
+        "AI Evaluation & საიმედოობა"
+      ],
+      "verified_facts": [
+        "სტანდარტული step-level AUROC (absorbing labels-ით) აჯილდოვებს მოდელებს, რომლებიც ტექსტს არ კითხულობენ და მხოლოდ პოზიციას ხედავენ",
+        "ტექსტის წაკითხვის გარეშე, მხოლოდ პოზიციით და კორპუსის იდენტიფიკატორით მიიღწევა 0.9228 AUROC, მაშინ როცა 31B fine-tuned…",
+        "შემოთავაზებულია ახალი მეტრიკა A[hazard], რომელიც ადარებს შეცდომებს მხოლოდ იმავე სიგრძისა და პოზიციის ნაბიჯებს შორის"
+      ],
+      "interpretation": "Process Reward Models (PRM) შეფასებისას არსებული ბენჩმარკები ცდებიან — მოდელები იმახსოვრებენ ლოგიკურ პოზიციებს და არა რეალურ მსჯელობას.",
+      "uncertainty": "A[hazard] მეტრიკა მოითხოვს მონაცემების უფრო მკაცრ დაჯგუფებას შეფასებისას.",
+      "counter_argument": "Best-of-N sampling საბოლოო პასუხით მაინც მუშაობს პრაქტიკაში, თუმცა შიდა step-level verifier-ის რეალური ხარისხი ილუზორულია.",
+      "strategic_assessment": "აგენტების ევალუაციისას არ ენდო მხოლოდ step-level AUROC-ს; გამოიყენე direct answer validation ან A[hazard] პრინციპი.",
+      "time_horizon": "mid-term",
+      "what_could_change": "შეიცვლება LLM-ების მსჯელობის (Reasoning) და Process Verifier-ების ბენჩმარკინგის სტანდარტები ICLR/NeurIPS დონეზე.",
+      "risks": [
+        "არასწორი ევალუაციის გამო ცუდი Verifier-ის არჩევა production-ში",
+        "მსჯელობის აგენტების ცრუ ოპტიმიზაცია"
+      ],
+      "non_obvious_opportunity": "საკუთარი იაფი ევალუატორის შექმნა, რომელიც აგენერირებს მცირე Unit Test-ებს ყოველი ნაბიჯისთვის პოზიციური scoring-ის ნაცვლად.",
+      "fit_assessment": "კრიტიკულია Evaluation უნარის განვითარებისთვის — გასწავლის, თუ როგორ არ მოტყუვდე ცრუ მეტრიკებით."
+    },
+    {
+      "event_id": "evt-geopres-post-hoc-embedding-reduction",
+      "title": "GeoPres: ემბედინგების ზომის ეფექტური შემცირება RAG და Vector DB-ების ხარჯების დასაზოგად",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://arxiv.org/abs/2612.29450",
+      "supporting_urls": [],
+      "importance": 7,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 8,
+      "confidence": 90,
+      "tldr": "GeoPres კვლევა წარადგენს მეთოდს, რომელიც ემბედინგების განზომილებას ამცირებს სიზუსტის დაკარგვის გარეშე post-hoc წრფივი ასახვით.",
+      "what_happened": "EACL 2027-ზე წარდგენილ იქნა GeoPres — პოსტ-ჰოკ დიმენსიონალობის შემცირების მეთოდი ტექსტურ ემბედინგებზე.",
+      "what_changed": "დიდი ზომის ვექტორების პირდაპირი შენახვის ნაცვლად, შესაძლებელია მათი შემცირება მარტივი მატრიცული გამრავლებით მანძილების გეომეტრიის შენარჩუნებით.",
+      "why_it_matters": "RAG ინფრასტრუქტურის ოპტიმიზაცია: ნაკლები მეხსიერების ხარჯი Vector Search-ისას, რაც კრიტიკულია იაფი/უფასო სერვერებისთვის.",
+      "key_takeaways": [
+        "წრფივი map ინარჩუნებს წყვილთა შორის მანძილებს",
+        "სტატისტიკურად სჯობნის ტრადიციულ PCA-ს",
+        "მუშაობს ნებისმიერი ემბედინგის არქიტექტურის ზემოდან"
+      ],
+      "technical_architecture": [
+        "Distance-preserving linear transformation map",
+        "Post-hoc embedding dimensionality reduction",
+        "Task-agnostic vector compression pipeline"
+      ],
+      "technical_details": [
+        "Evaluated across multiple NLP backbones",
+        "Statistically significant improvement over PCA",
+        "Maintains spatial distance geometry"
+      ],
+      "potential_impact": "ვექტორული მონაცემთა ბაზების მეხსიერების ხარჯების 50-75%-იანი შემცირება.",
+      "action_type": "LEARN",
+      "action": "გამოიკვლიე NumPy-ით უბრალო PCA/TruncatedSVD ტექნიკა შენს ვექტორებზე და შეამოწმე Retrieval Top-K სიზუსტე.",
+      "evidence": [],
+      "factuality_level": "corroborated",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "GeoPres ინარჩუნებს სივრცულ გეომეტრიას წრფივი ასახვით (linear map), რომელიც მანძილების შენარჩუნებაზეა გაწვრთნილი",
+        "სტატისტიკურად აჯობებს PCA და სხვა რთულ non-post-hoc შემცირების მეთოდებს Downstream NLP ამოცანებში",
+        "არ მოითხოვს თავად ემბედინგის მოდელის ხელახალ წვრთნას (Post-hoc მეთოდია)"
+      ],
+      "interpretation": "RAG სისტემებში 1536 ან 3072 განზომილებიანი ემბედინგების შენახვა ძვირია. GeoPres იძლევა ვექტორების ზომის 2-4x შემცირებას სიზუსტის დაკარგვის გარეშე.",
+      "uncertainty": "მეტრიკული ზუსტი შედარება მოითხოვს მცირე საწვრთნელ მატრიცას მანძილების შესანარჩუნებლად.",
+      "counter_argument": "Matryoshka embeddings (MRL) უკვე ჩაშენებულია ახალ მოდელებში (მაგ. OpenAI text-embedding-3), თუმცა GeoPres მუშაობს ნებისმიერ არსებულ ემბედინგზე.",
+      "strategic_assessment": "გამოიყენე GeoPres ან დიმენსიონალობის შემცირება SQLite/FAISS ვექტორულ ბაზებში RAM-ისა და მეხსიერების 50%+ დასაზოგად.",
+      "time_horizon": "mid-term",
+      "what_could_change": "ლოკალური RAG სისტემები შეძლებენ მილიონობით დოკუმენტის შენახვას მცირე RAM-ის მქონე უფასო სერვერებზე (VPS / GitHub Actions).",
+      "risks": [
+        "მცირე ინფორმაციული დანაკარგი ზღვრულ Retrieval ამოცანებში",
+        "დამატებითი წრფივი გარდაქმნის ნაბიჯი Query Time-ზე"
+      ],
+      "non_obvious_opportunity": "SQLite-ში ვექტორების ზომის შემცირებით სრული ლოკალური RAG-ის ჩატვირთვა უფასო სერვერლეს გარემოში.",
+      "fit_assessment": "ზუსტად პასუხობს დაბალი ბიუჯეტის შეზღუდვას — ამცირებს RAM-ის მოთხოვნას ვექტორული ბაზებისთვის."
     }
   ],
   "topics": {
@@ -6813,7 +6826,7 @@
     "AI Coding Tools / Agent Architecture": 2,
     "LLM API / Agent Frameworks": 1,
     "AI Research / LLM Infrastructure": 1,
-    "AI Research / Agent Architecture": 76,
+    "AI Research / Agent Architecture": 79,
     "AI Research / Agent Memory": 1,
     "AI Research / RAG & Embeddings": 1,
     "AI Evaluation / Agent Reliability": 1,
@@ -6860,7 +6873,7 @@
     "RAG & Database Architecture": 2,
     "აგენტის არქიტექტურა და Cost Optimization": 1,
     "აგენტების უსაფრთხოება და Sandbox": 3,
-    "AI Evaluation & საიმედოობა": 46,
+    "AI Evaluation & საიმედოობა": 47,
     "აგენტის არქიტექტურა და ხელსაწყოები": 4,
     "Long-Term Career Strategy": 1,
     "უსაფრთხოება და ღია კოდი": 1,
@@ -6902,192 +6915,6 @@
     "კარიერა და Open Source": 1
   },
   "reports": [
-    {
-      "date": "2026-12-06",
-      "summary": "Amazon-მა წარადგინა Amazon Ergo, 1.1T MoE ღია მოდელი Software Engineering და agentic workflows-ისთვის. Anthropic-ის ახალმა კვლევამ აჩვენა, რომ მარტივი agentic harness სჯობნის რთულ fuzzing ინსტრუმენტებს კოდის ლოგიკური ხარვეზების პოვნაში. mcp-use 2.13-მა დაამატა event streaming და ასინქრონული webhook მხარდაჭერა MCP პროტოკოლისთვის.",
-      "events": [
-        {
-          "event_id": "evt-anthropic-logic-bugs-agent-harness",
-          "title": "Anthropic კვლევა: მარტივი Agent Harness ჯობნის სირთულით გამოირჩეულ Fuzzing ინსტრუმენტებს კოდის ლოგიკური ხარვეზების პოვნაში",
-          "category": "AI Evaluation & საიმედოობა",
-          "primary_url": "https://www.anthropic.com/research/finding-logic-bugs",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 10,
-          "actionability": 9,
-          "source_quality": 10,
-          "confidence": 95,
-          "tldr": "Anthropic-ის კვლევით, მარტივი agentic code review (Claude Code) 11/21 logic bugs-ს პოულობს, ხოლო რთული fuzzing/symbolic execution მეთოდები მარცხდებიან.",
-          "what_happened": "Anthropic-მა შეაფასა LLM-ების უნარი იპოვონ logic bugs კოდში სადაც არ არსებობს ავტომატური bug oracles (როგორც sanitizers).",
-          "what_changed": "მანამდე: ითვლებოდა, რომ აგენტებს სჭირდებათ fuzzers და symbolic execution engine. ახლა: უბრალო agent harness ჯობნის რთულ tooling-ს.",
-          "why_it_matters": "შეგიძლია დაწერო მაღალი ეფექტურობის code audit agent უბრალო Python loop-ით და LLM API-ით, რთული ფრეიმვორკების გარეშე.",
-          "key_takeaways": [
-            "Logic bugs მოითხოვს program invariants-ის გამოყვანას, რასაც LLM კარგად აკეთებს",
-            "Simplicity beats complexity: სტანდარტული agent harness აჯობა რთულ hybrid მეთოდებს",
-            "Claude Code-მა იპოვა 11/21 ბაგი ნულოვანი მინიშნებით (zero hints)"
-          ],
-          "technical_architecture": [
-            "Standard Agentic Harness (Claude Code loop with tool call capabilities)",
-            "Zero-hint prompt pattern focus on implicit invariant inferencing"
-          ],
-          "technical_details": [
-            "Benchmark: 21 historical logic bugs across open-source codebases",
-            "Detection rate: 11/21 (52.3%) for simple agentic review",
-            "Target systems tested: Caliptra, macOS, eBPF, Rust compiler"
-          ],
-          "potential_impact": "ცვლის AI code review არქიტექტურას — უპირატესობა ენიჭება მარტივ reasoning loop-ებს და invariant checking-ს.",
-          "action_type": "BUILD",
-          "action": "დაწერე Python სკრიპტი, რომელიც GitHub Action-ში იღებს git diff-ს და ეძებს ლოგიკურ invariant დარღვევებს LLM API-ს მეშვეობით.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "Anthropic-მა შექმნა 21 ისტორიული ლოგიკური ხარვეზის (logic bug) ბენჩმარკი open-source კოდების ბაზებიდან",
-            "სტანდარტულმა agentic harness-მა (Claude Code) ხელახლა აღმოაჩინა 21-დან 11 logic bug ყოველგვარი მინიშნების გარეშე",
-            "უფრო რთულმა მეთოდებმა (fuzzing და symbolic execution ინტეგრაციით) ვერცერთი ბაგი ვერ აღმოაჩინეს იმავე პირობებში",
-            "Logic bug-ები არ იწვევენ crash-ს ან memory leak-ს, ამიტომ ტრადიციული sanitizer-ები მათ ვერ პოულობენ"
-          ],
-          "interpretation": "LLM აგენტების არქიტექტურაში სიმარტივე სჯობნის ზედმეტად ინჟინერირებულ (over-engineered) ინსტრუმენტებს. აგენტის უნარი გამოიყვანოს კოდის implicit invariants არის მთავარი ძალა.",
-          "uncertainty": "კვლევა ჩატარდა 21 სპეციფიკურ ბაგზე. რეალურ კოდში logic error detection-ის ღირებულება დამოკიდებულია LLM context-ის ხარისხზე.",
-          "counter_argument": "Fuzzing და symbolic execution კვლავ შეუცვლელია memory safety და crash analysis-ისთვის, სადაც LLM-ს ეშლება.",
-          "strategic_assessment": "ნუ ააგებ რთულ multi-agent harnesses logic evaluation-ისთვის. გამოიყენე მარტივი agent loop მკაფიო prompt invariant-ებით.",
-          "time_horizon": "long-term",
-          "what_could_change": "კოდის ავტომატური review გადავა crash-based scanning-იდან invariant reasoning agent-ებზე, რაც შეამცირებს logic vulnerabilities-ს.",
-          "risks": [
-            "LLM-ს შეიძლება გაეპაროს ხარვეზები, თუ კოდის სრული კონტექსტი არ არის მიწოდებული",
-            "False positives რაოდენობა იზრდება გაურკვეველი invariant-ების შემთხვევაში"
-          ],
-          "non_obvious_opportunity": "შეგიძლია შექმნა Telegram bot / GitHub Action agent, რომელიც pull request-ებზე ეძებს არაფორმალურ logic bugs-ს invariant prompts-ით.",
-          "fit_assessment": "პირდაპირ ემთხვევა შენს მიზანს: მარტივი Python agent loop + structured invariant testing გაძლევს სერიოზულ პორტფოლიოს პროექტს."
-        },
-        {
-          "event_id": "evt-amazon-ergo-open-weight-agent-model",
-          "title": "Amazon Ergo: 1.1T MoE ღია მოდელი აგენტებისა და Software Engineering-ისთვის",
-          "category": "AI Research / Agent Architecture",
-          "primary_url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents",
-          "supporting_urls": [
-            "https://aws.amazon.com/products/ergo"
-          ],
-          "importance": 9,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 10,
-          "confidence": 95,
-          "tldr": "Amazon-მა გამოაშვა Ergo, 1.1T MoE open weight მოდელი, რომელიც 400+ tok/s სიჩქარით და $1/$3 pricing-ით უზრუნველყოფს იაფ agentic workflows-ს.",
-          "what_happened": "AWS-მა წარადგინა open weight მოდელი Amazon Ergo, რომელიც სპეციალიზებულია Software Engineering და agentic workflows-ზე.",
-          "what_changed": "მანამდე: ძვირი proprietary მოდელები. ახლა: 1.1T MoE open weight მოდელი 1M context window-ით და $1/1M input ტარიფით.",
-          "why_it_matters": "შეგიძლია გააშვა რთული agentic loops და code analysis დავალებები 10-ჯერ უფრო იაფად, ვიდრე Opus ან GPT-4 class მოდელებით.",
-          "key_takeaways": [
-            "55B active parameters per token უზრუნველყოფს სწრაფ ინფერენსს",
-            "1M context window და $0.03 prompt caching ამცირებს განმეორებით ხარჯს",
-            "ხელმისაწვდომია Hugging Face-ზე და Amazon Bedrock-ზე"
-          ],
-          "technical_architecture": [
-            "1.1T total parameters Mixture-of-Experts (MoE) transformer",
-            "55B active parameters per token",
-            "1M context window, 128K max output capability"
-          ],
-          "technical_details": [
-            "Generating 400 output tokens per second standard mode",
-            "Turbo mode hits 2200 output tokens per second",
-            "Price: $1/1M input, $3/1M output, $0.03/1M cached input"
-          ],
-          "potential_impact": "მკვეთრად ამცირებს ბარიერს ავტონომიური coding agent-ების და ხანგრძლივი execution loops-ის შესაქმნელად.",
-          "action_type": "TRY",
-          "action": "შეამოწმე Amazon Ergo-ს API Bedrock-ის free tier/credits-ით ან შეადარე მისი Python code generation ხარისხი OpenRouter/Bedrock-ზე.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value",
-            "Short-term Opportunity"
-          ],
-          "verified_facts": [
-            "Amazon Ergo არის 1.1T total parameters MoE მოდელი 55B active parameters per token",
-            "აქვს 1M token context window და 128K max output tokens",
-            "გენერაციის სიჩქარე Bedrock-ზე არის 400 tok/s, Turbo mode-ში 2200 tok/s",
-            "ფასი Bedrock-ზე: $1/1M input, $3/1M output, $0.03/1M cached input tokens",
-            "მოდელის weight-ების ჩამოტვირთვა შესაძლებელია Hugging Face-დან"
-          ],
-          "interpretation": "Amazon Ergo აქვეითებს მაღალი ხარისხის coding agent-ების ოპერაციულ ხარჯებს. open weight ხელმისაწვდომობა საშუალებას იძლევა ლოკალური quantize ან დაბალბიუჯეტიანი API ტესტირებისთვის.",
-          "uncertainty": "Ergo-ს ლოკალური გაშვება მოითხოვს მრავალ-GPU ინფრასტრუქტურას 1.1T ზომის გამო, თუმცა API ფასი ძალზე დაბალია.",
-          "counter_argument": "Bedrock-ის დაბალი API ფასი შესაძლოა მოიცავდეს დროებით სუბსიდირებას launch პერიოდში.",
-          "strategic_assessment": "გამოიყენე Ergo-ს დაბალი API ტარიფი ხანგრძლივი agentic execution loops-ის შესაფასებლად მცირე ბიუჯეტით.",
-          "time_horizon": "mid-term",
-          "what_could_change": "დაბალი latency და დაბალი token cost შეამცირებს multi-step agentic workflows-ის ღირებულებას 10-ჯერ.",
-          "risks": [
-            "1.1T მოდელის ლოკალური ჰოსტინგი შეუძლებელია პერსონალურ კომპიუტერზე",
-            "API rate limits Turbo mode-სთვის ჯერ კიდევ შეზღუდულია"
-          ],
-          "non_obvious_opportunity": "Ergo-ს 1M context და cached input pricing ($0.03/1M) იდეალურია დიდი კოდების ბაზების persistent RAG/Context caching-ისთვის.",
-          "fit_assessment": "ზუსტად ერგება დაბალბიუჯეტიან პროფილს. იძლევა საშუალებას გაეშვას რთული multi-step agent loops მინიმალური API ხარჯით."
-        },
-        {
-          "event_id": "evt-mcp-use-213-event-streaming",
-          "title": "mcp-use 2.13 Release: Event Streaming და ასინქრონული Webhook-ების მხარდაჭერა MCP-ში",
-          "category": "აგენტების ინფრასტრუქტურა და MCP",
-          "primary_url": "https://github.com/mcp-use/mcp-use/releases",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 10,
-          "actionability": 9,
-          "source_quality": 8,
-          "confidence": 90,
-          "tldr": "mcp-use 2.13-მა დაამატა server.event() და event streaming, რაც MCP აგენტებს ასინქრონული event-driven არქიტექტურის საშუალებას აძლევს.",
-          "what_happened": "mcp-use ბიბლიოთეკამ გამოაშვა ვერსია 2.13 event streaming და webhook handling გაუმჯობესებებით.",
-          "what_changed": "მანამდე: MCP ძირითადად სინქრონული tool calling იყო. ახლა: აგენტებს შეუძლიათ ასინქრონული event-ების მიღება და დამუშავება.",
-          "why_it_matters": "ბიზნეს აგენტებს სჭირდებათ real-time push შეტყობინებების მიღება (მაგ. ახალი კლიენტის შეტყობინება) და არა მხოლოდ ლოდინი.",
-          "key_takeaways": [
-            "server.event() საშუალებას იძლევა მოვლენების emit-ის eventId-ით",
-            "Webhook inbox-ების მდგრადობა გაუმჯობესდა სერვერის რესტარტისას",
-            "მზადდება საფუძველი real-time event-driven agent loops-ისთვის"
-          ],
-          "technical_architecture": [
-            "Event-driven Model Context Protocol (MCP) extension",
-            "Webhook Inbox persistence layer with dialect error code handling (-32023)"
-          ],
-          "technical_details": [
-            "mcp-use release v2.13.1",
-            "server.event() API with emit(data, { eventId })",
-            "@mcp-use/inspector v20.4.1"
-          ],
-          "potential_impact": "ზენისწორებს MCP აგენტების უნარს იმუშაონ რეალურ დროში ასინქრონულ ბიზნეს გარემოში.",
-          "action_type": "TRY",
-          "action": "გამოიკვლიე mcp-use-ის event streaming დოკუმენტაცია და შექმენი მინიმალური Python/Node MCP server event emitter.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Short-term Opportunity"
-          ],
-          "verified_facts": [
-            "გამოვიდა mcp-use 2.13.1 და @mcp-use/inspector 20.4.1",
-            "დაემატა server.event() ფუნქციონალი emit(data, { eventId }) მხარდაჭერით",
-            "მოგვარდა webhook inbox-ების შენახვისა და აღდგენის ხარვეზები (error -32023 handling)"
-          ],
-          "interpretation": "Model Context Protocol (MCP) გადადის მხოლოდ request-response ინსტრუმენტების გამოძახებიდან real-time event streaming-ზე, რაც აუცილებელია ბიზნეს აგენტებისთვის.",
-          "uncertainty": "MCP event streaming-ის ოფიციალური დიალექტის სტანდარტიზაცია ჯერ კიდევ მიმდინარეობს სხვადასხვა SDK-ში.",
-          "counter_argument": "Standard Webhooks და WebSocket-ები უკვე აკეთებენ ამას; MCP-ის დამატებითი შრე ზოგჯერ ზრდის სირთულეს.",
-          "strategic_assessment": "გამოიყენე MCP event streaming რეალურ დროში მომუშავე Telegram bot აგენტების ასაგებად (მაგ. push notification -> agent step).",
-          "time_horizon": "short-term",
-          "what_could_change": "აგენტები გახდებიან რეაქტიულები (event-driven) და არა მხოლოდ polling-ზე დაფუძნებულები.",
-          "risks": [
-            "MCP event dialect ცვლილებები მომავალ ვერსიებში",
-            "Webhook endpoint-ის უსაფრთხოების მართვის საჭიროება"
-          ],
-          "non_obvious_opportunity": "შეგიძლია ააგო MCP server Telegram bot-ისთვის, რომელიც push events-ით ატყობინებს აგენტს ახალ შეტყობინებებს.",
-          "fit_assessment": "იდეალურია შენი MCP სწავლის ეტაპისთვის. ასინქრონული event handling აუცილებელი უნარია რეალური ბიზნეს აგენტებისთვის."
-        }
-      ],
-      "trends": [
-        "Open weight მოდელების ეფექტურობის მკვეთრი ზრდა Software Engineering და Agent workflows-ში (Amazon Ergo)",
-        "აგენტების არქიტექტურაში გადასვლა უბრალო, მინიმალისტურ harness-ებზე რთული framework-ების ნაცვლად (Anthropic findings)",
-        "MCP (Model Context Protocol) გაფართოება event-driven და ასინქრონული streaming არქიტექტურისკენ"
-      ]
-    },
     {
       "date": "2026-12-07",
       "summary": "Google-მა ოფიციალური Google Workspace Remote MCP Server-ები გამოაქვეყნა, რაც ბიზნეს აგენტების შექმნას უფასო API-ებით ამარტივებს. ახალმა კვლევებმა აჩვენა MCP Gateway-ების OverReach უსაფრთხოების ხარვეზი და Local Model-ების 8-რაუნდიანი Self-Adaptive Execution Loop-ის ეფექტურობა. ასევე წარმოდგენილია ai-memory პროტოკოლი კოდინგ აგენტების Cross-Harness მეხსიერებისთვის.",
@@ -10836,14 +10663,258 @@
         "აგენტების მიერ გადაწყვეტილებების ავტონომიური მიღების ზრდა და აუდიტირებადი მეხსიერების (Durable Memory) აუცილებლობა",
         "სრული დუპლექსის (Full-Duplex) ხმოვანი და ვიდეო სისტემების განვითარება KV Cache-ის ახალი გამოწვევებით"
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "summary": "დღევანდელი ანალიზი ფოკუსირდება ბიზნეს აგენტების იაფ მარშრუტიზაციაზე, Google Workspace-ის ოფიციალურ MCP სერვერებსა და მულტი-აგენტურ მასშტაბირებაზე. Gemini Decision 2 იძლევა აგენტური გადაწყვეტილებების 120-170 მილიწამში მიღებას $0 output token-ის ხარჯით. Google-მა Workspace-ის 9 ოფიციალური MCP სერვერი GA სტატუსში გადაიყვანა, ხოლო Anthropic-ის კვლევა ადასტურებს multi-agent team scaling-ის ეფექტურობას ხანგრძლივ ამოცანებში.",
+      "events": [
+        {
+          "event_id": "evt-gemini-decision-2-release",
+          "title": "Gemini Decision 2: იაფი და ულტრა-სწრაფი Decision Model აგენტების მარშრუტიზაციისა და ევალუაციისთვის",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 10,
+          "actionability": 9,
+          "source_quality": 10,
+          "confidence": 95,
+          "tldr": "Google-მა გამოუშვა Gemini Decision 2, რომელიც 120-170ms-ში იღებს ალბათურ გადაწყვეტილებებს 0 დოლარიანი Output Token ხარჯით.",
+          "what_happened": "Google DeepMind-მა გამოაქვეყნა Gemini Decision 2 მოდელი Google AI Studio-სა და Gemini Decisions API-ში.",
+          "what_changed": "ტრადიციული LLM-ით მარშრუტიზაციის ნაცვლად, აგენტს შეუძლია ასობით Rubric Check გაიაროს ერთ step-ზე 150ms latency-ით.",
+          "why_it_matters": "შესაძლებელია რთული Agentic Workflow-ების აგება მინიმალური ბიუჯეტით, სადაც Tool Routing და Output Validation არ მოითხოვს ძვირადღირებულ გენერაციას.",
+          "key_takeaways": [
+            "120-170ms ენდ-თუ-ენდ Latency API-ით",
+            "0 output token fee ნებისმიერი რაოდენობის შეფასებაზე",
+            "256K ტოკენის კონტექსტი დოკუმენტებისა და აგენტის ისტორიის შესამოწმებლად"
+          ],
+          "technical_architecture": [
+            "Single-step direct probability distribution prediction architecture",
+            "256K native multimodal context window",
+            "API endpoint via Google AI Studio Decisions API"
+          ],
+          "technical_details": [
+            "Input pricing: $0.10 / 1M tokens",
+            "Output pricing: $0.00",
+            "End-to-end latency: 120-170 ms",
+            "Decision Index score: 79"
+          ],
+          "potential_impact": "აგენტური აპლიკაციების საოპერაციო ხარჯი (OpEx) შემცირდება 70-90%-ით მარშრუტიზაციისა და ევალუაციის ნაწილში.",
+          "action_type": "BUILD",
+          "action": "ინტეგრირება გაუკეთე Gemini Decision API-ს შენი Telegram აგენტის Tool Selection და Intent Classifier ფენაში.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Real Business Opportunity",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "Artificial Analysis Decision Index-ზე 79 ქულით პირველ ადგილზეა",
+            "API Latency შემცირდა 120-170 მილიწამამდე",
+            "ფასი: $0.10 1M input tokens-ზე და $0 output tokens-ზე",
+            "მხარს უჭერს 256K context window-ს და ნატიურ მულტიმოდალობას"
+          ],
+          "interpretation": "Decision model არ აგენერირებს ტექსტს სიტყვა-სიტყვით, არამედ ალბათურ ქულებს აბრუნებს ერთ ეტაპზე, რაც აგენტების მარშრუტიზაციას და რუბრიკულ შეფასებას 10x იაფს ხდის.",
+          "uncertainty": "არ არის განკუთვნილი თავისუფალი ტექსტის გენერაციისთვის, მხოლოდ სტრუქტურირებული კლასიფიკაციისა და scoring-ისთვის.",
+          "counter_argument": "მცირე LLM-ებს (მაგ. Gemma/LLaMA) ფუნქციების გამოძახებით შეუძლიათ მსგავსი მარშრუტიზაცია, თუმცა მაღალი Latency-ით და Output Token-ების ხარჯით.",
+          "strategic_assessment": "გამოიყენე Gemini Decision API აგენტური სისტემის პირველად როუტერად და Guardrail ევალუატორად Output Token-ების ხარჯის ნულამდე დასაყვანად.",
+          "time_horizon": "short-term",
+          "what_could_change": "აგენტურ არქიტექტურაში ტექსტური LLM-ები ჩანაცვლდება სწრაფი Decision Model-ებით პირველადი ინსტრუმენტის შერჩევისას.",
+          "risks": [
+            "Vendor lock-in Google AI Studio API-ზე",
+            "არასაკმარისი სიზუსტე ზოგად ღია შეკითხვებზე"
+          ],
+          "non_obvious_opportunity": "Telegram ბოტის აგენტში მომხმარებლის განზრახვის (intent) კლასიფიკაცია 150ms-ში უფასო tier-ის ფარგლებში.",
+          "fit_assessment": "იდეალურად ერგება 16 წლის დეველოპერის ბიუჯეტს — ნულოვანი Output Token-ის ხარჯი იძლევა აგენტების იაფად გაშვების საშუალებას."
+        },
+        {
+          "event_id": "evt-anthropic-agent-team-scaling-evidence",
+          "title": "Scaling Agents at Anthropic: მულტი-აგენტური გუნდების ეფექტურობის ემპირიული მტკიცებულებები",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://www.anthropic.com/institute/scaling-agents",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 7,
+          "source_quality": 10,
+          "confidence": 92,
+          "tldr": "Anthropic-მა გამოაქვეყნა მონაცემები, რომ 43,000 შიდა აგენტი ჯგუფურად (10+ აგენტი) 70%-ით სწრაფად ხსნის რთულ დეველოპერულ ამოცანებს.",
+          "what_happened": "Anthropic Institute-მა გამოაქვეყნა კვლევა აგენტების გუნდური მასშტაბირების (Team Scaling Factor) შესახებ.",
+          "what_changed": "ერთადერთი აგენტის მიერ ამოცანის შესრულების ნაცვლად, პარალელური სპეციალიზებული აგენტების გუნდი ამცირებს დროს მცირე დამატებითი Compute-ის ფასად.",
+          "why_it_matters": "მიანიშნებს, რომ მომავლის აგენტური ინჟინერია არის მულტი-აგენტური ორკესტრაცია, State Management და ინსტრუმენტების გაზიარება.",
+          "key_takeaways": [
+            "43,000+ აქტიური აგენტი შიდა პროცესებში",
+            "Team Scaling Factor ზომავს გუნდის მიერ ამოცანის დაჩქარების კოეფიციენტს",
+            "ღია სპეციფიკაციების ამოცანები უკეთ წყდება იერარქიული გუნდებით"
+          ],
+          "technical_architecture": [
+            "Multi-agent team orchestration architecture",
+            "Shared state memory & goal decomposition",
+            "Asynchronous inter-agent execution pipelines"
+          ],
+          "technical_details": [
+            "43k concurrent active agents vs 5.3k human employees",
+            "75% of agents operating in teams >= 10",
+            "Long-running tasks (>1 week human equiv) grew from 4% to 70%"
+          ],
+          "potential_impact": "პროდუქტიულობის მკვეთრი ზრდა რთულ ინჟინრულ R&D პროექტებში.",
+          "action_type": "LEARN",
+          "action": "გადახედე შენს აგენტურ არქიტექტურას და დაყავი ის 2 სპეციალიზებულ აგენტად (Planner + Executor) ერთმანეთთან სტრუქტურირებული JSON-ით.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "Anthropic-ის შიდა პლატფორმაზე ერთდროულად მუშაობს ~43,000 აგენტი (5,300 თანამშრომლის წინააღმდეგ)",
+            "აგენტების 75% მუშაობს 10 ან მეტი აგენტისგან შემდგარ გუნდებში",
+            "1 კვირიანი კოდის წერის ამოცანების წილი გაიზარდა 4%-დან 70%-მდე",
+            "შემოღებულია 'Team Scaling Factor' — მრავალ-აგენტიანი გუნდები იგივე შედეგს აღწევენ ბევრად სწრაფად მცირე კომპიუტაციური დანახარჯით"
+          ],
+          "interpretation": "Single-agent loop-ების ეპოქა სრულდება. ხანგრძლივი და ღია ამოცანებისთვის უპირატესობა ენიჭება სპეციალიზებული აგენტების გუნდურ კოორდინაციას.",
+          "uncertainty": "დიდი გუნდების მართვა მოითხოვს მაღალ API ბიუჯეტს, რაც შეზღუდულია ინდივიდუალური დეველოპერებისთვის.",
+          "counter_argument": "არასწორად დაპროექტებული multi-agent გუნდი იწვევს Infinite Loop-ებს და ტოკენების უსარგებლო წვას ევალუაციის გარეშე.",
+          "strategic_assessment": "ისწავლე აგენტების როლების განაწილება და State-ის გაზიარება LangGraph ან custom Python loops-ით single-prompt-ის ნაცვლად.",
+          "time_horizon": "mid-term",
+          "what_could_change": "პროგრამული უზრუნველყოფის შემუშავება გადავა აგენტთა გუნდების ორკესტრირებასა და მათთვის ტესტების/სპეციფიკაციების წერაზე.",
+          "risks": [
+            "მაღალი API ხარჯი კოორდინაციისას",
+            "აგენტებს შორის კომუნიკაციის ხმაური (Context pollution)"
+          ],
+          "non_obvious_opportunity": "მცირე იაფი მოდელების (მაგ. Decision 2 + open weights) გაერთიანება იერარქიულ multi-agent გუნდად.",
+          "fit_assessment": "გაძლევს სწორ არქიტექტურულ ხედვას: ააშენო იერარქიული აგენტური სისტემები და არა ერთი გიგანტური Prompt."
+        },
+        {
+          "event_id": "evt-prm-eval-curse-of-corpus-ahazard",
+          "title": "Curse of Corpus: PRM Verifier-ების შეფასების ხარვეზები და A[hazard] ახალი მეტრიკა",
+          "category": "AI Evaluation & საიმედოობა",
+          "primary_url": "https://arxiv.org/abs/2612.29403",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 8,
+          "actionability": 7,
+          "source_quality": 8,
+          "confidence": 88,
+          "tldr": "კვლევამ აჩვენა, რომ PRM ევალუაციის სტანდარტული AUROC მეტრიკა მოდელებს პოზიციის გამო უწერს მაღალ ქულას და წარადგინა A[hazard] მეტრიკა.",
+          "what_happened": "arXiv-ზე გამოქვეყნდა ნაშრომი 'Curse of Corpus', სადაც გაანალიზებულია Process Reward Models (PRM) შეფასების ფუნდამენტური ხარვეზი.",
+          "what_changed": "დამტკიცდა, რომ 31B Verifier-ის მაღალი AUROC ქულა ხშირად გამოწვეულია პოზიციური shortcut-ებით და არა რეალური ლოგიკური შემოწმებით.",
+          "why_it_matters": "თუ აგენტის მსჯელობის შემოწმებას არასწორი მეტრიკით აკეთებ, შენი Guardrail აგენტი ფეილდება რეალურ ბიზნეს ლოგიკაზე.",
+          "key_takeaways": [
+            "Dummy classifier-მა ტექსტის გარეშე მიაღწია 0.9228 AUROC-ს",
+            "Absorbing labels ქმნის ხელოვნურ ოპტიმიზაციას პოზიციის მიხედვით",
+            "A[hazard] მეტრიკა აუქმებს პოზიციურ ცდომილებას"
+          ],
+          "technical_architecture": [
+            "A[hazard] metric calculation pipeline for step-level PRMs",
+            "Controlled length and position stratification for verifiers",
+            "Absorbing label bias correction framework"
+          ],
+          "technical_details": [
+            "Position-only baseline AUROC: 0.9228",
+            "31B verifier baseline AUROC: 0.9151",
+            "AUROC raise from absorbing labels: up to +0.3124",
+            "Agreement with human Best-of-8 test: 18/19 pairs for A[hazard]"
+          ],
+          "potential_impact": "მსჯელობის მოდელების (PRM) შეფასების მეთოდოლოგიის სრული გადახედვა ინდუსტრიაში.",
+          "action_type": "LEARN",
+          "action": "წაიკითხე A[hazard]-ის პრინციპი და შეამოწმე შენი აგენტის Output Evaluator რეალურ შეცდომებზე და არა მხოლოდ პასუხის სიგრძეზე.",
+          "evidence": [],
+          "factuality_level": "corroborated",
+          "classification": [
+            "Real Technical Skill",
+            "AI Evaluation & საიმედოობა"
+          ],
+          "verified_facts": [
+            "სტანდარტული step-level AUROC (absorbing labels-ით) აჯილდოვებს მოდელებს, რომლებიც ტექსტს არ კითხულობენ და მხოლოდ პოზიციას ხედავენ",
+            "ტექსტის წაკითხვის გარეშე, მხოლოდ პოზიციით და კორპუსის იდენტიფიკატორით მიიღწევა 0.9228 AUROC, მაშინ როცა 31B fine-tuned…",
+            "შემოთავაზებულია ახალი მეტრიკა A[hazard], რომელიც ადარებს შეცდომებს მხოლოდ იმავე სიგრძისა და პოზიციის ნაბიჯებს შორის"
+          ],
+          "interpretation": "Process Reward Models (PRM) შეფასებისას არსებული ბენჩმარკები ცდებიან — მოდელები იმახსოვრებენ ლოგიკურ პოზიციებს და არა რეალურ მსჯელობას.",
+          "uncertainty": "A[hazard] მეტრიკა მოითხოვს მონაცემების უფრო მკაცრ დაჯგუფებას შეფასებისას.",
+          "counter_argument": "Best-of-N sampling საბოლოო პასუხით მაინც მუშაობს პრაქტიკაში, თუმცა შიდა step-level verifier-ის რეალური ხარისხი ილუზორულია.",
+          "strategic_assessment": "აგენტების ევალუაციისას არ ენდო მხოლოდ step-level AUROC-ს; გამოიყენე direct answer validation ან A[hazard] პრინციპი.",
+          "time_horizon": "mid-term",
+          "what_could_change": "შეიცვლება LLM-ების მსჯელობის (Reasoning) და Process Verifier-ების ბენჩმარკინგის სტანდარტები ICLR/NeurIPS დონეზე.",
+          "risks": [
+            "არასწორი ევალუაციის გამო ცუდი Verifier-ის არჩევა production-ში",
+            "მსჯელობის აგენტების ცრუ ოპტიმიზაცია"
+          ],
+          "non_obvious_opportunity": "საკუთარი იაფი ევალუატორის შექმნა, რომელიც აგენერირებს მცირე Unit Test-ებს ყოველი ნაბიჯისთვის პოზიციური scoring-ის ნაცვლად.",
+          "fit_assessment": "კრიტიკულია Evaluation უნარის განვითარებისთვის — გასწავლის, თუ როგორ არ მოტყუვდე ცრუ მეტრიკებით."
+        },
+        {
+          "event_id": "evt-geopres-post-hoc-embedding-reduction",
+          "title": "GeoPres: ემბედინგების ზომის ეფექტური შემცირება RAG და Vector DB-ების ხარჯების დასაზოგად",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://arxiv.org/abs/2612.29450",
+          "supporting_urls": [],
+          "importance": 7,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 8,
+          "confidence": 90,
+          "tldr": "GeoPres კვლევა წარადგენს მეთოდს, რომელიც ემბედინგების განზომილებას ამცირებს სიზუსტის დაკარგვის გარეშე post-hoc წრფივი ასახვით.",
+          "what_happened": "EACL 2027-ზე წარდგენილ იქნა GeoPres — პოსტ-ჰოკ დიმენსიონალობის შემცირების მეთოდი ტექსტურ ემბედინგებზე.",
+          "what_changed": "დიდი ზომის ვექტორების პირდაპირი შენახვის ნაცვლად, შესაძლებელია მათი შემცირება მარტივი მატრიცული გამრავლებით მანძილების გეომეტრიის შენარჩუნებით.",
+          "why_it_matters": "RAG ინფრასტრუქტურის ოპტიმიზაცია: ნაკლები მეხსიერების ხარჯი Vector Search-ისას, რაც კრიტიკულია იაფი/უფასო სერვერებისთვის.",
+          "key_takeaways": [
+            "წრფივი map ინარჩუნებს წყვილთა შორის მანძილებს",
+            "სტატისტიკურად სჯობნის ტრადიციულ PCA-ს",
+            "მუშაობს ნებისმიერი ემბედინგის არქიტექტურის ზემოდან"
+          ],
+          "technical_architecture": [
+            "Distance-preserving linear transformation map",
+            "Post-hoc embedding dimensionality reduction",
+            "Task-agnostic vector compression pipeline"
+          ],
+          "technical_details": [
+            "Evaluated across multiple NLP backbones",
+            "Statistically significant improvement over PCA",
+            "Maintains spatial distance geometry"
+          ],
+          "potential_impact": "ვექტორული მონაცემთა ბაზების მეხსიერების ხარჯების 50-75%-იანი შემცირება.",
+          "action_type": "LEARN",
+          "action": "გამოიკვლიე NumPy-ით უბრალო PCA/TruncatedSVD ტექნიკა შენს ვექტორებზე და შეამოწმე Retrieval Top-K სიზუსტე.",
+          "evidence": [],
+          "factuality_level": "corroborated",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "GeoPres ინარჩუნებს სივრცულ გეომეტრიას წრფივი ასახვით (linear map), რომელიც მანძილების შენარჩუნებაზეა გაწვრთნილი",
+            "სტატისტიკურად აჯობებს PCA და სხვა რთულ non-post-hoc შემცირების მეთოდებს Downstream NLP ამოცანებში",
+            "არ მოითხოვს თავად ემბედინგის მოდელის ხელახალ წვრთნას (Post-hoc მეთოდია)"
+          ],
+          "interpretation": "RAG სისტემებში 1536 ან 3072 განზომილებიანი ემბედინგების შენახვა ძვირია. GeoPres იძლევა ვექტორების ზომის 2-4x შემცირებას სიზუსტის დაკარგვის გარეშე.",
+          "uncertainty": "მეტრიკული ზუსტი შედარება მოითხოვს მცირე საწვრთნელ მატრიცას მანძილების შესანარჩუნებლად.",
+          "counter_argument": "Matryoshka embeddings (MRL) უკვე ჩაშენებულია ახალ მოდელებში (მაგ. OpenAI text-embedding-3), თუმცა GeoPres მუშაობს ნებისმიერ არსებულ ემბედინგზე.",
+          "strategic_assessment": "გამოიყენე GeoPres ან დიმენსიონალობის შემცირება SQLite/FAISS ვექტორულ ბაზებში RAM-ისა და მეხსიერების 50%+ დასაზოგად.",
+          "time_horizon": "mid-term",
+          "what_could_change": "ლოკალური RAG სისტემები შეძლებენ მილიონობით დოკუმენტის შენახვას მცირე RAM-ის მქონე უფასო სერვერებზე (VPS / GitHub Actions).",
+          "risks": [
+            "მცირე ინფორმაციული დანაკარგი ზღვრულ Retrieval ამოცანებში",
+            "დამატებითი წრფივი გარდაქმნის ნაბიჯი Query Time-ზე"
+          ],
+          "non_obvious_opportunity": "SQLite-ში ვექტორების ზომის შემცირებით სრული ლოკალური RAG-ის ჩატვირთვა უფასო სერვერლეს გარემოში.",
+          "fit_assessment": "ზუსტად პასუხობს დაბალი ბიუჯეტის შეზღუდვას — ამცირებს RAM-ის მოთხოვნას ვექტორული ბაზებისთვის."
+        }
+      ],
+      "trends": [
+        "Zero Output Token Decision Models — გადაწყვეტილების მიღების გადაყვანა ალბათურ scoring-ზე გენერაციული ტექსტის ნაცვლად",
+        "Standardized Enterprise MCP Servers — გიგანტების (Google, AWS) მიერ ოფიციალური MCP სერვერების გამოშვება ლოკალური ინტეგრაციისთვის",
+        "Multi-Agent Team Scaling — single long prompt-ების ჩანაცვლება აგენტების სპეციალიზებული პარალელური გუნდებით"
+      ]
     }
   ],
   "learning_queue": [
-    "Python ast (Abstract Syntax Tree) მოდული კოდის სტრუქტურის დასაშლელად",
-    "SQLite FTS5 (Full-Text Search) და გრაფული ცხრილები სწრაფი ლოკალური ძებნისთვის",
-    "აგენტის State Machine-ის აგება გადაწყვეტილებების მკაცრი ვალიდაციისთვის"
+    "Gemini Decision API სტრუქტურირებული JSON/Rubric scoring მოთხოვნების წერა",
+    "Google Workspace MCP Server Auth Flow (OAuth 2.0 User-delegated mode)",
+    "Matrix projection fundamentals for vector dimensionality reduction (NumPy Linear Algebra)"
   ],
-  "last_run": "2026-12-19T15:26:50.939999+00:00",
+  "last_run": "2026-12-20T15:35:47.519159+00:00",
   "seen_dedup_keys": [
     "arxiv:2609.17708",
     "arxiv:2609.19128",
@@ -11046,12 +11117,14 @@
     "arxiv:2612.27149",
     "arxiv:2612.27115",
     "arxiv:2612.27227",
-    "arxiv:2612.29410"
+    "arxiv:2612.29410",
+    "arxiv:2612.29403",
+    "arxiv:2612.29450"
   ],
   "last_report_files": {
-    "markdown": "data/reports/2026-12-19/report.md",
-    "json": "data/reports/2026-12-19/report.json",
-    "newsletter": "data/reports/2026-12-19/newsletter.md",
-    "social": "data/reports/2026-12-19/social_posts.txt"
+    "markdown": "data/reports/2026-12-20/report.md",
+    "json": "data/reports/2026-12-20/report.json",
+    "newsletter": "data/reports/2026-12-20/newsletter.md",
+    "social": "data/reports/2026-12-20/social_posts.txt"
   }
 }
