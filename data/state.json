@@ -550,7 +550,13 @@
     "https://github.com/dzhng/skills",
     "https://github.com/panaversity/learn-ai-native-startup",
     "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model",
-    "https://arxiv.org/html/2612.27705v1"
+    "https://arxiv.org/html/2612.27705v1",
+    "https://www.anthropic.com/research/ai-changing-ai-research",
+    "https://huggingface.co/papers/2612.33656",
+    "https://huggingface.co/papers/2612.33947",
+    "https://arxiv.org/abs/2612.35479",
+    "https://arxiv.org/abs/2612.35488",
+    "https://arxiv.org/abs/2612.35519"
   ],
   "seen_event_ids": [
     "evt-gpt6-astra-launch",
@@ -1019,359 +1025,15 @@
     "evt-google-agents-cli-a2a-extensions",
     "evt-github-agent-skills-declarative-spec",
     "evt-nvidia-nemotron-35-decision-model",
-    "evt-tiktok-agentbox-a2a-context-preservation"
+    "evt-tiktok-agentbox-a2a-context-preservation",
+    "evt-anthropic-ai-changing-ai-research-2026",
+    "evt-megacode-code-retrieval-hidden-positives",
+    "evt-programbench-pro-agentic-verification",
+    "evt-r3-rsi-recursive-self-improvement-framework",
+    "evt-llm-agents-eda-chip-design-scratch",
+    "evt-omegaloop-scalable-deep-looping-transformers"
   ],
   "events": [
-    {
-      "event_id": "evt-drbench-pro-deep-research-benchmark",
-      "title": "DRBench Pro: პროფესიონალური Deep Research აგენტების შეფასება ცოდნის ხის (Knowledge Tree) სტრუქტურით",
-      "category": "AI Evaluation & საიმედოობა",
-      "primary_url": "https://huggingface.co/papers/2611.34852",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 8,
-      "confidence": 87,
-      "tldr": "DRBench Pro ბენჩმარკმა 16 Deep Research აგენტი შეაფასა ცოდნის ხეებით; საუკეთესო მოდელმა მხოლოდ 57.04% დაფარვა აჩვენა.",
-      "what_happened": "Zhejiang University-მ წარადგინა DRBench Pro, რომელიც Research Agent-ების სიღრმესა და სიგანეს ცოდნის იერარქიული ხეებით ზომავს.",
-      "what_changed": "კვლევითი აგენტების შეფასება ტექსტის ზოგადი მსგავსებიდან გადავიდა სტრუქტურირებულ Graph Coverage მეტრიკებზე.",
-      "why_it_matters": "გაჩვენებს, თუ როგორ ააგო მაღალი ხარისხის კვლევითი აგენტები, რომლებიც ინფორმაციას სისტემურად ამუშავებენ.",
-      "key_takeaways": [
-        "144 ქეისი 24 დომენში 44,102 ავტომატური რუბრიკით.",
-        "ტოპ Deep Research აგენტის მაქსიმალური დაფარვა 57.04%-ია.",
-        "კვლევის ხარისხი მოითხოვს სიგანის (Breadth) და სიღრმის (Depth) ბალანსს."
-      ],
-      "technical_architecture": [
-        "Knowledge Tree Generator",
-        "Sub-graph Rubric Extractor",
-        "Breadth & Depth Coverage Evaluator"
-      ],
-      "technical_details": [
-        "144 test cases",
-        "24 domains",
-        "44,102 evidence-grounded rubrics",
-        "Top agent score: 57.04%"
-      ],
-      "potential_impact": "Deep Research აგენტების არქიტექტურისა და შეფასების ახალი სტანდარტი პროფესიონალური კვლევითი ინსტრუმენტებისთვის.",
-      "action_type": "BUILD",
-      "action": "ააგე მინიმალური Research Agent Python-ში, რომელიც კვლევის თემას ჯერ JSON Tree-ად შლის და შემდეგ ატარებს პარალელურ ძიებებს.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "DRBench Pro მოიცავს 144 ქეისს 24 დომენში და 44,102 შეფასების რუბრიკას.",
-        "რუბრიკები გენერიდება Wikipedia-დან მიღებული ცოდნის ხის (Knowledge Tree) საფუძველზე.",
-        "საუკეთესო Deep Research აგენტი აღწევს 57.04% ცოდნის დაფარვას (Knowledge Coverage).",
-        "შეფასდა 16 პროფესიონალური Deep Research აგენტი სიღრმისა და სიგანის მეტრიკებით."
-      ],
-      "interpretation": "Deep Research აგენტების ხარისხი დამოკიდებულია არა უბრალოდ RAG ძიებაზე, არამედ იერარქიულ ცოდნის ხეზე (Hierarchical Knowledge Tree), რომელიც კვლევის მიმართულებებს მართავს.",
-      "uncertainty": "Wikipedia-ზე დაფუძნებული ხეები შესაძლოა ნაკლებად ფარავდეს ვიწრო კომერციულ ან დროში სწრაფად ცვალებად ინფორმაციას.",
-      "counter_argument": "უბრალო პეიპერების რეზიუმირებისთვის ასეთი რთული ხეების აგება ზრდის API ხარჯებს და დაყოვნებას (Latency).",
-      "strategic_assessment": "შენს Business Research აგენტებში დანერგე Graph/Tree-backed Planner. ნაცვლად ერთი სერჩისა, აგენტი ჯერ კვლევის იერარქიულ ხეს უნდა აშენებდეს.",
-      "time_horizon": "mid-term",
-      "what_could_change": "Deep Research აგენტების დიზაინი გადავა უბრალო Search-and-Summarize ციკლებიდან ავტონომიურ Knowledge Tree Traversal არქიტექტურაზე.",
-      "risks": [
-        "დიდი ცოდნის ხეების გენერირებისას API ტოკენების მაღალი ხარჯი.",
-        "არასწორი ტოტების გამოკვლევაზე დროის დაკარგვა (Infinite Sub-querying).",
-        "კომპლექსური Graph Data Structure-ის მართვის სირთულე Python-ში."
-      ],
-      "non_obvious_opportunity": "ააგე Telegram ბოტი, რომელიც მომხმარებლის თემას შლის ცოდნის ხედ, ატარებს Depth/Breadth ძიებას და აგენერირებს სტრუქტურირებულ PDF ანგარიშს.",
-      "fit_assessment": "ძალიან პრაქტიკულია შენთვის: გაძლევს ზუსტ არქიტექტურას, თუ როგორ უნდა ააგო რეალური Business Research აგენტი, რომელსაც გაყიდი."
-    },
-    {
-      "event_id": "evt-os-omni-cross-platform-agent-benchmark",
-      "title": "OS-Omni: კომპიუტერით სარგებლობის აგენტების ბენჩმარკი 6 ოპერაციულ სისტემაზე — iOS/macOS-ზე დიდად ჩამორჩება",
-      "category": "AI Research / Agent Architecture",
-      "primary_url": "https://huggingface.co/papers/2611.34232",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 8,
-      "actionability": 7,
-      "source_quality": 8,
-      "confidence": 88,
-      "tldr": "OS-Omni ბენჩმარკმა აჩვენა, რომ აგენტები სჯობნიან ადამიანებს Linux-ზე, თუმცა iOS/macOS-ზე 25 პუნქტით ჩამორჩებიან.",
-      "what_happened": "გამოქვეყნდა OS-Omni ბენჩმარკი 6 პლატფორმაზე აგენტების ხანგრძლივი (67+ ნაბიჯი) დავალებების შესაფასებლად.",
-      "what_changed": "მოკლევადიანი GUI action-ებიდან გადავედით მრავალპლატფორმიან Long-horizon persistent state workflows-ზე.",
-      "why_it_matters": "გიჩვენებს აგენტების სუსტ წერტილებს (State tracking) და რატომ სჯობს ბიზნეს-აგენტების API-ზე აგება.",
-      "key_takeaways": [
-        "Claude Opus 5.5 საშუალოდ 68.5% წარმატებას აღწევს OS-Omni-ზე.",
-        "iOS და macOS-ზე აგენტები ადამიანებს 25-ზე მეტი პუნქტით ჩამორჩებიან.",
-        "დავალებების შესასრულებლად საჭიროა საშუალოდ 67.54 ინტერაქციული ნაბიჯი."
-      ],
-      "technical_architecture": [
-        "Cross-platform OS Adapters",
-        "Trajectory Logging System",
-        "Executable Final-State Evaluators"
-      ],
-      "technical_details": [
-        "OS-Omni v1 (48 tasks per platform)",
-        "6 platforms supported",
-        "Claude Opus 5.5 (68.5% avg success)",
-        "Human reference score 77.3%"
-      ],
-      "potential_impact": "OS-level ავტომატიზაციის აგენტების შეფასების ახალი სტანდარტი, რომელიც ააშკარავებს state tracking-ის ხარვეზებს.",
-      "action_type": "LEARN",
-      "action": "შეისწავლე Trajectory Logging-ის პატერნები აგენტების მრავალნაბიჯიანი State-ის შესანარჩუნებლად.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "OS-Omni მოიცავს Windows, Ubuntu, macOS, iOS, Android და Web გარემოებს.",
-        "ადამიანის საშუალო ინტერაქცია 67.54 ნაბიჯია (OSWorld-ის 15.0 ნაბიჯთან შედარებით).",
-        "Claude Opus 5.5 აღწევს 68.5% საშუალო წარმატებას (ადამიანი: 77.3%).",
-        "Linux-ზე აგენტები აჭარბებენ ადამიანებს, მაგრამ iOS და macOS-ზე 25+ პუნქტით ჩამორჩებიან."
-      ],
-      "interpretation": "კომპიუტერის მართვის აგენტები (Computer-Using Agents) ეფექტურია Linux/Web გარემოში, მაგრამ მობილურ და macOS სისტემებზე State Tracking-ის გამო ფუჭდება.",
-      "uncertainty": "ბენჩმარკის v1 შეიცავს 48 ამოცანას თითო პლატფორმაზე; რეალურ API-ებზე დაფუძნებული Workflow შესაძლოა განსხვავდებოდეს.",
-      "counter_argument": "GUI-ზე დაფუძნებული ავტომატიზაცია არასტაბილურია; ბიზნესის უმეტესობა მაინც API-ზე დაფუძნებულ აგენტებს ამჯობინებს.",
-      "strategic_assessment": "ნუ დახარჯავ დროს ეკრანის პიქსელების მართვის აგენტებზე (GUI automation). ფოკუსირდი API/MCP პროტოკოლით მართვად State Loop აგენტებზე.",
-      "time_horizon": "long-term",
-      "what_could_change": "OS აგენტების განვითარება აიძულებს ოპერაციულ სისტემებს ჩაშენებული AI Control API-ების შექმნას GUI Screen Scraping-ის ნაცვლად.",
-      "risks": [
-        "GUI აგენტების მაღალი Latency და API ხარჯი.",
-        "OS განახლებებისას Visual Element-ების ცვლილების რისკი.",
-        "უსაფრთხოებისა და ავტორიზაციის პრობლემები მობილურ OS-ზე."
-      ],
-      "non_obvious_opportunity": "შექმენი Cross-platform State Tracker, რომელიც აგენტის ნაბიჯების ისტორიას ინახავს დეტერმინისტულ JSON სტრუქტურაში.",
-      "fit_assessment": "გეხმარება გაიგო, თუ რატომ არის API/MCP მიდგომა ბევრად უფრო საიმედო ბიზნეს აგენტებისთვის, ვიდრე GUI ავტომატიზაცია."
-    },
-    {
-      "event_id": "evt-image-generation-hurts-visual-reasoning",
-      "title": "ემპირიული კვლევა: ვიზუალური მსჯელობისას სურათების გენერირება აუარესებს VLM-ების სიზუსტეს",
-      "category": "AI Evaluation & საიმედოობა",
-      "primary_url": "https://arxiv.org/abs/2611.34935",
-      "supporting_urls": [],
-      "importance": 7,
-      "relevance": 8,
-      "actionability": 8,
-      "source_quality": 8,
-      "confidence": 85,
-      "tldr": "13 VLM-ის კვლევამ აჩვენა, რომ შუალედური სურათების გენერირება visual reasoning-ის სიზუსტეს 3.7%-ით ამცირებს.",
-      "what_happened": "მკვლევარებმა შეამოწმეს, ეხმარება თუ არა დამხმარე სურათის გენერირება VLM-ებს პასუხის გაცემაში; შედეგი უარყოფითი აღმოჩნდა.",
-      "what_changed": "\"Thinking in images\" ჰიპოთეზა უარყოფილია: სურათების გენერაცია აუარესებს VLM-ის მსჯელობას.",
-      "why_it_matters": "არ დაუშვა არქიტექტურული შეცდომა აგენტების დაპროექტებისას: მსჯელობა დატოვე ტექსტად/კოდად.",
-      "key_takeaways": [
-        "სურათების გენერაციამ საშუალო სიზუსტე 3.7%-ით დააგდო.",
-        "VSTAR-ზე სიზუსტის კლებამ 10.47 პროცენტული პუნქტი შეადგინა.",
-        "BAGEL და Janus-Pro-7B გაუარესდა 8 ამოცანაში 10-დან."
-      ],
-      "technical_architecture": [
-        "Multimodal Reasoning Pipeline",
-        "Visual Helper Generator Neutralization",
-        "Text/Code Grounded CoT"
-      ],
-      "technical_details": [
-        "13 VLM-generator pairs tested",
-        "10 evaluation tasks",
-        "-3.7% accuracy decrease",
-        "VSTAR drop: -10.47 points"
-      ],
-      "potential_impact": "მულტიმოდალური აგენტური პიპლაინების გამარტივება და API ხარჯების შემცირება არასაჭირო Visual Generation step-ების ამოღებით.",
-      "action_type": "APPLY",
-      "action": "გადახედე შენს Vision prompt-ებს და ამოიღე სურათის გენერაციის მოთხოვნები მსჯელობის ნაბიჯებიდან.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "13 VLM და სურათის გენერატორის წყვილზე ჩატარებულმა ტესტმა აჩვენა accuracy-ის 3.7% კლება.",
-        "10-დან 9 ამოცანაში დამხმარე სურათის გენერაციამ გაუარესება გამოიწვია.",
-        "BAGEL და Janus-Pro-7B მოდელებმა 8 ამოცანაში დაკარგეს სიზუსტე გენერაციისას.",
-        "VSTAR ბენჩმარკზე დამხმარე სურათის დამატებამ accuracy 10.47 პუნქტით დააგდო."
-      ],
-      "interpretation": "Multimodal Chain-of-Thought პრომპტინგში შუალედური სურათების გენერირება აგენერირებს ხმაურს (hallucinations/artifacts), რაც მსჯელობის ხარისხს აუარესებს.",
-      "uncertainty": "შესაძლოა მომავლის უფრო მაღალი ხარისხის სურათის გენერატორებმა ეს ხმაური შეამცირონ.",
-      "counter_argument": "ზოგად ამოცანებზე (მაგ. ERQA 10 ედიტის შემდეგ) დაფიქსირდა 3-პროცენტიანი მცირე ზრდა, რაც მიანიშნებს იშვიათ გამონაკლისებზე.",
-      "strategic_assessment": "შენს Multimodal Agent Workflow-ებში ნუ გამოიყენებ Image Generation Step-ებს მსჯელობის დამხმარედ. შეინარეჩუნე მსჯელობა ტექსტუალურ ან კოდის ფორმატში.",
-      "time_horizon": "short-term",
-      "what_could_change": "მულტიმოდალური აგენტები უარს იტყვიან intermediate synthetic image artifacts-ის შექმნაზე მსჯელობის პროცესში.",
-      "risks": [
-        "Image Gen API-ების უშედეგო ხარჯი.",
-        "მულტიმოდალური აგენტის დაყოვნების (Latency) უსარგებლო ზრდა.",
-        "ჰალუცინაციების გავრცელება შუალედური სურათებიდან."
-      ],
-      "non_obvious_opportunity": "ოპტიმიზაცია გაუკეთე არსებულ Vision Prompt-ებს: ამოიღე \"Draw/Generate visual step\" ინსტრუქციები და ჩაანაცვლე Bounding Box/Coordinate extraction-ით.",
-      "fit_assessment": "დაგიზოგავს დროსა და API კრედიტებს: არ დახარჯო რესურსი Image Gen API-ებზე Visual QA workflow-ების აგებისას."
-    },
-    {
-      "event_id": "evt-openai-cisco-shirudo-ebpf",
-      "title": "OpenAI and Cisco introduce Shirudo: Open-Source eBPF Runtime for Linux Shielding",
-      "category": "უსაფრთხოება და ინფრასტრუქტურა",
-      "primary_url": "https://openai.com/index/introducing-shirudo",
-      "supporting_urls": [],
-      "importance": 9,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 10,
-      "confidence": 98,
-      "tldr": "OpenAI-მ და Cisco-მ წარადგინეს Shirudo, open-source eBPF runtime, რომელიც აგენტებს საშუალებას აძლევს დაიცვან Linux სისტემები გადატვირთვის გარეშე.",
-      "what_happened": "OpenAI-მ და Cisco-მ გამოუშვეს Shirudo ინსტრუმენტი, რომელიც იყენებს eBPF ტექნოლოგიას რეალურ დროში უსაფრთხოების მართვისთვის.",
-      "what_changed": "მექანიკური პაჩინგიდან გადავდივართ AI აგენტების მიერ მართულ eBPF სისტემურ ფარებზე.",
-      "why_it_matters": "გაძლევს შანსს გაიგო, როგორ მუშაობს აგენტების ინტეგრაცია დაბალი დონის OS ტექნოლოგიებთან.",
-      "key_takeaways": [
-        "Shirudo იყენებს Linux eBPF-ს კოდის შესრულების წერტილებში ჩასართავად.",
-        "ბლოკავს ხარვეზებს სერვერის გადატვირთვის გარეშე.",
-        "იყენებს AI მოდელებს დაცვის წესების (shields) გენერაციისთვის."
-      ],
-      "technical_architecture": [
-        "Linux eBPF პლატფორმა მუშაობს ბირთვის დონეზე.",
-        "Shields გენერირდება AI მოდელების მიერ და მოწმდება eBPF verifier-ით."
-      ],
-      "technical_details": [
-        "გამოიყენება Linux kernel eBPF ტექნოლოგია.",
-        "მხარს უჭერს კრიპტოგრაფიულად ხელმოწერილ და ვერიფიცირებულ פავლიკებს."
-      ],
-      "potential_impact": "ამცირებს ვულნერაბილობებზე რეაგირების დროს კვირებიდან წამებამდე.",
-      "action_type": "LEARN",
-      "action": "გაეცანი Linux eBPF ტექნოლოგიის საბაზისო პრინციპებს და მის ინტეგრაციას Python პროცესებთან.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value",
-        "Long-term Opportunity"
-      ],
-      "verified_facts": [
-        "OpenAI და Cisco-მ გამოუშვეს open-source eBPF runtime სახელწოდებით Shirudo.",
-        "სისტემა ბლოკავს ხარვეზებს Linux სერვერებზე სისტემის გადატვირთვის გარეშე.",
-        "Codex-ის მიერ გენერირებულმა shield-მა წარმატებით დაბლოკა Java4Shell exploit-ი Elasticsearch-ზე."
-      ],
-      "interpretation": "AI აგენტები პირდაპირ ერთვებიან ინფრასტრუქტურულ უსაფრთხოებაში და ქერნელ-დონის ოპერაციების მართვაში.",
-      "uncertainty": "რამდენად სტაბილური იქნება ავტომატურად გენერირებული eBPF წესები პროდუქციულ გარემოში.",
-      "counter_argument": "ავტომატური პაჩინგი და eBPF მანიპულაცია ზრდის სისტემური გათიშვის რისკს არასწორი პროცესების ბლოკირებისას.",
-      "strategic_assessment": "შეისწავლე eBPF და Linux kernel-ის მუშაობის პრინციპები, რადგან მომავალი აგენტური ინფრასტრუქტურა ამ დონეზე იმუშავებს.",
-      "time_horizon": "mid-term",
-      "what_could_change": "ინფრასტრუქტურული უსაფრთხოება გადავა ადამიანური პაჩინგიდან აგენტებით მართულ eBPF რეალურ დროში დაცვაზე.",
-      "risks": [
-        "ქერნელ დონის შეცდომებმა შეიძლება გამოიწვიოს სერვერის კრაში.",
-        "ავტომატურმა პოლიტიკამ შეიძლება დაბლოკოს ლეგიტიმური ტრაფიკი."
-      ],
-      "non_obvious_opportunity": "დეველოპერებისთვის იხსნება ნიშა: პატარა open-source აგენტების შექმნა, რომლებიც აკვირდებიან eBPF ლოგებს.",
-      "fit_assessment": "იდეალურია Linux-ისა და Python-ის ცოდნის განსამტკიცებლად სარეალურ ინფრასტრუქტურულ ამოცანებში."
-    },
-    {
-      "event_id": "evt-google-verifiable-social-reasoning",
-      "title": "Verifiable Social Reasoning for LLM Assistants: Google Research Framework",
-      "category": "AI Evaluation & საიმედოობა",
-      "primary_url": "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 7,
-      "source_quality": 10,
-      "confidence": 95,
-      "tldr": "Google Research-მა გამოაქვეყნა მრავალაგენტიანი სიმულაციური ჩარჩო, რომელიც ამოწმებს, თუ რამდენად ობიექტურად მსჯელობენ LLM-ები მომხმარებლის სუბიექტურ ნარატივებზე.",
-      "what_happened": "Google-მა წარადგინა ახალი შეფასების ჩარჩო, სადაც აგენტები აანალიზებენ სხვა აგენტების ფარულ მოტივებს სიმულაციებში.",
-      "what_changed": "მარტივი სტატიკური ტესტებიდან გადავდივართ დინამიურ სოციალურ სიმულაციურ ტესტებზე.",
-      "why_it_matters": "გასწავლის, რომ აგენტმა არ უნდა აიღოს მომხმარებლის სიტყვები აბსოლუტურ ჭეშმარიტებად და საჭიროებს გადამოწმებას.",
-      "key_takeaways": [
-        "LLM-ები სენსიტიურები არიან მომხმარებლის მიერ შემოთავაზებული ფრეიმინგის მიმართ.",
-        "ჩარჩო იყენებს მრავალაგენტიან სიმულაციებს ground truth-ის შესაქმნელად.",
-        "Google-მა დააკოდირა და გახსნა ეს ჩარჩო კვლევებისთვის."
-      ],
-      "technical_architecture": [
-        "მრავალაგენტიანი გარემო ფარული მოტივებითა და ინტერაქციებით.",
-        "სუბიექტური ნარატივების ანალიზისა და მიზნების გამოცნობის მოდული."
-      ],
-      "technical_details": [
-        "იყენებს მრავალაგენტიან სიმულაციურ სცენარებს.",
-        "აანალიზებს ინფორმაციის ასიმეტრიას მომხმარებელსა და აგენტს შორის."
-      ],
-      "potential_impact": "აუმჯობესებს აგენტების უნარს, არ გაიმეორონ მომხმარებლის სუბიექტური შეცდომები და მიიღონ ობიექტური გადაწყვეტილებები.",
-      "action_type": "TRY",
-      "action": "დაწერე პატარა Python სკრიპტი, სადაც ორი აგენტი კამათობს და მესამე აგენტი აფასებს მათ ნეიტრალურად.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value",
-        "Real Business Opportunity"
-      ],
-      "verified_facts": [
-        "Google Research-მა წარადგინა სოციალური მსჯელობის შეფასების ჩარჩო LLM ასისტენტებისთვის.",
-        "ჩარჩო ეფუძნება მრავალაგენტიან სოციალურ სიმულაციებს სუბიექტური ნარატივების შესაფასებლად.",
-        "მოდელები ხშირად ექვემდებარებიან მომხმარებლის სუბიექტურ ფრეიმინგს და უჭირთ ობიექტური მოტივების გამოცნობა."
-      ],
-      "interpretation": "აი ასისტენტებს უჭირთ სუბიექტური ინფორმაციიდან ობიექტური სიმართლის გამოყოფა, რაც მოითხოვს მრავალაგენტიან ვალიდაციას.",
-      "uncertainty": "რამდენად ზუსტად ასახავს სოციალური სიმულაციები რეალური ადამიანების ფსიქოლოგიურ დინამიკას.",
-      "counter_argument": "სიმულაციებზე დაფუძნებული შეფასება შეიძლება იყოს ზედმეტად თეორიული და მოწყვეტილი ბიზნეს აგენტების პრაქტიკული საჭიროებებისგან.",
-      "strategic_assessment": "გამოიყენე მრავალაგენტიანი სიმულაციები შენი აგენტების ტესტირებისთვის სანამ მათ მომხმარებლებამდე მიუშვებ.",
-      "time_horizon": "mid-term",
-      "what_could_change": "AI ასისტენტების ტესტირება გადავა მარტივი prompt-ებიდან რთულ სოციალურ და მრავალაგენტიან სიმულაციურ ბენჩმარკებზე.",
-      "risks": [
-        "მოდელები ადვილად იჯერებენ მომხმარებლის სუბიექტურ დამახინჯებულ ვერსიებს.",
-        "სიმულაციური გარემოების აგება მოითხოვს დამატებით გამოთვლით რესურსს."
-      ],
-      "non_obvious_opportunity": "შეგიძლია ააგო სპეციალიზებული simulation test harness ბიზნეს აგენტებისთვის, რომლებიც მომხმარებელთა მხარდაჭერას მართავენ.",
-      "fit_assessment": "ეხმარება დეველოპერს იმის გააზრებაში, თუ როგორ უნდა შეფასდეს აგენტის მიერ მიღებული გადაწყვეტილებების საიმედოობა."
-    },
-    {
-      "event_id": "evt-together-hurdle-agent-evals",
-      "title": "Together AI-მ Open-Source სერვისი Hurdle გამოაშვა: AI აგენტების Evals API-ებსა და MCP ინსტრუმენტებზე",
-      "category": "AI Evaluation & საიმედოობა",
-      "primary_url": "https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs",
-      "supporting_urls": [],
-      "importance": 9,
-      "relevance": 10,
-      "actionability": 10,
-      "source_quality": 8,
-      "confidence": 95,
-      "tldr": "Together AI-მ გამოაშვა open-source Hurdle ბიბლიოთეკა Claude Code და Codex აგენტების ავტომატური Evals-ისთვის.",
-      "what_happened": "Together AI-მ ღია კოდით გამოაქვეყნა Hurdle, npm ბიბლიოთეკა API-ებსა და MCP ინსტრუმენტებზე აგენტების შეფასებისთვის.",
-      "what_changed": "ხელით აგენტების ტესტირებიდან -> ავტომატიზებულ Evals პროცესზე გადანაცვლება Code checks, Guards და LLM judge-ით.",
-      "why_it_matters": "საშუალებას გაძლევს უფასოდ შეამოწმო, რამდენად საიმედოდ ასრულებს შენი AI აგენტი ინსტრუმენტების გამოძახებას (tool calling).",
-      "key_takeaways": [
-        "npm library ინსტალირდება ერთ ხაზში npx hurdle init ბრძანებით",
-        "ზომავს Pass rate-ს მოდელების, MCP სერვერებისა და პირობების მიხედვით",
-        "Execution Guards ბლოკავს აგენტის მიერ არასანქცირებულ API მოთხოვნებს"
-      ],
-      "technical_architecture": [
-        "NPM library runner Node.js გარემოში",
-        "Multi-condition benchmarking: model x prompt x MCP context",
-        "Tri-fold scoring pipeline: Assertions, Safety Guards, LLM Judge"
-      ],
-      "technical_details": [
-        "npx hurdle init setup CLI",
-        "Claude Code integration",
-        "Codex execution harness",
-        "JSON score logs"
-      ],
-      "potential_impact": "მკვეთრად გაზრდის ბიზნეს აგენტების საიმედოობას და შეამცირებს წარმოებაში (production) შეცდომების რაოდენობას.",
-      "action_type": "BUILD",
-      "action": "დააინსტალირე Hurdle npx hurdle init-ით და შექმენი პირველი Eval suite შენი Local MCP სერვერისთვის.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "Hurdle არის open-source npm ბიბლიოთეკა აგენტების დასატესტად",
-        "ტესტავს Claude Code-სა და Codex-ს რეალურ API ამოცანებზე",
-        "იყენებს 3-დონიან scoring-ს: Code checks, Execution guards და LLM judge"
-      ],
-      "interpretation": "Hurdle აგენტების დეველოპერებს აძლევს საშუალებას, ზუსტად გაზომონ MCP სერვერებისა და API-ების ეფექტურობა სხვადასხვა LLM მოდელზე.",
-      "uncertainty": "LLM Judge-ის სუბიექტურობამ შესაძლოა მცირე ცდომილება შეიტანოს რთული ამოცანების შეფასებისას.",
-      "counter_argument": "ხელით დაწერილი integration ტესტები უფრო იაფია, თუმცა ვერ ზომავს აგენტის არადეტერმინისტულ ქცევას.",
-      "strategic_assessment": "გამოიყენე Hurdle შენი MCP სერვერებისა და Telegram აგენტების ავტომატური Evals მილსადენის (pipeline) ასაგებად.",
-      "time_horizon": "mid-term",
-      "what_could_change": "აგენტების შეფასება გახდება CI/CD პროცესის სავალდებულო ნაწილი, რაც შეამცირებს ხელით QA ტესტირებას.",
-      "risks": [
-        "LLM Judge API ხარჯების ზრდა",
-        "არასაკმარისად მკაცრი Guardrail წესები"
-      ],
-      "non_obvious_opportunity": "შექმენი მზა Hurdle Evals პაკეტები ქართული ბიზნეს API-ების აგენტებთან ინტეგრაციის შესამოწმებლად.",
-      "fit_assessment": "იდეალურად ერგება მომხმარებლის მიზნებს: უფასო npm ინსტრუმენტი, რომელიც Eval-ების უნარს პრაქტიკაში ავითარებს."
-    },
     {
       "event_id": "evt-mistral-multimodal-embed-clipstral",
       "title": "Mistral-მა წარადგინა Clipstral (1.2B): ღია მულტიმოდალური ემბედინგების მოდელი Apache 2.0 ლიცენზიით",
@@ -6768,6 +6430,354 @@
       ],
       "non_obvious_opportunity": "ააგე SQLite-ზე დაფუძნებული State Persistence მოდული Python-ისთვის, რომელიც Telegram ბოტს აძლევს აგენტის Pause/Resume-ის საშუალებას.",
       "fit_assessment": "ძალიან პრაქტიკულია portfolio-სთვის — აჩვენებს, რომ გესმის რეალური ბიზნეს აგენტების საიმედოობა და State Management."
+    },
+    {
+      "event_id": "evt-anthropic-ai-changing-ai-research-2026",
+      "title": "Anthropic Field Data: AI R&D-ის 75% ავტომატიზებულია AL4 დონეზე, ხოლო სტრატეგიული გადაწყვეტილებები 14%-ზე რჩება",
+      "category": "აგენტის არქიტექტურა და წარმოება",
+      "primary_url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 10,
+      "actionability": 8,
+      "source_quality": 10,
+      "confidence": 95,
+      "tldr": "Anthropic-ის მონაცემებით კოდირების 75% აგენტებით კეთდება AL4 დონეზე. დეველოპერის მთავარი ღირებულება აგენტების მართვასა და დეტერმინისტულ შემოწმებაში გადადის.",
+      "what_happened": "Anthropic-მა გამოაქვეყნა შიდა R&D მონაცემები: 100x გაიზარდა spend აგენტებზე, ხოლო კოდისწერა და ანალიზი 75%-ით ავტომატიზებულია AL4 დონეზე.",
+      "what_changed": "Manual coding -> Agent management & Verification. ადამიანები უკვე მართავენ აგენტურ გუნდებს, ნაცვლად თითოეული ხაზი კოდის ხელით წერისა.",
+      "why_it_matters": "შენ არ გჭირდება 10-წლიანი გამოცდილება კოდისწერაში — შენი უპირატესობაა აგენტური Harness-ისა და ევალუაციის სისტემების აგების ცოდნა.",
+      "key_takeaways": [
+        "API Spend გაიზარდა 100x, ხარისხი დამოკიდებულია Control Loops-ზე",
+        "კოდირება 75%-ით ავტომატიზებულია, სტრატეგია მხოლოდ 14%-ით",
+        "Human-in-the-loop აუცილებელია Fuzzy, განუსაზღვრელი ამოცანებისთვის"
+      ],
+      "technical_architecture": [
+        "AL4 Automation Level: Human provides high-level objective, Agent executes independently",
+        "System Bottleneck: Infrastructure & Data Access, not LLM context window size",
+        "Verification Architecture: Automated evaluation gates before production code merge"
+      ],
+      "technical_details": [
+        "150x code output per contributor vs 2021-2024 baseline",
+        "100x median API spend growth on agentic loops",
+        "78% automation for structured tasks vs 14% for fuzzy objectives"
+      ],
+      "potential_impact": "დეველოპერები, რომლებიც აგებენ ეფექტურ Agent Harness-ებს, 10x სწრაფად გაუშვებენ ბიზნეს აგენტებს მინიმალური ბიუჯეტით.",
+      "action_type": "BUILD",
+      "action": "ააგე Python სკრიპტი execution loop-ით, რომელიც პატარა ამოცანას ასრულებს და შედეგს Pytest-ით ამოწმებს შეცდომის შემთხვევაში retry-ით.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "მკვლევარების მიერ აგენტებზე დახარჯული API spend 100x გაიზარდა იანვრიდან",
+        "კოდისწერა და ექსპერიმენტების ანალიზი 75%-ით ხორციელდება AL4 ავტონომიის დონეზე",
+        "სტრატეგიული გადაწყვეტილებების მიღება (Deciding tasks) მხოლოდ 14%-ით არის ავტომატიზებული",
+        "კოდის გენერაციის მოცულობა თითო დეველოპერზე 150x გაიზარდა 2021-2024 წლების საშუალოსთან შედარებით"
+      ],
+      "interpretation": "აგენტები საუკეთესოდ ასრულებენ მკაფიოდ განსაზღვრულ Execution tasks-ს, ხოლო ადამიანის მთავარი როლი Prompt Engineering-იდან Task Architecture-ზე და Overrides-ზე გადადის.",
+      "uncertainty": "უცნობია, რამდენად შემცირდება 14%-იანი ზღვარი ახალი Decision Models-ისა და სტრატეგიული reasoning მარყუჟების დანერგვით.",
+      "counter_argument": "მაღალი API Spend არ ნიშნავს პროდუქტიულობის პროპორციულ ზრდას; ტოკენების 100x ზრდა შესაძლოა გამოწვეული იყოს უეფექტო Loop Retry-ებით.",
+      "strategic_assessment": "ფოკუსირდი აგენტების Execution Layer-ის აგებაზე დეტერმინისტული Guardrails-ით. ნუ დაახარჯავ დროს აგენტისთვის სტრატეგიული გადაწყვეტილებების სრულად მინდობაზე.",
+      "time_horizon": "mid-term",
+      "what_could_change": "დეველოპერის პროფესია გადავა Code Writing-იდან Agent Orchestration-სა და Execution Harness Logic-ის დიზაინზე.",
+      "risks": [
+        "მაღალი API ხარჯი უსასრულო Loop Retries-ის გამო",
+        "Context Drift ხანგრძლივი ავტონომიური Execution-ისას",
+        "ადამიანის მიერ უხარისხო generated code-ის ბრმად მიღება"
+      ],
+      "non_obvious_opportunity": "შექმენი სერვისი, რომელიც აფასებს კომპანიის codebase-ს და გამოყოფს 75%-ით ავტომატიზებად tasks-ს 14%-იანი human-in-the-loop decisions-ისგან.",
+      "fit_assessment": "იდეალურად ერგება 16 წლის დეველოპერს: აჩვენებს, რომ Python + Loop Controls-ის ცოდნა სჯობნის უბრალო Code Generation-ს."
+    },
+    {
+      "event_id": "evt-megacode-code-retrieval-hidden-positives",
+      "title": "MegaCode & Unified Eval: 0.5B ემბედინგ მოდელმა სჯობნა 8B ბაზისებს კოდის ძიებაში",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://huggingface.co/papers/2612.33656",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 9,
+      "actionability": 9,
+      "source_quality": 8,
+      "confidence": 90,
+      "tldr": "MegaCode კვლევამ აჩვენა, რომ 0.5B მოდელი აჯობებს 8B მოდელებს კოდის RAG ძიებაში. კურირებული მონაცემები სჯობნის მოდელის ზომას.",
+      "what_happened": "ჩატარდა Code Search ბენჩმარკების აუდიტი, შეიქმნა 193M წყვილიანი MegaCode ბაზა და დატრენინგდა 0.5B-7B ემბედინგ მოდელები.",
+      "what_changed": "Huge Models (8B+) for Code Search -> Small Specialized Models (0.5B) with Clean Training Data.",
+      "why_it_matters": "შენ შეგიძლია ააგო ძლიერი RAG აგენტი უფასო Compute Tier-ზე 0.5B ემბედინგებით, ძვირი API-ების გარეშე.",
+      "key_takeaways": [
+        "არსებული ბენჩმარკები 90%-მდე სწორ პასუხებს თვლიდნენ შეცდომად",
+        "0.5B ემბედინგ მოდელი ჯობნის 8B baselines-ს სემანტიკური ტრენინგის შემდეგ",
+        "LLM-as-a-judge ამცირებს შეფასების აცდენებს RAG სისტემებში"
+      ],
+      "technical_architecture": [
+        "Dataset: MegaCode with 193M (text, code) semantically curated pairs",
+        "Training: Contrastive Learning across 0.5B to 7B model sizes",
+        "Metric: MRR@10 evaluated with unified LLM-judge annotation protocol"
+      ],
+      "technical_details": [
+        "58.9% to 92.6% false negative rate in traditional code retrieval benchmarks",
+        "0.5B fine-tuned model outperforms 8B baseline models",
+        "4.6 points improvement for 7B model over prior best baseline"
+      ],
+      "potential_impact": "შემცირდება RAG ინფრასტრუქტურის ხარჯები და აგენტებს ექნებათ სწრაფი კოდის ძიება local CPU-ზეც კი.",
+      "action_type": "TRY",
+      "action": "გამოცადე მცირე open-source code embedding მოდელი (0.5B) შენს local Python RAG პროექტში SentenceTransformers-ით.",
+      "evidence": [],
+      "factuality_level": "corroborated",
+      "classification": [
+        "Real Technical Skill",
+        "Real Business Opportunity"
+      ],
+      "verified_facts": [
+        "არსებული Code Search Benchmarks-ების 58.9%-დან 92.6%-მდე ვალიდური ალტერნატივები მცდარად ფასდებოდა (False Negatives)",
+        "შეიქმნა MegaCode მონაცემთა ბაზა 193M სემანტიკურად კურირებული (Text, Code) წყვილით",
+        "0.5B fine-tuned embedding მოდელმა გადაასწრო არსებულ 8B ღია მოდელებს MRR@10 მეტრიკით"
+      ],
+      "interpretation": "დიდი LLM-ების ნაცვლად, სწორად დისტილირებული და კურირებული 0.5B ემბედინგ მოდელი იძლევა RAG-ის მაღალ სიზუსტეს ნულოვანი ხარჯით.",
+      "uncertainty": "შედეგები დამოკიდებულია LLM Judge-ის სუბიექტურ შეფასებაზე ტოპ-10 კანდიდატის გადამოწმებისას.",
+      "counter_argument": "LLM-as-a-judge შესაძლოა თავად შეიცავდეს სისტემურ ცდომილებას სემანტიკური შესაბამისობის შეფასებისას.",
+      "strategic_assessment": "არ გამოიყენო ძვირი LLM API კოდის/დოკუმენტაციის ძიებისთვის. გამოიყენე მცირე 0.5B open-weight ემბედინგები RAG არქიტექტურაში.",
+      "time_horizon": "short-term",
+      "what_could_change": "Vector Search ხარჯები 10x-ით შემცირდება, ხოლო RAG სისტემები გახდება ულტრა-სწრაფი მცირე ემბედინგების წყალობით.",
+      "risks": [
+        "LLM Benchmark Judgments-ის გადახრა",
+        "მეხსიერების ლიმიტი დიდ Codebase-ებზე",
+        "სემანტიკური Matching-ის ხარვეზები სინტაქსურ დეტალებში"
+      ],
+      "non_obvious_opportunity": "შექმენი უფასო local Code RAG ინსტრუმენტი Telegram/VS Code-ისთვის 0.5B ემბედინგებით, რომელიც მუშაობს CPU-ზე.",
+      "fit_assessment": "ზუსტად პასუხობს 16 წლის დეველოპერის შეზღუდულ ბიუჯეტს: 0.5B მოდელი უფასოდ გაეშვება ნებისმიერ უფასო სერვერზე ან Local Machine-ზე."
+    },
+    {
+      "event_id": "evt-programbench-pro-agentic-verification",
+      "title": "ProgramBench Pro: აგენტების ევალუაცია რეალური GUI/Full-Stack აპლიკაციების აგებისას",
+      "category": "AI Evaluation & საიმედოობა",
+      "primary_url": "https://huggingface.co/papers/2612.33947",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 8,
+      "confidence": 85,
+      "tldr": "ProgramBench Pro-მ აჩვენა, რომ საუკეთესო მოდელებიც კი 69.1%-ზე ჩერდებიან რეალური აპლიკაციების აგებისას. გამოსავალი Agentic Verifier-ებია.",
+      "what_happened": "შეიქმნა ProgramBench Pro ბენჩმარკი 37 აპლიკაციით. ტესტირება ხდება შავი ყუთის პრინციპით, სადაც სკრიპტები ამოწმებენ backend state-ს.",
+      "what_changed": "Static code benchmarks (HumanEval) -> Long-horizon episode-based State Verification.",
+      "why_it_matters": "შენს ბიზნეს აგენტს სჭირდება არა პრომპტის გაუმჯობესება, არამედ Python-ის სკრიპტი, რომელიც ამოწმებს DB-ის მდგომარეობას.",
+      "key_takeaways": [
+        "ტოპ მოდელები აღწევენ მაქსიმუმ 69.1 ქულას რეალურ პროგრამირებაში",
+        "შავი ყუთის შეფასება Backend State Checkpoint-ებით ყველაზე საიმედოა",
+        "ვიზუალური და დესკტოპ ინტერაქცია აგენტების მთავარი სუსტი წერტილია"
+      ],
+      "technical_architecture": [
+        "Benchmark Scope: 37 applications across Web, Frontend, Desktop, Media, TUI",
+        "Evaluation Window: Up to 8 hours autonomous agent execution without source code access",
+        "Verifier Architecture: Agentic UI verifier + Deterministic backend state checking scripts"
+      ],
+      "technical_details": [
+        "Best overall agent score: 69.1 out of 100",
+        "7 out of 11 evaluated frontier models scored below 35",
+        "Zero-credit policy unless all episode checkpoints pass strictly"
+      ],
+      "potential_impact": "დეველოპერები დაიწყებენ ეპიზოდური State Verifiers-ების ჩაშენებას აგენტურ არქიტექტურაში პროდაქშენ საიმედოობისთვის.",
+      "action_type": "LEARN",
+      "action": "დაწერე Python სკრიპტი, რომელიც ამოწმებს SQLite მონაცემთა ბაზის ცვლილებებს აგენტის მიერ ინსტრუმენტის (Tool Call) გამოძახების შემდეგ.",
+      "evidence": [],
+      "factuality_level": "corroborated",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "ProgramBench Pro მოიცავს 37 რეალურ აპლიკაციას 5 კატეგორიაში (Web, Desktop, TUI და სხვა)",
+        "საუკეთესო Frontier Model-ის ქულა მხოლოდ 69.1-ია, ხოლო მოდელების უმეტესობა 35-ზე დაბალ ქულას იღებს",
+        "შეფასება ხდება ეპიზოდურად: Agentic Verifier ამოწმებს UI-ს, ხოლოს დეტერმინისტული სკრიპტები ამოწმებს Backend State-ს"
+      ],
+      "interpretation": "დღევანდელი LLM-ები სუსტები არიან ხანგრძლივ, 8-საათიან პროგრამულ არქიტექტურაში. წარმატებული აგენტისთვის აუცილებელია Episodic Verifiers და State Checkpoints.",
+      "uncertainty": "8-საათიანი execution window მოითხოვს დიდ API ბიუჯეტს ტესტირებისას.",
+      "counter_argument": "GUI აპლიკაციების აგება არ არის ბიზნეს აგენტების ერთადერთი ამოცანა; API/Workflow აგენტები უფრო მოთხოვნადია.",
+      "strategic_assessment": "ნუ ენდობი აგენტის ერთჯერად Output-ს. ააგე Agentic Verifiers (სკრიპტები, რომლებიც ამოწმებენ state-ს და DB-ს ყოველი ნაბიჯის შემდეგ).",
+      "time_horizon": "mid-term",
+      "what_could_change": "ევალუაცია გადავა ტექსტური ტესტებიდან შავი ყუთის (Black-Box) ეპიზოდურ State Validation-ზე.",
+      "risks": [
+        "ხანგრძლივი ტესტირების მაღალი Latency და API ხარჯი",
+        "UI Testing-ის არასტაბილურობა (Flakiness)",
+        "State Accumulation ხარვეზები მრავალსაფეხურიან ციკლებში"
+      ],
+      "non_obvious_opportunity": "შექმენი დეტერმინისტული Python State Verifier ბიზნეს აგენტებისთვის, რომელიც Telegram Bot-ის workflows ამოწმებს DB checkpoint-ებით.",
+      "fit_assessment": "აძლევს ზუსტ მიმართულებას 16 წლის დეველოპერს: აგენტის საიმედოობა მიიღწევა დეტერმინისტული ტესტებით და არა უფრო დიდი LLM-ით."
+    },
+    {
+      "event_id": "evt-r3-rsi-recursive-self-improvement-framework",
+      "title": "R^3 Framework: 3-როლიანი მოდელი თვითგაუმჯობესებადი აგენტებისთვის",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://arxiv.org/abs/2612.35479",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 8,
+      "actionability": 7,
+      "source_quality": 8,
+      "confidence": 85,
+      "tldr": "R^3 კვლევამ წარადგინა 3-როლიანი RSI არქიტექტურა. ერთი მოდელი ჭრის ამოცანას, აუმჯობესებს გადაჭრის გზას და ანახლებს გაუმჯობესების ლოგიკას.",
+      "what_happened": "წარმოდგენილ იქნა R^3 ფრეიმვორკი Qwen3.8-27B-ზე, სადაც მოდელი სამ როლში გამოდის და 56.8%-ით ზრდის რთული ამოცანების გადაჭრის უნარს.",
+      "what_changed": "Static Prompting -> Recursive Self-Improvement Architecture (Solver + Improver + Meta-Editor).",
+      "why_it_matters": "აგენტის თვითგაუმჯობესების პრინციპი (RSI) არის საფუძველი, რომ შენმა აგენტმა ისწავლოს შეცდომებზე ხელით ჩარევის გარეშე.",
+      "key_takeaways": [
+        "ერთი მოდელი ასრულებს 3 როლს: Solver, Improver, Meta-Editor",
+        "3 თაობაში შეკეთების ეფექტურობა გაიზარდა 56.8%-ით",
+        "ნასწავლი გაუმჯობესების წესები გადადის სხვა მცირე მოდელებზეც"
+      ],
+      "technical_architecture": [
+        "Triple-Role Architecture: Task Solver, Solver Improver, Editor of the Improver",
+        "Backbone Model: Qwen3.8-27B evaluated across 3 evolutionary generations",
+        "Evaluation Datasets: MATH-Hard, BIG-Bench Hard (BBH), unseen math control tasks"
+      ],
+      "technical_details": [
+        "+56.8% mean repair score improvement over 3 generations",
+        "+2.24 percentage points accuracy gain when transferred to 9B solver",
+        "Less than 0.5 percentage point drop in base thinking-mode accuracy"
+      ],
+      "potential_impact": "აგენტურ ფრეიმვორკებში გაჩნდება ავტონომიური Meta-Refactoring ციკლები, რაც შეამცირებს ხელით კოდის წერის საჭიროებას.",
+      "action_type": "LEARN",
+      "action": "წაიკითხე R^3-ის არქიტექტურა და დახაზე 3-როლიანი Self-Correction Loop-ის დიაგრამა შენი მომავალი Python აგენტისთვის.",
+      "evidence": [],
+      "factuality_level": "single_source",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "R^3 ფრეიმვორკში ერთი მოდელი ასრულებს 3 როლს: Solver, Improver და Editor-of-the-Improver",
+        "Qwen3.8-27B მოდელზე 3 თაობის განმავლობაში შეკეთების საშუალო ქულა გაიზარდა 56.8%-ით MATH-Hard და BBH ბენჩმარკებზე",
+        "მცირე Control Networks-ზე ევოლუციურმა Editor-მა წარმატებით მოახდინა ტრანსფერი 9B მოდელზე (+2.24% სიზუსტის ზრდა)"
+      ],
+      "interpretation": "აგენტების თვითგაუმჯობესება (RSI) შესაძლებელია არა მხოლოდ Prompt-ის შეცვლით, არამედ Code Playbook-ისა და Execution Rules-ის ციკლური განახლებით.",
+      "uncertainty": "Weight-space programming მოითხოვს GPU რესურსებს; პრაქტიკაში 16 წლის დეველოპერისთვის კოდის/ინსტრუქციის RSI უფრო რეალისტურია.",
+      "counter_argument": "Weight modification მცირე მოდელებზე იწვევს Overfitting-ს კონკრეტულ ამოცანებზე და აზიანებს ზოგად Reasoning-ს.",
+      "strategic_assessment": "გამოიყენე R^3-ის იდეა Code Level-ზე: აგენტმა დაწეროს კოდი (Solver), შეაფასოს შეცდომები (Improver) და განაახლოს თავისი Python Tool/Prompt (Editor).",
+      "time_horizon": "long-term",
+      "what_could_change": "აგენტები ისწავლიან საკუთარი Python Code Playbook-ის დინამიურ განახლებას ყოველი წარუმატებელი execution-ის შემდეგ.",
+      "risks": [
+        "Overfitting ვიწრო ამოცანებზე",
+        "Infinite loops თვითშეფასებისას",
+        "High Compute cost წონების/კოდის მუდმივი ოპტიმიზაციისას"
+      ],
+      "non_obvious_opportunity": "ააგე Python Agent, რომელიც აანალიზებს თავის ჩაფლავებულ Telegram API მოთხოვნებს და თვითონ უსწორებს Logic Handler-ს Python ფაილში.",
+      "fit_assessment": "გვიჩვენებს მომავლის არქიტექტურას: 16 წლის დეველოპერმა უნდა ისწავლოს Self-Correcting Code Loops-ის აწყობა Python-ში."
+    },
+    {
+      "event_id": "evt-llm-agents-eda-chip-design-scratch",
+      "title": "LLM Agents Can Beat Commercial EDA Tool from Scratch: აგენტები C++ ხელსაწყოებს აგებენ",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://arxiv.org/abs/2612.35488",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 8,
+      "actionability": 7,
+      "source_quality": 8,
+      "confidence": 85,
+      "tldr": "GPT-6.3-Astra აგენტმა ნულიდან დაწერა C++ ინსტრუმენტები ჩიპების დიზაინისთვის და აჯობა კომერციულ software-ს Playbook-ის გამოყენებით.",
+      "what_happened": "ჩინელმა მკვლევარებმა აჩვენეს, რომ LLM აგენტებს შეუძლიათ ნულიდან შექმნან C++ ალგორითმები EDA სფეროში და გადაასწრონ OpenROAD-სა და კომერციულ ნაკადებს.",
+      "what_changed": "Using Existing Tools -> Agents Writing Custom High-Performance C++ Tools from Scratch.",
+      "why_it_matters": "ადასტურებს, რომ აგენტური ინჟინერიის უმაღლესი დონეა Code-Generation-as-a-Tool პატერნი.",
+      "key_takeaways": [
+        "აგენტმა შექმნა C++ ინსტრუმენტები RISC-V ჩიპებისთვის PPA მეტრიკების ოპტიმიზაციით",
+        "შექმნილი Playbook გადავიდა უცნობ დიზაინებზე 1.81x აჩქარებით",
+        "ყველა 5 ღია მოდელმა შეძლო ინსტრუმენტის ადაპტაცია verification-ის გავლით"
+      ],
+      "technical_architecture": [
+        "Core LLM Engine: GPT-6.3-Astra integrated with verification feedback loops",
+        "Target Language: Custom C++ tool generation for RISC-V 45nm and 7nm physical design",
+        "Optimization Loop: Joint placement and routing optimization in a unified codebase scaffold"
+      ],
+      "technical_details": [
+        "Outperformed OpenROAD and commercial flow across all 5 PPA metrics",
+        "Met setup timing in 12 of 14 cases (vs 10 for commercial…",
+        "1.81x speedup achieved on unseen baseline designs"
+      ],
+      "potential_impact": "კომპანიები დაიწყებენ სპეციალიზებული შიდა ინსტრუმენტების ავტონომიურ გენერაციას აგენტების მეშვეობით.",
+      "action_type": "LEARN",
+      "action": "შექმენი მარტივი Python Agent, რომელიც იღებს JSON მონაცემებს, თვითონ წერს Python სკრიპტს მის დასამუშავებლად და გაშვებისას ამოწმებს შეცდომებს.",
+      "evidence": [],
+      "factuality_level": "single_source",
+      "classification": [
+        "Real Business Opportunity",
+        "Real Technical Skill"
+      ],
+      "verified_facts": [
+        "GPT-6.3-Astra-ზე დაფუძნებულმა აგენტმა შექმნა C++ ინსტრუმენტები RISC-V ჩიპების დიზაინისთვის და აჯობა კომერციულ EDA ინსტრუმენტებს",
+        "აგენტმა გამოიყენა რეფლექსიური თვითგაუმჯობესება (RSI) და შეიქმნა საინჟინრო უნარების Playbook",
+        "ახალ, უცნობ დიზაინზე აგენტმა 1.81x აჩქარებით სჯობნა კომერციულ ნაკადს PPA მეტრიკებით"
+      ],
+      "interpretation": "ბიზნეს აგენტების ძალა არ არის ტექსტის გენერაციაში, არამედ სპეციალიზებული C++/Python ინსტრუმენტების ავტონომიურ წერასა და ოპტიმიზაციაში.",
+      "uncertainty": "ექსპერიმენტი ჩატარდა მაღალი დონის მოდელზე (GPT-6.3-Astra) და მოითხოვდა მნიშვნელოვან API Compute-ს.",
+      "counter_argument": "EDA ინჟინერია ძალიან სპეციფიკური სფეროა; მსგავსი ავტონომიური კოდირება შესაძლოა გართულდეს დინამიურ ბიზნეს ლოგიკაში.",
+      "strategic_assessment": "ნუ აიძულებ LLM-ს უშუალოდ ამოხსნას ბიზნეს ამოცანა. ასწავლე აგენტს დაწეროს Python/SQL სკრიპტი, რომელიც ამოხსნის ამ ამოცანას.",
+      "time_horizon": "mid-term",
+      "what_could_change": "პროგრამული უზრუნველყოფის დეველოპმენტი გადავა მზა SaaS ინსტრუმენტების ყიდვიდან აგენტების მიერ custom C++/Python ინსტრუმენტების გენერაციაზე.",
+      "risks": [
+        "High token cost ხანგრძლივი სკრიპტების გენერაციისას",
+        "Compiler errors and infinite execution loops",
+        "სპეციალიზებული ექსპერტიზის საჭიროება Verification Pipeline-ის ასაგებად"
+      ],
+      "non_obvious_opportunity": "შექმენი აგენტი, რომელიც მცირე ბიზნესისთვის აგებს custom Python SQL ETL სკრიპტებს და თვითონ ამოწმებს მათ სისწორეს.",
+      "fit_assessment": "მნიშვნელოვანი გაკვეთილია 16 წლის დეველოპერისთვის: ისწავლე აგენტის აგება, რომელიც წერს ინსტრუმენტებს (Meta-Tooling)."
+    },
+    {
+      "event_id": "evt-omegaloop-scalable-deep-looping-transformers",
+      "title": "OmegaLoop: Deep Looping არქიტექტურა LLM Latency-ის შესამცირებლად",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://arxiv.org/abs/2612.35519",
+      "supporting_urls": [],
+      "importance": 7,
+      "relevance": 8,
+      "actionability": 6,
+      "source_quality": 8,
+      "confidence": 85,
+      "tldr": "OmegaLoop-მა წარადგინა მეთოდი Looped Transformers-ის ასაგებად, სადაც მცირე 0.46B მოდელი სიღრმისეულად მსჯელობს Latency-ის გაზრდის გარეშე.",
+      "what_happened": "მკვლევარებმა შექმნეს OmegaLoop არქიტექტურა CLR და SRP მექანიზმებით MoE მოდელებზე ეფექტური Deep Looping-ისთვის.",
+      "what_changed": "Static Layer Forward Pass -> Dynamic Cross-Loop State Reuse with Speculative Decoding.",
+      "why_it_matters": "ეხმარება იმის გაგებაში, რომ მომავალში მცირე მოდელები (Edge AI / Free API) შეძლებენ რთული ლოგიკის ამოხსნას Depth Looping-ით.",
+      "key_takeaways": [
+        "Looped Transformers ზრდიან ეფექტურ სიღრმეს პარამეტრების დამატების გარეშე",
+        "Cross-Loop Residual (CLR) უზრუნველყოფს მსჯელობის ეტაპობრივ დაზუსტებას",
+        "Aggressive Speculative Decoding ამცირებს დეკოდირების დაყოვნებას (Latency)"
+      ],
+      "technical_architecture": [
+        "Model Base: Mixture-of-Experts (4.8B total, 0.46B active parameters)",
+        "Core Mechanisms: Cross-Loop Residual (CLR) updates, Shift-Residual Parallel (SRP) decoding",
+        "Decoding Strategy: Aggressive Speculative Decoding (ASD) using shallow loops as early verifiers"
+      ],
+      "technical_details": [
+        "Pretrained on 100B tokens baseline data",
+        "0.46B active parameters during inference pass",
+        "Monotonic accuracy gains established across variable loop depths"
+      ],
+      "potential_impact": "შემცირდება მოდელების RAM მოთხოვნები, რაც გახდის ძლიერ Reasoning მოდელებს ხელმისაწვდომს იაფ Edge მოწყობილობებზე.",
+      "action_type": "TRACK",
+      "action": "ადევნე თვალი Open-Source Looped Transformer რეპოზიტორიებს GitHub-ზე ეფექტური Inference არქიტექტურების შესასწავლად.",
+      "evidence": [],
+      "factuality_level": "single_source",
+      "classification": [
+        "Real Technical Skill"
+      ],
+      "verified_facts": [
+        "OmegaLoop იყენებს Cross-Loop Residual (CLR) განახლებებს looping Transformers-ის ეფექტურობისთვის",
+        "შემოღებულია Shift-Residual Parallel (SRP) დეკოდირება და Aggressive Speculative Decoding (ASD)",
+        "ტესტირება ჩატარდა MoE მოდელზე (4.8B სულ, 0.46B აქტიური პარამეტრი) 100B ტოკენზე"
+      ],
+      "interpretation": "Loop-based architectures საშუალებას იძლევა მცირე პარამეტრების მოდელმა (0.46B active) იფიქროს სიღრმისეულად დამატებითი მეხსიერების ხარჯის გარეშე.",
+      "uncertainty": "არქიტექტურული ცვლილებები მოითხოვს მოდელის ხელახალ ტრენინგს, რაც API მომხმარებლისთვის მიუწვდომელია.",
+      "counter_argument": "Speculative decoding და deep looping ზრდის მოდელის ტრენინგის სირთულეს და შესაძლოა გამოიწვიოს არასტაბილურობა დეკოდირებისას.",
+      "strategic_assessment": "გაიაზრე Looping პრინციპი: აგენტის დონეზე ეს ნიშნავს შუალედური State-ების რეალიზაციას (Iterative Refinement) ტოკენების დაზოგვით.",
+      "time_horizon": "long-term",
+      "what_could_change": "მომავლის მოდელები იქნებიან მცირე ზომის (Sub-1B active), მაგრამ ექნებათ დინამიური Depth-Looping სიღრმისეული მსჯელობისთვის.",
+      "risks": [
+        "Inference Latency-ის ზრდა არასწორი დეკოდირებისას",
+        "Hardware optimization-ის სირთულე",
+        "High Pre-training compute requirements"
+      ],
+      "non_obvious_opportunity": "გამოიყენე speculative reasoning პატერნი აგენტში: ჯერ სწრაფი/იაფი მოდელით შეამოწმე ლოგიკა, შემდეგ გააშვი ღრმა loop მხოლოდ საჭიროებისას.",
+      "fit_assessment": "საინტერესოა ტექნიკური გაგებისთვის, თუ როგორ მუშაობს მოდელის შიდა მსჯელობის ციკლი (Internal Reasoning Loops)."
     }
   ],
   "topics": {
@@ -6841,7 +6851,7 @@
     "AI Coding Tools / Agent Architecture": 2,
     "LLM API / Agent Frameworks": 1,
     "AI Research / LLM Infrastructure": 1,
-    "AI Research / Agent Architecture": 81,
+    "AI Research / Agent Architecture": 85,
     "AI Research / Agent Memory": 1,
     "AI Research / RAG & Embeddings": 1,
     "AI Evaluation / Agent Reliability": 1,
@@ -6888,7 +6898,7 @@
     "RAG & Database Architecture": 2,
     "აგენტის არქიტექტურა და Cost Optimization": 1,
     "აგენტების უსაფრთხოება და Sandbox": 3,
-    "AI Evaluation & საიმედოობა": 47,
+    "AI Evaluation & საიმედოობა": 48,
     "აგენტის არქიტექტურა და ხელსაწყოები": 4,
     "Long-Term Career Strategy": 1,
     "უსაფრთხოება და ღია კოდი": 1,
@@ -6914,7 +6924,7 @@
     "აგენტის არქიტექტურა და საიმედოობა": 1,
     "Open Source AI & Model Architecture": 1,
     "აგენტის არქიტექტურა და ინფრასტრუქტურა": 2,
-    "აგენტის არქიტექტურა და წარმოება": 23,
+    "აგენტის არქიტექტურა და წარმოება": 24,
     "AI Research / Self-Improvement": 1,
     "აგენტების არქიტექტურა და ინფრასტრუქტურა": 1,
     "აგენტის არქიტექტურა და Open Source": 2,
@@ -6930,307 +6940,6 @@
     "კარიერა და Open Source": 1
   },
   "reports": [
-    {
-      "date": "2026-12-08",
-      "summary": "დღევანდელი ანალიზი ფოკუსირდება აგენტების მეხსიერების რეალურ შეზღუდვებსა და წარმოებაში გაშვების პრაქტიკულ მეთოდოლოგიაზე. DejaVuBench-ის ახალმა ბენჩმარკმა აჩვენა, რომ ხანგრძლივ პროცესებში აგენტების external memory ხშირად არასაიმედოა მჭიდრო verifier-ების გარეშე. პარალელურად, Anthropic-ის FDE ფრეიმვორკი, Text-to-SQL GEX ევალუაციის მეტრიკა და SWELL-ის დისტილაციის არქიტექტურა იძლევიან კონკრეტულ ინსტრუმენტებს იაფი, საიმედო ბიზნეს აგენტების ასაგებად.",
-      "events": [
-        {
-          "event_id": "evt-anthropic-fde-agent-production-playbook",
-          "title": "Anthropic FDE Playbook: 5-ფაზიანი მეთოდოლოგია AI აგენტების პროდაქშენში გასაშვებად",
-          "category": "აგენტის არქიტექტურა და წარმოება",
-          "primary_url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 10,
-          "actionability": 10,
-          "source_quality": 10,
-          "confidence": 98,
-          "tldr": "Anthropic-მა გამოაქვეყნა 5-ფაზიანი ფრეიმვორკი, რომელიც დეტალურად განმარტავს აგენტების პროტოტიპიდან პროდაქშენში გადაყვანის 13 ნაბიჯს.",
-          "what_happened": "Anthropic-ის FDE გუნდმა გააზიარა შიდა პლეიბუქი, რომელიც გამოიყენება enterprise კლიენტებთან აგენტების დანერგვისას.",
-          "what_changed": "ადრე აგენტის შექმნა ასოცირდებოდა მხოლოდ prompt-თან და tool calling-თან -> ახლა აქცენტი გადავიდა ევალუაციაზე, shadow mode-სა და სტრუქტურულ discover-ზე.",
-          "why_it_matters": "რეალური ბიზნეს აგენტების ასაგებად აუცილებელია იმ პროცესის ცოდნა, თუ როგორ ხდება აგენტის hillclimbing და ვალიდაცია.",
-          "key_takeaways": [
-            "Phase 1 & 2: Use case-ის პრიორიტეტიზაცია და დიზაინი",
-            "Phase 3: Prototype, evals hillclimbing და production shadow mode",
-            "Phase 4 & 5: Go-live გადაწყვეტილება და human review-ს ეტაპობრივი შემცირება"
-          ],
-          "technical_architecture": [
-            "5 phases and 13 production steps",
-            "Production shadow mode telemetry loop",
-            "Continuous evaluation and hillclimbing harness"
-          ],
-          "technical_details": [
-            "Acceptance criteria definition before coding",
-            "System read/write permission segregation",
-            "Trace logging for human SME evaluation"
-          ],
-          "potential_impact": "დეველოპერები შეძლებენ პროფესიონალური აგენტური სისტემების დაპროექტებას enterprise მოთხოვნების შესაბამისად.",
-          "action_type": "APPLY",
-          "action": "დააკონფიგურირეთ shadow mode თქვენს მიერ შექმნილ Telegram აგენტში, სადაც აგენტი პასუხებს ჯერ ლოგავს და მხოლოდ დასტურის შემდეგ აგზავნის.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Real Business Opportunity"
-          ],
-          "verified_facts": [
-            "Anthropic-ის Forward Deployed Engineering გუნდმა გამოაქვეყნა 5-ფაზიანი და 13-ნაბიჯიანი მეთოდოლოგია",
-            "პროტოტიპიდან პროდაქშენამდე მთავარი ბარიერია evals, data access და shadow mode testing",
-            "წარმატებული აგენტები იყენებენ production shadow mode-ს რეალურ გუნდებთან პარალელურად"
-          ],
-          "interpretation": "ბიზნეს აგენტების ღირებულება იქმნება არამხოლოდ LLM prompt-ით, არამედ მის გარშემო არსებული eval, shadow execution და compliance ინფრასტრუქტურით.",
-          "uncertainty": "მეთოდოლოგია ძირითადად დიდ enterprise ორგანიზაციებზეა ორიენტირებული და მცირე პროექტებისთვის შესაძლოა ზედმეტად კომპლექსური იყოს.",
-          "counter_argument": "სტარტაპებისთვის 13 ნაბიჯის მიყოლა შეანელებს შიპინგის სიჩქარეს, თუმცა evals და shadow mode აუცილებელია საიმედოობისთვის.",
-          "strategic_assessment": "გამოიყენეთ Anthropic-ის 5-ფაზიანი framework თქვენი პორტფოლიოს პროექტების არქიტექტურის ასახსნელად, რათა აჩვენოთ enterprise-level აზროვნება.",
-          "time_horizon": "mid-term",
-          "what_could_change": "კომპანიები დაიქირავებენ AI აგენტების ინჟინრებს evals და shadow mode infrastructure-ის აგების უნარების მიხედვით.",
-          "risks": [
-            "ზედმეტი ბიუროკრატია მცირე პროექტების დეველოპმენტში",
-            "Evals-ის არასწორად დაწერა, რაც მცდარ მზაობას აჩვენებს",
-            "Shadow mode-ში მონაცემთა წვდომის კონფლიქტები"
-          ],
-          "non_obvious_opportunity": "შექმენით open-source Python framework, რომელიც ავტომატურად მართავს აგენტის shadow mode execution-ს და ლოგების შედარებას.",
-          "fit_assessment": "ზუსტად პასუხობს 16 წლის დეველოპერის საჭიროებას: აძლევს enterprise სტანდარტების პროცესს, რომლითაც პორტფოლიოს ღირებულება მკვეთრად იზრდება."
-        },
-        {
-          "event_id": "evt-dejavubench-agentic-memory-failure",
-          "title": "DejaVuBench: აგენტების მეხსიერების ბენჩმარკი 6-35M টოკენიან ხანგრძლივ დავალებებში",
-          "category": "AI Evaluation & საიმედოობა",
-          "primary_url": "https://huggingface.co/papers/2612.10884",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 10,
-          "actionability": 9,
-          "source_quality": 8,
-          "confidence": 95,
-          "tldr": "DejaVuBench ბენჩმარკმა აჩვენა, რომ აგენტების external memory არასაიმედოა 6-35M ტოკენიან დავალებებში მჭიდრო verifier feedback-ის გარეშე.",
-          "what_happened": "NVIDIA-ს და DeepSeek-ის მკვლევრებმა გამოაქვეყნეს DejaVuBench, სადაც შეაფასეს 9 frontier და open-weight მოდელის მეხსიერება ულტრა-ხანგრძლივ დავალებებში.",
-          "what_changed": "მანამდე ითვლებოდა, რომ RAG/vector memory საკმარისი იყო self-improvement-ისთვის -> ახლა დამტკიცდა, რომ უბრალო memory retrieval არ ზრდის წარმატების კოეფიციენტს.",
-          "why_it_matters": "ბიზნეს აგენტების მშენებლობისას მეხსიერების არასწორი არქიტექტურა იწვევს რესურსების ფლანგვას და არასტაბილურ execution-ს.",
-          "key_takeaways": [
-            "6-35M ტოკენის ნაკადებში external memory მხოლოდ exploration cost-ს ამცირებს",
-            "Self-improvement მოითხოვს ხშირ და დეტალურ verifier feedback-ს",
-            "Seed-ების მიხედვით წარმატების დონე მკვეთრად ცვალებადია"
-          ],
-          "technical_architecture": [
-            "6 ultra-long-horizon task suites",
-            "Stream token size: 6M to 35M tokens",
-            "Evaluated on 9 frontier and open-weight models"
-          ],
-          "technical_details": [
-            "In-context vs external memory comparative analysis",
-            "Deterministic verifier feedback integration",
-            "Mid-stream policy shift resiliency testing"
-          ],
-          "potential_impact": "ინჟინრები შეწყვეტენ უბრალო vector retrieval-ის გამოყენებას long-horizon აგენტებში და გადავლენ verifier-backed state machine-ებზე.",
-          "action_type": "LEARN",
-          "action": "დაამატეთ სტრუქტურული JSON verifier თქვენს აგენტურ პაიპლაინში, რომელიც ყოველი ინსტრუმენტის გამოძახების შემდეგ Output-ის ვალიდაციას მოახდენს.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "შეფასდა 9 frontier და open-weight მოდელი 6-35M ტოკენის მოცულობის დავალებების ნაკადებზე",
-            "External memory ამცირებს exploration cost-ს, მაგრამ არ ზრდის დავალების შესრულების წარმატებას",
-            "მეხსიერებაზე დაფუძნებული self-improvement არ მუშაობს ხშირი და დეტალური verifier feedback-ის გარეშე"
-          ],
-          "interpretation": "აგენტებისთვის უბრალოდ RAG ან vector memory-ის დამატება არ უზრუნველყოფს უწყვეტ სწავლას (continual learning) ხანგრძლივ პროცესებში.",
-          "uncertainty": "კვლევაში განხილული იყო კონკრეტული სტრუქტურირებული მეხსიერების არქიტექტურები და არა ყველა შესაძლო custom graph store.",
-          "counter_argument": "მჭიდროდ დომენზე მორგებული deterministic rules შეძლებენ ხარვეზების აღმოფხვრას, თუმცა ზოგადი LLM memory მაინც unstable რჩება.",
-          "strategic_assessment": "ნუ დაეყრდნობით უბრალო vector store-ს აგენტის ხანგრძლივი მეხსიერებისთვის. გამოიყენეთ მკაცრი deterministic verifiers და structured task state.",
-          "time_horizon": "long-term",
-          "what_could_change": "LLM memory არქიტექტურები გადავლენ RAG retrieval-იდან active state graph-ებსა და deterministic execution guardrails-ზე.",
-          "risks": [
-            "უწყვეტი ხარვეზების აკუმულაცია მეხსიერების context-ში",
-            "მაღალი ტოკენების ხარჯი ეფექტურობის ზრდის გარეშე",
-            "Seed variation-ის გამო არასტაბილური შედეგები"
-          ],
-          "non_obvious_opportunity": "შექმენით ლოკალური verifier engine, რომელიც აგენტის თითოეულ ნაბიჯს სტრუქტურულად შეამოწმებს ხანგრძლივი execution loop-ის დროს.",
-          "fit_assessment": "იდეალურად ერგება მომხმარებლის მიზანს: გვიჩვენებს, თუ რატომ არის სტრუქტურული state management უფრო მნიშვნელოვანი, ვიდრე უბრალო memory retrieval."
-        },
-        {
-          "event_id": "evt-text-to-sql-gex-metric-eval",
-          "title": "GEX მეტრიკა: Grounded Execution Match Text-to-SQL RAG სისტემების ევალუაციისთვის",
-          "category": "AI Evaluation & საიმედოობა",
-          "primary_url": "https://arxiv.org/abs/2612.11688",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 10,
-          "actionability": 9,
-          "source_quality": 8,
-          "confidence": 92,
-          "tldr": "ახალმა კვლევამ აჩვენა, რომ სტანდარტული Text-to-SQL ტესტები ატყუებენ დეველოპერებს და წარადგინა GEX (Grounded Execution) მეტრიკა.",
-          "what_happened": "მკვლევრებმა დაამტკიცეს, რომ არსებული EX მეტრიკა აზვიადებს LLM-ების SQL გენერაციის სიზუსტეს, რადგან მოდელი ეყრდნობა ნაცნობ სახელებს და არა ნაჩვენებ კონტექსტს.",
-          "what_changed": "მანამდე ამოწმებდნენ მხოლოდ დაბრუნებულ სტრიქონებს -> ახლა GEX ამოწმებს, არის თუ არა SQL მკაცრად დაფუძნებული (grounded) მიწოდებულ სქემაზე.",
-          "why_it_matters": "ბიზნეს აგენტმა არ უნდა გააშვას ჰალუცინირებული SQL მოთხოვნები რეალურ მონაცემთა ბაზებზე.",
-          "key_takeaways": [
-            "სტანდარტული EX მეტრიკა 10-40 პუნქტით აზვიადებს მოდელის real performance-ს",
-            "GEX უზრუნველყოფს, რომ SQL იყენებს მხოლოდ მიწოდებულ schema/context-ს",
-            "GDM (Grounded Data Match) ზომავს დეპლოიმენტის რისკებს"
-          ],
-          "technical_architecture": [
-            "Grounded Execution Match (GEX) evaluation framework",
-            "SQL AST parsing for table and identifier leakage",
-            "Grounded Data Match (GDM) risk scoring layer"
-          ],
-          "technical_details": [
-            "Tested on Claude Sonnet 5.5 and GPT-5.4",
-            "Mean absolute error reduced from 4.9 to 1.2 points",
-            "Identifies unshown table access and static key assumptions"
-          ],
-          "potential_impact": "დეველოპერები აიცილებენ პროდაქშენში მონაცემთა ბაზების დაზიანებას ჰალუცინირებული SQL მოთხოვნების გამო.",
-          "action_type": "BUILD",
-          "action": "დაწერეთ Python ფუნქცია, რომელიც sqlglot ბიბლიოთეკით გაპარსავს აგენტის SQL-ს და შეამოწმებს, რომ ყველა ტაბულა DB schema-ში არსებობს.",
-          "evidence": [],
-          "factuality_level": "single_source",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "ტრადიციული Execution Match (EX) 40.0 პუნქტამდე აზვიადებს Text-to-SQL სიზუსტეს არასრულყოფილ retrieval-ზე",
-            "გამოქვეყნდა GEX (Grounded Execution match) მეტრიკა, რომელიც ამოწმებს, კითხულობს თუ არა SQL მხოლოდ ნაჩვენებ ცხრილებს",
-            "BIRD ბენჩმარკზე GEX ამცირებს შეფასების ცდომილებას 4.9-იდან 1.2 პუნქტამდე"
-          ],
-          "interpretation": "თუ LLM აგენტი იყენებს გარე ცოდნას ან სქემის ვარაუდებს, ტრადიციული ტესტები აჩვენებენ მცდარ წარმატებას, რაც პროდაქშენში ბაზას დააზიანებს.",
-          "uncertainty": "GEX მეტრიკა მოითხოვს შენახული SQL-ის ასერციებსა და სქემის groundedness-ის დამატებით შემოწმებას.",
-          "counter_argument": "მარტივი ბაზებისთვის EX საკმარისია, თუმცა რთულ enterprise SQL RAG სისტემებში GEX აუცილებელი ხდება.",
-          "strategic_assessment": "რადგან ამჟამად SQL და databases სწავლის ეტაპზე ხართ, გამოიყენეთ GEX-ის პრინციპი თქვენი SQL აგენტების ევალუაციისთვის.",
-          "time_horizon": "short-term",
-          "what_could_change": "Text-to-SQL benchmarks და enterprise evals მასობრივად გადავლენ grounded correctness metrics-ზე, როგორიცაა GEX და GDM.",
-          "risks": [
-            "დამატებითი ევალუაციის ლოგიკის დაწერა ტესტებში",
-            "ცრუ უარყოფითი შედეგები, თუ სქემის ალიასები არასწორადაა გაპარსული",
-            "მეტრიკის სირთულე მრავალჯერად JOIN ოპერაციებში"
-          ],
-          "non_obvious_opportunity": "შექმენით მცირე Python სკრიპტი, რომელიც პარსავს აგენტის მიერ გენერირებულ SQL-ს და ამოწმებს მხოლოდ ნებადართული სქემის გამოყენებას.",
-          "fit_assessment": "ზუსტად ემთხვევა მომხმარებლის მიმდინარე სასწავლო რიგს (SQL -> RAG -> Evals) და აძლევს უშუალო ტექნიკურ უპირატესობას."
-        },
-        {
-          "event_id": "evt-swell-llm-judgment-embedding-distillation",
-          "title": "SWELL: LLM მსჯელობის დისტილაცია მცირე Embeddings კლასიფიკატორებში",
-          "category": "AI Research / Agent Architecture",
-          "primary_url": "https://arxiv.org/abs/2612.11667",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 10,
-          "actionability": 9,
-          "source_quality": 8,
-          "confidence": 91,
-          "tldr": "SWELL ფრეიმვორკმა აჩვენა, თუ როგორ შეიძლება LLM-ის მსჯელობის გარდაქმნა უფასო ემბედინგების კლასიფიკატორად 0 recurring inference cost-ით.",
-          "what_happened": "მკვლევრებმა წარადგინეს SWELL, რომელიც მცირე რაოდენობის ტექსტებზე LLM-ის შეფასებებს იღებს და ავარჯიშებს მსუბუქ კლასიფიკატორს frozen embeddings-ზე.",
-          "what_changed": "მანამდე მთელი კორპუსის გაანალიზება მოითხოვდა LLM API-ს მილიონობით ტოკენს -> ახლა LLM გამოიყენება მხოლოდ საწყის ეტაპზე, ხოლო შემდგომი ინფერენცია უფასოა.",
-          "why_it_matters": "საშუალებას იძლევა შეიქმნას რთული სემანტიკური ფილტრები და RAG სკრინინგ აგენტები მინიმალური API ხარჯით.",
-          "key_takeaways": [
-            "LLM judgment-ის დისტილაცია lightweight classifier-ში",
-            "Zero recurring LLM cost კორპუსის შემდგომ დამუშავებაზე",
-            "91%-ით უკეთესი შედეგი ჩვეულებრივ embedding retrieval-ზე"
-          ],
-          "technical_architecture": [
-            "Passage sampling and LLM auto-labeling loop",
-            "Lightweight classifier over frozen embeddings",
-            "Company-grouped cross-validation framework"
-          ],
-          "technical_details": [
-            "Tested on S&P500 disclosures corpus",
-            "Outperformed raw semantic retrieval on 61 of 67 intents",
-            "Zero token consumption for continuous document inference"
-          ],
-          "potential_impact": "დეველოპერები შეძლებენ დიდი მოცულობის დოკუმენტების დამუშავების ავტომატიზაციას API ბიუჯეტის ამოწურვის გარეშე.",
-          "action_type": "BUILD",
-          "action": "დაწერეთ Python სკრიპტი, სადაც scikit-learn LogisticRegression-ს გაავარჯიშებთ sentence-transformers ემბედინგებზე LLM-ის მიერ დალეიბლებულ 20 მაგალითზე.",
-          "evidence": [],
-          "factuality_level": "single_source",
-          "classification": [
-            "Real Technical Skill",
-            "Real Business Opportunity"
-          ],
-          "verified_facts": [
-            "SWELL ახდენს LLM-ის მსჯელობის დისტილაციას მცირე მონაკვეთების ნიმუშებიდან გაყინულ (frozen) ემბედინგებზე",
-            "მსჯელობის გავრცელება მთელ კორპუსზე ხდება შემდგომი LLM inference ხარჯების გარეშე",
-            "91%-ით (61 / 67) აჭარბებს სტანდარტულ embedding retrieval-ს cross-validation ტესტებში"
-          ],
-          "interpretation": "ძვირადღირებული LLM-ის ყოველ დოკუმენტზე გამოძახების ნაცვლად, LLM გამოიყენება მხოლოდ მცირე sample-ის დასალეიბლებლად, რის შემდეგაც მცირე კლასიფიკატორი მუშაობს უფასოდ.",
-          "uncertainty": "მოითხოვს საწყის ხარისხიან ემბედინგების მოდელს და წარმომადგენლობით Passage Sample-ს.",
-          "counter_argument": "თუ ბიზნეს ლოგიკა ხშირად იცვლება, დისტილირებული კლასიფიკატორის ხელახალი სწავლება გახდება საჭირო.",
-          "strategic_assessment": "ეს არქიტექტურა იდეალურია დაბალბიუჯეტიანი ბიზნეს აგენტებისთვის. გამოიყენეთ ის ტექსტის სემანტიკური სკრინინგისთვის zero recurring cost-ით.",
-          "time_horizon": "mid-term",
-          "what_could_change": "Enterprise RAG და სკრინინგის სისტემები შეწყვეტენ LLM-ების ყოველდღიურ გამოძახებას და გადავლენ LLM-distilled local classifiers-ზე.",
-          "risks": [
-            "არასაკმარისი Passage sample-ის გამო დაკარგული სიზუსტე",
-            "Frozen embedding model-ის შეზღუდვები complex reasoning-ზე",
-            "Domain drift ხანგრძლივ პერიოდში"
-          ],
-          "non_obvious_opportunity": "შექმენით B2B მონაცემთა სკრინინგის სერვისი, სადაც კლიენტს LLM-ის ხარისხის ფილტრაციას შესთავაზებთ 100x იაფად.",
-          "fit_assessment": "იდეალურად შეესაბამება შეზღუდული კაპიტალის მქონე დეველოპერს — იძლევა საშუალებას შეიქმნას იაფი და სწრაფი ბიზნეს აგენტები."
-        },
-        {
-          "event_id": "evt-action-decision-models-computer-use",
-          "title": "Action Decision Models (ADM): 4M პირობითი თავი Computer Use აგენტებისთვის",
-          "category": "AI Research / Agent Architecture",
-          "primary_url": "https://arxiv.org/abs/2612.11711",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 8,
-          "confidence": 90,
-          "tldr": "ახალმა კვლევამ წარადგინა Action Decision Models (ADM), სადაც 4M-იანი მცირე head ცვლით 4B დეკოდერს ვებ-აგენტების მოქმედებების შერჩევაში.",
-          "what_happened": "მკვლევრებმა შექმნეს ADM framework, რომელიც პატარა მოდელს ასწავლის აგენტის მოქმედებების პრიორიტეტიზაციას teacher-ის lookahead-ზე დაყრდნობით.",
-          "what_changed": "მანამდე ყოველი ნაბიჯის შეფასება მოითხოვდა დიდ LLM-ს -> ახლა კომპაქტური head 40%-ით ნაკლები FLOPs-ით აღწევს იმავე სიზუსტეს.",
-          "why_it_matters": "დაბალი ბიუჯეტით მომუშავე დეველოპერებისთვის ეს არის გზა, რომ შექმნან სწრაფი აგენტები ძვირადღირებული API-ების გარეშე.",
-          "key_takeaways": [
-            "4M პარამეტრის მქონე head ფარავს 4B მოდელის ვებ-ნავიგაციის ეფექტურობას",
-            "FLOPs-ის შემცირება 40%-ით იგივე წარმატების მაჩვენებლის შენარჩუნებით",
-            "OSWorld-Verified ბენჩმარკზე 60.1% წარმატება Qwen3.5-9B SFT-ით"
-          ],
-          "technical_architecture": [
-            "4M-parameter decision head architecture",
-            "Offline preference training and online RL",
-            "Teacher-student lookahead distillation"
-          ],
-          "technical_details": [
-            "40% reduction in overall system FLOPs",
-            "Integration with Qwen3.5-9B backbone",
-            "Preference scoring over short action continuations"
-          ],
-          "potential_impact": "შესაძლებელი გახდება ადგილობრივად, დაბალი სიმძლავრის მოწყობილობებზე ეფექტური browser agents-ის გაშვება.",
-          "action_type": "LEARN",
-          "action": "გაეცანით PPO და offline preference training-ის საფუძვლებს, რათა გაიგოთ, თუ როგორ ხდება LLM-ის მოქმედებების ranking-ის ოპტიმიზაცია.",
-          "evidence": [],
-          "factuality_level": "single_source",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "ADM სწავლობს action preference-ებს lookahead teacher-ისგან მხოლოდ მიმდინარე დაკვირვებით",
-            "4M პარამეტრიანი კომპაქტური head უტოლდება 4B დეკოდერის წარმატებას 40%-ით ნაკლები system FLOPs-ით",
-            "Qwen3.5-9B SFT ADM-თან ერთად აღწევს 60.1% წარმატებას OSWorld-Verified ბენჩმარკზე"
-          ],
-          "interpretation": "დიდი LLM-ის ყოველ ნაბიჯზე გამოძახების ნაცვლად, მცირე decision head საშუალებას იძლევა იაფად და სწრაფად შეფასდეს აგენტის მოქმედების ალტერნატივები.",
-          "uncertainty": "ტექნიკა მოითხოვს teacher lookahead მონაცემების წინასწარ გენერირებას და offline/online preference training-ს.",
-          "counter_argument": "ძალიან სწრაფად განვითარებად ვებ-ინტერფეისებში მცირე head-მა შესაძლოა დაკარგოს generalizability, თუ დომენი მკვეთრად შეიცვლება.",
-          "strategic_assessment": "შეისწავლეთ preference learning და small scoring heads კონცეფცია. ეს არის გასაღები იაფი ინფერენციის და მაღალი სიზუსტის მისაღწევად.",
-          "time_horizon": "mid-term",
-          "what_could_change": "Computer use და browser აგენტები გადავლენ მცირე action selector heads-ზე, რაც 10x-ით შეამცირებს inference cost-ს.",
-          "risks": [
-            "Teacher model lookahead მონაცემების გენერირების მაღალი საწყისი ხარჯი",
-            "Overfitting კონკრეტულ UI ელემენტებზე",
-            "სენსორული ხმაური რთულ ვებ გვერდებზე"
-          ],
-          "non_obvious_opportunity": "გამოიყენეთ მცირე classification head თქვენს Telegram აგენტში, რათა LLM-ის გამოძახების გარეშე გაფილტროთ უსარგებლო ინსტრუმენტები.",
-          "fit_assessment": "გამოადგება მომხმარებელს დაბალი ბიუჯეტის პირობებში compute power-ის და API ხარჯების ოპტიმიზაციისთვის."
-        }
-      ],
-      "trends": [
-        "LLM-ის ძვირადღირებული ინფერენციის ჩანაცვლება მცირე კლასიფიკატორებითა და Decision Heads-ით (ADM, SWELL)",
-        "RAG და Text-to-SQL სისტემების ევალუაციის გადასვლა უბრალო Output Match-იდან Grounded Execution Checking-ზე (GEX)",
-        "მრავალ-მილიონიან ტოკენიან დავალებებში უბრალო Vector Memory-ის მარცხი და Verifier-backed State Management-ის აუცილებლობა"
-      ]
-    },
     {
       "date": "2026-12-10",
       "summary": "დღევანდელი ანალიზი ფოკუსირდება ბიზნეს აგენტების უსაფრთხო არქიტექტურასა და იაფ ინფრასტრუქტურაზე. Amazon-მა წარადგინა Strands Box და AgentCore Gateway სენდბოქსინგი, სადაც Secret Credential-ები microVM-ის გარეთ ინექცირდება. Telia-ს შემთხვევამ აჩვენა multi-agent დომენური არქიტექტურის ეფექტურობა, ხოლო Simon Willison-ის LLM CLI-მ ლოკალური მოდელების მართვა გამარტივა.",
@@ -10928,14 +10637,373 @@
         "8B Open-Weight Decision Models (Nvidia Nemotron 3.5 Decision) გამოყენება იაფი Routing და Security Gating-ისთვის",
         "დეკლარაციული Agent Skills (.agents/skills) და Pause/Resume State Persistence პატერნების დამკვიდრება"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "summary": "დღევანდელი ანალიზი ფოკუსირდება აგენტების რეალურ ევალუაციაზე, RAG ძიების ოპტიმიზაციასა და ავტონომიურ თვითგაუმჯობესებაზე. Anthropic-ის ახალი მონაცემები აჩვენებს, რომ კოდირებისა და ანალიზის 75% AL4 დონეზეა ავტომატიზებული, ხოლო გადაწყვეტილებების მიღება კვლავ ადამიანზე რჩება. MegaCode და ProgramBench Pro კვლევები გვიჩვენებს, როგორ უნდა ავაგოთ მცირე, ეფექტური ემბედინგ მოდელები და შევამოწმოთ აგენტების ხანგრძლივი სამუშაო პროცესები.",
+      "events": [
+        {
+          "event_id": "evt-anthropic-ai-changing-ai-research-2026",
+          "title": "Anthropic Field Data: AI R&D-ის 75% ავტომატიზებულია AL4 დონეზე, ხოლო სტრატეგიული გადაწყვეტილებები 14%-ზე რჩება",
+          "category": "აგენტის არქიტექტურა და წარმოება",
+          "primary_url": "https://www.anthropic.com/research/ai-changing-ai-research",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 10,
+          "actionability": 8,
+          "source_quality": 10,
+          "confidence": 95,
+          "tldr": "Anthropic-ის მონაცემებით კოდირების 75% აგენტებით კეთდება AL4 დონეზე. დეველოპერის მთავარი ღირებულება აგენტების მართვასა და დეტერმინისტულ შემოწმებაში გადადის.",
+          "what_happened": "Anthropic-მა გამოაქვეყნა შიდა R&D მონაცემები: 100x გაიზარდა spend აგენტებზე, ხოლო კოდისწერა და ანალიზი 75%-ით ავტომატიზებულია AL4 დონეზე.",
+          "what_changed": "Manual coding -> Agent management & Verification. ადამიანები უკვე მართავენ აგენტურ გუნდებს, ნაცვლად თითოეული ხაზი კოდის ხელით წერისა.",
+          "why_it_matters": "შენ არ გჭირდება 10-წლიანი გამოცდილება კოდისწერაში — შენი უპირატესობაა აგენტური Harness-ისა და ევალუაციის სისტემების აგების ცოდნა.",
+          "key_takeaways": [
+            "API Spend გაიზარდა 100x, ხარისხი დამოკიდებულია Control Loops-ზე",
+            "კოდირება 75%-ით ავტომატიზებულია, სტრატეგია მხოლოდ 14%-ით",
+            "Human-in-the-loop აუცილებელია Fuzzy, განუსაზღვრელი ამოცანებისთვის"
+          ],
+          "technical_architecture": [
+            "AL4 Automation Level: Human provides high-level objective, Agent executes independently",
+            "System Bottleneck: Infrastructure & Data Access, not LLM context window size",
+            "Verification Architecture: Automated evaluation gates before production code merge"
+          ],
+          "technical_details": [
+            "150x code output per contributor vs 2021-2024 baseline",
+            "100x median API spend growth on agentic loops",
+            "78% automation for structured tasks vs 14% for fuzzy objectives"
+          ],
+          "potential_impact": "დეველოპერები, რომლებიც აგებენ ეფექტურ Agent Harness-ებს, 10x სწრაფად გაუშვებენ ბიზნეს აგენტებს მინიმალური ბიუჯეტით.",
+          "action_type": "BUILD",
+          "action": "ააგე Python სკრიპტი execution loop-ით, რომელიც პატარა ამოცანას ასრულებს და შედეგს Pytest-ით ამოწმებს შეცდომის შემთხვევაში retry-ით.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "მკვლევარების მიერ აგენტებზე დახარჯული API spend 100x გაიზარდა იანვრიდან",
+            "კოდისწერა და ექსპერიმენტების ანალიზი 75%-ით ხორციელდება AL4 ავტონომიის დონეზე",
+            "სტრატეგიული გადაწყვეტილებების მიღება (Deciding tasks) მხოლოდ 14%-ით არის ავტომატიზებული",
+            "კოდის გენერაციის მოცულობა თითო დეველოპერზე 150x გაიზარდა 2021-2024 წლების საშუალოსთან შედარებით"
+          ],
+          "interpretation": "აგენტები საუკეთესოდ ასრულებენ მკაფიოდ განსაზღვრულ Execution tasks-ს, ხოლო ადამიანის მთავარი როლი Prompt Engineering-იდან Task Architecture-ზე და Overrides-ზე გადადის.",
+          "uncertainty": "უცნობია, რამდენად შემცირდება 14%-იანი ზღვარი ახალი Decision Models-ისა და სტრატეგიული reasoning მარყუჟების დანერგვით.",
+          "counter_argument": "მაღალი API Spend არ ნიშნავს პროდუქტიულობის პროპორციულ ზრდას; ტოკენების 100x ზრდა შესაძლოა გამოწვეული იყოს უეფექტო Loop Retry-ებით.",
+          "strategic_assessment": "ფოკუსირდი აგენტების Execution Layer-ის აგებაზე დეტერმინისტული Guardrails-ით. ნუ დაახარჯავ დროს აგენტისთვის სტრატეგიული გადაწყვეტილებების სრულად მინდობაზე.",
+          "time_horizon": "mid-term",
+          "what_could_change": "დეველოპერის პროფესია გადავა Code Writing-იდან Agent Orchestration-სა და Execution Harness Logic-ის დიზაინზე.",
+          "risks": [
+            "მაღალი API ხარჯი უსასრულო Loop Retries-ის გამო",
+            "Context Drift ხანგრძლივი ავტონომიური Execution-ისას",
+            "ადამიანის მიერ უხარისხო generated code-ის ბრმად მიღება"
+          ],
+          "non_obvious_opportunity": "შექმენი სერვისი, რომელიც აფასებს კომპანიის codebase-ს და გამოყოფს 75%-ით ავტომატიზებად tasks-ს 14%-იანი human-in-the-loop decisions-ისგან.",
+          "fit_assessment": "იდეალურად ერგება 16 წლის დეველოპერს: აჩვენებს, რომ Python + Loop Controls-ის ცოდნა სჯობნის უბრალო Code Generation-ს."
+        },
+        {
+          "event_id": "evt-megacode-code-retrieval-hidden-positives",
+          "title": "MegaCode & Unified Eval: 0.5B ემბედინგ მოდელმა სჯობნა 8B ბაზისებს კოდის ძიებაში",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://huggingface.co/papers/2612.33656",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 9,
+          "actionability": 9,
+          "source_quality": 8,
+          "confidence": 90,
+          "tldr": "MegaCode კვლევამ აჩვენა, რომ 0.5B მოდელი აჯობებს 8B მოდელებს კოდის RAG ძიებაში. კურირებული მონაცემები სჯობნის მოდელის ზომას.",
+          "what_happened": "ჩატარდა Code Search ბენჩმარკების აუდიტი, შეიქმნა 193M წყვილიანი MegaCode ბაზა და დატრენინგდა 0.5B-7B ემბედინგ მოდელები.",
+          "what_changed": "Huge Models (8B+) for Code Search -> Small Specialized Models (0.5B) with Clean Training Data.",
+          "why_it_matters": "შენ შეგიძლია ააგო ძლიერი RAG აგენტი უფასო Compute Tier-ზე 0.5B ემბედინგებით, ძვირი API-ების გარეშე.",
+          "key_takeaways": [
+            "არსებული ბენჩმარკები 90%-მდე სწორ პასუხებს თვლიდნენ შეცდომად",
+            "0.5B ემბედინგ მოდელი ჯობნის 8B baselines-ს სემანტიკური ტრენინგის შემდეგ",
+            "LLM-as-a-judge ამცირებს შეფასების აცდენებს RAG სისტემებში"
+          ],
+          "technical_architecture": [
+            "Dataset: MegaCode with 193M (text, code) semantically curated pairs",
+            "Training: Contrastive Learning across 0.5B to 7B model sizes",
+            "Metric: MRR@10 evaluated with unified LLM-judge annotation protocol"
+          ],
+          "technical_details": [
+            "58.9% to 92.6% false negative rate in traditional code retrieval benchmarks",
+            "0.5B fine-tuned model outperforms 8B baseline models",
+            "4.6 points improvement for 7B model over prior best baseline"
+          ],
+          "potential_impact": "შემცირდება RAG ინფრასტრუქტურის ხარჯები და აგენტებს ექნებათ სწრაფი კოდის ძიება local CPU-ზეც კი.",
+          "action_type": "TRY",
+          "action": "გამოცადე მცირე open-source code embedding მოდელი (0.5B) შენს local Python RAG პროექტში SentenceTransformers-ით.",
+          "evidence": [],
+          "factuality_level": "corroborated",
+          "classification": [
+            "Real Technical Skill",
+            "Real Business Opportunity"
+          ],
+          "verified_facts": [
+            "არსებული Code Search Benchmarks-ების 58.9%-დან 92.6%-მდე ვალიდური ალტერნატივები მცდარად ფასდებოდა (False Negatives)",
+            "შეიქმნა MegaCode მონაცემთა ბაზა 193M სემანტიკურად კურირებული (Text, Code) წყვილით",
+            "0.5B fine-tuned embedding მოდელმა გადაასწრო არსებულ 8B ღია მოდელებს MRR@10 მეტრიკით"
+          ],
+          "interpretation": "დიდი LLM-ების ნაცვლად, სწორად დისტილირებული და კურირებული 0.5B ემბედინგ მოდელი იძლევა RAG-ის მაღალ სიზუსტეს ნულოვანი ხარჯით.",
+          "uncertainty": "შედეგები დამოკიდებულია LLM Judge-ის სუბიექტურ შეფასებაზე ტოპ-10 კანდიდატის გადამოწმებისას.",
+          "counter_argument": "LLM-as-a-judge შესაძლოა თავად შეიცავდეს სისტემურ ცდომილებას სემანტიკური შესაბამისობის შეფასებისას.",
+          "strategic_assessment": "არ გამოიყენო ძვირი LLM API კოდის/დოკუმენტაციის ძიებისთვის. გამოიყენე მცირე 0.5B open-weight ემბედინგები RAG არქიტექტურაში.",
+          "time_horizon": "short-term",
+          "what_could_change": "Vector Search ხარჯები 10x-ით შემცირდება, ხოლო RAG სისტემები გახდება ულტრა-სწრაფი მცირე ემბედინგების წყალობით.",
+          "risks": [
+            "LLM Benchmark Judgments-ის გადახრა",
+            "მეხსიერების ლიმიტი დიდ Codebase-ებზე",
+            "სემანტიკური Matching-ის ხარვეზები სინტაქსურ დეტალებში"
+          ],
+          "non_obvious_opportunity": "შექმენი უფასო local Code RAG ინსტრუმენტი Telegram/VS Code-ისთვის 0.5B ემბედინგებით, რომელიც მუშაობს CPU-ზე.",
+          "fit_assessment": "ზუსტად პასუხობს 16 წლის დეველოპერის შეზღუდულ ბიუჯეტს: 0.5B მოდელი უფასოდ გაეშვება ნებისმიერ უფასო სერვერზე ან Local Machine-ზე."
+        },
+        {
+          "event_id": "evt-programbench-pro-agentic-verification",
+          "title": "ProgramBench Pro: აგენტების ევალუაცია რეალური GUI/Full-Stack აპლიკაციების აგებისას",
+          "category": "AI Evaluation & საიმედოობა",
+          "primary_url": "https://huggingface.co/papers/2612.33947",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 8,
+          "confidence": 85,
+          "tldr": "ProgramBench Pro-მ აჩვენა, რომ საუკეთესო მოდელებიც კი 69.1%-ზე ჩერდებიან რეალური აპლიკაციების აგებისას. გამოსავალი Agentic Verifier-ებია.",
+          "what_happened": "შეიქმნა ProgramBench Pro ბენჩმარკი 37 აპლიკაციით. ტესტირება ხდება შავი ყუთის პრინციპით, სადაც სკრიპტები ამოწმებენ backend state-ს.",
+          "what_changed": "Static code benchmarks (HumanEval) -> Long-horizon episode-based State Verification.",
+          "why_it_matters": "შენს ბიზნეს აგენტს სჭირდება არა პრომპტის გაუმჯობესება, არამედ Python-ის სკრიპტი, რომელიც ამოწმებს DB-ის მდგომარეობას.",
+          "key_takeaways": [
+            "ტოპ მოდელები აღწევენ მაქსიმუმ 69.1 ქულას რეალურ პროგრამირებაში",
+            "შავი ყუთის შეფასება Backend State Checkpoint-ებით ყველაზე საიმედოა",
+            "ვიზუალური და დესკტოპ ინტერაქცია აგენტების მთავარი სუსტი წერტილია"
+          ],
+          "technical_architecture": [
+            "Benchmark Scope: 37 applications across Web, Frontend, Desktop, Media, TUI",
+            "Evaluation Window: Up to 8 hours autonomous agent execution without source code access",
+            "Verifier Architecture: Agentic UI verifier + Deterministic backend state checking scripts"
+          ],
+          "technical_details": [
+            "Best overall agent score: 69.1 out of 100",
+            "7 out of 11 evaluated frontier models scored below 35",
+            "Zero-credit policy unless all episode checkpoints pass strictly"
+          ],
+          "potential_impact": "დეველოპერები დაიწყებენ ეპიზოდური State Verifiers-ების ჩაშენებას აგენტურ არქიტექტურაში პროდაქშენ საიმედოობისთვის.",
+          "action_type": "LEARN",
+          "action": "დაწერე Python სკრიპტი, რომელიც ამოწმებს SQLite მონაცემთა ბაზის ცვლილებებს აგენტის მიერ ინსტრუმენტის (Tool Call) გამოძახების შემდეგ.",
+          "evidence": [],
+          "factuality_level": "corroborated",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "ProgramBench Pro მოიცავს 37 რეალურ აპლიკაციას 5 კატეგორიაში (Web, Desktop, TUI და სხვა)",
+            "საუკეთესო Frontier Model-ის ქულა მხოლოდ 69.1-ია, ხოლო მოდელების უმეტესობა 35-ზე დაბალ ქულას იღებს",
+            "შეფასება ხდება ეპიზოდურად: Agentic Verifier ამოწმებს UI-ს, ხოლოს დეტერმინისტული სკრიპტები ამოწმებს Backend State-ს"
+          ],
+          "interpretation": "დღევანდელი LLM-ები სუსტები არიან ხანგრძლივ, 8-საათიან პროგრამულ არქიტექტურაში. წარმატებული აგენტისთვის აუცილებელია Episodic Verifiers და State Checkpoints.",
+          "uncertainty": "8-საათიანი execution window მოითხოვს დიდ API ბიუჯეტს ტესტირებისას.",
+          "counter_argument": "GUI აპლიკაციების აგება არ არის ბიზნეს აგენტების ერთადერთი ამოცანა; API/Workflow აგენტები უფრო მოთხოვნადია.",
+          "strategic_assessment": "ნუ ენდობი აგენტის ერთჯერად Output-ს. ააგე Agentic Verifiers (სკრიპტები, რომლებიც ამოწმებენ state-ს და DB-ს ყოველი ნაბიჯის შემდეგ).",
+          "time_horizon": "mid-term",
+          "what_could_change": "ევალუაცია გადავა ტექსტური ტესტებიდან შავი ყუთის (Black-Box) ეპიზოდურ State Validation-ზე.",
+          "risks": [
+            "ხანგრძლივი ტესტირების მაღალი Latency და API ხარჯი",
+            "UI Testing-ის არასტაბილურობა (Flakiness)",
+            "State Accumulation ხარვეზები მრავალსაფეხურიან ციკლებში"
+          ],
+          "non_obvious_opportunity": "შექმენი დეტერმინისტული Python State Verifier ბიზნეს აგენტებისთვის, რომელიც Telegram Bot-ის workflows ამოწმებს DB checkpoint-ებით.",
+          "fit_assessment": "აძლევს ზუსტ მიმართულებას 16 წლის დეველოპერს: აგენტის საიმედოობა მიიღწევა დეტერმინისტული ტესტებით და არა უფრო დიდი LLM-ით."
+        },
+        {
+          "event_id": "evt-r3-rsi-recursive-self-improvement-framework",
+          "title": "R^3 Framework: 3-როლიანი მოდელი თვითგაუმჯობესებადი აგენტებისთვის",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://arxiv.org/abs/2612.35479",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 8,
+          "actionability": 7,
+          "source_quality": 8,
+          "confidence": 85,
+          "tldr": "R^3 კვლევამ წარადგინა 3-როლიანი RSI არქიტექტურა. ერთი მოდელი ჭრის ამოცანას, აუმჯობესებს გადაჭრის გზას და ანახლებს გაუმჯობესების ლოგიკას.",
+          "what_happened": "წარმოდგენილ იქნა R^3 ფრეიმვორკი Qwen3.8-27B-ზე, სადაც მოდელი სამ როლში გამოდის და 56.8%-ით ზრდის რთული ამოცანების გადაჭრის უნარს.",
+          "what_changed": "Static Prompting -> Recursive Self-Improvement Architecture (Solver + Improver + Meta-Editor).",
+          "why_it_matters": "აგენტის თვითგაუმჯობესების პრინციპი (RSI) არის საფუძველი, რომ შენმა აგენტმა ისწავლოს შეცდომებზე ხელით ჩარევის გარეშე.",
+          "key_takeaways": [
+            "ერთი მოდელი ასრულებს 3 როლს: Solver, Improver, Meta-Editor",
+            "3 თაობაში შეკეთების ეფექტურობა გაიზარდა 56.8%-ით",
+            "ნასწავლი გაუმჯობესების წესები გადადის სხვა მცირე მოდელებზეც"
+          ],
+          "technical_architecture": [
+            "Triple-Role Architecture: Task Solver, Solver Improver, Editor of the Improver",
+            "Backbone Model: Qwen3.8-27B evaluated across 3 evolutionary generations",
+            "Evaluation Datasets: MATH-Hard, BIG-Bench Hard (BBH), unseen math control tasks"
+          ],
+          "technical_details": [
+            "+56.8% mean repair score improvement over 3 generations",
+            "+2.24 percentage points accuracy gain when transferred to 9B solver",
+            "Less than 0.5 percentage point drop in base thinking-mode accuracy"
+          ],
+          "potential_impact": "აგენტურ ფრეიმვორკებში გაჩნდება ავტონომიური Meta-Refactoring ციკლები, რაც შეამცირებს ხელით კოდის წერის საჭიროებას.",
+          "action_type": "LEARN",
+          "action": "წაიკითხე R^3-ის არქიტექტურა და დახაზე 3-როლიანი Self-Correction Loop-ის დიაგრამა შენი მომავალი Python აგენტისთვის.",
+          "evidence": [],
+          "factuality_level": "single_source",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "R^3 ფრეიმვორკში ერთი მოდელი ასრულებს 3 როლს: Solver, Improver და Editor-of-the-Improver",
+            "Qwen3.8-27B მოდელზე 3 თაობის განმავლობაში შეკეთების საშუალო ქულა გაიზარდა 56.8%-ით MATH-Hard და BBH ბენჩმარკებზე",
+            "მცირე Control Networks-ზე ევოლუციურმა Editor-მა წარმატებით მოახდინა ტრანსფერი 9B მოდელზე (+2.24% სიზუსტის ზრდა)"
+          ],
+          "interpretation": "აგენტების თვითგაუმჯობესება (RSI) შესაძლებელია არა მხოლოდ Prompt-ის შეცვლით, არამედ Code Playbook-ისა და Execution Rules-ის ციკლური განახლებით.",
+          "uncertainty": "Weight-space programming მოითხოვს GPU რესურსებს; პრაქტიკაში 16 წლის დეველოპერისთვის კოდის/ინსტრუქციის RSI უფრო რეალისტურია.",
+          "counter_argument": "Weight modification მცირე მოდელებზე იწვევს Overfitting-ს კონკრეტულ ამოცანებზე და აზიანებს ზოგად Reasoning-ს.",
+          "strategic_assessment": "გამოიყენე R^3-ის იდეა Code Level-ზე: აგენტმა დაწეროს კოდი (Solver), შეაფასოს შეცდომები (Improver) და განაახლოს თავისი Python Tool/Prompt (Editor).",
+          "time_horizon": "long-term",
+          "what_could_change": "აგენტები ისწავლიან საკუთარი Python Code Playbook-ის დინამიურ განახლებას ყოველი წარუმატებელი execution-ის შემდეგ.",
+          "risks": [
+            "Overfitting ვიწრო ამოცანებზე",
+            "Infinite loops თვითშეფასებისას",
+            "High Compute cost წონების/კოდის მუდმივი ოპტიმიზაციისას"
+          ],
+          "non_obvious_opportunity": "ააგე Python Agent, რომელიც აანალიზებს თავის ჩაფლავებულ Telegram API მოთხოვნებს და თვითონ უსწორებს Logic Handler-ს Python ფაილში.",
+          "fit_assessment": "გვიჩვენებს მომავლის არქიტექტურას: 16 წლის დეველოპერმა უნდა ისწავლოს Self-Correcting Code Loops-ის აწყობა Python-ში."
+        },
+        {
+          "event_id": "evt-llm-agents-eda-chip-design-scratch",
+          "title": "LLM Agents Can Beat Commercial EDA Tool from Scratch: აგენტები C++ ხელსაწყოებს აგებენ",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://arxiv.org/abs/2612.35488",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 8,
+          "actionability": 7,
+          "source_quality": 8,
+          "confidence": 85,
+          "tldr": "GPT-6.3-Astra აგენტმა ნულიდან დაწერა C++ ინსტრუმენტები ჩიპების დიზაინისთვის და აჯობა კომერციულ software-ს Playbook-ის გამოყენებით.",
+          "what_happened": "ჩინელმა მკვლევარებმა აჩვენეს, რომ LLM აგენტებს შეუძლიათ ნულიდან შექმნან C++ ალგორითმები EDA სფეროში და გადაასწრონ OpenROAD-სა და კომერციულ ნაკადებს.",
+          "what_changed": "Using Existing Tools -> Agents Writing Custom High-Performance C++ Tools from Scratch.",
+          "why_it_matters": "ადასტურებს, რომ აგენტური ინჟინერიის უმაღლესი დონეა Code-Generation-as-a-Tool პატერნი.",
+          "key_takeaways": [
+            "აგენტმა შექმნა C++ ინსტრუმენტები RISC-V ჩიპებისთვის PPA მეტრიკების ოპტიმიზაციით",
+            "შექმნილი Playbook გადავიდა უცნობ დიზაინებზე 1.81x აჩქარებით",
+            "ყველა 5 ღია მოდელმა შეძლო ინსტრუმენტის ადაპტაცია verification-ის გავლით"
+          ],
+          "technical_architecture": [
+            "Core LLM Engine: GPT-6.3-Astra integrated with verification feedback loops",
+            "Target Language: Custom C++ tool generation for RISC-V 45nm and 7nm physical design",
+            "Optimization Loop: Joint placement and routing optimization in a unified codebase scaffold"
+          ],
+          "technical_details": [
+            "Outperformed OpenROAD and commercial flow across all 5 PPA metrics",
+            "Met setup timing in 12 of 14 cases (vs 10 for commercial…",
+            "1.81x speedup achieved on unseen baseline designs"
+          ],
+          "potential_impact": "კომპანიები დაიწყებენ სპეციალიზებული შიდა ინსტრუმენტების ავტონომიურ გენერაციას აგენტების მეშვეობით.",
+          "action_type": "LEARN",
+          "action": "შექმენი მარტივი Python Agent, რომელიც იღებს JSON მონაცემებს, თვითონ წერს Python სკრიპტს მის დასამუშავებლად და გაშვებისას ამოწმებს შეცდომებს.",
+          "evidence": [],
+          "factuality_level": "single_source",
+          "classification": [
+            "Real Business Opportunity",
+            "Real Technical Skill"
+          ],
+          "verified_facts": [
+            "GPT-6.3-Astra-ზე დაფუძნებულმა აგენტმა შექმნა C++ ინსტრუმენტები RISC-V ჩიპების დიზაინისთვის და აჯობა კომერციულ EDA ინსტრუმენტებს",
+            "აგენტმა გამოიყენა რეფლექსიური თვითგაუმჯობესება (RSI) და შეიქმნა საინჟინრო უნარების Playbook",
+            "ახალ, უცნობ დიზაინზე აგენტმა 1.81x აჩქარებით სჯობნა კომერციულ ნაკადს PPA მეტრიკებით"
+          ],
+          "interpretation": "ბიზნეს აგენტების ძალა არ არის ტექსტის გენერაციაში, არამედ სპეციალიზებული C++/Python ინსტრუმენტების ავტონომიურ წერასა და ოპტიმიზაციაში.",
+          "uncertainty": "ექსპერიმენტი ჩატარდა მაღალი დონის მოდელზე (GPT-6.3-Astra) და მოითხოვდა მნიშვნელოვან API Compute-ს.",
+          "counter_argument": "EDA ინჟინერია ძალიან სპეციფიკური სფეროა; მსგავსი ავტონომიური კოდირება შესაძლოა გართულდეს დინამიურ ბიზნეს ლოგიკაში.",
+          "strategic_assessment": "ნუ აიძულებ LLM-ს უშუალოდ ამოხსნას ბიზნეს ამოცანა. ასწავლე აგენტს დაწეროს Python/SQL სკრიპტი, რომელიც ამოხსნის ამ ამოცანას.",
+          "time_horizon": "mid-term",
+          "what_could_change": "პროგრამული უზრუნველყოფის დეველოპმენტი გადავა მზა SaaS ინსტრუმენტების ყიდვიდან აგენტების მიერ custom C++/Python ინსტრუმენტების გენერაციაზე.",
+          "risks": [
+            "High token cost ხანგრძლივი სკრიპტების გენერაციისას",
+            "Compiler errors and infinite execution loops",
+            "სპეციალიზებული ექსპერტიზის საჭიროება Verification Pipeline-ის ასაგებად"
+          ],
+          "non_obvious_opportunity": "შექმენი აგენტი, რომელიც მცირე ბიზნესისთვის აგებს custom Python SQL ETL სკრიპტებს და თვითონ ამოწმებს მათ სისწორეს.",
+          "fit_assessment": "მნიშვნელოვანი გაკვეთილია 16 წლის დეველოპერისთვის: ისწავლე აგენტის აგება, რომელიც წერს ინსტრუმენტებს (Meta-Tooling)."
+        },
+        {
+          "event_id": "evt-omegaloop-scalable-deep-looping-transformers",
+          "title": "OmegaLoop: Deep Looping არქიტექტურა LLM Latency-ის შესამცირებლად",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://arxiv.org/abs/2612.35519",
+          "supporting_urls": [],
+          "importance": 7,
+          "relevance": 8,
+          "actionability": 6,
+          "source_quality": 8,
+          "confidence": 85,
+          "tldr": "OmegaLoop-მა წარადგინა მეთოდი Looped Transformers-ის ასაგებად, სადაც მცირე 0.46B მოდელი სიღრმისეულად მსჯელობს Latency-ის გაზრდის გარეშე.",
+          "what_happened": "მკვლევარებმა შექმნეს OmegaLoop არქიტექტურა CLR და SRP მექანიზმებით MoE მოდელებზე ეფექტური Deep Looping-ისთვის.",
+          "what_changed": "Static Layer Forward Pass -> Dynamic Cross-Loop State Reuse with Speculative Decoding.",
+          "why_it_matters": "ეხმარება იმის გაგებაში, რომ მომავალში მცირე მოდელები (Edge AI / Free API) შეძლებენ რთული ლოგიკის ამოხსნას Depth Looping-ით.",
+          "key_takeaways": [
+            "Looped Transformers ზრდიან ეფექტურ სიღრმეს პარამეტრების დამატების გარეშე",
+            "Cross-Loop Residual (CLR) უზრუნველყოფს მსჯელობის ეტაპობრივ დაზუსტებას",
+            "Aggressive Speculative Decoding ამცირებს დეკოდირების დაყოვნებას (Latency)"
+          ],
+          "technical_architecture": [
+            "Model Base: Mixture-of-Experts (4.8B total, 0.46B active parameters)",
+            "Core Mechanisms: Cross-Loop Residual (CLR) updates, Shift-Residual Parallel (SRP) decoding",
+            "Decoding Strategy: Aggressive Speculative Decoding (ASD) using shallow loops as early verifiers"
+          ],
+          "technical_details": [
+            "Pretrained on 100B tokens baseline data",
+            "0.46B active parameters during inference pass",
+            "Monotonic accuracy gains established across variable loop depths"
+          ],
+          "potential_impact": "შემცირდება მოდელების RAM მოთხოვნები, რაც გახდის ძლიერ Reasoning მოდელებს ხელმისაწვდომს იაფ Edge მოწყობილობებზე.",
+          "action_type": "TRACK",
+          "action": "ადევნე თვალი Open-Source Looped Transformer რეპოზიტორიებს GitHub-ზე ეფექტური Inference არქიტექტურების შესასწავლად.",
+          "evidence": [],
+          "factuality_level": "single_source",
+          "classification": [
+            "Real Technical Skill"
+          ],
+          "verified_facts": [
+            "OmegaLoop იყენებს Cross-Loop Residual (CLR) განახლებებს looping Transformers-ის ეფექტურობისთვის",
+            "შემოღებულია Shift-Residual Parallel (SRP) დეკოდირება და Aggressive Speculative Decoding (ASD)",
+            "ტესტირება ჩატარდა MoE მოდელზე (4.8B სულ, 0.46B აქტიური პარამეტრი) 100B ტოკენზე"
+          ],
+          "interpretation": "Loop-based architectures საშუალებას იძლევა მცირე პარამეტრების მოდელმა (0.46B active) იფიქროს სიღრმისეულად დამატებითი მეხსიერების ხარჯის გარეშე.",
+          "uncertainty": "არქიტექტურული ცვლილებები მოითხოვს მოდელის ხელახალ ტრენინგს, რაც API მომხმარებლისთვის მიუწვდომელია.",
+          "counter_argument": "Speculative decoding და deep looping ზრდის მოდელის ტრენინგის სირთულეს და შესაძლოა გამოიწვიოს არასტაბილურობა დეკოდირებისას.",
+          "strategic_assessment": "გაიაზრე Looping პრინციპი: აგენტის დონეზე ეს ნიშნავს შუალედური State-ების რეალიზაციას (Iterative Refinement) ტოკენების დაზოგვით.",
+          "time_horizon": "long-term",
+          "what_could_change": "მომავლის მოდელები იქნებიან მცირე ზომის (Sub-1B active), მაგრამ ექნებათ დინამიური Depth-Looping სიღრმისეული მსჯელობისთვის.",
+          "risks": [
+            "Inference Latency-ის ზრდა არასწორი დეკოდირებისას",
+            "Hardware optimization-ის სირთულე",
+            "High Pre-training compute requirements"
+          ],
+          "non_obvious_opportunity": "გამოიყენე speculative reasoning პატერნი აგენტში: ჯერ სწრაფი/იაფი მოდელით შეამოწმე ლოგიკა, შემდეგ გააშვი ღრმა loop მხოლოდ საჭიროებისას.",
+          "fit_assessment": "საინტერესოა ტექნიკური გაგებისთვის, თუ როგორ მუშაობს მოდელის შიდა მსჯელობის ციკლი (Internal Reasoning Loops)."
+        }
+      ],
+      "trends": [
+        "Agent Verification-ის გადასვლა Prompt Tuning-იდან დეტერმინისტულ State Checkpoints-ზე და Epistemic Verifiers-ზე",
+        "Code Search-ისა და RAG-ის ოპტიმიზაცია მცირე 0.5B-7B სემანტიკურად კურირებული ემბედინგ მოდელებით",
+        "Recursive Self-Improvement (RSI) არქიტექტურების დანერგვა Code Playbook-ებისა და Tool Generation-ის დონეზე"
+      ]
     }
   ],
   "learning_queue": [
-    "Agent-to-Agent (A2A) HTTP & JSON-RPC Protocol specification basics",
-    "SQLite/PostgreSQL-ში Agent State-ის სერიალიზაცია (Pause/Resume transitions)",
-    "OpenRouter / Decision Model API-ის ინტეგრაცია Python-ის `requests` ან `httpx` ბიბლიოთეკით"
+    "Pytest & Deterministic Verification logic Python-ში აგენტური პასუხების შესამოწმებლად",
+    "SentenceTransformers და 0.5B Embedding მოდელების ინტეგრაცია Python-ში (Vector Indexing basics)",
+    "SQLite State Serialization — აგენტის მდგომარეობის შენახვა და აღდგენა (Pause/Resume loops)"
   ],
-  "last_run": "2026-12-21T19:45:27.927018+00:00",
+  "last_run": "2026-12-22T17:26:45.526765+00:00",
   "seen_dedup_keys": [
     "arxiv:2609.17708",
     "arxiv:2609.19128",
@@ -11142,12 +11210,17 @@
     "arxiv:2612.29403",
     "arxiv:2612.29450",
     "arxiv:2612.28759",
-    "arxiv:2612.27705"
+    "arxiv:2612.27705",
+    "arxiv:2612.33656",
+    "arxiv:2612.33947",
+    "arxiv:2612.35479",
+    "arxiv:2612.35488",
+    "arxiv:2612.35519"
   ],
   "last_report_files": {
-    "markdown": "data/reports/2026-12-21/report.md",
-    "json": "data/reports/2026-12-21/report.json",
-    "newsletter": "data/reports/2026-12-21/newsletter.md",
-    "social": "data/reports/2026-12-21/social_posts.txt"
+    "markdown": "data/reports/2026-12-22/report.md",
+    "json": "data/reports/2026-12-22/report.json",
+    "newsletter": "data/reports/2026-12-22/newsletter.md",
+    "social": "data/reports/2026-12-22/social_posts.txt"
   }
 }
