@@ -572,7 +572,11 @@
     "https://arxiv.org/abs/2612.41450",
     "https://arxiv.org/abs/2612.41435",
     "https://huggingface.co/papers/2612.41291",
-    "https://arxiv.org/abs/2612.41432"
+    "https://arxiv.org/abs/2612.41432",
+    "https://openai.com/index/introducing-the-agents-api",
+    "https://openai.com/business/customer-stories/long-lake-agents-api",
+    "https://openai.com/nb-NO/index/introducing-gpt-oss",
+    "https://aws.amazon.com/jp/blogs/news/agents-in-days-not-months-the-reusable-and-scalable-architecture-behind-warner-bros-discoverys-agentic-framework-on-aws"
   ],
   "seen_event_ids": [
     "evt-gpt6-astra-launch",
@@ -1060,181 +1064,12 @@
     "evt-rsibench-agent-harness-self-improvement",
     "evt-ramulus-sustained-multiagent-research-tree",
     "evt-3dgameagentbench-requirement-drift-eval",
-    "evt-looped-weight-space-programming-transformers"
+    "evt-looped-weight-space-programming-transformers",
+    "evt-openai-agents-api-launch",
+    "evt-openai-gpt-oss-open-weights",
+    "evt-aws-wbd-agentic-framework-layers"
   ],
   "events": [
-    {
-      "event_id": "evt-quakemind-mcp-agent-ecosystem",
-      "title": "QuakeMind: MCP-ზე დაფუძნებული ინსტრუმენტების ეკოსისტემა რთული სამუშაო ნაკადებისთვის",
-      "category": "აგენტების ინფრასტრუქტურა და MCP",
-      "primary_url": "https://arxiv.org/html/2612.03154v1",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 9,
-      "source_quality": 8,
-      "confidence": 88,
-      "tldr": "QuakeMind-მა აჩვენა, თუ როგორ აკავშირებს MCP სერვერი 8+ Python ინსტრუმენტს ავტონომიური workflows და HTML რეპორტების შესაქმნელად.",
-      "what_happened": "მკვლევარებმა შექმნეს MCP-ზე დაფუძნებული აგენტი, რომელიც ბუნებრივი ენით მართავს რთულ სამეცნიერო/პროგრამულ ინსტრუმენტებს.",
-      "what_changed": "ხელით workflow-ების აწყობა და ფორმატების კონვერტაცია -> MCP-ით ორკესტრირებული ავტონომიური აგენტი.",
-      "why_it_matters": "MCP საშუალებას გაძლევს ნებისმიერი არსებული Python ბიბლიოთეკა აქციო აგენტის ინსტრუმენტად მცირე დროში.",
-      "key_takeaways": [
-        "MCP სერვერი უზრუნველყოფს სტანდარტულ ინტერფეისს სპეციალიზებული ხელსაწყოებისთვის.",
-        "აგენტი ავტომატურად ქმნის მუშაობის ჟურნალს (Run directory) და HTML რეპორტს.",
-        "შესაძლებელია ინსტრუმენტების დინამიური ჩანაცვლება ბუნებრივი ენის მოთხოვნით."
-      ],
-      "technical_architecture": [
-        "MCP Architecture: Model Context Protocol server exposing specialized tools",
-        "Standardized Run Directories for intermediate data artifacts and HTML report generation",
-        "Interactive component swapping (PhaseNet to EQTransformer) via language context"
-      ],
-      "technical_details": [
-        "Data ingested: 1.68 GB wave data across 45 stations",
-        "Phases detected: >9,600 arrival events automatically processed",
-        "Output artifacts: HTML analysis report with dynamic figures and catalog comparisons"
-      ],
-      "potential_impact": "სპეციალიზებული დომენური პროგრამების ავტომატიზაცია მკვეთრად დააჩქარებს ინჟინრების პროდუქტიულობას.",
-      "action_type": "BUILD",
-      "action": "შექმენი მცირე Python MCP სერვერი FastMCP ბიბლიოთეკით, რომელიც SQLite ბაზიდან რეპორტს გენერირებს Telegram-ისთვის.",
-      "evidence": [],
-      "factuality_level": "single_source",
-      "classification": [
-        "Real Technical Skill",
-        "Real Business Opportunity"
-      ],
-      "verified_facts": [
-        "QuakeMind იყენებს MCP (Model Context Protocol) სერვერს 8+ სპეციალიზებული ინსტრუმენტის გაერთიანებისთვის (ObsPy, SeisBench, GaMMA და…",
-        "24-საათიან ტესტში აგენტმა ავტონომიურად ჩამოტვირთა 1.68 GB მონაცემები, აღმოაჩინა 9,600+ ფაზა და შექმნა HTML რეპორტი.",
-        "მომხმარებელს შეუძლია ბრძანებით შეცვალოს workflow-ს კომპონენტები (მაგ. PhaseNet-ის ჩანაცვლება EQTransformer-ით)."
-      ],
-      "interpretation": "MCP არის საუკეთესო გზა ტრადიციული Python ბიბლიოთეკების AI აგენტის მართვად ინსტრუმენტებად გადასაქვევად.",
-      "uncertainty": "კვლევა ფოკუსირებულია სეისმოლოგიაზე, თუმცა არქიტექტურა უნივერსალურია ნებისმიერი დომენისთვის.",
-      "counter_argument": "მცირე პროექტებში პირდაპირი Python function calling უფრო მარტივია, ვიდრე სრული MCP სერვერის გამართვა.",
-      "strategic_assessment": "აგენტების ღირებულება ინსტრუმენტების ეკოსისტემაშია. შექმენი MCP სერვერი რეალური ბიზნეს ამოცანისთვის (მაგ. ინვოისები, SQL).",
-      "time_horizon": "short-term",
-      "what_could_change": "ვიწრო სფეროების პროგრამული უზრუნველყოფა (ERP, GIS, Seismology) გარდაიქმნება MCP სერვერებად, რომელთაც LLM აგენტები მართავენ.",
-      "risks": [
-        "მონაცემთა დიდი მოცულობის მართვის შეცდომები აგენტის მიერ",
-        "Token-ების არასაჭირო ხარჯი დეტალური ლოგირებისას"
-      ],
-      "non_obvious_opportunity": "ააგე ქართული ბიზნესისთვის (მაგ. საგადასახადო/საბუღალტრო) MCP სერვერი, რომელიც Python-ის API-ებს აერთიანებს.",
-      "fit_assessment": "შესანიშნავია შენი მიზნისთვის — MCP პროტოკოლის პრაქტიკული გამოყენება რეალური ბიზნეს აგენტების შესაქმნელად."
-    },
-    {
-      "event_id": "evt-hf-state-of-os-fall-2026-open-models",
-      "title": "Hugging Face Fall 2026: Open მოდელები Frontier-ს 10x იაფად უახლოვდებიან",
-      "category": "AI Research / Agent Architecture",
-      "primary_url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 8,
-      "confidence": 90,
-      "tldr": "Hugging Face-ის ანგარიშით, ღია მოდელები პროპრიეტარულ ფრონტიერს 2-5 თვით ჩამორჩებიან, თუმცა 10-ჯერ იაფი ღირან.",
-      "what_happened": "Hugging Face-მა გამოაქვეყნა ღია კოდის AI ეკოსისტემის Fall 2026 მიმოხილვა.",
-      "what_changed": "High cost proprietary models only -> Near-frontier open models at 1/10th of the cost.",
-      "why_it_matters": "შეგიძლია ააგო მრავალფუნქციური აგენტები მინიმალური API ხარჯით Qwen და GLM მოდელების გამოყენებით.",
-      "key_takeaways": [
-        "Qwen3.8-27B გახდა ყველაზე სწრაფად პოპულარული მოდელი 18k+ მოწონებით.",
-        "Kimi K3 აღწევს 93.5%-ს GPQA Diamond ბენჩმარკზე.",
-        "რობოტიკისა და Evals დატასეტების რაოდენობა HF-ზე 15-ჯერ გაიზარდა ერთ წელში."
-      ],
-      "technical_architecture": [
-        "Hugging Face Hub ecosystem scale: >3M models, 1M datasets, 1.5M spaces",
-        "Open frontier gap: 2 to 5 months behind top proprietary models on composite leaderboards",
-        "Price efficiency: GLM-5.2 output tokens at $4.40/M vs Claude Fable 5 at $50/M"
-      ],
-      "technical_details": [
-        "Kimi K3 benchmark score: 93.5% on GPQA Diamond",
-        "Qwen3.8-27B uptake speed: 13,000 likes in first month",
-        "Repository growth: ~2 million repos added in 10 months"
-      ],
-      "potential_impact": "მცირე გუნდებსა და ინდივიდუალურ დეველოპერებს შეუძლიათ შეექმნან Enterprise-დონის აგენტები დაბალი ბიუჯეტით.",
-      "action_type": "APPLY",
-      "action": "გადაიყვანე შენი აგენტის პროტოტიპი Qwen/OpenAI-compatible უფასო/იაფ API provider-ზე ხარჯების 80%-ით შესამცირებლად.",
-      "evidence": [],
-      "factuality_level": "corroborated",
-      "classification": [
-        "Real Business Opportunity",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "Hugging Face Hub-ი უკვე მასპინძლობს 3 მილიონზე მეტ საჯარო მოდელს და 1 მილიონ მონაცემთა ბაზას.",
-        "Open მოდელები (GLM-5.2, Qwen3.8-27B, Kimi K3) proprietary მოდელებს ჩამორჩებიან მხოლოდ 2-5 თვით.",
-        "GLM-5.2-ის Output token ფასი არის $4.40/M, მაშინ როცა Claude Fable 5 არის $50/M (10x განსხვავება)."
-      ],
-      "interpretation": "ღია და იაფი API მოდელების (Qwen/GLM/DeepSeek) გამოყენება აგენტების დასანერგად ეკონომიკურად გააცილებით მომგებიანია.",
-      "uncertainty": "Proprietary მოდელები (GPT-5, Claude) კვლავ ინარჩუნებენ მცირე უპირატესობას ძალზე რთულ multi-step reasoning-ში.",
-      "counter_argument": "ყველაზე რთული აგენტური ამოცანებისთვის ზოგჯერ მაინც საჭიროა დახურული Frontier მოდელების გამოძახება.",
-      "strategic_assessment": "გამოიყენე ჰიბრიდული არქიტექტურა: იაფი ღია მოდელები მარტივი Tool-კოდინგისთვის, ხოლოს პროპრიეტარული მხოლოდ Final Evaluation-ისთვის.",
-      "time_horizon": "short-term",
-      "what_could_change": "AI აგენტების შექმნის თვითღირებულება ნულს მიუახლოვდება, რაც ინდივიდუალურ დეველოპერებს დიდ უპირატესობას მისცემს.",
-      "risks": [
-        "API provider-ების ფასების ცვლილება",
-        "ღია მოდელების Rate Limit-ები უფასო პლატფორმებზე"
-      ],
-      "non_obvious_opportunity": "შესთავაზე ადგილობრივ კომპანიებს აგენტების ოპტიმიზაცია — ძვირი API-ების ჩანაცვლება 10x იაფი ღია მოდელებით.",
-      "fit_assessment": "პრიორიტეტულია შენთვის, რადგან შეზღუდული კაპიტალით გაძლევს საშუალებას ააშენო კომერციული აგენტები."
-    },
-    {
-      "event_id": "evt-world-decision-model-sidecar-agent-monitoring",
-      "title": "World Decision Model: ავტონომიური აგენტების Runtime Sidecar მონიტორინგი და DSS არქიტექტურა",
-      "category": "აგენტის არქიტექტურა და უსაფრთხოება",
-      "primary_url": "https://arxiv.org/html/2612.00802v1",
-      "supporting_urls": [],
-      "importance": 9,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 8,
-      "confidence": 90,
-      "tldr": "WDM წარადგენს Sidecar Scaffold არქიტექტურას, რომელიც აგენტის ნაბიჯებს დამოუკიდებლად ამოწმებს და არღვევს მხოლოდ რისკიან ინსტრუქციებს.",
-      "what_happened": "მკვლევარებმა შექმნეს WDM (World Decision Model) framework, რომელიც ახდენს აგენტის მოსალოდნელი მოქმედებების სიმულაციას DSS (Decision-Sufficient State) არქიტექტურით.",
-      "what_changed": "მხოლოდ prompt-ზე დაყრდნობილი უსაფრთხოებიდან -> გარეგან, დამოუკიდებელ sidecar runtime monitor-ზე გადასვლა.",
-      "why_it_matters": "ბიზნეს აგენტების შექმნისას გვერდითი ეფექტების (მონაცემების წაშლა, scope violation) პრევენცია აუცილებელია რეალურ პროდუქტებში.",
-      "key_takeaways": [
-        "WDM-27B აღწევს 91.03% AUROC-ს აგენტური რისკების დაფიქსირებაში",
-        "DSS ინახავს მხოლოდ decision-relevant მონაცემებს და ინსტრუმენტების provenance-ს",
-        "Chain-of-Decision არ მოითხოვს post-execution მოდელის დამატებით გამოძახებას"
-      ],
-      "technical_architecture": [
-        "DSS (Decision-Sufficient State) სტრუქტურირებული state tracing-ისთვის",
-        "CoD (Chain-of-Decision) მონაცემთა გადასაცემად step-to-step",
-        "Isolated Sidecar Scaffold პროცესების იზოლაციისთვის"
-      ],
-      "technical_details": [
-        "WDM-27B და WDM-4B მოდელები",
-        "91.03% AUROC benchmark performance",
-        "73.81% TPR at FPR <= 5%"
-      ],
-      "potential_impact": "მკვეთრად გაზრდის ბიზნესის ნდობას ავტონომიური coding და process automation აგენტების მიმართ.",
-      "action_type": "BUILD",
-      "action": "დაწერეთ Pydantic-ზე დაფუძნებული state validator თქვენი Telegram აგენტისთვის, რომელიც tool execution-მდე შეამოწმებს არგუმენტების უსაფრთხოებას.",
-      "evidence": [],
-      "factuality_level": "single_source",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "WDM-27B მოდელმა მიაღწია 91.03% AUROC-ს აგენტების გვერდითი ეფექტების პროგნოზირებაში",
-        "Decision-Sufficient State (DSS) იწერს რესურსების provenance-სა და ავტორიზაციის ფარგლებს",
-        "Chain-of-Decision (CoD) გადასცემს მდგომარეობას აგენტის ნაბიჯებს შორის დამატებითი LLM call-ის გარეშე"
-      ],
-      "interpretation": "აგენტების უსაფრთხოება გადადის შიდა prompt guardrail-ებიდან გარეგან sidecar scaffold მონიტორინგზე, სადაც ცალკე მოდელი აფასებს მოსალოდნელ რისკებს.",
-      "uncertainty": "უცნობია, რამდენად იზრდება latency რეალურ დროში რთული shell command-ების შესრულებისას.",
-      "counter_argument": "მძიმე sidecar მოდელები ზრდიან ინფერენსის ხარჯებს, რაც მცირე აგენტური სისტემებისთვის ფინანსურად არარაციონალურია.",
-      "strategic_assessment": "დანერგეთ ლოკალური state verification პატერნი Pydantic schema-ებით, რათა აგენტის ყოველი tool call შემოწმდეს შესრულებამდე.",
-      "time_horizon": "mid-term",
-      "what_could_change": "მომავალში აგენტების framework-ები მოითხოვენ დამოუკიდებელ sidecar monitor-ებს ცენტრალიზებული LLM safety filter-ების სანაცვლოდ.",
-      "risks": [
-        "Sidecar LLM API-ის დამატებითი latency",
-        "False positive ეფექტების გამო აგენტის გაჩერება",
-        "მაღალი კონტექსტური Overhead"
-      ],
-      "non_obvious_opportunity": "შექმენით მცირე open-source Python middleware, რომელიც JSON-schema-ით აფასებს tool argument-ების უსაფრთხოებას execution-მდე.",
-      "fit_assessment": "იდეალურად ერგება მომხმარებლის მიზანს: Pydantic-ის და state management-ის სწავლით აიგება საიმედო ბიზნეს აგენტი."
-    },
     {
       "event_id": "evt-aws-emulator-rust-local-agent-testing",
       "title": "AWS Emulator: ლოკალური ღია ინსტრუმენტი Rust-ზე აგენტების უფასო ტესტირებისთვის",
@@ -6808,6 +6643,188 @@
       ],
       "non_obvious_opportunity": "გამოიყენეთ Python Execution Loop-ები LLM Chain-ების ნაცვლად ალგორითმულ ამოცანებში.",
       "fit_assessment": "აჩვენებს, როგორ შეიძლება პატარა/იაფი სისტემით დიდი შედეგის მიღება სწორი არქიტექტურით."
+    },
+    {
+      "event_id": "evt-openai-agents-api-launch",
+      "title": "OpenAI Agents API: Managed Codex Harness და Cloud Subagent ორკესტრაცია",
+      "category": "აგენტების ინფრასტრუქტურა და MCP",
+      "primary_url": "https://openai.com/index/introducing-the-agents-api",
+      "supporting_urls": [
+        "https://openai.com/business/customer-stories/long-lake-agents-api"
+      ],
+      "importance": 9,
+      "relevance": 10,
+      "actionability": 9,
+      "source_quality": 10,
+      "confidence": 95,
+      "tldr": "OpenAI-მ გამოაშვა Agents API, რომელიც Codex harness-ის, subagent-ებისა და sandbox-ების მართვას უზრუნველყოფს.",
+      "what_happened": "OpenAI-მ გააშვა Agents API public beta-ში. ის დეველოპერებს აძლევს Codex-ის ინფრასტრუქტურას, subagent workflows-ს და custom sandboxes-ს.",
+      "what_changed": "მანამდე: ინჟინრები ხელით წერდნენ harness loops და subagent parsing-ს. ახლა: OpenAI მართავს harness-ს, state-ს და retries-ს API-ით.",
+      "why_it_matters": "შეგიძლია შექმნა პროფესიონალური აგენტები Telegram-ში ან Web-ში boilerplate code-ის გარეშე, მხოლოდ tool definition-ებით.",
+      "key_takeaways": [
+        "Managed Codex harness ავტომატურად მართავს context-ს და tool error-ებს",
+        "Subagents მხარდაჭერა 4x-ით ამცირებს ლატენტურობას კომპლექსურ ამოცანებში",
+        "Bring-your-own sandbox მხარდაჭერა webhooks-ით უსაფრთხო execution-ისთვის"
+      ],
+      "technical_architecture": [
+        "Codex Control Plane: დეკუპლირებული harness და execution environment",
+        "Subagent Orchestration: პარალელური execution და asynchronous graph fan-out",
+        "Webhook Integration: sandbox lifecycle მართვა"
+      ],
+      "technical_details": [
+        "Agents API endpoint",
+        "Subagent fanning out",
+        "Custom context-free grammar parsing",
+        "Webhook sandbox management"
+      ],
+      "potential_impact": "აგენტების დეველოპმენტის დრო 1 თვიდან 1 დღემდე მცირდება, რაც მცირე დეველოპერებს აძლევს შანსს ააგონ enterprise-grade აგენტები.",
+      "action_type": "BUILD",
+      "action": "გამოიკვლიე OpenAI Agents API-ს დოკუმენტაცია და ააგე მინიმალური Telegram subagent loop custom tools-ის გამოყენებით.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value",
+        "Short-term Opportunity"
+      ],
+      "verified_facts": [
+        "OpenAI-მ გამოაშვა Agents API public beta სტატუსში Codex harness-ის ბაზაზე",
+        "მხარს უჭერს subagent ორკესტრაციას, 4x latency reduction-სა და custom sandbox-ებს",
+        "Long Lake-ის მიერ ჩატარებულ ტესტებში agent error rate 25%-ით შემცირდა"
+      ],
+      "interpretation": "OpenAI აგენტური ინფრასტრუქტურის მართვას საკუთარ თავზე იღებს, რაც დეველოპერებს ათავისუფლებს custom harness-ების წერისა და ინფრასტრუქტურული ბო Bottleneck-ებისგან.",
+      "uncertainty": "შენარჩუნდება თუ არა დაბალი ხარჯები ხანგრძლივ (long-running) მულტი-აგენტურ პროცესებზე bursty workloads-ის დროს.",
+      "counter_argument": "Managed harness-ზე დამოკიდებულებამ შესაძლოა შეზღუდოს კასტომიზაცია და გამოწვიოს vendor lock-in OpenAI-ს ეკოსისტემაში.",
+      "strategic_assessment": "გამოიყენე Agents API რთული subagent workflow-ების სწრაფი პროტოტიპირებისთვის, ხოლო state და context-ის მართვა შეინარჩუნე საკუთარ DB-ში.",
+      "time_horizon": "mid-term",
+      "what_could_change": "Custom agent harness-ების წერა გახდება არარელევანტური; ინჟინრები ფოკუსირდებიან ინსტრუმენტების დიზაინსა და გარემოს (environment) მომზადებაზე.",
+      "risks": [
+        "API cost limits ხანგრძლივ ციკლებში",
+        "Vendor lock-in OpenAI harness-ზე",
+        "Sandbox execution latency"
+      ],
+      "non_obvious_opportunity": "საკუთარი Telegram bot-ის დაკავშირება Agents API-სთან ბიზნეს პროცესების ავტონომიური ასისტენტის შესაქმნელად $0 ინფრასტრუქტურული ხარჯით.",
+      "fit_assessment": "იდეალურად ერგება შენს მიზანს: საშუალებას გაძლევს ააგო რეალური business agents საკუთარი harness-ის ნულიდან წერის გარეშე."
+    },
+    {
+      "event_id": "evt-openai-gpt-oss-open-weights",
+      "title": "gpt-oss-120b და gpt-oss-20b: OpenAI-ს ღია Apache 2.0 Reasoning მოდელები",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://openai.com/nb-NO/index/introducing-gpt-oss",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 10,
+      "confidence": 95,
+      "tldr": "OpenAI-მ გამოაქვეყნა gpt-oss open-weight მოდელები Apache 2.0 ლიცენზიით, CoT და ლოკალური ინფერენციის მხარდაჭერით.",
+      "what_happened": "OpenAI-მ გამოაშვა gpt-oss-120b და gpt-oss-20b open weights Hugging Face-ზე. მოდელები ოპტიმიზებულია CoT-ისთვის და tool calling-ისთვის.",
+      "what_changed": "მანამდე: OpenAI-ს CoT მოდელები მხოლოდ დახურულ API-ში იყო. ახლა: Apache 2.0-ით შეგიძლია გაშალო 20b მოდელი 16GB VRAM-ზე.",
+      "why_it_matters": "შეგიძლია გააშვო აგენტის ტვინი ლოკალურ კომპიუტერზე ან უფასო GPU გარემოში API გადასახადების გარეშე.",
+      "key_takeaways": [
+        "Apache 2.0 ლიცენზია იძლევა სრულ კომერციულ თავისუფლებას",
+        "gpt-oss-20b მუშაობს 16GB-იან სამომხმარებლო ტექნიკაზე",
+        "მხარს უჭერს reasoning_effort-ის რეგულირებას ლატენტურობის დასაზოგად"
+      ],
+      "technical_architecture": [
+        "MoE/Reinforcement Learning: o3/o4 ტექნიკებით ნასწავლი წონები",
+        "Responses API Native Format: CoT და structured JSON output",
+        "Tool Calling Efficiency: Tau-Bench ოპტიმიზებული few-shot capability"
+      ],
+      "technical_details": [
+        "Apache 2.0 license",
+        "16GB VRAM target for 20b",
+        "Single 80GB GPU target for 120b",
+        "reasoning_effort parameter control"
+      ],
+      "potential_impact": "ლოკალური და ონ-პრემის აგენტების აგების ხარჯები ნულამდე დადის, რაც ზრდის კონფიდენციალური AI აპლიკაციების შექმნის შესაძლებლობას.",
+      "action_type": "TRY",
+      "action": "გადმოწერე gpt-oss-20b Ollama-ში ან vLLM-ში და შეამოწმე მისი MCP tool calling სიზუსტე ლოკალურ Python სკრიპტში.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Real Business Opportunity",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "OpenAI-მ გამოაშვა gpt-oss-120b და gpt-oss-20b Apache 2.0 ლიცენზიით",
+        "gpt-oss-20b მუშაობს 16 GB RAM მქონე მოწყობილობებზე და უახლოვდება o3-mini-ს",
+        "მოდელები მხარს უჭერენ CoT, few-shot tool calling-ს და reasoning_effort პარამეტრს"
+      ],
+      "interpretation": "OpenAI პირდაპირ უპირისპირდება DeepSeek-სა და Mistral-ს open-weight ბაზარზე, რაც ლოკალურ აგენტურ reasoning-ს უფასოს ხდის.",
+      "uncertainty": "რამდენად ეფექტური იქნება gpt-oss-20b quantised ვერსიები მცირე edge მოწყობილობებზე.",
+      "counter_argument": "120b მოდელის ეფექტური გაშვება მაინც მოითხოვს 80GB GPU-ს, რაც უფასო tier დეველოპერებისთვის მიუწვდომელია cloud GPU-ს გარეშე.",
+      "strategic_assessment": "გამოიყენე gpt-oss-20b ლოკალური ტესტირებისთვის (Ollama/vLLM), ხოლო წარმოებაში შეცვალე reasoning_effort დაბალი ხარჯისთვის.",
+      "time_horizon": "long-term",
+      "what_could_change": "დაბალი ბიუჯეტის მქონე დეველოპერები მიიღებენ o3-mini დონის reasoning-ს ლოკალურად API token ხარჯების გარეშე.",
+      "risks": [
+        "High GPU RAM requirements 120b-ისთვის",
+        "Quantization prompt accuracy drop",
+        "Local inference setup complexity"
+      ],
+      "non_obvious_opportunity": "gpt-oss-20b-ის ინტეგრაცია ლოკალურ RAG/MCP სერვერთან საქართველოში მცირე ბიზნესების მონაცემების სრული კონფიდენციალურობით დასამუშავებლად.",
+      "fit_assessment": "სრულიად შეესაბამება შენს შეზღუდულ ბიუჯეტს: იძლევა საშუალებას ლოკალურად გამოსცადო SOTA reasoning მოდელები უფასოდ."
+    },
+    {
+      "event_id": "evt-aws-wbd-agentic-framework-layers",
+      "title": "AWS Enterprise Agent Core: MCP, Memory და Identity-ს 5-შრიანი არქიტექტურა",
+      "category": "აგენტის არქიტექტურა და წარმოება",
+      "primary_url": "https://aws.amazon.com/jp/blogs/news/agents-in-days-not-months-the-reusable-and-scalable-architecture-behind-warner-bros-discoverys-agentic-framework-on-aws",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 9,
+      "source_quality": 10,
+      "confidence": 90,
+      "tldr": "AWS-მა წარადგინა WBD-ს 5-შრიანი აგენტური არქიტექტურა: MCP, სამდონიანი მეხსიერება და იდენტობის მართვა.",
+      "what_happened": "Warner Bros. Discovery-მ წარადგინა AWS-ზე აგებული 5-შრიანი agentic framework, რომელმაც აგენტების დეპლოი 100 დღიდან დღეებამდე შეამცირა.",
+      "what_changed": "მანამდე: ყოველი აგენტი შენდებოდა ინდივიდუალური მონოლითური პროტოტიპის სახით. ახლა: შრეობრივი ADK ცალკე მართავს Identity-ს, Memory-ს და MCP-ს.",
+      "why_it_matters": "საშუალებას გაძლევს გაიგო, როგორ შენდება საწარმოო (Enterprise) აგენტები რეალურ SAP/Snowflake სისტემებთან ინტეგრაციით.",
+      "key_takeaways": [
+        "3-Tier Memory: Short-term (კონტექსტი), Episodic (ქეისები), Long-term (პატერნები)",
+        "Layer 3 ინჟინერია წერს პრო-კოდით უსაფრთხოებას, Layer 1 ბიზნეს-ლოგიკას",
+        "MCP სერვერები უზრუნველყოფენ transactional AI-ს უსაფრთხო წვდომას მონაცემებზე"
+      ],
+      "technical_architecture": [
+        "Layer 3.1: Enterprise Shared Services ADK (Identity, Memory, Observability)",
+        "AgentCore Memory: Scope-იზოლირებული 3-დონიანი მეხსიერება",
+        "MCP Tool Routers: Real-time transactional execution layer"
+      ],
+      "technical_details": [
+        "3-tier memory separation",
+        "Layered ADK abstraction",
+        "Scoped identity permissions",
+        "MCP transactional tools"
+      ],
+      "potential_impact": "აგენტების არქიტექტურული სტანდარტიზაცია ამცირებს უსაფრთხოების რისკებს და აჩქარებს ახალი ვერტიკალური აგენტების გაშვებას.",
+      "action_type": "APPLY",
+      "action": "დაანერგე 3-დონიანი მეხსიერების სტრუქტურა (Short, Episodic, Long-term) შენს მიმდინარე Python Agent loop-ში SQLite ბაზის გამოყენებით.",
+      "evidence": [],
+      "factuality_level": "corroborated",
+      "classification": [
+        "Real Technical Skill",
+        "Real Business Opportunity",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "WBD-მ შეამცირა აგენტების შექმნის დრო 100 დღიდან რამდენიმე დღემდე 5-შრიანი არქიტექტურით",
+        "AgentCore Memory ინახავს მონაცემებს 3 შრეში: short-term, episodic, long-term",
+        "MCP სერვერები გამოიყენება რეალურ დროში SAP და Snowflake ბაზებიდან მონაცემების წასაკითხად"
+      ],
+      "interpretation": "წარმოების აგენტები საჭიროებენ მკაცრ შრეებად დაყოფას (Layered Architecture), სადაც ინფრასტრუქტურა და ბიზნეს-ლოგიკა დეკუპლირებულია.",
+      "uncertainty": "AWS-ის სპეციფიკური AgentCore სერვისების ფასის ეფექტურობა მცირე მასშტაბის პროექტებზე.",
+      "counter_argument": "5-შრიანი არქიტექტურა შესაძლოა ზედმეტად რთული (over-engineered) იყოს ინდივიდუალური 1-კაციანი პროექტებისთვის.",
+      "strategic_assessment": "გადმოიღე 3-დონიანი მეხსიერების კონცეფცია (Short-term, Episodic, Long-term) შენს SQLite/JSON state management-ში.",
+      "time_horizon": "mid-term",
+      "what_could_change": "მონოლითური აგენტები ჩანაცვლდება Layered ADK-ებით, სადაც MCP უზრუნველყოფს უსაფრთხო Tool & Enterprise context შრეს.",
+      "risks": [
+        "Memory leakage cross-domain workflows-ში",
+        "MCP connection overhead",
+        "Audit Trail storage costs"
+      ],
+      "non_obvious_opportunity": "მცირე ბიზნესებისთვის 3-დონიანი მეხსიერების მქონე Telegram ERP აგენტის აგება, რომელიც SQLite-ში ინახავს ეპიზოდურ ისტორიას.",
+      "fit_assessment": "გაძლევს მზა პრაქტიკულ არქიტექტურულ შაბლონს, თუ როგორ გადაიყვანო შენი პორტფოლიო toy demos-დან real business agents-ზე."
     }
   ],
   "topics": {
@@ -6881,7 +6898,7 @@
     "AI Coding Tools / Agent Architecture": 2,
     "LLM API / Agent Frameworks": 1,
     "AI Research / LLM Infrastructure": 1,
-    "AI Research / Agent Architecture": 89,
+    "AI Research / Agent Architecture": 90,
     "AI Research / Agent Memory": 1,
     "AI Research / RAG & Embeddings": 1,
     "AI Evaluation / Agent Reliability": 1,
@@ -6915,7 +6932,7 @@
     "AI Research & Agent Optimization": 1,
     "AI Research & Agent Infrastructure": 1,
     "AI Coding Tools და Agent Architecture": 1,
-    "აგენტების ინფრასტრუქტურა და MCP": 47,
+    "აგენტების ინფრასტრუქტურა და MCP": 48,
     "აგენტების ინფრასტრუქტურა და უსაფრთხოება": 2,
     "": 1,
     "AI Research & RAG": 1,
@@ -6954,7 +6971,7 @@
     "აგენტის არქიტექტურა და საიმედოობა": 1,
     "Open Source AI & Model Architecture": 1,
     "აგენტის არქიტექტურა და ინფრასტრუქტურა": 2,
-    "აგენტის არქიტექტურა და წარმოება": 27,
+    "აგენტის არქიტექტურა და წარმოება": 28,
     "AI Research / Self-Improvement": 1,
     "აგენტების არქიტექტურა და ინფრასტრუქტურა": 1,
     "აგენტის არქიტექტურა და Open Source": 2,
@@ -6970,132 +6987,6 @@
     "კარიერა და Open Source": 1
   },
   "reports": [
-    {
-      "date": "2026-12-13",
-      "summary": "დღევანდელი ანალიზი ფოკუსირებულია აგენტების არქიტექტურის ხარჯეფექტურობასა და საიმედოობაზე. AWS-ის ახალი კვლევით, სპეციალიზებული 27B მოდელების RL-ით გაწვრთნა და MCP tool-ებად ქცევა მთავარ LLM-ს ტოკენების ხარჯს 75%-ით უმცირებს. პარალელურად, Google-ის AI Edge Single-Pass Decision API საშუალებას იძლევა ლოკალური მარშრუტიზაცია უფასოდ, მილიწამებში შესრულდეს.",
-      "events": [
-        {
-          "event_id": "evt-aws-rl-db-agents-mcp-optimization",
-          "title": "AWS: მცირე DB აგენტების RL-ით ოპტიმიზაცია და MCP Tool-ებად ინტეგრაცია",
-          "category": "AI Research / Agent Architecture",
-          "primary_url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 10,
-          "actionability": 9,
-          "source_quality": 10,
-          "confidence": 95,
-          "tldr": "AWS-მა აჩვენა, რომ 27B მოდელის RL-ით გაწვრთნა SQL ამოცანებზე და MCP Tool-ად გამოძახება ტოკენების ხარჯს 75%-ით ამცირებს.",
-          "what_happened": "AWS-მა AgentCore RL Toolkit-ის გამოყენებით Qwen3.6-27B მოდელი მოარგო SQL და GraphQL ბაზებთან მუშაობას და განათავსა MCP Tool-ის სახით.",
-          "what_changed": "მონოლითური LLM prompting -> სპეციალიზებული იაფი DB აგენტი, რომელიც MCP პროტოკოლით უკავშირდება მთავარ ორკესტრატორს.",
-          "why_it_matters": "დაბალბიუჯეტიანი დეველოპერისთვის ეს არის გზა ააშენოს 75%-ით იაფი ბიზნეს აგენტები რთულ მონაცემთა ბაზებზე.",
-          "key_takeaways": [
-            "Qwen3.6-27B-ის სიზუსტე RL-ის შემდეგ გაიზარდა 47.8%-დან 73.2%-მდე",
-            "მთავარი მოდელის Token usage შემცირდა 75%-ით MCP Tool დელეგაციით",
-            "DuckDB და GraphQL ინტერფეისები უზრუნველყოფენ სწრაფ ლოკალურ ტესტირებას"
-          ],
-          "technical_architecture": [
-            "Sub-agent: Qwen3.6-27B fine-tuned via AgentCore RL Toolkit (ART)",
-            "Protocol: Model Context Protocol (MCP) server integration",
-            "Query Engine: DuckDB SQL engine for tabular evaluation"
-          ],
-          "technical_details": [
-            "Accuracy jump: 47.8% to 73.2%",
-            "Token reduction: 75% savings on orchestrator LLM",
-            "Evaluated tasks: 138 DB benchmark questions"
-          ],
-          "potential_impact": "შესაძლებელს ხდის მაღალი წარმადობის SQL/DB ბიზნეს აგენტების შექმნას მინიმალურ საოპერაციო ბიუჯეტში.",
-          "action_type": "BUILD",
-          "action": "ააგე მცირე FastAPI/Python MCP server, რომელიც DuckDB SQL მოთხოვნებს შეასრულებს და მთავარ agent loop-ს დაუკავშირდება.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Real Business Opportunity",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "RL-მა Qwen3.6-27B DB აგენტების სიზუსტე 47.8%-დან 73.2%-მდე გაზარდა 138 სატესტო კითხვაზე",
-            "მთავარი LLM-ის (Codex/GPT Astra) token usage შემცირდა 75%-ით MCP-ით დელეგირებისას",
-            "მონაცემთა ბაზების მოთხოვნები სრულდება DuckDB SQL და GraphQL API ინტერფეისებით"
-          ],
-          "interpretation": "დიდი LLM-ის მიერ SQL/DB მოთხოვნების პირდაპირი მართვა ძვირია; სპეციალიზებული მცირე აგენტების MCP-ით გამოძახება ქმნის იაფ და საიმედო multi-agent არქიტექტურას.",
-          "uncertainty": "RL-ით გაწვრთნილი სპეციალიზებული მოდელის generalize უნარი ახალ, უცნობ DB სქემებზე ჯერ კიდევ შეზღუდულია.",
-          "counter_argument": "მცირე მოდელების RL fine-tuning მოითხოვს ხარისხიან სატრენინგო dataset-ს, რაც ყოველთვის ხელმისაწვდომი არ არის.",
-          "strategic_assessment": "გამოიყენე multi-agent დელეგირების პატერნი: ძირითად LLM-ს მიეცი მხოლოდ ორკესტრაცია, ხოლო რთული SQL/API მოთხოვნები გადაეცი იაფ sub-agent-ებს MCP-ის საშუალებით.",
-          "time_horizon": "mid-term",
-          "what_could_change": "მონაცემთა ბაზებთან მომუშავე monolithic agent-ებს ჩაანაცვლებს იაფი, specialized MCP sub-agent-ების ქსელი.",
-          "risks": [
-            "არასაკმარისი სატრენინგო SQL მაგალითები",
-            "MCP Server latency ბევრი sub-agent-ის გამო"
-          ],
-          "non_obvious_opportunity": "შექმენი მცირე open-source Python MCP server, რომელიც SQL query execution-ს ლოკალურად დააზღვევს deterministic verifier-ით.",
-          "fit_assessment": "იდეალურად ერგება მომხმარებელს: საშუალებას იძლევა უფასო/იაფი API-ებით აიგოს რთული DB ბიზნეს აგენტები."
-        },
-        {
-          "event_id": "evt-aws-bedrock-agentcore-idp-eval",
-          "title": "AWS AgentCore IDP: დოკუმენტების ვალიდაციის დინამიური ევალუაციის ფრეიმვორკი",
-          "category": "AI Evaluation & საიმედოობა",
-          "primary_url": "https://aws.amazon.com/blogs/machine-learning/building-a-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedrock-agentcore",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 9,
-          "source_quality": 10,
-          "confidence": 90,
-          "tldr": "AWS-მა წარადგინა დოკუმენტების ვალიდაციის ფრეიმვორკი, სადაც ბიზნეს წესები JSON recipe-ით იწერება და MCP Tool-ებით მოწმდება.",
-          "what_happened": "AWS-მა შექმნა სერვერლეს არქიტექტურა, სადაც AI agent-ები JSON recipe-ის საფუძველზე ავტონომიურად იძახებენ MCP validation tool-ებს დოკუმენტების შესამოწმებლად.",
-          "what_changed": "მყარი კოდით დაწერილი rule engine-ები -> დინამიური JSON recipes + MCP validation tools.",
-          "why_it_matters": "საშუალებას გაძლევს შექმნა რეალური ბიზნეს აგენტი (მაგ. ინვოისების დამუშავება), რომელიც არ დაუშვებს ლოგიკურ შეცდომებს.",
-          "key_takeaways": [
-            "JSON recipe საშუალებას იძლევა ახალი წესები დაემატოს კოდის ხელახალი redeploy-ის გარეშე",
-            "Lambda ფუნქციები MCP tool-ებად გარდაიქმნება IAM ავტორიზაციით",
-            "Evaluation control plane უზრუნველყოფს აგენტის ნაბიჯების უწყვეტ მონიტორინგს"
-          ],
-          "technical_architecture": [
-            "Validation Layer: Post-processing evaluation via JSON schemas",
-            "Gateway: AgentCore Gateway converting AWS Lambda to MCP tools",
-            "Monitoring: AgentCore Evaluation traces for accuracy scoring"
-          ],
-          "technical_details": [
-            "Rule definition: Declarative JSON recipes for validation constraints",
-            "Tool discovery: Autonomous MCP tool mapping based on rules",
-            "Integrations: JSON/Text extractors to downstream DB"
-          ],
-          "potential_impact": "ზრდის AI დოკუმენტების დამუშავების საიმედოობას და ხსნის ბიზნეს პროცესების ავტომატიზაციის შესაძლებლობებს.",
-          "action_type": "APPLY",
-          "action": "დაამატე Pydantic-ზე დაფუძნებული validation step შენს Telegram bot pipeline-ში, რომელიც LLM JSON output-ს ბიზნეს წესებზე შეამოწმებს.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Real Business Opportunity"
-          ],
-          "verified_facts": [
-            "დოკუმენტების ვალიდაციის წესები განისაზღვრება JSON recipe ფორმატში კოდის შეცვლის გარეშე",
-            "AWS Lambda ფუნქციები ავტომატურად გარდაიქმნება MCP tool-ებად AgentCore Gateway-ს მეშვეობით",
-            "AgentCore Evaluations ამოწმებს აგენტის trace-ებს ლოგიკური შეცდომების აღმოსაჩენად"
-          ],
-          "interpretation": "ბიზნეს აგენტებს სჭირდებათ extraction-ის შემდგომი determininstic validation layer, რათა არასწორი LLM output-ები downstream ბიზნეს სისტემებში არ მოხვდეს.",
-          "uncertainty": "AgentCore Gateway-ს ნაწილი AWS enterprise სერვისებზეა დამოკიდებული, თუმცა JSON recipe პატერნი ლოკალურ open-source პროექტებშიც გადაიტანება.",
-          "counter_argument": "მარტივი regex/pydantic ვალიდაცია უფრო სწრაფია, ვიდრე agentic evaluation layer-ის დამატება.",
-          "strategic_assessment": "დაწერე Pydantic/JSON Schema-ზე დაფუძნებული validation engine, რომელიც LLM extraction-ის შემდეგ ამოწმებს ბიზნეს წესებს და იძლევა pass/fail score-ს.",
-          "time_horizon": "short-term",
-          "what_could_change": "hardcoded rule engine-ები ჩანაცვლდება დინამიური, natural language/JSON recipe-ზე დაფუძნებული validation agent-ებით.",
-          "risks": [
-            "დამატებითი latency ვალიდაციის ეტაპზე",
-            "არასაკმარისად მკაცრი validation rules JSON-ში"
-          ],
-          "non_obvious_opportunity": "შექმენი საჯარო GitHub შაბლონი Telegram bot-ისთვის, რომელიც მიღებულ ინვოისებს Pydantic validation-ით ამოწმებს.",
-          "fit_assessment": "პრაქტიკული ინსტრუმენტი ბიზნეს აგენტების საიმედოობის გასაზრდელად zero-cost ინფრასტრუქტურაზე."
-        }
-      ],
-      "trends": [
-        "Sub-agent specialization: დიდი LLM-ების ჩანაცვლებს იაფი, RL-ით გაწვრთნილი სპეციალიზებული მოდელები MCP პროტოკოლით",
-        "Zero-cost local routing: ლოკალური Single-pass decision მოდელების გამოყენება API ხარჯების დასაზოგად",
-        "Deterministic graph workflows: აგენტების გადაყვანა მყარ გრაფულ არქიტექტურებზე (Nodes/Edges/State)"
-      ]
-    },
     {
       "date": "2026-12-14",
       "summary": "დღევანდელი ანალიზი ფოკუსირდება უფასო ინფრასტრუქტურაზე, ბიზნეს აგენტების არქიტექტურასა და საიმედოობაზე. awesome-free-ai-apis პროექტმა გამოაქვეყნა 89 პროვაიდერის უფასო API და failover router, ხოლო Amazon SES-მა დაამატა Autonomous Replies სერვერლეს აგენტებისთვის. პარალელურად, LEAF და camroll-agent ფრეიმვორკები იძლევიან მલ્ტი-აგენტური შეცდომების დიაგნოსტიკისა და იაფი იერარქიული მეხსიერების პრაქტიკულ არქიტექტურას.",
@@ -10795,14 +10686,207 @@
         "დეტერმინისტული State Management-ისა და Claim Trees-ის გამოყენება LLM Context Window-ს ლიმიტების გადასალახად",
         "Active Security Oversight layers: Rule-based verification-ისა და სწრაფი LLM-ების კომბინაცია Prompt Injection-ის წინააღმდეგ"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "summary": "დღევანდელი ანალიზი ფოკუსირდება აგენტების საწარმოო ინფრასტრუქტურასა და open-weight reasoning მოდელებზე. OpenAI-მ წარადგინა Agents API ღრუბლოვანი აგენტების მართვისთვის, ხოლო gpt-oss სერიამ ლოკალური CoT ინფერენცია გახადა ხელმისაწვდომი. AWS-ის 5-შრიანი არქიტექტურა გვიჩვენებს, როგორ ავაგოთ ბიზნეს აგენტები MCP-სა და AgentCore-ის ბაზაზე.",
+      "events": [
+        {
+          "event_id": "evt-openai-agents-api-launch",
+          "title": "OpenAI Agents API: Managed Codex Harness და Cloud Subagent ორკესტრაცია",
+          "category": "აგენტების ინფრასტრუქტურა და MCP",
+          "primary_url": "https://openai.com/index/introducing-the-agents-api",
+          "supporting_urls": [
+            "https://openai.com/business/customer-stories/long-lake-agents-api"
+          ],
+          "importance": 9,
+          "relevance": 10,
+          "actionability": 9,
+          "source_quality": 10,
+          "confidence": 95,
+          "tldr": "OpenAI-მ გამოაშვა Agents API, რომელიც Codex harness-ის, subagent-ებისა და sandbox-ების მართვას უზრუნველყოფს.",
+          "what_happened": "OpenAI-მ გააშვა Agents API public beta-ში. ის დეველოპერებს აძლევს Codex-ის ინფრასტრუქტურას, subagent workflows-ს და custom sandboxes-ს.",
+          "what_changed": "მანამდე: ინჟინრები ხელით წერდნენ harness loops და subagent parsing-ს. ახლა: OpenAI მართავს harness-ს, state-ს და retries-ს API-ით.",
+          "why_it_matters": "შეგიძლია შექმნა პროფესიონალური აგენტები Telegram-ში ან Web-ში boilerplate code-ის გარეშე, მხოლოდ tool definition-ებით.",
+          "key_takeaways": [
+            "Managed Codex harness ავტომატურად მართავს context-ს და tool error-ებს",
+            "Subagents მხარდაჭერა 4x-ით ამცირებს ლატენტურობას კომპლექსურ ამოცანებში",
+            "Bring-your-own sandbox მხარდაჭერა webhooks-ით უსაფრთხო execution-ისთვის"
+          ],
+          "technical_architecture": [
+            "Codex Control Plane: დეკუპლირებული harness და execution environment",
+            "Subagent Orchestration: პარალელური execution და asynchronous graph fan-out",
+            "Webhook Integration: sandbox lifecycle მართვა"
+          ],
+          "technical_details": [
+            "Agents API endpoint",
+            "Subagent fanning out",
+            "Custom context-free grammar parsing",
+            "Webhook sandbox management"
+          ],
+          "potential_impact": "აგენტების დეველოპმენტის დრო 1 თვიდან 1 დღემდე მცირდება, რაც მცირე დეველოპერებს აძლევს შანსს ააგონ enterprise-grade აგენტები.",
+          "action_type": "BUILD",
+          "action": "გამოიკვლიე OpenAI Agents API-ს დოკუმენტაცია და ააგე მინიმალური Telegram subagent loop custom tools-ის გამოყენებით.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value",
+            "Short-term Opportunity"
+          ],
+          "verified_facts": [
+            "OpenAI-მ გამოაშვა Agents API public beta სტატუსში Codex harness-ის ბაზაზე",
+            "მხარს უჭერს subagent ორკესტრაციას, 4x latency reduction-სა და custom sandbox-ებს",
+            "Long Lake-ის მიერ ჩატარებულ ტესტებში agent error rate 25%-ით შემცირდა"
+          ],
+          "interpretation": "OpenAI აგენტური ინფრასტრუქტურის მართვას საკუთარ თავზე იღებს, რაც დეველოპერებს ათავისუფლებს custom harness-ების წერისა და ინფრასტრუქტურული ბო Bottleneck-ებისგან.",
+          "uncertainty": "შენარჩუნდება თუ არა დაბალი ხარჯები ხანგრძლივ (long-running) მულტი-აგენტურ პროცესებზე bursty workloads-ის დროს.",
+          "counter_argument": "Managed harness-ზე დამოკიდებულებამ შესაძლოა შეზღუდოს კასტომიზაცია და გამოწვიოს vendor lock-in OpenAI-ს ეკოსისტემაში.",
+          "strategic_assessment": "გამოიყენე Agents API რთული subagent workflow-ების სწრაფი პროტოტიპირებისთვის, ხოლო state და context-ის მართვა შეინარჩუნე საკუთარ DB-ში.",
+          "time_horizon": "mid-term",
+          "what_could_change": "Custom agent harness-ების წერა გახდება არარელევანტური; ინჟინრები ფოკუსირდებიან ინსტრუმენტების დიზაინსა და გარემოს (environment) მომზადებაზე.",
+          "risks": [
+            "API cost limits ხანგრძლივ ციკლებში",
+            "Vendor lock-in OpenAI harness-ზე",
+            "Sandbox execution latency"
+          ],
+          "non_obvious_opportunity": "საკუთარი Telegram bot-ის დაკავშირება Agents API-სთან ბიზნეს პროცესების ავტონომიური ასისტენტის შესაქმნელად $0 ინფრასტრუქტურული ხარჯით.",
+          "fit_assessment": "იდეალურად ერგება შენს მიზანს: საშუალებას გაძლევს ააგო რეალური business agents საკუთარი harness-ის ნულიდან წერის გარეშე."
+        },
+        {
+          "event_id": "evt-openai-gpt-oss-open-weights",
+          "title": "gpt-oss-120b და gpt-oss-20b: OpenAI-ს ღია Apache 2.0 Reasoning მოდელები",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://openai.com/nb-NO/index/introducing-gpt-oss",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 10,
+          "confidence": 95,
+          "tldr": "OpenAI-მ გამოაქვეყნა gpt-oss open-weight მოდელები Apache 2.0 ლიცენზიით, CoT და ლოკალური ინფერენციის მხარდაჭერით.",
+          "what_happened": "OpenAI-მ გამოაშვა gpt-oss-120b და gpt-oss-20b open weights Hugging Face-ზე. მოდელები ოპტიმიზებულია CoT-ისთვის და tool calling-ისთვის.",
+          "what_changed": "მანამდე: OpenAI-ს CoT მოდელები მხოლოდ დახურულ API-ში იყო. ახლა: Apache 2.0-ით შეგიძლია გაშალო 20b მოდელი 16GB VRAM-ზე.",
+          "why_it_matters": "შეგიძლია გააშვო აგენტის ტვინი ლოკალურ კომპიუტერზე ან უფასო GPU გარემოში API გადასახადების გარეშე.",
+          "key_takeaways": [
+            "Apache 2.0 ლიცენზია იძლევა სრულ კომერციულ თავისუფლებას",
+            "gpt-oss-20b მუშაობს 16GB-იან სამომხმარებლო ტექნიკაზე",
+            "მხარს უჭერს reasoning_effort-ის რეგულირებას ლატენტურობის დასაზოგად"
+          ],
+          "technical_architecture": [
+            "MoE/Reinforcement Learning: o3/o4 ტექნიკებით ნასწავლი წონები",
+            "Responses API Native Format: CoT და structured JSON output",
+            "Tool Calling Efficiency: Tau-Bench ოპტიმიზებული few-shot capability"
+          ],
+          "technical_details": [
+            "Apache 2.0 license",
+            "16GB VRAM target for 20b",
+            "Single 80GB GPU target for 120b",
+            "reasoning_effort parameter control"
+          ],
+          "potential_impact": "ლოკალური და ონ-პრემის აგენტების აგების ხარჯები ნულამდე დადის, რაც ზრდის კონფიდენციალური AI აპლიკაციების შექმნის შესაძლებლობას.",
+          "action_type": "TRY",
+          "action": "გადმოწერე gpt-oss-20b Ollama-ში ან vLLM-ში და შეამოწმე მისი MCP tool calling სიზუსტე ლოკალურ Python სკრიპტში.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Real Business Opportunity",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "OpenAI-მ გამოაშვა gpt-oss-120b და gpt-oss-20b Apache 2.0 ლიცენზიით",
+            "gpt-oss-20b მუშაობს 16 GB RAM მქონე მოწყობილობებზე და უახლოვდება o3-mini-ს",
+            "მოდელები მხარს უჭერენ CoT, few-shot tool calling-ს და reasoning_effort პარამეტრს"
+          ],
+          "interpretation": "OpenAI პირდაპირ უპირისპირდება DeepSeek-სა და Mistral-ს open-weight ბაზარზე, რაც ლოკალურ აგენტურ reasoning-ს უფასოს ხდის.",
+          "uncertainty": "რამდენად ეფექტური იქნება gpt-oss-20b quantised ვერსიები მცირე edge მოწყობილობებზე.",
+          "counter_argument": "120b მოდელის ეფექტური გაშვება მაინც მოითხოვს 80GB GPU-ს, რაც უფასო tier დეველოპერებისთვის მიუწვდომელია cloud GPU-ს გარეშე.",
+          "strategic_assessment": "გამოიყენე gpt-oss-20b ლოკალური ტესტირებისთვის (Ollama/vLLM), ხოლო წარმოებაში შეცვალე reasoning_effort დაბალი ხარჯისთვის.",
+          "time_horizon": "long-term",
+          "what_could_change": "დაბალი ბიუჯეტის მქონე დეველოპერები მიიღებენ o3-mini დონის reasoning-ს ლოკალურად API token ხარჯების გარეშე.",
+          "risks": [
+            "High GPU RAM requirements 120b-ისთვის",
+            "Quantization prompt accuracy drop",
+            "Local inference setup complexity"
+          ],
+          "non_obvious_opportunity": "gpt-oss-20b-ის ინტეგრაცია ლოკალურ RAG/MCP სერვერთან საქართველოში მცირე ბიზნესების მონაცემების სრული კონფიდენციალურობით დასამუშავებლად.",
+          "fit_assessment": "სრულიად შეესაბამება შენს შეზღუდულ ბიუჯეტს: იძლევა საშუალებას ლოკალურად გამოსცადო SOTA reasoning მოდელები უფასოდ."
+        },
+        {
+          "event_id": "evt-aws-wbd-agentic-framework-layers",
+          "title": "AWS Enterprise Agent Core: MCP, Memory და Identity-ს 5-შრიანი არქიტექტურა",
+          "category": "აგენტის არქიტექტურა და წარმოება",
+          "primary_url": "https://aws.amazon.com/jp/blogs/news/agents-in-days-not-months-the-reusable-and-scalable-architecture-behind-warner-bros-discoverys-agentic-framework-on-aws",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 9,
+          "source_quality": 10,
+          "confidence": 90,
+          "tldr": "AWS-მა წარადგინა WBD-ს 5-შრიანი აგენტური არქიტექტურა: MCP, სამდონიანი მეხსიერება და იდენტობის მართვა.",
+          "what_happened": "Warner Bros. Discovery-მ წარადგინა AWS-ზე აგებული 5-შრიანი agentic framework, რომელმაც აგენტების დეპლოი 100 დღიდან დღეებამდე შეამცირა.",
+          "what_changed": "მანამდე: ყოველი აგენტი შენდებოდა ინდივიდუალური მონოლითური პროტოტიპის სახით. ახლა: შრეობრივი ADK ცალკე მართავს Identity-ს, Memory-ს და MCP-ს.",
+          "why_it_matters": "საშუალებას გაძლევს გაიგო, როგორ შენდება საწარმოო (Enterprise) აგენტები რეალურ SAP/Snowflake სისტემებთან ინტეგრაციით.",
+          "key_takeaways": [
+            "3-Tier Memory: Short-term (კონტექსტი), Episodic (ქეისები), Long-term (პატერნები)",
+            "Layer 3 ინჟინერია წერს პრო-კოდით უსაფრთხოებას, Layer 1 ბიზნეს-ლოგიკას",
+            "MCP სერვერები უზრუნველყოფენ transactional AI-ს უსაფრთხო წვდომას მონაცემებზე"
+          ],
+          "technical_architecture": [
+            "Layer 3.1: Enterprise Shared Services ADK (Identity, Memory, Observability)",
+            "AgentCore Memory: Scope-იზოლირებული 3-დონიანი მეხსიერება",
+            "MCP Tool Routers: Real-time transactional execution layer"
+          ],
+          "technical_details": [
+            "3-tier memory separation",
+            "Layered ADK abstraction",
+            "Scoped identity permissions",
+            "MCP transactional tools"
+          ],
+          "potential_impact": "აგენტების არქიტექტურული სტანდარტიზაცია ამცირებს უსაფრთხოების რისკებს და აჩქარებს ახალი ვერტიკალური აგენტების გაშვებას.",
+          "action_type": "APPLY",
+          "action": "დაანერგე 3-დონიანი მეხსიერების სტრუქტურა (Short, Episodic, Long-term) შენს მიმდინარე Python Agent loop-ში SQLite ბაზის გამოყენებით.",
+          "evidence": [],
+          "factuality_level": "corroborated",
+          "classification": [
+            "Real Technical Skill",
+            "Real Business Opportunity",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "WBD-მ შეამცირა აგენტების შექმნის დრო 100 დღიდან რამდენიმე დღემდე 5-შრიანი არქიტექტურით",
+            "AgentCore Memory ინახავს მონაცემებს 3 შრეში: short-term, episodic, long-term",
+            "MCP სერვერები გამოიყენება რეალურ დროში SAP და Snowflake ბაზებიდან მონაცემების წასაკითხად"
+          ],
+          "interpretation": "წარმოების აგენტები საჭიროებენ მკაცრ შრეებად დაყოფას (Layered Architecture), სადაც ინფრასტრუქტურა და ბიზნეს-ლოგიკა დეკუპლირებულია.",
+          "uncertainty": "AWS-ის სპეციფიკური AgentCore სერვისების ფასის ეფექტურობა მცირე მასშტაბის პროექტებზე.",
+          "counter_argument": "5-შრიანი არქიტექტურა შესაძლოა ზედმეტად რთული (over-engineered) იყოს ინდივიდუალური 1-კაციანი პროექტებისთვის.",
+          "strategic_assessment": "გადმოიღე 3-დონიანი მეხსიერების კონცეფცია (Short-term, Episodic, Long-term) შენს SQLite/JSON state management-ში.",
+          "time_horizon": "mid-term",
+          "what_could_change": "მონოლითური აგენტები ჩანაცვლდება Layered ADK-ებით, სადაც MCP უზრუნველყოფს უსაფრთხო Tool & Enterprise context შრეს.",
+          "risks": [
+            "Memory leakage cross-domain workflows-ში",
+            "MCP connection overhead",
+            "Audit Trail storage costs"
+          ],
+          "non_obvious_opportunity": "მცირე ბიზნესებისთვის 3-დონიანი მეხსიერების მქონე Telegram ERP აგენტის აგება, რომელიც SQLite-ში ინახავს ეპიზოდურ ისტორიას.",
+          "fit_assessment": "გაძლევს მზა პრაქტიკულ არქიტექტურულ შაბლონს, თუ როგორ გადაიყვანო შენი პორტფოლიო toy demos-დან real business agents-ზე."
+        }
+      ],
+      "trends": [
+        "Managed Agent Infrastructure: OpenAI და AWS აგენტიფიკაციას გადააქვთ managed platform შრეზე (Agents API, AgentCore)",
+        "Open-Weight Reasoning Accessibility: SOTA CoT მოდელები (gpt-oss-20b) ხელმისაწვდომი ხდება ლოკალურ 16GB ტექნიკაზე Apache 2.0-ით",
+        "Layered Enterprise Architecture: აგენტების არქიტექტურა იყოფა Identity, 3-tier Memory და MCP Tool შრეებად"
+      ]
     }
   ],
   "learning_queue": [
-    "RSIBench-ის მიხედვით Prompt Overfitting-ის თავიდან აცილება და Held-out Evaluation Datasets-ის შექმნა",
-    "External State Trees (JSON/SQLite) არქიტექტურა Multi-step Agent Workflow-ებისთვის",
-    "DeepMind Security Oversight პატერნი: Pre-execution Tool Validation & Human-in-the-loop triggers"
+    "OpenAI Agents API & Subagent orchestration pattern",
+    "AWS-style 3-Tier Agent Memory (Short, Episodic, Long-term) რეალიზაცია Python/SQLite-ში",
+    "gpt-oss-20b-ის ლოკალური გაშვება vLLM / Ollama-ში და MCP ინტეგრაცია"
   ],
-  "last_run": "2026-12-25T17:03:42.657590+00:00",
+  "last_run": "2026-12-26T16:01:51.294377+00:00",
   "seen_dedup_keys": [
     "arxiv:2609.17708",
     "arxiv:2609.19128",
@@ -11023,9 +11107,9 @@
     "arxiv:2612.41432"
   ],
   "last_report_files": {
-    "markdown": "data/reports/2026-12-25/report.md",
-    "json": "data/reports/2026-12-25/report.json",
-    "newsletter": "data/reports/2026-12-25/newsletter.md",
-    "social": "data/reports/2026-12-25/social_posts.txt"
+    "markdown": "data/reports/2026-12-26/report.md",
+    "json": "data/reports/2026-12-26/report.json",
+    "newsletter": "data/reports/2026-12-26/newsletter.md",
+    "social": "data/reports/2026-12-26/social_posts.txt"
   }
 }
