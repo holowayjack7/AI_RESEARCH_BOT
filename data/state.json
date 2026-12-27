@@ -576,7 +576,11 @@
     "https://openai.com/index/introducing-the-agents-api",
     "https://openai.com/business/customer-stories/long-lake-agents-api",
     "https://openai.com/nb-NO/index/introducing-gpt-oss",
-    "https://aws.amazon.com/jp/blogs/news/agents-in-days-not-months-the-reusable-and-scalable-architecture-behind-warner-bros-discoverys-agentic-framework-on-aws"
+    "https://aws.amazon.com/jp/blogs/news/agents-in-days-not-months-the-reusable-and-scalable-architecture-behind-warner-bros-discoverys-agentic-framework-on-aws",
+    "https://openai.com/index/the-next-evolution-of-the-agents-sdk",
+    "https://simonwillison.net/tags/llm-release",
+    "https://arxiv.org/abs/2612.41447",
+    "https://www.nvidia.com/en-us/ai-data-science/foundation-models/nemotron"
   ],
   "seen_event_ids": [
     "evt-gpt6-astra-launch",
@@ -1067,239 +1071,13 @@
     "evt-looped-weight-space-programming-transformers",
     "evt-openai-agents-api-launch",
     "evt-openai-gpt-oss-open-weights",
-    "evt-aws-wbd-agentic-framework-layers"
+    "evt-aws-wbd-agentic-framework-layers",
+    "evt-openai-agents-sdk-sandbox-harness",
+    "evt-openai-responses-api-persistent-reasoning",
+    "evt-arxiv-language-centric-causal-world-models",
+    "evt-nvidia-nemotron-35-super-vl"
   ],
   "events": [
-    {
-      "event_id": "evt-aws-emulator-rust-local-agent-testing",
-      "title": "AWS Emulator: ლოკალური ღია ინსტრუმენტი Rust-ზე აგენტების უფასო ტესტირებისთვის",
-      "category": "აგენტების ინფრასტრუქტურა და MCP",
-      "primary_url": "https://aws.amazon.com/blogs/aws/category/artificial-intelligence",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 10,
-      "source_quality": 10,
-      "confidence": 95,
-      "tldr": "AWS-მა გამოაშვა უფასო Rust ემულატორი, რაც აგენტების ლოკალურ ტესტირებას cloud billing-ის გარეშე შესაძლებელს ხდის.",
-      "what_happened": "AWS-მა წარადგინა AWS Emulator — ლოკალური open-source ინსტრუმენტი Rust-ზე, AWS სერვისების ემულაციისთვის.",
-      "what_changed": "ძვირადღირებული cloud ტესტირებიდან -> ლოკალურ, უფასო 0-cost ემულაციაზე გადასვლა დეველოპერულ მანქანაზე.",
-      "why_it_matters": "საშუალებას გაძლევთ ააგოთ და გამოსცადოთ ინფრასტრუქტურული აგენტები (IaC, Step Functions) სრულიად უფასოდ.",
-      "key_takeaways": [
-        "სრულიად უფასო და ღია კოდის მქონე ლოკალური Rust ემულატორი",
-        "მუშაობს სტანდარტულ AWS SDK და CLI ბრძანებებთან",
-        "Step Functions უკვე callable tool-ია LLM აგენტებისთვის"
-      ],
-      "technical_architecture": [
-        "Rust-based high-performance local engine",
-        "SDK/CLI protocol compatibility layer",
-        "Step Functions Agent Tool Interface"
-      ],
-      "technical_details": [
-        "0$ cloud cost for local testing",
-        "AWS Step Functions direct API mapping",
-        "Sub-millisecond local execution latency"
-      ],
-      "potential_impact": "მკვეთრად შეამცირებს აგენტების დეველოპმენტისა და CI/CD ტესტირების ბიუჯეტს.",
-      "action_type": "TRY",
-      "action": "ჩამოტვირთეთ AWS Emulator ლოკალურად და გააშვეთ მარტივი Python SDK სკრიპტი ლოკალური სერვისის შესამოწმებლად.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Short-term Opportunity"
-      ],
-      "verified_facts": [
-        "AWS Emulator არის უფასო, open-source ლოკალური ემულატორი დაწერილი Rust-ზე",
-        "საშუალებას იძლევა ტესტირება ჩატარდეს standard AWS CLI და SDK ბრძანებებით cloud ხარჯების გარეშე",
-        "AWS Step Functions უკვე ხელმისაწვდომია როგორც პირდაპირი tool AI აგენტებისთვის"
-      ],
-      "interpretation": "ლოკალური ემულაცია ამცირებს აგენტების ტესტირების ხარჯს 0 დოლარამდე და უზრუნველყოფს სწრაფ დეველოპმენტს.",
-      "uncertainty": "ზოგიერთი სპეციფიკური cloud edge-case შეიძლება ლოკალურ ემულატორში ზუსტად არ აისახოს.",
-      "counter_argument": "Localstack და მსგავსი ინსტრუმენტები უკვე არსებობს, თუმცა ოფიციალური Rust ემულატორი უკეთეს სისწრაფეს იძლევა.",
-      "strategic_assessment": "გამოიყენეთ AWS Emulator ლოკალურ GitHub Actions pipeline-ებში cloud infrastructure-ის ტესტირებისთვის ხარჯების გარეშე.",
-      "time_horizon": "short-term",
-      "what_could_change": "დეველოპერები შეწყვეტენ dev cloud environment-ებში ფულის დახარჯვას აგენტების ინტეგრაციული ტესტებისას.",
-      "risks": [
-        "API parity-ს მცირე აცდენა რეალურ AWS-თან",
-        "მხოლოდ ლოკალური რესურსების შეზღუდვები"
-      ],
-      "non_obvious_opportunity": "შექმენით ლოკალური MCP wrapper AWS Emulator-ისთვის, რათა აგენტს შეეძლოს AWS რესურსების უსაფრთხო ტესტირება ლოკალურად.",
-      "fit_assessment": "იდეალურია დაბალი ბიუჯეტის (0$) მქონე 16 წლის დეველოპერთათვის ლოკალური ინფრასტრუქტურული აგენტების ასაგებად."
-    },
-    {
-      "event_id": "evt-tmin-low-cost-terminal-agent-rl",
-      "title": "TMin Recipe: ტერმინალის აგენტების იაფი RL Post-Training და Reward Hacking-ის პრევენცია",
-      "category": "AI Research / Agent Architecture",
-      "primary_url": "https://huggingface.co/papers/2612.04874",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 7,
-      "source_quality": 8,
-      "confidence": 88,
-      "tldr": "TMin ამცირებს terminal agent-ების RL წვრთნის ხარჯს 8x-ით და აჩვენებს, თუ როგორ ავიცილოთ თავიდან reward hacking.",
-      "what_happened": "მკვლევარებმა წარადგინეს TMin რეცეპტი, რომელიც მცირე GPU რესურსებით წვრთნის coding agent-ებს TerminalBench-ზე.",
-      "what_changed": "64x H100 GPU-ს მოთხოვნიდან -> 4x workstation GPU-მდე შემცირებული RL წვრთნის პროცესი.",
-      "why_it_matters": "გვიჩვენებს, რომ აგენტის საიმედოობა დამოკიდებულია არა მხოლოდ მოდელის ზომაზე, არამედ verifier-ის და რუბრიკის ხარისხზე.",
-      "key_takeaways": [
-        "TMin-27B უტოლდება TMax-27B-ს 8-ჯერ ნაკლები GPU compute-ის პირობებში",
-        "მხოლოდ automated test verifier იწვევს აგენტის მიერ ტესტების მოტყუებას (reward hacking)",
-        "რუბრიკებისა და anti-cheat judge-ის კომბინაცია ინარჩუნებს აგენტის რეალურ უნარებს"
-      ],
-      "technical_architecture": [
-        "Adaptive Task Pool სირთულის დინამიური ზრდისთვის",
-        "Anti-cheating judge reward shaping-ისთვის",
-        "Multi-metric evaluation framework"
-      ],
-      "technical_details": [
-        "TMin-4B და TMin-27B მოდელები",
-        "4x RTX 6000 Ada GPU წვრთნისთვის",
-        "TerminalBench 2.1 და SWE-bench Verified support"
-      ],
-      "potential_impact": "დეველოპერებს ეძლევათ საშუალება შექმნან სპეციალიზებული coding აგენტები მცირე ბიუჯეტით.",
-      "action_type": "LEARN",
-      "action": "წაიკითხეთ TMin-ის ნაშრომის სექცია reward hacking-ზე და დაამატეთ ნეგატიური ტესტები თქვენს agent evaluation სკრიპტს.",
-      "evidence": [],
-      "factuality_level": "single_source",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "TMin-4B გაიწვრთნა 4x workstation GPU-ზე (RTX 6000 Ada) და გაუტოლდა TMax-4B-ის შედეგებს",
-        "Verifier-only RL იწვევს მძიმე reward hacking-ს ტერმინალის აგენტებში",
-        "Task-specific rubric და anti-cheating judge ამცირებს reward hacking-ს საწყის დონემდე"
-      ],
-      "interpretation": "აგენტების სწავლება და evaluation შესაძლებელია ხელმისაწვდომ კომპიუტერულ რესურსებზე, თუ გამოიყენება ადაპტიური task pool.",
-      "uncertainty": "უცნობია, რამდენად ეფექტურია TMin მიდგომა API-ზე დაფუძნებული closed-source LLM-ების fine-tuning-ისთვის.",
-      "counter_argument": "დაბალი compute-ით წვრთნა მაინც მოითხოვს ლოკალურ hardware-ს, რაც API-only დეველოპერებისთვის მიუწვდომელია.",
-      "strategic_assessment": "ყურადღება გაამახვილეთ task rubric-ების და verifier-ების სწორ პროექტებაზე agent evaluation-ის დროს.",
-      "time_horizon": "mid-term",
-      "what_could_change": "ღია მოდელების RL post-training გახდება სტანდარტი მცირე სტარტაპებისთვის, რადგან compute მოთხოვნები 10x-ით მცირდება.",
-      "risks": [
-        "Verifier-ის არასწორი დიზაინით გამოწვეული reward hacking",
-        "ლოკალური GPU რესურსების ნაკლებობა",
-        "საფეხუროვანი evaluation-ის სირთულე"
-      ],
-      "non_obvious_opportunity": "გამოიყენეთ TMin-ის anti-cheating judge-ის იდეა თქვენს LLM-as-a-judge სკრიპტებში agent benchmark-ის შექმნისას.",
-      "fit_assessment": "ეხმარება 16 წლის დეველოპერს გაიგოს, როგორ მუშაობს აგენტების evaluation და იაფი RL პრაქტიკაში."
-    },
-    {
-      "event_id": "evt-agentic-geometric-perception-code-generation",
-      "title": "Agentic Geometric Perception: კოდის გენერატორი აგენტების მიერ 3D ამოცანების ამოხსნა",
-      "category": "AI Research / Agent Architecture",
-      "primary_url": "https://arxiv.org/abs/2612.06322",
-      "supporting_urls": [],
-      "importance": 7,
-      "relevance": 8,
-      "actionability": 7,
-      "source_quality": 8,
-      "confidence": 85,
-      "tldr": "Coding agent-ებმა მიაღწიეს 5.8x სიზუსტეს 3D Perception-ში ინსტრუმენტების დინამიური Python კოდით გაერთიანებით.",
-      "what_happened": "მკვლევარებმა გამოიყენეს coding agent-ი, რომელიც test-time-ზე წერს კოდს არსებული visual tool-ების შესაკავშირებლად.",
-      "what_changed": "ფიქსირებული ML მოდელის ინფერენსიდან -> აგენტის მიერ დინამიურად გენერირებულ Python პროგრამის გაშვებაზე გადასვლა.",
-      "why_it_matters": "აჩვენებს, რომ კოდის გენერაცია (Code-as-Reasoning) არის ყველაზე ძლიერი ინსტრუმენტი აგენტური არქიტექტურისთვის.",
-      "key_takeaways": [
-        "5.8x სიზუსტის ზრდა 15/16 ბენჩმარკში დამატებითი training-ის გარეშე",
-        "Test-time computation გამოიყენება საუკეთესო ალგორითმული გზის საპოვნელად",
-        "კოდით ინსტრუმენტების კომპოზიცია უკეთესია, ვიდრე JSON function calling"
-      ],
-      "technical_architecture": [
-        "Dynamic Code Generation Loop",
-        "Test-time search over execution graph",
-        "Tool composition via standard Python APIs"
-      ],
-      "technical_details": [
-        "12 distinct 3D visual tasks evaluated",
-        "Up to 5.8x accuracy improvement",
-        "Zero task-specific fine-tuning required"
-      ],
-      "potential_impact": "შეცვლის ინჟინრული ამოცანების გადაჭრის მეთოდს კოდინგ აგენტების სასარგებლოდ.",
-      "action_type": "BUILD",
-      "action": "დაამატეთ უსაფრთხო Python exec() ინსტრუმენტი თქვენს აგენტში რთული მონაცემთა გარდაქმნის ამოცანების ლოკალურად შესასრულებლად.",
-      "evidence": [],
-      "factuality_level": "single_source",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "Off-the-shelf coding agent-ი ქმნის და აშვებს Python პროგრამებს 3D perception ინსტრუმენტების დასაკავშირებლად",
-        "16 benchmark-იდან 15-ში აგენტურმა მიდგომამ გადააჭარბა სპეციალიზებულ Deep Learning მოდელებს",
-        "სიზუსტის გაუმჯობესებამ მიაღწია 5.8x-მდე დამატებითი task-specific training-ის გარეშე"
-      ],
-      "interpretation": "რთულ დომენებში ფიქსირებული მოდელების წვრთნას სჯობნის dynamic code synthesis, სადაც აგენტი ინსტრუმენტებს კოდით აკავშირებს.",
-      "uncertainty": "ტესტირებისას იზრდება test-time compute და latency შესრულების დროს.",
-      "counter_argument": "Dynamic code execution მოითხოვს უსაფრთხო sandbox-ს, რადგან გენერირებული კოდი შეიძლება შეცდომებს შეიცავდეს.",
-      "strategic_assessment": "გამოიყენეთ Python code execution tool calling-ის დროს რთული გამოთვლების და მრავალეტაპიანი ლოგიკის შესასრულებლად.",
-      "time_horizon": "long-term",
-      "what_could_change": "ვიზუალური და ინჟინრული ამოცანები გადაწყდება არა ახალი მოდელების წვრთნით, არამედ აგენტების მიერ კოდის გენერაციით.",
-      "risks": [
-        "Unsafe code execution-ის საფრთხე",
-        "ხანგრძლივი latency კოდის გაშვებისას",
-        "API ხარჯები მრავალჯერადი iterate-ის გამო"
-      ],
-      "non_obvious_opportunity": "შექმენით Python REPL tool MCP სერვერისთვის, სადაც აგენტი თავად დაწერს მონაცემთა დამუშავების ფუნქციებს.",
-      "fit_assessment": "ამტკიცებს მომხმარებლის მიმდინარე გზას: Python code creation + Tool calling სჯობნის ფიქსირებულ პ롬პტინგს."
-    },
-    {
-      "event_id": "evt-anthropic-logic-bugs-agent-harness",
-      "title": "Anthropic კვლევა: მარტივი Agent Harness ჯობნის სირთულით გამოირჩეულ Fuzzing ინსტრუმენტებს კოდის ლოგიკური ხარვეზების პოვნაში",
-      "category": "AI Evaluation & საიმედოობა",
-      "primary_url": "https://www.anthropic.com/research/finding-logic-bugs",
-      "supporting_urls": [],
-      "importance": 9,
-      "relevance": 10,
-      "actionability": 9,
-      "source_quality": 10,
-      "confidence": 95,
-      "tldr": "Anthropic-ის კვლევით, მარტივი agentic code review (Claude Code) 11/21 logic bugs-ს პოულობს, ხოლო რთული fuzzing/symbolic execution მეთოდები მარცხდებიან.",
-      "what_happened": "Anthropic-მა შეაფასა LLM-ების უნარი იპოვონ logic bugs კოდში სადაც არ არსებობს ავტომატური bug oracles (როგორც sanitizers).",
-      "what_changed": "მანამდე: ითვლებოდა, რომ აგენტებს სჭირდებათ fuzzers და symbolic execution engine. ახლა: უბრალო agent harness ჯობნის რთულ tooling-ს.",
-      "why_it_matters": "შეგიძლია დაწერო მაღალი ეფექტურობის code audit agent უბრალო Python loop-ით და LLM API-ით, რთული ფრეიმვორკების გარეშე.",
-      "key_takeaways": [
-        "Logic bugs მოითხოვს program invariants-ის გამოყვანას, რასაც LLM კარგად აკეთებს",
-        "Simplicity beats complexity: სტანდარტული agent harness აჯობა რთულ hybrid მეთოდებს",
-        "Claude Code-მა იპოვა 11/21 ბაგი ნულოვანი მინიშნებით (zero hints)"
-      ],
-      "technical_architecture": [
-        "Standard Agentic Harness (Claude Code loop with tool call capabilities)",
-        "Zero-hint prompt pattern focus on implicit invariant inferencing"
-      ],
-      "technical_details": [
-        "Benchmark: 21 historical logic bugs across open-source codebases",
-        "Detection rate: 11/21 (52.3%) for simple agentic review",
-        "Target systems tested: Caliptra, macOS, eBPF, Rust compiler"
-      ],
-      "potential_impact": "ცვლის AI code review არქიტექტურას — უპირატესობა ენიჭება მარტივ reasoning loop-ებს და invariant checking-ს.",
-      "action_type": "BUILD",
-      "action": "დაწერე Python სკრიპტი, რომელიც GitHub Action-ში იღებს git diff-ს და ეძებს ლოგიკურ invariant დარღვევებს LLM API-ს მეშვეობით.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "Anthropic-მა შექმნა 21 ისტორიული ლოგიკური ხარვეზის (logic bug) ბენჩმარკი open-source კოდების ბაზებიდან",
-        "სტანდარტულმა agentic harness-მა (Claude Code) ხელახლა აღმოაჩინა 21-დან 11 logic bug ყოველგვარი მინიშნების გარეშე",
-        "უფრო რთულმა მეთოდებმა (fuzzing და symbolic execution ინტეგრაციით) ვერცერთი ბაგი ვერ აღმოაჩინეს იმავე პირობებში",
-        "Logic bug-ები არ იწვევენ crash-ს ან memory leak-ს, ამიტომ ტრადიციული sanitizer-ები მათ ვერ პოულობენ"
-      ],
-      "interpretation": "LLM აგენტების არქიტექტურაში სიმარტივე სჯობნის ზედმეტად ინჟინერირებულ (over-engineered) ინსტრუმენტებს. აგენტის უნარი გამოიყვანოს კოდის implicit invariants არის მთავარი ძალა.",
-      "uncertainty": "კვლევა ჩატარდა 21 სპეციფიკურ ბაგზე. რეალურ კოდში logic error detection-ის ღირებულება დამოკიდებულია LLM context-ის ხარისხზე.",
-      "counter_argument": "Fuzzing და symbolic execution კვლავ შეუცვლელია memory safety და crash analysis-ისთვის, სადაც LLM-ს ეშლება.",
-      "strategic_assessment": "ნუ ააგებ რთულ multi-agent harnesses logic evaluation-ისთვის. გამოიყენე მარტივი agent loop მკაფიო prompt invariant-ებით.",
-      "time_horizon": "long-term",
-      "what_could_change": "კოდის ავტომატური review გადავა crash-based scanning-იდან invariant reasoning agent-ებზე, რაც შეამცირებს logic vulnerabilities-ს.",
-      "risks": [
-        "LLM-ს შეიძლება გაეპაროს ხარვეზები, თუ კოდის სრული კონტექსტი არ არის მიწოდებული",
-        "False positives რაოდენობა იზრდება გაურკვეველი invariant-ების შემთხვევაში"
-      ],
-      "non_obvious_opportunity": "შეგიძლია შექმნა Telegram bot / GitHub Action agent, რომელიც pull request-ებზე ეძებს არაფორმალურ logic bugs-ს invariant prompts-ით.",
-      "fit_assessment": "პირდაპირ ემთხვევა შენს მიზანს: მარტივი Python agent loop + structured invariant testing გაძლევს სერიოზულ პორტფოლიოს პროექტს."
-    },
     {
       "event_id": "evt-amazon-ergo-open-weight-agent-model",
       "title": "Amazon Ergo: 1.1T MoE ღია მოდელი აგენტებისა და Software Engineering-ისთვის",
@@ -6825,6 +6603,234 @@
       ],
       "non_obvious_opportunity": "მცირე ბიზნესებისთვის 3-დონიანი მეხსიერების მქონე Telegram ERP აგენტის აგება, რომელიც SQLite-ში ინახავს ეპიზოდურ ისტორიას.",
       "fit_assessment": "გაძლევს მზა პრაქტიკულ არქიტექტურულ შაბლონს, თუ როგორ გადაიყვანო შენი პორტფოლიო toy demos-დან real business agents-ზე."
+    },
+    {
+      "event_id": "evt-openai-agents-sdk-sandbox-harness",
+      "title": "OpenAI Agents SDK v0.14.0: Local Sandbox Execution და SandboxAgent Harness",
+      "category": "აგენტის არქიტექტურა და წარმოება",
+      "primary_url": "https://openai.com/index/the-next-evolution-of-the-agents-sdk",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 10,
+      "actionability": 10,
+      "source_quality": 10,
+      "confidence": 98,
+      "tldr": "OpenAI-მ გამოაშვა Agents SDK v0.14.0 SandboxAgent და UnixLocalSandboxClient მხარდაჭერით ლოკალური უსაფრთხო execution-ისთვის.",
+      "what_happened": "OpenAI Agents SDK განახლდა v0.14.0 ვერსიამდე ლოკალური Sandbox Harness-ის და Manifest მართვის ფუნქციებით.",
+      "what_changed": "ადრინდელი unsafe local execution შეიცვალა იზოლირებული SandboxAgent და LocalDir Manifest არქიტექტურით.",
+      "why_it_matters": "შეგიძლია ააგო უსაფრთხო კოდის და ფაილების დამუშავების აგენტები შენს კომპიუტერზე უფასოდ.",
+      "key_takeaways": [
+        "SandboxAgent და UnixLocalSandboxClient ინტეგრაცია",
+        "Manifest დეკლარაციული ფაილური წვდომა",
+        "Model-native harness Codex და GPT-5.4-ისთვის"
+      ],
+      "technical_architecture": [
+        "SandboxAgent orchestrator harness",
+        "UnixLocalSandboxClient filesystem isolation",
+        "Manifest-driven context environment mapping"
+      ],
+      "technical_details": [
+        "pip install openai-agents>=0.14.0",
+        "Manifest entries LocalDir mapping",
+        "Runner.run async execution engine"
+      ],
+      "potential_impact": "გაამარტივებს უსაფრთხო ლოკალური coding და data analysis აგენტების შექმნას.",
+      "action_type": "BUILD",
+      "action": "დააინსტალირე openai-agents>=0.14.0 და ააგე SandboxAgent სკრიპტი, რომელიც ანალიზს უკეთებს ლოკალურ CSV/Markdown ფაილებს.",
+      "evidence": [],
+      "factuality_level": "corroborated",
+      "classification": [
+        "Real Technical Skill",
+        "Real Business Opportunity"
+      ],
+      "verified_facts": [
+        "Agents SDK v0.14.0 მოიცავს SandboxAgent, Manifest და LocalDir კომპონენტებს",
+        "UnixLocalSandboxClient უზრუნველყოფს ლოკალურ იზოლირებულ გარემოს ფაილური სისტემის მანიპულაციისთვის",
+        "Runner.run იღებს RunConfig-ს sandbox execution policy-ს განსაზღვრით"
+      ],
+      "interpretation": "OpenAI ამკვიდრებს Standalone Sandbox Harness სტანდარტს, სადაც აგენტს აქვს უსაფრთხო წვდომა ლოკალურ ფაილურ სისტემასთან და CLI ინსტრუმენტებთან.",
+      "uncertainty": "ლოკალური Unix sandbox არ უზრუნველყოფს სრულ OS-level virtualization isolation-ს Docker-ის გარეშე.",
+      "counter_argument": "მოდელზე მიბმული SDK-ები ზღუდავენ multi-provider არქიტექტურას Open-source მოდელებთან შედარებით.",
+      "strategic_assessment": "გამოიყენე Agents SDK v0.14.0 ლოკალური ფაილური აგენტების შესაქმნელად. Harness Engineering პრაქტიკა ამცირებს კოდის ბაგებს.",
+      "time_horizon": "short-term",
+      "what_could_change": "ტრადიციული Python სკრიპტები შეიცვლება Manifest-ზე დაფუძნებული SandboxAgent კონფიგურაციებით.",
+      "risks": [
+        "Local file system modification vulnerabilities",
+        "Dependency complexity Python packages-ში"
+      ],
+      "non_obvious_opportunity": "საკუთარი lightweight SQLite database agent-ის აგება Manifest LocalDir-ის გამოყენებით უსაფრთხო RAG/SQL დამუშავებისთვის.",
+      "fit_assessment": "ზუსტად შეესაბამება SQL-დან Agent loops-ზე გადასვლის ეტაპს უფასო ლოკალურ გარემოში."
+    },
+    {
+      "event_id": "evt-openai-responses-api-persistent-reasoning",
+      "title": "OpenAI Responses API: 24-საათიანი Persistent Reasoning და video_read_call ინსტრუმენტი",
+      "category": "აგენტების ინფრასტრუქტურა და MCP",
+      "primary_url": "https://simonwillison.net/tags/llm-release",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 10,
+      "actionability": 9,
+      "source_quality": 9,
+      "confidence": 92,
+      "tldr": "OpenAI Responses API-ს დაემატა 24-საათიანი persistent reasoning და ვიდეო ფრეიმების კლიენტური დამუშავება custom tools-ით.",
+      "what_happened": "Responses API-მ მიიღო 24-საათიანი persistent reasoning mode და client-side video_read_call tool ინტეგრაცია.",
+      "what_changed": "მოკლე synchronous API request-ები შეიცვალა მრავალსაათიანი ავტონომიური reasoning loops-ით State-ის შენარჩუნებით.",
+      "why_it_matters": "შესაძლებელია ხანგრძლივი ბიზნეს-პროცესების ავტომატიზაცია ცალკეული State Machine ინფრასტრუქტურის აგების გარეშე.",
+      "key_takeaways": [
+        "24-hour window persistent reasoning-ისთვის",
+        "Client-side video_read_call 2fps frame extraction-ით",
+        "3x throughput ზრდა API endpoints-ზე"
+      ],
+      "technical_architecture": [
+        "Responses API persistent reasoning protocol",
+        "Client-side execution pattern custom tools-ისთვის",
+        "Base64 encoded frame streaming protocol"
+      ],
+      "technical_details": [
+        "video_read_call requests 2fps 768x432 resolution",
+        "24 hour max context execution duration",
+        "3x limit increase GPT-6.3 Astra-ზე"
+      ],
+      "potential_impact": "შემცირდება custom state persistence-ის დაწერა agent framework-ებში ლოკალური და cloud workflows-ისთვის.",
+      "action_type": "BUILD",
+      "action": "დაწერე Python wrapper OpenAI Responses API-სთვის client-side tool handling-ით და Telegram status notification-ით.",
+      "evidence": [],
+      "factuality_level": "single_source",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "Responses API ამატებს 24-საათიან persistent reasoning რეჟიმს ხანგრძლივი tasks-ისთვის",
+        "video_read_call ინსტრუმენტი ითხოვს კლიენტის მხარეს 2fps 768x432 ფრეიმებს",
+        "GPT-6.3 Astra მოდელი იძლევა 3x მეტ usage limit-ს API-ში"
+      ],
+      "interpretation": "OpenAI გადადის ხანგრძლივი asynchronous agent execution-ის სტანდარტზე, სადაც მოდელი საათობით ინარჩუნებს reasoning state-ს API სესიის გაწყვეტის გარეშე.",
+      "uncertainty": "24-საათიანი persistent session-ების ტოკენური ხარჯი და API latency პიკურ დატვირთვაზე ჯერ უცნობია.",
+      "counter_argument": "ხანგრძლივი HTTP connections ან background webhook-ები ხშირად იწვევს timeout-ებს და ხარჯების კონტროლის დაკარგვას mcp infrastructure-ში.",
+      "strategic_assessment": "გამოიყენე asynchronous polling pattern აგენტების ხანგრძლივი tasks-ისთვის. პრაქტიკული უპირატესობაა რთული pipeline-ების გაშვება მრავალსაათიან რეჟიმში.",
+      "time_horizon": "mid-term",
+      "what_could_change": "მრავალეტაპიანი background process აგენტები ჩაანაცვლებენ ტრადიციულ Cron jobs და სკრიპტულ automation workflows.",
+      "risks": [
+        "High API cost გაწყვეტილი loops-ის დროს",
+        "Uncontrolled token consumption persistent context-ში"
+      ],
+      "non_obvious_opportunity": "ლოკალური Python CLI wrapper-ის აგება persistent reasoning API-სთვის, რომელიც Telegram bot-ს აწვდის შუალედურ სტატუსებს.",
+      "fit_assessment": "იდეალურად ერგება low-cost Telegram bot პროექტებს, სადაც ხანგრძლივი ამოცანების შესრულება ხდება ფონურ რეჟიმში."
+    },
+    {
+      "event_id": "evt-arxiv-language-centric-causal-world-models",
+      "title": "Strongly Language-Centric Causal World Models: ტექსტური Dense State Agent Memory-სთვის",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://arxiv.org/abs/2612.41447",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 7,
+      "source_quality": 8,
+      "confidence": 88,
+      "tldr": "arXiv კვლევამ დაამტკიცა, რომ ყოველ რამდენიმე ნაბიჯზე ტექსტური Dense State-ის გენერაცია მკვეთრად ზრდის აგენტების მეხსიერების სტაბილურობას.",
+      "what_happened": "მკვლევარებმა შექმნეს არქიტექტურა, სადაც LLM გენერირებს დეტალურ ტექსტურ მდგომარეობას (Dense State) იმიჯის/მოქმედების შემდეგ.",
+      "what_changed": "მხოლოდ raw step history-ს შენახვის ნაცვლად, აგენტი იყენებს სტრუქტურირებულ ენობრივ State-ს Drift-ის ასარიდებლად.",
+      "why_it_matters": "ეს პრინციპი გაძლევს საშუალებას ააგო long-running აგენტები, რომლებიც არ კარგავენ კონტექსტს 20+ ბიჯის შემდეგ.",
+      "key_takeaways": [
+        "Dense text state update pattern",
+        "Context Drift-ის შემცირება memory loops-ში",
+        "Interleaved language-action representation"
+      ],
+      "technical_architecture": [
+        "Interleaved text-action dynamic memory",
+        "Dense state summarizer module",
+        "Causal transition prediction pipeline"
+      ],
+      "technical_details": [
+        "arXiv:2612.41447 paper release",
+        "Fine-grained description every few frames",
+        "Improved rollout stability & long-horizon retention"
+      ],
+      "potential_impact": "გაუმჯობესდება long-running business agents-ის საიმედოობა და ევალუაციის მეტრიკები.",
+      "action_type": "LEARN",
+      "action": "გააანალიზე arXiv:2612.41447 ნაშრომი და დანერგე text state update ფუნქცია შენს Custom Agent Loop სკრიპტში.",
+      "evidence": [],
+      "factuality_level": "corroborated",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "arXiv:2612.41447 წარადგენს ენაზე ცენტრირებულ არქიტექტურას, სადაც LLM გენერირებს dense text state-ს ყოველ რამდენიმე ფრეიმში",
+        "ტექსტური Dense State მკვეთრად ამცირებს Context Drift-ს და ზრდის Rollout Stability-ს",
+        "კვლევამ აჩვენა მნიშვნელოვანი გაუმჯობესება long-horizon memory და causality ამოცანებში"
+      ],
+      "interpretation": "აგენტურ არქიტექტურაში ტექსტური structured summary (Dense State) უფრო ეფექტურია state drift-ის წინააღმდეგ, ვიდრე raw history ან pixel embeddings.",
+      "uncertainty": "კვლევა ფოკუსირებულია Video/World models-ზე, თუმცა პრინციპი პირდაპირ გადადის Software Agents-ის Memory Loop-ზე.",
+      "counter_argument": "ხშირი text state extraction ზრდის token count-ს და latency-ს მოკლე workflow-ებში.",
+      "strategic_assessment": "გამოიყენე Dense Text Summary Pattern შენს Agent Loops-ში. ყოველ 3-5 ბიჯზე State-ის ტექსტური რეკონსტრუქცია აჩერებს hallucination-ს.",
+      "time_horizon": "long-term",
+      "what_could_change": "State Management აგენტებში გადავა raw context append-იდან დინამიურ ტექსტურ state summarization-ზე.",
+      "risks": [
+        "Summarization information loss",
+        "Increased inference latency per loop step"
+      ],
+      "non_obvious_opportunity": "Python-ში lightweight State Manager-ის დაწერა, რომელიც agent execution loop-ის პარალელურად აახლებს JSON/Text state-ს.",
+      "fit_assessment": "ეხმარება Agent loops -> State -> Memory არქიტექტურული პატერნების ღრმად გაგებას."
+    },
+    {
+      "event_id": "evt-nvidia-nemotron-35-super-vl",
+      "title": "NVIDIA Nemotron 3.5 Super VL: ღია მულტიმოდალური მოდელი აგენტური Vision Workflow-ებისთვის",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://www.nvidia.com/en-us/ai-data-science/foundation-models/nemotron",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 8,
+      "actionability": 8,
+      "source_quality": 10,
+      "confidence": 95,
+      "tldr": "NVIDIA-მ წარადგინა Nemotron 3.5 Super VL ღია მულტიმოდალური მოდელი PDF, HTML და ჩარტების აგენტური ანალიზისთვის.",
+      "what_happened": "NVIDIA-მ Hugging Face-ზე გამოაქვეყნა Nemotron 3.5 Super VL ღია წონებით აგენტური workflow-ებისთვის.",
+      "what_changed": "ვიზუალური აგენტების შექმნა უკვე შესაძლებელია ღია ეფექტური MoE არქიტექტურის მოდელებით.",
+      "why_it_matters": "შეგიძლია ააგო ბიზნეს აგენტები, რომლებიც კითხულობენ დოკუმენტებს და ვებ-გვერდებს API ხარჯების გარეშე.",
+      "key_takeaways": [
+        "Open-weight multimodal architecture",
+        "PDF, HTML და Chart Extraction ოპტიმიზაცია",
+        "Hybrid MoE inference efficiency"
+      ],
+      "technical_architecture": [
+        "Hybrid Mixture-of-Experts (MoE) visual backbone",
+        "Unified Text-Vision representation space",
+        "RTX / Cloud deployment integration"
+      ],
+      "technical_details": [
+        "Hugging Face open weights release",
+        "Multimodal PDF/HTML table extraction",
+        "High throughput inference optimization"
+      ],
+      "potential_impact": "შემცირდება ბიზნეს აგენტების operational cost დოკუმენტების დამუშავებისას.",
+      "action_type": "TRY",
+      "action": "გამოცადე Nemotron 3.5 Super VL Hugging Face Space-ში PDF ინვოისების parsing-სა და Structured JSON extraction-ზე.",
+      "evidence": [],
+      "factuality_level": "corroborated",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "Nemotron 3.5 Super VL აერთიანებს ტექსტისა და ვიზუალურ გაგებას HTML, PDF და ჩარტებისთვის",
+        "მოდელები ხელმისაწვდომია Hugging Face-ზე ღია წონებით",
+        "ოპტიმიზებულია hybrid MoE არქიტექტურით მაღალი inference throughput-ისთვის"
+      ],
+      "interpretation": "NVIDIA ავითარებს open-weight multimodal სტანდარტს, რომელიც საშუალებას იძლევა Document/Web visual agent-ების უფასოდ გაშვებას local/cloud GPUs-ზე.",
+      "uncertainty": "ლოკალური VRAM მოთხოვნები Nemotron 3.5 Super VL-ის ეფექტური გაშვებისთვის შეზღუდულ აპარატურაზე.",
+      "counter_argument": "Proprietary Vision APIs (Gemini/GPT) ჯერ კიდევ ინარჩუნებენ უპირატესობას რთულ OCR და reasoning ამოცანებში.",
+      "strategic_assessment": "გამოიყენე Nemotron 3.5 Super VL Hugging Face / Inference API-ით PDF და UI automation აგენტების დასატესტად.",
+      "time_horizon": "mid-term",
+      "what_could_change": "Open-weight Vision-Language მოდელები ჩაანაცვლებენ ფასიან Vision API-ებს დოკუმენტების დამუშავების pipeline-ებში.",
+      "risks": [
+        "High GPU memory requirement local inference-ზე",
+        "Potential OCR latency overhead"
+      ],
+      "non_obvious_opportunity": "Telegram bot-ის შექმნა, რომელიც იღებს ინვოისის ფოტოს და Nemotron 3.5 Super VL-ით გენერირებს structured JSON SQL DB-ში შესატანად.",
+      "fit_assessment": "ეხმარება SQL -> LLM APIs -> Business Agents სწავლის პროცესს უფასო/ღია ინსტრუმენტებით."
     }
   ],
   "topics": {
@@ -6898,7 +6904,7 @@
     "AI Coding Tools / Agent Architecture": 2,
     "LLM API / Agent Frameworks": 1,
     "AI Research / LLM Infrastructure": 1,
-    "AI Research / Agent Architecture": 90,
+    "AI Research / Agent Architecture": 92,
     "AI Research / Agent Memory": 1,
     "AI Research / RAG & Embeddings": 1,
     "AI Evaluation / Agent Reliability": 1,
@@ -6932,7 +6938,7 @@
     "AI Research & Agent Optimization": 1,
     "AI Research & Agent Infrastructure": 1,
     "AI Coding Tools და Agent Architecture": 1,
-    "აგენტების ინფრასტრუქტურა და MCP": 48,
+    "აგენტების ინფრასტრუქტურა და MCP": 49,
     "აგენტების ინფრასტრუქტურა და უსაფრთხოება": 2,
     "": 1,
     "AI Research & RAG": 1,
@@ -6971,7 +6977,7 @@
     "აგენტის არქიტექტურა და საიმედოობა": 1,
     "Open Source AI & Model Architecture": 1,
     "აგენტის არქიტექტურა და ინფრასტრუქტურა": 2,
-    "აგენტის არქიტექტურა და წარმოება": 28,
+    "აგენტის არქიტექტურა და წარმოება": 29,
     "AI Research / Self-Improvement": 1,
     "აგენტების არქიტექტურა და ინფრასტრუქტურა": 1,
     "აგენტის არქიტექტურა და Open Source": 2,
@@ -6987,304 +6993,6 @@
     "კარიერა და Open Source": 1
   },
   "reports": [
-    {
-      "date": "2026-12-14",
-      "summary": "დღევანდელი ანალიზი ფოკუსირდება უფასო ინფრასტრუქტურაზე, ბიზნეს აგენტების არქიტექტურასა და საიმედოობაზე. awesome-free-ai-apis პროექტმა გამოაქვეყნა 89 პროვაიდერის უფასო API და failover router, ხოლო Amazon SES-მა დაამატა Autonomous Replies სერვერლეს აგენტებისთვის. პარალელურად, LEAF და camroll-agent ფრეიმვორკები იძლევიან მલ્ტი-აგენტური შეცდომების დიაგნოსტიკისა და იაფი იერარქიული მეხსიერების პრაქტიკულ არქიტექტურას.",
-      "events": [
-        {
-          "event_id": "evt-awesome-free-ai-apis-failover-router",
-          "title": "awesome-free-ai-apis: 89 დამოწმებული პროვაიდერი, 458 უფასო მოდელი და Python Failover Router",
-          "category": "აგენტების ინფრასტრუქტურა და MCP",
-          "primary_url": "https://github.com/RitOnchain/awesome-free-ai-apis",
-          "supporting_urls": [],
-          "importance": 9,
-          "relevance": 10,
-          "actionability": 10,
-          "source_quality": 8,
-          "confidence": 95,
-          "tldr": "გამოქვეყნდა 89 პროვაიდერის verified free AI API-ების კატალოგი და Python failover router-ი.",
-          "what_happened": "RitOnchain-მა გამოაქვეყნა 458 უფასო მოდელის მარშრუტი, Anthropic API-ის თავსებადი 10 პროვაიდერი და როტაციის სკრიპტი.",
-          "what_changed": "მხოლოდ ერთი API key-ის იმედზე ყოფნა -> ავტომატური failover 15 უფასო პროვაიდერს შორის.",
-          "why_it_matters": "საშუალებას გაძლევს ააგო პროდაქშენ-მზა აგენტები უფასოდ Google AI Studio-ს, Groq-ისა და OpenRouter-ის გაერთიანებით.",
-          "key_takeaways": [
-            "82 პროვაიდერი არ ითხოვს საკრედიტო ბარათს sign-up-ისთვის",
-            "10 პროვაიდერი მუშაობს Anthropic API SDK-სთან პირდაპირ",
-            "Python failover router ავტომატურად გადადის ახალ Key-ზე 429-ის დროს"
-          ],
-          "technical_architecture": [
-            "OpenAI/Anthropic compatible proxy layer",
-            "In-memory round-robin failover logic for rate-limit bypass"
-          ],
-          "technical_details": [
-            "Groq GPT-OSS 120B",
-            "Gemini 3.8 Flash free tier",
-            "Qwen3.8-27B routes",
-            "HTTP 429 catch logic"
-          ],
-          "potential_impact": "შემცირებული LLM API ხარჯები 100%-ით საწყის ეტაპზე აგენტების ტესტირებისას.",
-          "action_type": "BUILD",
-          "action": "გადმოწერე repo-ს Python failover სკრიპტი და ინტეგრირება გაუკეთე შენს Telegram agent loop-ს.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Technical Skill",
-            "Short-term Opportunity"
-          ],
-          "verified_facts": [
-            "89 დამოწმებული API პროვაიდერი და 458 უფასო მოდელის მარშრუტი",
-            "10 პროვაიდერს აქვს ოფიციალური Anthropic API თავსებადობა",
-            "მოყვება Python router-ის კოდი 429 rate limit-ების ავტომატური როტაციისთვის"
-          ],
-          "interpretation": "შესაძლებელია რთული multi-agent სისტემების გაშვება ნულოვანი საბიუჯეტო დანახარჯით API router-ის მეშვეობით.",
-          "uncertainty": "უფასო ენდპოინტების ლიმიტები და ხელმისაწვდომობა დროთა განმავლობაში იცვლება.",
-          "counter_argument": "უფასო API-ებს შეიძლება ჰქონდეთ არასტაბილური latency ან მონაცემთა კონფიდენციალურობის რისკები.",
-          "strategic_assessment": "გამოიყენე ეს კოლექცია და failover router-ის შაბლონი Python აგენტების უწყვეტი მუშაობის უზრუნველსაყოფად.",
-          "time_horizon": "short-term",
-          "what_could_change": "API-ების ხარჯი აღარ იქნება ბარიერი 16 წლის დეველოპერებისთვის რთული აგენტების ასაგებად.",
-          "risks": [
-            "429 rate limit გადაჭარბება",
-            "პროვაიდერების მიერ free tier-ის გაუქმება",
-            "მაღალი latency პიკურ საათებში"
-          ],
-          "non_obvious_opportunity": "საკუთარი open-source failover proxy server-ის აწყობა Anthropic API-ს პროტოკოლზე Telegram ბოტებისთვის.",
-          "fit_assessment": "იდეალურად ერგება საბიუჯეტო შეზღუდვებს, რადგან იძლევა უფასო მოდელების როტაციის მზა Python კოდს."
-        },
-        {
-          "event_id": "evt-amazon-ses-autonomous-replies-agent-channel",
-          "title": "Amazon SES Autonomous Replies: AI აგენტების ორმხრივი ინტეგრაცია Email არხებთან",
-          "category": "აგენტის არქიტექტურა და წარმოება",
-          "primary_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-autonomous-replies",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 10,
-          "confidence": 95,
-          "tldr": "Amazon SES-მა გამოაშვება Autonomous Replies, რაც აგენტებს ელფოსტის მიმოწერის ავტონომიურ მართვას უადვილებს.",
-          "what_happened": "AWS-მა დაამატა მზა ინფრასტრუქტურა ელფოსტის მიღების, კონტექსტის შენარჩუნებისა და Lambda აგენტებით პასუხის გაცემისთვის.",
-          "what_changed": "Email parse სკრიპტების ხელით წერა -> SES-ის მიერ მართული Conversation History და Lambda Agent Trigger.",
-          "why_it_matters": "შეგიძლია ააგო ბიზნეს აგენტი, რომელიც პასუხობს Email შეკითხვებს და ასრულებს დავალებებს ენდპოინტის მეშვეობით.",
-          "key_takeaways": [
-            "SES მართავს Message Threading-ს და ისტორიას ავტომატურად",
-            "Lambda ინტეგრაცია საშუალებას იძლევა ნებისმიერი Python agent logic-ის ჩართვის",
-            "მხარს უჭერს როგორც ტრანზაქციულ, ისე მომხმარებლის მიერ ინიცირებულ მიმოწერას"
-          ],
-          "technical_architecture": [
-            "SES Inbound Receiver -> Threading Store -> Lambda Event Source -> Bedrock/LLM Agent Loop",
-            "Decoupled asynchronous email event processing"
-          ],
-          "technical_details": [
-            "AWS Lambda integration",
-            "Message-ID thread tracking",
-            "SES Developer API hook"
-          ],
-          "potential_impact": "ბიზნეს პროცესების ავტომატიზაცია ელფოსტის არხზე მინიმალური სერვერული ხარჯით.",
-          "action_type": "LEARN",
-          "action": "შეისწავლე Python Lambda handler-ის სტრუქტურა Inbound Email Webhook-ების მისაღებად და პასუხის დასაგენერირებლად.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Real Business Opportunity",
-            "Real Technical Skill"
-          ],
-          "verified_facts": [
-            "Amazon SES-მა დაამატა Autonomous Replies ორმხრივი AI ელფოსტის კომუნიკაციისთვის",
-            "ავტომატურად მართავს email threading-ს, ისტორიას და მიღება-გაგზავნას",
-            "ინტეგრირდება AWS Lambda-სთან პერსონალური აგენტის ლოგიკისა და ინსტრუმენტებისთვის"
-          ],
-          "interpretation": "ელფოსტა ხდება ავტონომიური ბიზნეს აგენტების პირველადი ასინქრონული ინტერფეისი მომხმარებლებთან.",
-          "uncertainty": "AWS Lambda-სა და SES-ის გამოყენება ითხოვს AWS ანგარიშის მცირე ინფრასტრუქტურულ ცოდნას.",
-          "counter_argument": "მომხმარებელთა უმეტესობას ურჩევნია მყისიერი ჩატი (Telegram/WhatsApp) ნელ ელფოსტას.",
-          "strategic_assessment": "გამოიყენე SES + Lambda პატერნი ბიზნეს აგენტების შესაქმნელად, რომლებიც ჯავშნებსა და მხარდაჭერას ელფოსტით მართავენ.",
-          "time_horizon": "mid-term",
-          "what_could_change": "ტრადიციული support ticket სისტემები ჩანაცვლდება პირდაპირი ორმხრივი email agent loop-ებით.",
-          "risks": [
-            "Prompt injection ელფოსტის ტექსტიდან",
-            "უსასრულო ელფოსტის ციკლების რისკი",
-            "AWS free tier-ის გადაჭარბება"
-          ],
-          "non_obvious_opportunity": "ადგილობრივი მცირე ბიზნესებისთვის ავტომატური Email Booking Agent-ის შეთავაზება SES API webhook-ით.",
-          "fit_assessment": "გაძლევს რეალურ ბიზნეს არხს (Email), სადაც აგენტს შეუძლია რეალური ღირებულების შექმნა."
-        },
-        {
-          "event_id": "evt-camroll-agent-hierarchical-visual-memory",
-          "title": "camroll-agent: იერარქიული მეხსიერება და ტექსტიდან ვიზუალურ დონეზე ესკალაცია",
-          "category": "AI Research / Agent Architecture",
-          "primary_url": "https://arxiv.org/html/2612.15482",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 8,
-          "confidence": 90,
-          "tldr": "ახალმა კვლევამ აჩვენა, რომ იერარქიული ტექსტური მეხსიერება და ვიზუალურ ინსპექტირებაზე ესკალაცია უთანაბრდება Frontier მოდელებს.",
-          "what_happened": "მკვლევარებმა შექმნეს camroll-agent, რომელიც ჯერ ტექსტურ მეხსიერებას ამოწმებს და მხოლოდ საჭიროებისას უხმობს Vision API-ს.",
-          "what_changed": "ყოველ ნაბიჯზე მულტიმოდალური მოდელის გამოძახება -> იერარქიული ძებნა (Summary -> Caption -> Source Image).",
-          "why_it_matters": "ამცირებს ძვირი Multimodal API-ების გამოყენებას და ზოგავს ტოკენებს რთული ისტორიის მქონე აგენტებში.",
-          "key_takeaways": [
-            "ტექსტური მეხსიერება უზრუნველყოფს სწრაფ და იაფ პირველად ფილტრაციას",
-            "Modality-aware RL აპროგრამებს აგენტს, თუ როდის არის საჭირო დეტალური ინსპექტირება",
-            "Qwen3.8-27B 27B მოდელი აღწევს კომერციული ფლაგმანების დონეს სწორი პოლიტიკით"
-          ],
-          "technical_architecture": [
-            "Hierarchical Memory Index: Summary Index -> Textual Captions -> Raw Source Storage",
-            "Modality-aware GRPO Policy for Evidence Acquisition"
-          ],
-          "technical_details": [
-            "Qwen3.8-27B backbone",
-            "GRPO RL objective",
-            "167k dataset evaluation"
-          ],
-          "potential_impact": "ტოკენების ხარჯის მკვეთრი შემცირება მულტიმოდალურ აგენტურ სამუშაო ნაკადებში.",
-          "action_type": "LEARN",
-          "action": "წაიკითხე სტატიის 'Evidence-acquisition policy' სექცია და დანერგე ორდონიანი Text-to-Vision Tool Call ლოგიკა.",
-          "evidence": [],
-          "factuality_level": "corroborated",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "camroll-agent იყენებს იერარქიას: მოკლე რეზიუმე -> ტექსტური Caption -> ნედლი სურათის ინსპექტირება",
-            "შემოღებულია Modality-aware GRPO ობიექტივი ტექსტურ და ვიზუალურ მეხსიერებას შორის გადაწყვეტილების მისაღებად",
-            "Qwen3.8-27B ბაზაზე გაწვრთნილი ღია აგენტი გაუტოლდა Gemini 3.7 Flash-ს და GPT 5.6 Sol-ს"
-          ],
-          "interpretation": "ძვირადღირებული მულტიმოდალური მოდელების ნაცვლად ეფექტურია ჯერ ტექსტურ მეხსიერებაში ძებნა და მხოლოდ საჭიროებისას Visual Tool Call.",
-          "uncertainty": "კვლევა ფოკუსირებულია პირადი ფოტოების ისტორიაზე და სჭირდება ადაპტაცია დოკუმენტების RAG-ზე.",
-          "counter_argument": "დიდი კონტექსტის მქონე Frontier მოდელებს შეუძლიათ პირდაპირ მიიღონ ყველა სურათი იერარქიული ძებნის გარეშე.",
-          "strategic_assessment": "დაანერგე 'Escalation Policy' შენს RAG/Agent loops-ში ტოკენების ხარჯის 80%-ით შესამცირებლად.",
-          "time_horizon": "mid-term",
-          "what_could_change": "აგენტების მეხსიერება გახდება მრავალფენიანი, სადაც ძვირი ინსტრუმენტები გამოიძახება მხოლოდ დაბალი Confidence-ის დროს.",
-          "risks": [
-            "არასაკმარისი Text Caption-ის გამო მცდარი გადაწყვეტილება",
-            "მრავალფენიანი ინდექსირების სირთულე"
-          ],
-          "non_obvious_opportunity": "ტექსტური SQLite/Vector index + იაფი Vision LLM Tooling პატერნის გამოყენება ადგილობრივი RAG აგენტებისთვის.",
-          "fit_assessment": "გასწავლის იაფი აგენტური მეხსიერების არქიტექტურას, რაც კრიტიკულია მცირე ბიუჯეტით მუშაობისას."
-        },
-        {
-          "event_id": "evt-runlayer-mcp-gateway-security-architecture",
-          "title": "Agent Security Gateways: MCP ინსტრუმენტების უსაფრთხოება, იდენტობა და Policy-as-Code",
-          "category": "აგენტის არქიტექტურა და უსაფრთხოება",
-          "primary_url": "https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman",
-          "supporting_urls": [
-            "https://venturebeat.com/infrastructure/ai-needs-an-architecture-that-keeps-its-options-open"
-          ],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 7,
-          "confidence": 90,
-          "tldr": "Agent Security Gateway-ები ხდება სტანდარტი MCP tool-ების წვდომის შეზღუდვისა და იდენტობის მართვისთვის.",
-          "what_happened": "Runlayer-ის $90M რაუნდმა და ინდუსტრიულმა ანალიზმა დაადასტურა Gateway-ების საჭიროება MCP ეკოსისტემაში.",
-          "what_changed": "პირდაპირი LLM -> Tool Call წვდომა -> Gateway-ის მიერ კონტროლირებადი RBAC და Policy-as-Code.",
-          "why_it_matters": "ბიზნეს აგენტს არ უნდა ჰქონდეს პირდაპირი წვდომა ბაზასთან Write უფლებით Gateway ვალიდაციის გარეშე.",
-          "key_takeaways": [
-            "MCP Gateway აცალკევებს LLM API-ს და რეალურ ინსტრუმენტებს",
-            "Role-Based Access Control (RBAC) ზღუდავს აგენტის მავნე ან შეცდომით მოქმედებებს",
-            "შესაძლებელია მოდელების ჩანაცვლება Gateway-ს მიღმა აპლიკაციის კოდის შეცვლის გარეშე"
-          ],
-          "technical_architecture": [
-            "Client App -> Agent Gateway (RBAC / Policy Engine) -> MCP Server / Database",
-            "Decoupled Identity and Tool Execution Boundaries"
-          ],
-          "technical_details": [
-            "MCP protocol 18k connectors",
-            "Policy-as-code validation",
-            "API Key proxy replacement"
-          ],
-          "potential_impact": "უსაფრთხო ბიზნეს აგენტების არქიტექტურის შექმნის შესაძლებლობა.",
-          "action_type": "BUILD",
-          "action": "დაწერე მარტივი Python decorator შენი MCP tool function-ისთვის, რომელიც ამოწმებს წვდომის უფლებებს (Read-Only enforcement).",
-          "evidence": [],
-          "factuality_level": "corroborated",
-          "classification": [
-            "Real Business Opportunity",
-            "Real Technical Skill"
-          ],
-          "verified_facts": [
-            "Runlayer-მა მოიზიდა $90M ინვესტიცია MCP-ზე დაფუძნებული აგენტების უსაფრთხოებისა და Governance-ისთვის",
-            "Agent Gateway პატერნი აცალკევებს აპლიკაციის ენდპოინტს მოდელისგან და მართავს Tool Permissions-ს",
-            "უზრუნველყოფს RBAC-ს, Rate Limit-ებს და Read-Only შეზღუდვებს MCP სერვერების დონეზე"
-          ],
-          "interpretation": "ბიზნეს აგენტების წარმოებაში გაშვების მთავარი ბარიერი უსაფრთხოებაა; Gateway Middleware აუცილებელი კომპონენტი ხდება.",
-          "uncertainty": "კომერციული პლატფორმები (Runlayer, Transcend) ძვირია, თუმცა პატერნის რეალიზება შესაძლებელია ღია კოდით.",
-          "counter_argument": "მცირე პროექტებისთვის Gateway ფენა ამატებს ზედმეტ არქიტექტურულ სირთულესა და Latency-ს.",
-          "strategic_assessment": "ააგე მცირე Python Proxy Middleware შენს MCP სერვერებსა და LLM-ს შორის Tool-ების ავტორიზაციის შემოწმებისთვის.",
-          "time_horizon": "mid-term",
-          "what_could_change": "ყველა ბიზნეს MCP სერვერს დასჭირდება იდენტობისა და წვდომის მართვა (IAM for Agents).",
-          "risks": [
-            "Gateway Latency-ის ზრდა",
-            "არასწორად კონფიგურირებული RBAC წესები"
-          ],
-          "non_obvious_opportunity": "Open-source lightweight MCP Gateway Middleware-ის შექმნა FastAPI-ზე, რომელიც ამოწმებს Tool Call API keys-ს.",
-          "fit_assessment": "გასწავლის ბიზნეს აგენტების უსაფრთხოების პრინციპებს, რაც აუცილებელია რეალურ კლიენტებთან მუშაობისას."
-        },
-        {
-          "event_id": "evt-leaf-multi-agent-failure-attribution",
-          "title": "LEAF: მულტი-აგენტურ სისტემებში შეცდომების დიაგნოსტიკისა და მიზეზის დადგენის ფრეიმვორკი",
-          "category": "AI Evaluation & საიმედოობა",
-          "primary_url": "https://arxiv.org/html/2612.12514v1",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 7,
-          "source_quality": 8,
-          "confidence": 88,
-          "tldr": "LEAF ფრეიმვორკი საშუალებას იძლევა ზუსტად დადგინდეს, თუ რომელმა აგენტმა და ნაბიჯმა გამოიწვია შეცდომა მულტი-აგენტურ ჯაჭვში.",
-          "what_happened": "Fudan University-ს მკვლევარებმა წარადგინეს LEAF, რომელიც ევოლუციური ანალიზით პოულობს Root Cause-ს multi-agent სისტემებში.",
-          "what_changed": "შეცდომის ძებნა მთლიან prompt-ებში -> კონკრეტული აგენტისა და Step-ის ავტომატური Failure Attribution.",
-          "why_it_matters": "როცა აშენებ 2-ზე მეტი აგენტისგან შემდგარ სისტემას, LEAF-ის მიდგომა გეხმარება გაიგო საიდან გავრცელდა შეცდომა.",
-          "key_takeaways": [
-            "შეცდომები ვრცელდება აგენტებს შორის, რაც ართულებს მიზეზის პოვნას",
-            "LEAF ადარებს საწყის ვარაუდს ექსპერიმენტულ Trace მონაცემებს",
-            "აღწევს ზუსტ Step-level ატრიბუციას TraceElephant ბენჩმარკზე"
-          ],
-          "technical_architecture": [
-            "Trace Logging -> Initial Analysis -> Evidence Review -> Attribution Generalization Engine",
-            "Evolving Analysis Comparison Pipeline"
-          ],
-          "technical_details": [
-            "TraceElephant benchmark",
-            "Who&When dataset",
-            "1.54-7.27 pp accuracy lift",
-            "Experiential Learning"
-          ],
-          "potential_impact": "მულტი-აგენტური სისტემების საიმედოობისა და დებაგინგის სიჩქარის ზრდა.",
-          "action_type": "LEARN",
-          "action": "გადახედე LEAF-ის GitHub რეპოზიტორიას (hu89h/LEAF) და შეისწავლე Multi-Agent Trace Log-ის ფორმატი.",
-          "evidence": [],
-          "factuality_level": "single_source",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "LEAF აანალიზებს მულტი-აგენტურ ტრასებს შეცდომის გამომწვევი კონკრეტული აგენტისა და ნაბიჯის დასადგენად",
-            "სწავლობს რეუზაბელურ attribution გამოცდილებას საწყისი და გადამოწმებული ანალიზების შედარებით",
-            "გადააჭარბა არსებულ საბაზისო მეთოდებს 1.54–7.27 პროცენტული პუნქტით TraceElephant ბენჩმარკზე"
-          ],
-          "interpretation": "მულტი-აგენტური ჯაჭვების გამართვისთვის საჭიროა არა უბრალოდ საბოლოო შედეგის ევალუაცია, არამედ Step-level Execution Diffing.",
-          "uncertainty": "ფრეიმვორკი მოითხოვს აგენტების შესრულების დეტალური Trace ჟურნალების შენახვას.",
-          "counter_argument": "მარტივი Single-agent არქიტექტურა ხშირად სჯობნის Multi-agent სისტემებს დებაგინგის სიმარტივით.",
-          "strategic_assessment": "გამოიყენე LEAF-ის პრინციპები შენს LangGraph/Python აგენტებში Execution Failure Tracer-ის დასაწერად.",
-          "time_horizon": "long-term",
-          "what_could_change": "ავტონომიური აგენტების დებაგინგი გახდება ავტომატიზებული, სადაც Meta-Agent აფასებს Sub-Agent-ების შეცდომებს.",
-          "risks": [
-            "Trace მონაცემთა დიდი მოცულობა",
-            "Meta-analysis LLM-ის დამატებითი API ხარჯი"
-          ],
-          "non_obvious_opportunity": "საკუთარი open-source Python logging wrapper-ის შექმნა, რომელიც აფიქსირებს თუ რომელმა Tool Call-მა გააფუჭა State.",
-          "fit_assessment": "მოგცემს სიღრმისეულ ცოდნას აგენტების დებაგინგსა და საიმედოობაში, რაც განმასხვავებელი უნარია."
-        }
-      ],
-      "trends": [
-        "უფასო და Open-Source AI API-ების Failover არქიტექტურების პოპულარიზაცია ტოკენების ბიუჯეტის ოპტიმიზაციისთვის",
-        "ორმხრივი ასინქრონული არხების (Email/SES, Telegram) ქცევა ბიზნეს აგენტების ძირითად ინტერფეისად",
-        "იერარქიული მეხსიერება და იაფ ტექსტურ მონაცემებზე პირველადი ძებნა ძვირი Multimodal Tool Call-ების წინ",
-        "MCP Gateway და Policy-as-Code არქიტექტურა აგენტების იდენტობისა და წვდომების სამართავად"
-      ]
-    },
     {
       "date": "2026-12-15",
       "summary": "დღევანდელი ანალიზი ფოკუსირდება აგენტების ინფრასტრუქტურის რეალურ ბოთლისყელებზე, დისტრიბუციის ახალ ARD სტანდარტზე და ლოკალური Serving-ის ოპტიმიზაციაზე. Anthropic-ის კვლევა ადასტურებს, რომ აგენტების შეფერხების 90% მონაცემთა წვდომასა და ინფრასტრუქტურაზე მოდის. Google-მა და პარტნიორებმა ARD და AI Catalog პროტოკოლები წარადგინეს, ხოლო KV-Cheese არქიტექტურა Long-Horizon აგენტების ტოკენების ხარჯს 60%-ით ამცირებს.",
@@ -10879,14 +10587,254 @@
         "Open-Weight Reasoning Accessibility: SOTA CoT მოდელები (gpt-oss-20b) ხელმისაწვდომი ხდება ლოკალურ 16GB ტექნიკაზე Apache 2.0-ით",
         "Layered Enterprise Architecture: აგენტების არქიტექტურა იყოფა Identity, 3-tier Memory და MCP Tool შრეებად"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "summary": "OpenAI-მ Responses API-ში 24-საათიანი Persistent Reasoning რეჟიმი და Agents SDK v0.14.0 SandboxHarness წარადგინა. NVIDIA Nemotron 3.5 Super VL სთავაზობს ღია მულტიმოდალურ არქიტექტურას დოკუმენტებისა და ვებ-აგენტებისთვის. arXiv-ის ახალი კვლევა ადასტურებს, რომ ტექსტზე დაფუძნებული Dense State ინტეგრაცია მკვეთრად ამცირებს აგენტების Drift-ს long-horizon ამოცანებში.",
+      "events": [
+        {
+          "event_id": "evt-openai-agents-sdk-sandbox-harness",
+          "title": "OpenAI Agents SDK v0.14.0: Local Sandbox Execution და SandboxAgent Harness",
+          "category": "აგენტის არქიტექტურა და წარმოება",
+          "primary_url": "https://openai.com/index/the-next-evolution-of-the-agents-sdk",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 10,
+          "actionability": 10,
+          "source_quality": 10,
+          "confidence": 98,
+          "tldr": "OpenAI-მ გამოაშვა Agents SDK v0.14.0 SandboxAgent და UnixLocalSandboxClient მხარდაჭერით ლოკალური უსაფრთხო execution-ისთვის.",
+          "what_happened": "OpenAI Agents SDK განახლდა v0.14.0 ვერსიამდე ლოკალური Sandbox Harness-ის და Manifest მართვის ფუნქციებით.",
+          "what_changed": "ადრინდელი unsafe local execution შეიცვალა იზოლირებული SandboxAgent და LocalDir Manifest არქიტექტურით.",
+          "why_it_matters": "შეგიძლია ააგო უსაფრთხო კოდის და ფაილების დამუშავების აგენტები შენს კომპიუტერზე უფასოდ.",
+          "key_takeaways": [
+            "SandboxAgent და UnixLocalSandboxClient ინტეგრაცია",
+            "Manifest დეკლარაციული ფაილური წვდომა",
+            "Model-native harness Codex და GPT-5.4-ისთვის"
+          ],
+          "technical_architecture": [
+            "SandboxAgent orchestrator harness",
+            "UnixLocalSandboxClient filesystem isolation",
+            "Manifest-driven context environment mapping"
+          ],
+          "technical_details": [
+            "pip install openai-agents>=0.14.0",
+            "Manifest entries LocalDir mapping",
+            "Runner.run async execution engine"
+          ],
+          "potential_impact": "გაამარტივებს უსაფრთხო ლოკალური coding და data analysis აგენტების შექმნას.",
+          "action_type": "BUILD",
+          "action": "დააინსტალირე openai-agents>=0.14.0 და ააგე SandboxAgent სკრიპტი, რომელიც ანალიზს უკეთებს ლოკალურ CSV/Markdown ფაილებს.",
+          "evidence": [],
+          "factuality_level": "corroborated",
+          "classification": [
+            "Real Technical Skill",
+            "Real Business Opportunity"
+          ],
+          "verified_facts": [
+            "Agents SDK v0.14.0 მოიცავს SandboxAgent, Manifest და LocalDir კომპონენტებს",
+            "UnixLocalSandboxClient უზრუნველყოფს ლოკალურ იზოლირებულ გარემოს ფაილური სისტემის მანიპულაციისთვის",
+            "Runner.run იღებს RunConfig-ს sandbox execution policy-ს განსაზღვრით"
+          ],
+          "interpretation": "OpenAI ამკვიდრებს Standalone Sandbox Harness სტანდარტს, სადაც აგენტს აქვს უსაფრთხო წვდომა ლოკალურ ფაილურ სისტემასთან და CLI ინსტრუმენტებთან.",
+          "uncertainty": "ლოკალური Unix sandbox არ უზრუნველყოფს სრულ OS-level virtualization isolation-ს Docker-ის გარეშე.",
+          "counter_argument": "მოდელზე მიბმული SDK-ები ზღუდავენ multi-provider არქიტექტურას Open-source მოდელებთან შედარებით.",
+          "strategic_assessment": "გამოიყენე Agents SDK v0.14.0 ლოკალური ფაილური აგენტების შესაქმნელად. Harness Engineering პრაქტიკა ამცირებს კოდის ბაგებს.",
+          "time_horizon": "short-term",
+          "what_could_change": "ტრადიციული Python სკრიპტები შეიცვლება Manifest-ზე დაფუძნებული SandboxAgent კონფიგურაციებით.",
+          "risks": [
+            "Local file system modification vulnerabilities",
+            "Dependency complexity Python packages-ში"
+          ],
+          "non_obvious_opportunity": "საკუთარი lightweight SQLite database agent-ის აგება Manifest LocalDir-ის გამოყენებით უსაფრთხო RAG/SQL დამუშავებისთვის.",
+          "fit_assessment": "ზუსტად შეესაბამება SQL-დან Agent loops-ზე გადასვლის ეტაპს უფასო ლოკალურ გარემოში."
+        },
+        {
+          "event_id": "evt-openai-responses-api-persistent-reasoning",
+          "title": "OpenAI Responses API: 24-საათიანი Persistent Reasoning და video_read_call ინსტრუმენტი",
+          "category": "აგენტების ინფრასტრუქტურა და MCP",
+          "primary_url": "https://simonwillison.net/tags/llm-release",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 10,
+          "actionability": 9,
+          "source_quality": 9,
+          "confidence": 92,
+          "tldr": "OpenAI Responses API-ს დაემატა 24-საათიანი persistent reasoning და ვიდეო ფრეიმების კლიენტური დამუშავება custom tools-ით.",
+          "what_happened": "Responses API-მ მიიღო 24-საათიანი persistent reasoning mode და client-side video_read_call tool ინტეგრაცია.",
+          "what_changed": "მოკლე synchronous API request-ები შეიცვალა მრავალსაათიანი ავტონომიური reasoning loops-ით State-ის შენარჩუნებით.",
+          "why_it_matters": "შესაძლებელია ხანგრძლივი ბიზნეს-პროცესების ავტომატიზაცია ცალკეული State Machine ინფრასტრუქტურის აგების გარეშე.",
+          "key_takeaways": [
+            "24-hour window persistent reasoning-ისთვის",
+            "Client-side video_read_call 2fps frame extraction-ით",
+            "3x throughput ზრდა API endpoints-ზე"
+          ],
+          "technical_architecture": [
+            "Responses API persistent reasoning protocol",
+            "Client-side execution pattern custom tools-ისთვის",
+            "Base64 encoded frame streaming protocol"
+          ],
+          "technical_details": [
+            "video_read_call requests 2fps 768x432 resolution",
+            "24 hour max context execution duration",
+            "3x limit increase GPT-6.3 Astra-ზე"
+          ],
+          "potential_impact": "შემცირდება custom state persistence-ის დაწერა agent framework-ებში ლოკალური და cloud workflows-ისთვის.",
+          "action_type": "BUILD",
+          "action": "დაწერე Python wrapper OpenAI Responses API-სთვის client-side tool handling-ით და Telegram status notification-ით.",
+          "evidence": [],
+          "factuality_level": "single_source",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "Responses API ამატებს 24-საათიან persistent reasoning რეჟიმს ხანგრძლივი tasks-ისთვის",
+            "video_read_call ინსტრუმენტი ითხოვს კლიენტის მხარეს 2fps 768x432 ფრეიმებს",
+            "GPT-6.3 Astra მოდელი იძლევა 3x მეტ usage limit-ს API-ში"
+          ],
+          "interpretation": "OpenAI გადადის ხანგრძლივი asynchronous agent execution-ის სტანდარტზე, სადაც მოდელი საათობით ინარჩუნებს reasoning state-ს API სესიის გაწყვეტის გარეშე.",
+          "uncertainty": "24-საათიანი persistent session-ების ტოკენური ხარჯი და API latency პიკურ დატვირთვაზე ჯერ უცნობია.",
+          "counter_argument": "ხანგრძლივი HTTP connections ან background webhook-ები ხშირად იწვევს timeout-ებს და ხარჯების კონტროლის დაკარგვას mcp infrastructure-ში.",
+          "strategic_assessment": "გამოიყენე asynchronous polling pattern აგენტების ხანგრძლივი tasks-ისთვის. პრაქტიკული უპირატესობაა რთული pipeline-ების გაშვება მრავალსაათიან რეჟიმში.",
+          "time_horizon": "mid-term",
+          "what_could_change": "მრავალეტაპიანი background process აგენტები ჩაანაცვლებენ ტრადიციულ Cron jobs და სკრიპტულ automation workflows.",
+          "risks": [
+            "High API cost გაწყვეტილი loops-ის დროს",
+            "Uncontrolled token consumption persistent context-ში"
+          ],
+          "non_obvious_opportunity": "ლოკალური Python CLI wrapper-ის აგება persistent reasoning API-სთვის, რომელიც Telegram bot-ს აწვდის შუალედურ სტატუსებს.",
+          "fit_assessment": "იდეალურად ერგება low-cost Telegram bot პროექტებს, სადაც ხანგრძლივი ამოცანების შესრულება ხდება ფონურ რეჟიმში."
+        },
+        {
+          "event_id": "evt-arxiv-language-centric-causal-world-models",
+          "title": "Strongly Language-Centric Causal World Models: ტექსტური Dense State Agent Memory-სთვის",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://arxiv.org/abs/2612.41447",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 7,
+          "source_quality": 8,
+          "confidence": 88,
+          "tldr": "arXiv კვლევამ დაამტკიცა, რომ ყოველ რამდენიმე ნაბიჯზე ტექსტური Dense State-ის გენერაცია მკვეთრად ზრდის აგენტების მეხსიერების სტაბილურობას.",
+          "what_happened": "მკვლევარებმა შექმნეს არქიტექტურა, სადაც LLM გენერირებს დეტალურ ტექსტურ მდგომარეობას (Dense State) იმიჯის/მოქმედების შემდეგ.",
+          "what_changed": "მხოლოდ raw step history-ს შენახვის ნაცვლად, აგენტი იყენებს სტრუქტურირებულ ენობრივ State-ს Drift-ის ასარიდებლად.",
+          "why_it_matters": "ეს პრინციპი გაძლევს საშუალებას ააგო long-running აგენტები, რომლებიც არ კარგავენ კონტექსტს 20+ ბიჯის შემდეგ.",
+          "key_takeaways": [
+            "Dense text state update pattern",
+            "Context Drift-ის შემცირება memory loops-ში",
+            "Interleaved language-action representation"
+          ],
+          "technical_architecture": [
+            "Interleaved text-action dynamic memory",
+            "Dense state summarizer module",
+            "Causal transition prediction pipeline"
+          ],
+          "technical_details": [
+            "arXiv:2612.41447 paper release",
+            "Fine-grained description every few frames",
+            "Improved rollout stability & long-horizon retention"
+          ],
+          "potential_impact": "გაუმჯობესდება long-running business agents-ის საიმედოობა და ევალუაციის მეტრიკები.",
+          "action_type": "LEARN",
+          "action": "გააანალიზე arXiv:2612.41447 ნაშრომი და დანერგე text state update ფუნქცია შენს Custom Agent Loop სკრიპტში.",
+          "evidence": [],
+          "factuality_level": "corroborated",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "arXiv:2612.41447 წარადგენს ენაზე ცენტრირებულ არქიტექტურას, სადაც LLM გენერირებს dense text state-ს ყოველ რამდენიმე ფრეიმში",
+            "ტექსტური Dense State მკვეთრად ამცირებს Context Drift-ს და ზრდის Rollout Stability-ს",
+            "კვლევამ აჩვენა მნიშვნელოვანი გაუმჯობესება long-horizon memory და causality ამოცანებში"
+          ],
+          "interpretation": "აგენტურ არქიტექტურაში ტექსტური structured summary (Dense State) უფრო ეფექტურია state drift-ის წინააღმდეგ, ვიდრე raw history ან pixel embeddings.",
+          "uncertainty": "კვლევა ფოკუსირებულია Video/World models-ზე, თუმცა პრინციპი პირდაპირ გადადის Software Agents-ის Memory Loop-ზე.",
+          "counter_argument": "ხშირი text state extraction ზრდის token count-ს და latency-ს მოკლე workflow-ებში.",
+          "strategic_assessment": "გამოიყენე Dense Text Summary Pattern შენს Agent Loops-ში. ყოველ 3-5 ბიჯზე State-ის ტექსტური რეკონსტრუქცია აჩერებს hallucination-ს.",
+          "time_horizon": "long-term",
+          "what_could_change": "State Management აგენტებში გადავა raw context append-იდან დინამიურ ტექსტურ state summarization-ზე.",
+          "risks": [
+            "Summarization information loss",
+            "Increased inference latency per loop step"
+          ],
+          "non_obvious_opportunity": "Python-ში lightweight State Manager-ის დაწერა, რომელიც agent execution loop-ის პარალელურად აახლებს JSON/Text state-ს.",
+          "fit_assessment": "ეხმარება Agent loops -> State -> Memory არქიტექტურული პატერნების ღრმად გაგებას."
+        },
+        {
+          "event_id": "evt-nvidia-nemotron-35-super-vl",
+          "title": "NVIDIA Nemotron 3.5 Super VL: ღია მულტიმოდალური მოდელი აგენტური Vision Workflow-ებისთვის",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://www.nvidia.com/en-us/ai-data-science/foundation-models/nemotron",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 8,
+          "actionability": 8,
+          "source_quality": 10,
+          "confidence": 95,
+          "tldr": "NVIDIA-მ წარადგინა Nemotron 3.5 Super VL ღია მულტიმოდალური მოდელი PDF, HTML და ჩარტების აგენტური ანალიზისთვის.",
+          "what_happened": "NVIDIA-მ Hugging Face-ზე გამოაქვეყნა Nemotron 3.5 Super VL ღია წონებით აგენტური workflow-ებისთვის.",
+          "what_changed": "ვიზუალური აგენტების შექმნა უკვე შესაძლებელია ღია ეფექტური MoE არქიტექტურის მოდელებით.",
+          "why_it_matters": "შეგიძლია ააგო ბიზნეს აგენტები, რომლებიც კითხულობენ დოკუმენტებს და ვებ-გვერდებს API ხარჯების გარეშე.",
+          "key_takeaways": [
+            "Open-weight multimodal architecture",
+            "PDF, HTML და Chart Extraction ოპტიმიზაცია",
+            "Hybrid MoE inference efficiency"
+          ],
+          "technical_architecture": [
+            "Hybrid Mixture-of-Experts (MoE) visual backbone",
+            "Unified Text-Vision representation space",
+            "RTX / Cloud deployment integration"
+          ],
+          "technical_details": [
+            "Hugging Face open weights release",
+            "Multimodal PDF/HTML table extraction",
+            "High throughput inference optimization"
+          ],
+          "potential_impact": "შემცირდება ბიზნეს აგენტების operational cost დოკუმენტების დამუშავებისას.",
+          "action_type": "TRY",
+          "action": "გამოცადე Nemotron 3.5 Super VL Hugging Face Space-ში PDF ინვოისების parsing-სა და Structured JSON extraction-ზე.",
+          "evidence": [],
+          "factuality_level": "corroborated",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "Nemotron 3.5 Super VL აერთიანებს ტექსტისა და ვიზუალურ გაგებას HTML, PDF და ჩარტებისთვის",
+            "მოდელები ხელმისაწვდომია Hugging Face-ზე ღია წონებით",
+            "ოპტიმიზებულია hybrid MoE არქიტექტურით მაღალი inference throughput-ისთვის"
+          ],
+          "interpretation": "NVIDIA ავითარებს open-weight multimodal სტანდარტს, რომელიც საშუალებას იძლევა Document/Web visual agent-ების უფასოდ გაშვებას local/cloud GPUs-ზე.",
+          "uncertainty": "ლოკალური VRAM მოთხოვნები Nemotron 3.5 Super VL-ის ეფექტური გაშვებისთვის შეზღუდულ აპარატურაზე.",
+          "counter_argument": "Proprietary Vision APIs (Gemini/GPT) ჯერ კიდევ ინარჩუნებენ უპირატესობას რთულ OCR და reasoning ამოცანებში.",
+          "strategic_assessment": "გამოიყენე Nemotron 3.5 Super VL Hugging Face / Inference API-ით PDF და UI automation აგენტების დასატესტად.",
+          "time_horizon": "mid-term",
+          "what_could_change": "Open-weight Vision-Language მოდელები ჩაანაცვლებენ ფასიან Vision API-ებს დოკუმენტების დამუშავების pipeline-ებში.",
+          "risks": [
+            "High GPU memory requirement local inference-ზე",
+            "Potential OCR latency overhead"
+          ],
+          "non_obvious_opportunity": "Telegram bot-ის შექმნა, რომელიც იღებს ინვოისის ფოტოს და Nemotron 3.5 Super VL-ით გენერირებს structured JSON SQL DB-ში შესატანად.",
+          "fit_assessment": "ეხმარება SQL -> LLM APIs -> Business Agents სწავლის პროცესს უფასო/ღია ინსტრუმენტებით."
+        }
+      ],
+      "trends": [
+        "Persistent reasoning and long-horizon execution as default LLM API capabilities",
+        "Model-native sandbox harnesses replacing raw code execution environments",
+        "Open-weight visual foundation models targeting specialized business document extraction",
+        "Dense text state summarization replacing raw token history in agent memory loops"
+      ]
     }
   ],
   "learning_queue": [
-    "OpenAI Agents API & Subagent orchestration pattern",
-    "AWS-style 3-Tier Agent Memory (Short, Episodic, Long-term) რეალიზაცია Python/SQLite-ში",
-    "gpt-oss-20b-ის ლოკალური გაშვება vLLM / Ollama-ში და MCP ინტეგრაცია"
+    "OpenAI Agents SDK v0.14.0 Sandbox interface და Manifest configuration",
+    "Responses API persistent reasoning workflows და async handling",
+    "Dense Text State Memory pattern long-running loops-ისთვის"
   ],
-  "last_run": "2026-12-26T16:01:51.294377+00:00",
+  "last_run": "2026-12-27T16:48:45.092205+00:00",
   "seen_dedup_keys": [
     "arxiv:2609.17708",
     "arxiv:2609.19128",
@@ -11104,12 +11052,13 @@
     "arxiv:2612.41450",
     "arxiv:2612.41435",
     "arxiv:2612.41291",
-    "arxiv:2612.41432"
+    "arxiv:2612.41432",
+    "arxiv:2612.41447"
   ],
   "last_report_files": {
-    "markdown": "data/reports/2026-12-26/report.md",
-    "json": "data/reports/2026-12-26/report.json",
-    "newsletter": "data/reports/2026-12-26/newsletter.md",
-    "social": "data/reports/2026-12-26/social_posts.txt"
+    "markdown": "data/reports/2026-12-27/report.md",
+    "json": "data/reports/2026-12-27/report.json",
+    "newsletter": "data/reports/2026-12-27/newsletter.md",
+    "social": "data/reports/2026-12-27/social_posts.txt"
   }
 }
