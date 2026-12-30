@@ -595,7 +595,13 @@
     "https://arxiv.org/abs/2612.45343",
     "http://openai.com/index/evaluating-chain-of-thought-monitorability",
     "https://arxiv.org/abs/2612.45380",
-    "https://aws.amazon.com/blogs/security/inside-the-new-architecture-behind-aws-continuum-for-penetration-testing"
+    "https://aws.amazon.com/blogs/security/inside-the-new-architecture-behind-aws-continuum-for-penetration-testing",
+    "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+    "https://aws.amazon.com/blogs/migration-and-modernization/from-legacy-to-agentic-how-modernization-accelerates-agentic-ai-outcomes",
+    "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room",
+    "https://huggingface.co/papers/2612.43893",
+    "https://github.com/topics/free-llm-apis",
+    "https://github.com/12britz/awesome-free-models"
   ],
   "seen_event_ids": [
     "evt-gpt6-astra-launch",
@@ -1102,235 +1108,13 @@
     "evt-arxiv-constant-share-rsi-stopping-rule",
     "evt-openai-cot-monitorability-research",
     "evt-arxiv-paca-eval-audit-small-models",
-    "evt-aws-continuum-pentest-agent-harness-shift"
+    "evt-aws-continuum-pentest-agent-harness-shift",
+    "evt-openai-gpt-6-2-astra-sol-release",
+    "evt-aws-agent-modernization-reuse-layer",
+    "evt-hyperclova-x-omni-harness-policy-control",
+    "evt-freelm-free-llm-apis-infrastructure"
   ],
   "events": [
-    {
-      "event_id": "evt-aws-strands-box-agentcore-isolation",
-      "title": "Strands Box და Bedrock AgentCore: აგენტების ფენოვანი იზოლაცია Gateway Credential Injection-ით",
-      "category": "აგენტის არქიტექტურა და უსაფრთხოება",
-      "primary_url": "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime",
-      "supporting_urls": [],
-      "importance": 9,
-      "relevance": 9,
-      "actionability": 9,
-      "source_quality": 10,
-      "confidence": 95,
-      "tldr": "AWS-მა წარადგინა Strands Box და AgentCore Gateway, სადაც აგენტის სენდბოქსში API Key-ები საერთოდ არ შედის და Proxy დონეზე იფარება.",
-      "what_happened": "Amazon-მა გამოაქვეყნა Strands Box და Dogwood policy language-ის ინტეგრაცია AgentCore CLI-სთან აგენტების იზოლაციისთვის.",
-      "what_changed": "მანამდე: აგენტი ფლობდა Tool API Key-ებს microVM-ში -> ახლა: Gateway ინექციას აკეთებს გარეთ, აგენტისგან ფარულად.",
-      "why_it_matters": "ეს არის რეალური Enterprise არქიტექტურული პატერნი, რომელიც აუცილებელია უსაფრთხო Production აგენტების შესაქმნელად.",
-      "key_takeaways": [
-        "Dogwood პოლიტიკა განსაზღვრავს აგენტების ნებადართულ ქმედებებს",
-        "AgentCore Gateway Secret-ებს ინახავს microVM-ის გარეთ",
-        "AgentCore CLI იძლევა ლოკალური სენდბოქსინგის საშუალებას"
-      ],
-      "technical_architecture": [
-        "MicroVM Layered Isolation",
-        "Dogwood Governance Policy Engine",
-        "Bedrock AgentCore Auth Gateway"
-      ],
-      "technical_details": [
-        "AgentCore CLI init project",
-        "Dogwood policy declaration",
-        "Credential proxy routing"
-      ],
-      "potential_impact": "გამორიცხავს Prompt Injection-ის დროს API Key-ების მოპარვის რისკს აგენტურ სისტემებში.",
-      "action_type": "APPLY",
-      "action": "დააპროექტეთ თქვენი Telegram ბოტის MCP Tool Proxy ისე, რომ LLM-ს არ ჰქონდეს წვდომა API Token-ებზე.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Long-Term Career Value"
-      ],
-      "verified_facts": [
-        "Strands Box использует Linux OS-level containment и язык Dogwood",
-        "AgentCore Gateway инжектирует API credentials вне microVM агента",
-        "AgentCore CLI позволяет тестить изоляцию локально перед деплоем"
-      ],
-      "interpretation": "აგენტებისთვის API Token-ების პირდაპირ მიწოდება უსაფრთხოების რისკია. Gateway-ზე Credential Injection-ის გადატანა აგენტს ართმევს Secret-ების მოპარვის ან გაჟონვის შესაძლებლობას.",
-      "uncertainty": "Dogwood პოლიტიკის ენის სწავლის მრუდი და ლოკალური ტესტირების თავსებადობა Docker-ის გარეთ.",
-      "counter_argument": "მცირე პროექტებისთვის ფენოვანი იზოლაცია და microVM ინფრასტრუქტურა ამატებს ზედმეტ complexity-ს.",
-      "strategic_assessment": "დანერგეთ Zero-Trust credential pattern თქვენს აგენტებში: LLM-ს არასოდეს გადასცეთ უმი API Key, გამოიყენეთ Proxy Gateway.",
-      "time_horizon": "mid-term",
-      "what_could_change": "Enterprise აგენტების უსაფრთხოების სტანდარტად იქცევა Gateway-based Auth, სადაც აგენტი ინსტრუმენტებს იძახებს Secret-ების ნახვის გარეშე.",
-      "risks": [
-        "AWS Bedrock-ზე მიჯაჭვულობა",
-        "ლოკალური სენდბოქსინგის რთული კონფიგურაცია"
-      ],
-      "non_obvious_opportunity": "შექმენით ღია lightweight Python Proxy, რომელიც MCP tool call-ებში API key-ების ინექციას აკეთებს локально.",
-      "fit_assessment": "იდეალურად ერგება უსაფრთხო ბიზნეს აგენტების დიზაინს უფასო/იაფი Open Source ინსტრუმენტებით."
-    },
-    {
-      "event_id": "evt-simonwillison-llm-cli-reasoning-endpoints",
-      "title": "LLM CLI 0.32+: Reasoning ტოკენების მხარდაჭერა და ნებისმიერი OpenAI-Compatible Endpoint-ის მართვა",
-      "category": "აგენტების ინფრასტრუქტურა და MCP",
-      "primary_url": "https://simonwillison.net/2026/Dec/7/llm",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 10,
-      "actionability": 10,
-      "source_quality": 9,
-      "confidence": 95,
-      "tldr": "Simon Willison-ის `llm` CLI-ს დაემატა Reasoning Token-ების გამოჩენა და ნებისმიერი OpenAI-compatible API-ს 1 ბრძანებით მიერთება.",
-      "what_happened": "გამოვიდა LLM CLI-ს ახალი შესაძლებლობები `llm openai endpoint` და Datasette ინტეგრაციით.",
-      "what_changed": "მანამდე: რთული Python სკრიპტები სხვადასხვა API-სთვის -> ახლა: ერთი CLI ინსტრუმენტი ნებისმიერ ლოკალურ/ღია მოდელზე.",
-      "why_it_matters": "ამცირებს აგენტებისა და LLM სკრიპტების წერის დროს Terminal-სა და GitHub Actions-ში.",
-      "key_takeaways": [
-        "Reasoning ტოკენები ხელმისაწვდომია stderr-სა და Python API-ში",
-        "llm openai endpoint აერთებს llama-server-ს ან მორგებულ API-ს",
-        "uvx llm საშუალებას იძლევა გაეშვას ინსტალაციის გარეშე"
-      ],
-      "technical_architecture": [
-        "CLI Utilities & Python Binding",
-        "OpenAI API Compatible Endpoint Connector",
-        "Datasette LLM Integration Plugin"
-      ],
-      "technical_details": [
-        "llm openai endpoint add",
-        "llm prompt --reasoning",
-        "llama-server Qwen integration"
-      ],
-      "potential_impact": "ამარტივებს ლოკალური მოდელების პროტოტიპირებას და Shell სკრიპტების ავტომატიზაციას.",
-      "action_type": "TRY",
-      "action": "დააყენეთ `llm` CLI და მიაერთეთ უფასო/ლოკალური OpenAI-compatible endpoint ტერმინალიდან.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Technical Skill",
-        "Short-term Opportunity"
-      ],
-      "verified_facts": [
-        "LLM CLI ინახავს და გამოსახავს Reasoning Token-ებს stderr-ზე და Python API-ში",
-        "llm openai endpoint ბრძანება ამატებს ნებისმიერ OpenAI-compatible API-ს 1 ხაზით",
-        "uvx-ით შესაძლებელია LLM CLI-ს გაშვება ინსტალაციის გარეშე"
-      ],
-      "interpretation": "Simon Willison-ის `llm` ინსტრუმენტი ხდება ყველაზე სწრაფი გზა ლოკალური (llama-server, Qwen) და დისტანციური LLM API-ების CLI ავტომატიზაციისთვის.",
-      "uncertainty": "ლოკალური მოდელების კვლავ მაღალი VRAM მოთხოვნა 35B+ მოდელებისთვის.",
-      "counter_argument": "GUI და VS Code Extension-ები ბევრი დეველოპერისთვის უფრო მოსახერხებელია, ვიდრე CLI pipeline-ები.",
-      "strategic_assessment": "გამოიყენეთ `llm` CLI თქვენს GitHub Actions და ლოკალურ სკრიპტებში იაფი/უფასო LLM API-ების გამოსაძახებლად.",
-      "time_horizon": "short-term",
-      "what_could_change": "CLI-based Agent Scaffolding გახდება სტანდარტი დეველოპერული ავტომატიზაციისთვის Python სკრიპტებში.",
-      "risks": [
-        "API Format-ის ცვლილებები მოდელის პროვაიდერებთან"
-      ],
-      "non_obvious_opportunity": "შექმენით GitHub Action, რომელიც `llm` CLI-ით ლოკალურად/უფასო API-ით ამოწმებს Pull Request-ების შინაარსს.",
-      "fit_assessment": "0 დოლარიანი ბიუჯეტისთვის საუკეთესო CLI ინსტრუმენტია ლოკალური და ღია LLM-ების ტესტირებისთვის."
-    },
-    {
-      "event_id": "evt-gsoc-age-restriction-portfolio-strategy",
-      "title": "Google Summer of Code (GSoC) 18+ შეზღუდვა და 16+ დეველოპერის პორტფოლიოს სტრატეგია",
-      "category": "კარიერა და Open Source",
-      "primary_url": "https://developers.google.com/open-source/gsoc/faq",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 10,
-      "actionability": 9,
-      "source_quality": 9,
-      "confidence": 100,
-      "tldr": "GSoC ოფიციალურად მოითხოვს 18+ ასაკს, რაც ნიშნავს რომ 16 წლის დეველოპერმა აქცენტი პირდაპირ Open Source PR-ებზე უნდა გადაიტანოს.",
-      "what_happened": "Google-ის ოფიციალურმა GSoC FAQ-მ დაადასტურა 18+ ასაკობრივი კრიტერიუმი მონაწილეებისთვის.",
-      "what_changed": "მანამდე: ილუზია GSoC-ში მონაწილეობაზე -> ახლა: ფოკუსირება დამოუკიდებელ Open Source Contribution-ზე.",
-      "why_it_matters": "ზოგავს დროს და მიმართავს ენერგიას 16+ ასაკისთვის ხელმისაწვდომ რეალურ პორტფოლიოს შენებაზე.",
-      "key_takeaways": [
-        "GSoC მოითხოვს მინიმუმ 18 წელს",
-        "Open Source Contribution ხელმისაწვდომია ნებისმიერ ასაკში",
-        "საჯარო GitHub PR-ები არის საუკეთესო კარიერული მტკიცებულება"
-      ],
-      "technical_architecture": [
-        "Open Source Software Maintenance",
-        "Public Repository Code Review Protocol"
-      ],
-      "technical_details": [
-        "Git flow & Pull Request creation",
-        "Community Discord/Slack onboarding",
-        "MCP Server PyPI publishing"
-      ],
-      "potential_impact": "ფოკუსის სწორი მართვა 16 წლის ასაკში მაღალი ღირებულების პორტფოლიოს ასაგებად.",
-      "action_type": "TRACK",
-      "action": "აირჩიეთ ერთი Open Source MCP/Agent ბიბლიოთეკა GitHub-ზე და შეიტანეთ 1 მცირე Bug Fix ან Doc PR.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Long-Term Career Value",
-        "Short-term Opportunity"
-      ],
-      "verified_facts": [
-        "GSoC-ში მონაწილეობისთვის სავალდებულო ასაკობრივი ზღვარია მინიმუმ 18 წელი",
-        "GSoC არ არის Google-ში დასაქმების ან სტაჟირების პირდაპირი პროგრამა",
-        "ორგანიზაციები ითხოვენ კომუნიკაციის დაწყებას PR-ის გახსნამდე"
-      ],
-      "interpretation": "16 წლის დეველოპერმა დრო არ უნდა დახარჯოს GSoC განაცხადებზე. სანაცვლოდ, პირდაპირი Open Source PR-ები და MCP Server-ების შექმნა უკეთესი პორტფოლიოა.",
-      "uncertainty": "არ არსებობს; ასაკობრივი წესი ოფიციალური და უტყუარია.",
-      "counter_argument": "GSoC-ის პროექტების იდეების სიის გადახედვა მაინც სასარგებლოა სასწავლო თემების შესარჩევად.",
-      "strategic_assessment": "ნუ ელოდებით 18 წელს: შექმენით საკუთარი Open Source MCP Server-ები და გააგზავნეთ Direct PR-ები პოპულარულ Repo-ებში.",
-      "time_horizon": "long-term",
-      "what_could_change": "ტრადიციული სტაჟირებები ჩანაცვლდება GitHub-ზე დადასტურებული Real Agent Code ჩანაწერებით.",
-      "risks": [
-        "არასწორ პროგრამებზე დროის დაკარგვა",
-        "პორტფოლიოს მტკიცებულებების ნაკლებობა"
-      ],
-      "non_obvious_opportunity": "შექმენით Open Source Agent Tool / MCP Server Python-ში და გამოაქვეყნეთ GitHub-ზე Public Proof-ად.",
-      "fit_assessment": "კრიტიკული სტრატეგიული ინფორმაციაა 16 წლის დეველოპერისთვის მცდარი მოლოდინების თავიდან ასაცილებლად."
-    },
-    {
-      "event_id": "evt-telia-domain-agent-architecture",
-      "title": "Telia-ს დომენური multi-agent არქიტექტურა: Bedrock AgentCore და 90%-იანი Support Reduction",
-      "category": "აგენტის არქიტექტურა და წარმოება",
-      "primary_url": "https://aws.amazon.com/blogs/machine-learning/how-telia-scales-team-owned-ai-agents-on-amazon-bedrock-agentcore",
-      "supporting_urls": [],
-      "importance": 8,
-      "relevance": 9,
-      "actionability": 8,
-      "source_quality": 10,
-      "confidence": 90,
-      "tldr": "Telia-მ დანერგა დომენური multi-agent სისტემა Orchestrator-ით, რამაც support-ის დანახარჯები 90%-ით შეამცირა.",
-      "what_happened": "Telia Play-მ ცენტრალიზებული აგენტის ნაცვლად შექმნა დომენური აგენტები Bedrock AgentCore-ზე Knowledge Graph-ის ინტეგრაციით.",
-      "what_changed": "მანამდე: ერთი მონოლითური აგენტი ყველა უფლებით -> ახლა: სპეციალიზებული დომენური აგენტები და Router Layer.",
-      "why_it_matters": "გაძლევთ მზა არქიტექტურულ შაბლონს რთული ბიზნეს პროცესების ავტომატიზაციისთვის.",
-      "key_takeaways": [
-        "მონოლითური აგენტი ფუჭდება Enterprise მასშტაბირებაზე",
-        "თითოეულ დომენურ აგენტს აქვს საკუთარი Trust Boundary",
-        "Knowledge Graph RAG ზრდის არქიტექტურულ პასუხების სიზუსტეს"
-      ],
-      "technical_architecture": [
-        "Multi-Agent Orchestrator Gateway",
-        "Domain-Specific Agent Nodes",
-        "Knowledge Graph Vector RAG"
-      ],
-      "technical_details": [
-        "Bedrock AgentCore SDK",
-        "Identity pass-through routing",
-        "Human-in-the-loop write approval"
-      ],
-      "potential_impact": "ზრდის აგენტების საიმედოობას და ამცირებს Hallucination-ს რთულ ბიზნეს დომენებში.",
-      "action_type": "BUILD",
-      "action": "ააგეთ ორ-აგენტიანი სისტემა: ერთი Router Agent და ერთი SQL/RAG Specialist Agent Python-ში.",
-      "evidence": [],
-      "factuality_level": "verified",
-      "classification": [
-        "Real Business Opportunity",
-        "Real Technical Skill"
-      ],
-      "verified_facts": [
-        "Enterprise AI PoC-ების 46% აღწევს Production-მდე (IDC 2026)",
-        "Telia-მ შექმნა Content Quality და Knowledge Graph დომენური აგენტები",
-        "მხარდაჭერის დანახარჯები შემცირდა 90%-ით, 3.3x ROI-ით"
-      ],
-      "interpretation": "ცენტრალიზებული მონოლითური აგენტი ვერ მასშტაბირდება. დომენზე ორიენტირებული მცირე აგენტები Orchestrator-ის ქვეშ უფრო საიმედოა.",
-      "uncertainty": "კონკრეტული Graph Database-ის არქიტექტურა და ორკესტრატორის დეტალური routing ლოგიკა ტექსტში შეზღუდულია.",
-      "counter_argument": "მცირე გუნდებისთვის Multi-Agent Orchestration ქმნის ზედმეტ Latency-ს და მოდელების გამოძახების ხარჯს.",
-      "strategic_assessment": "ნუ აგებთ მონოლითურ აგენტს. დაყავით სისტემა სპეციალიზებულ Router-Agent და Specialist-Agent სტრუქტურად.",
-      "time_horizon": "mid-term",
-      "what_could_change": "მონოლითური LLM Prompt-ები ჩანაცვლდება დომენური Micro-Agent-ებით და Routing layer-ით.",
-      "risks": [
-        "Orchestration Latency-ს ზრდა",
-        "Cross-agent state synchronization ხარვეზები"
-      ],
-      "non_obvious_opportunity": "შექმენით მცირე ბიზნესისთვის Router Agent Telegram-ში, რომელიც მოთხოვნას გადამისამართებს RAG ან SQL აგენტთან.",
-      "fit_assessment": "პრაქტიკული მაგალითია იმისა, თუ როგორ იგება რეალური ბიზნეს აგენტი Production-ისთვის."
-    },
     {
       "event_id": "evt-oscp-agent-rl-post-training",
       "title": "OSCP: აგენტების Reinforcement Learning-ის ოპტიმიზაცია Multi-Step State-Change პროგნოზირებით",
@@ -6867,6 +6651,234 @@
       ],
       "non_obvious_opportunity": "გამოიყენეთ Hypothesis-Driven Loop პატერნი თქვენს Python Code-Review Agent-ში: აიძულეთ აგენტი ჯერ დასვას ჰიპოთეზა ბაგზე და შემდეგ შეამოწმოს ის ტესტით.",
       "fit_assessment": "ფუნდამენტური გაკვეთილი Agent Architecture-ში 16 წლის ინჟინრისთვის: აჩვენებს, თუ როგორ მოვუმატოთ აგენტს +16% სიზუსტე მხოლოდ Harness-ის შეცვლით."
+    },
+    {
+      "event_id": "evt-openai-gpt-6-2-astra-sol-release",
+      "title": "OpenAI GPT-6.2 Astra და Sol: ახალი ბენჩმარკები და Prompt Caching ეკონომიკა",
+      "category": "AI Research / Agent Architecture",
+      "primary_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+      "supporting_urls": [],
+      "importance": 9,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 10,
+      "confidence": 95,
+      "tldr": "OpenAI-მ გამოაშვება GPT-6.2 Astra და Sol. Caching ინფრასტრუქტურა იძლევა საშუალებას Agentic Workflow-ები გაეშვას მკვეთრად შემცირებული API ხარჯებით.",
+      "what_happened": "OpenAI-მ გამოაქვეყნა GPT-6.2 Astra (frontier) და Sol (efficient) მოდელები გაუმჯობესებული Agentic, Coding და Science ბენჩმარკებით.",
+      "what_changed": "ძველი GPT-6 Astra -> GPT-6.2 Astra 60%-იანი Caching ფასდაკლებით ($0.40/1M) და გაზრდილი სიზუსტით long-horizon ამოცანებში.",
+      "why_it_matters": "დაბალი Input/Caching ფასი იძლევა საშუალებას ააგო რთული Agent Harness ძვირადღირებული API ბიუჯეტის გარეშე.",
+      "key_takeaways": [
+        "Astra-ს Cached Input ღირს $0.40 per 1M ტოკენზე",
+        "Sol აღწევს თითქმის Frontier დონის შედეგებს 5-ჯერ ნაკლებ ფასად",
+        "Agents' Last Exam ბენჩმარკში Astra პირველ ადგილზეა"
+      ],
+      "technical_architecture": [
+        "Input: $8/1M tokens, Cached Input: $0.40/1M tokens",
+        "Output: $40/1M tokens",
+        "Benchmarks: Agents' Last Exam, Terminal-Bench-Science 0.1, FrontierCode 2.0"
+      ],
+      "technical_details": [
+        "System prompt-ის გაგზავნა `cache_control: {type: 'ephemeral'}` პარამეტრით",
+        "Token optimization: ნაკლები Output token იგივე ამოცანის შესასრულებლად"
+      ],
+      "potential_impact": "მკვეთრად მცირდება AI აგენტების შენახვისა და გაშვების საექსპლუატაციო ხარჯები დეველოპერებისთვის.",
+      "action_type": "TRY",
+      "action": "გამოცადე GPT-6.2 Sol API შენს Telegram bot agent-ში Prompt Caching-ის ჩართვით და გაზომე ხარჯების შემცირება.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Short-term Opportunity"
+      ],
+      "verified_facts": [
+        "GPT-6.2 Astra-ს ფასი: $8 input, $0.40 cached input (60% ფასდაკლება), $40 output 1M ტოკენზე",
+        "Agents' Last Exam ბენჩმარკში Astra-მ 5.2 ქულით გადაასწრო GPT-6 Astra-ს და 5.5 ქულით Claude Fable…",
+        "GPT-6.2 Sol აღწევს FrontierCode 2.0-ზე Astra-ს შედეგის 0.5 ქულის ფარგლებში 5-ჯერ ნაკლებ ფასად"
+      ],
+      "interpretation": "GPT-6.2 არქიტექტურა აჩვენებს, რომ ეფექტური CoT და Prompt Caching საშუალებას იძლევა რთული Agentic Workflow-ები შესრულდეს 5-ჯერ დაბალი ბიუჯეტით.",
+      "uncertainty": "უცნობია ზუსტი Latency მაჩვენებლები მაღალი დატვირთვის დროს API-ის რეალურ Production გარემოში.",
+      "counter_argument": "მოდელის მაღალი Performance ბენჩმარკებზე არ იძლევა გარანტიას non-deterministic გარემოში აგენტის შეცდომების გარეშე მუშაობაზე.",
+      "strategic_assessment": "გამოიყენე GPT-6.2 Sol როგორც ძირითადი LLM agentic loops-ისთვის, ხოლო Astra ჩართე მხოლოდ რთული Code Generation და Verification ეტაპებზე.",
+      "time_horizon": "short-term",
+      "what_could_change": "LLM API ხარჯების შემცირება გაზრდის მრავალეტაპიანი Agent Loops-ის გამოყენებას მცირე ბიზნესის ავტომატიზაციაში.",
+      "risks": [
+        "Output Token-ების მაღალი ფასი ($40/1M)",
+        "Rate limit შეზღუდვები უფასო და დაბალი ტარიფის ანგარიშებზე"
+      ],
+      "non_obvious_opportunity": "Prompt Caching ($0.40/1M) იძლევა შესაძლებლობას უზარმაზარი System Prompt და MCP Schema ინტეგრირდეს თითოეულ Agent Loop-ში მინიმალურ ფასად.",
+      "fit_assessment": "იდეალურად ერგება 16 წლის დეველოპერის ბიუჯეტს: იაფი Sol მოდელი და Caching ამცირებს API ხარჯებს 80%-ით."
+    },
+    {
+      "event_id": "evt-aws-agent-modernization-reuse-layer",
+      "title": "AWS: საწარმოო AI აგენტების არქიტექტურული ხარვეზები და Reuse Layer პატერნი",
+      "category": "აგენტის არქიტექტურა და წარმოება",
+      "primary_url": "https://aws.amazon.com/blogs/migration-and-modernization/from-legacy-to-agentic-how-modernization-accelerates-agentic-ai-outcomes",
+      "supporting_urls": [
+        "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room"
+      ],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 8,
+      "source_quality": 10,
+      "confidence": 90,
+      "tldr": "AWS აქვეყნებს კვლევას: აგენტები იშლებიან Production-ში non-idempotent API-ების და უსაფრთხოების მეტამონაცემების არარსებობის გამო.",
+      "what_happened": "AWS-მა წარადგინა პრაქტიკული არქიტექტურა საწარმოო აგენტების დასანერგად და Reuse Layer-ის შესაქმნელად.",
+      "what_changed": "ხელით დაწერილი Integration Layer -> Idempotent API, Audit Logging, და Intent-based Asset Discovery.",
+      "why_it_matters": "ბიზნეს აგენტის აგებისას უმთავრესია API-ს ჰქონდეს Retry Safety (Idempotency) და Per-Agent Identity Traceability.",
+      "key_takeaways": [
+        "ყველა Tool Call უნდა იყოს Idempotent დუბლირების თავიდან ასაცილებლად",
+        "აგენტს უნდა ჰქონდეს ინდივიდუალური API Key/Identity და არა shared service account",
+        "Intent-based discovery აჩქარებს აგენტის მიერ სწორი ინსტრუმენტის პოვნას"
+      ],
+      "technical_architecture": [
+        "Idempotent API endpoints (X-Request-ID headers)",
+        "Intent-based Asset Catalog metadata",
+        "Agent Audit Trail and OpenTelemetry logging"
+      ],
+      "technical_details": [
+        "HTTP header `X-Idempotency-Key` დანერგვა POST/PUT მოთხოვნებში",
+        "JSON Schema-ში tool metadata-ს обогащение უსაფრთხოების სტატუსით"
+      ],
+      "potential_impact": "თავიდან აგაცილებს კრიტიკულ შეცდომებს რეალურ კლიენტებთან აგენტების დანერგვისას.",
+      "action_type": "BUILD",
+      "action": "დაამატე Idempotency Key-ის შემოწმება შენს Python FastAPI/Flask სერვერზე, რომელსაც LLM აგენტი იძახებს.",
+      "evidence": [],
+      "factuality_level": "verified",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "legacy სისტემებში Idempotency-ს არარსებობა იწვევს აგენტის მიერ განმეორებითი ტრანზაქციების (double payment) გაშვებას retry-ს დროს",
+        "AWS Reuse Layer მოიცავს 23 ღია კომპონენტს, რომლებიც ამცირებენ დეველოპმენტის დროს თვეებიდან კვირებამდე",
+        "Shared service ანგარიშებით აუტენტინფიცირება კარგავს Traceability-ს აგენტის მიერ განხორციელებულ Call-ებზე"
+      ],
+      "interpretation": "რეალურ ბიზნესში AI აგენტების წარუმატებლობის მიზეზი LLM-ის სუსტი მსჯელობა კი არა, არამედ legacy API-ების არასათანადო არქიტექტურაა.",
+      "uncertainty": "AWS Service Catalog-ის სპეციფიკური ინსტრუმენტები მოითხოვს AWS Cloud ინფრასტრუქტურას.",
+      "counter_argument": "მცირე პროექტებში რთული Reuse Layer-ის დანერგვამ შესაძლოა გაზარდოს არქიტექტურული Overhead.",
+      "strategic_assessment": "ისწავლე Idempotency Key-ების და Structured Metadata Logging-ის დამატება შენს Python API/MCP ინსტრუმენტებში.",
+      "time_horizon": "mid-term",
+      "what_could_change": "კომპანიები დაიწყებენ API-ების გადაწერას სპეციალურად Machine-Speed Agent Call-ების მოთხოვნების შესაბამისად.",
+      "risks": [
+        "Legacy სისტემებთან ინტეგრაციის სირთულე API-ს არარსებობისას",
+        "Retry loop-ების დროს მონაცემთა დუბლირების საფრთხე"
+      ],
+      "non_obvious_opportunity": "შეგიძლია შესთავაზო მცირე ბიზნესებს მათი არსებული API-ების ადაპტაცია AI აგენტებისთვის (Agent-Ready API Adapter Engine).",
+      "fit_assessment": "გაძლევს ძლიერ არქიტექტურულ ცოდნას, თუ როგორ ავაგოთ რეალური Business Agent და არა უბრალოდ Demo."
+    },
+    {
+      "event_id": "evt-hyperclova-x-omni-harness-policy-control",
+      "title": "HyperCLOVA X OMNI: System Harness-ით აგენტების Policy Adherence-ის გაზრდა",
+      "category": "AI Evaluation & საიმედოობა",
+      "primary_url": "https://huggingface.co/papers/2612.43893",
+      "supporting_urls": [],
+      "importance": 8,
+      "relevance": 9,
+      "actionability": 7,
+      "source_quality": 8,
+      "confidence": 88,
+      "tldr": "HyperCLOVA X OMNI-ს კვლევა ადასტურებს: აგენტის მიერ წესების დაცვა 34%-დან 47%-მდე იზრდება, როდესაც Harness მართავს კონტექსტს.",
+      "what_happened": "NAVER Cloud-მა წარადგინა HyperCLOVA X OMNI მოდელი და System Harness არქიტექტურა ვებ-აგენტების საიმედოობისთვის.",
+      "what_changed": "Prompt-Only Policy Enforcement -> System Harness Context Structuring & Pre-execution Policy Checks.",
+      "why_it_matters": "ბიზნეს აგენტის აგებისას Harness კოდი პასუხისმგებელია წესების დაცვაზე და არა მხოლოდ LLM-ის შიდა მსჯელობა.",
+      "key_takeaways": [
+        "Prompt-ში გაწერილი წესები ხშირად ირღვევა long-horizon ამოცანებში",
+        "System Harness-ში ფაქტების პირველ ადგილზე დაყენება ზრდის policy compliance-ს",
+        "ვებ-აგენტის გაშვების ხარჯი ჩამოვიდა $0.0046 per task დონეზე"
+      ],
+      "technical_architecture": [
+        "MoE Multimodal Agent Architecture",
+        "External System Harness with Pre-Execution Rules Engine",
+        "K-OnlineWebArena evaluation harness"
+      ],
+      "technical_details": [
+        "Request facts extraction before policy evaluation",
+        "Vision-based input parsing for low token cost"
+      ],
+      "potential_impact": "ზრდის რეალურ სერვისებში დანერგილი აგენტების უსაფრთხოებასა და სტაბილურობას.",
+      "action_type": "LEARN",
+      "action": "გადაიკითხე შენი აგენტის Python კოდი და დაამატე Pre-tool-execution validation ფუნქცია, რომელიც წესების დარღვევას ბლოკავს.",
+      "evidence": [],
+      "factuality_level": "corroborated",
+      "classification": [
+        "Real Technical Skill",
+        "Long-Term Career Value"
+      ],
+      "verified_facts": [
+        "K-OnlineWebArena ბენჩმარკზე 692 რეალურ ვებ-ამოცანაში მიღწეულია 88.3% წარმატება $0.0046 თითო ამოცანაზე",
+        "System Prompt-ში მხოლოდ პოლიტიკის გაწერა საკმარისი არ არის — System Harness-ის ჩარევით Policy Adherence გაიზარდა…",
+        "In-context მაგალითების ეფექტური გამოყენება მოითხოვს სპეციალურ SFT წვრთნას"
+      ],
+      "interpretation": "მოდელის შიდა Guardrail-ები საკმარისი არ არის. აგენტის საიმედოობა მიიღწევა გარარე System Harness-ით, რომელიც ამოწმებს Input/Output-ს.",
+      "uncertainty": "ბენჩმარკის ნაწილი ჩატარდა კორეულ ვებ-სერვისებზე, რაც შესაძლოა ოდნავ განსხვავდებოდეს გლობალური ინგლისურენოვანი საიტებისგან.",
+      "counter_argument": "System Harness-ის დამატება ზრდის კოდის სირთულეს და ინფერენციის Latency-ს.",
+      "strategic_assessment": "ნუ ეყრდნობი მხოლოდ Prompt-ს უსაფრთხოებისთვის. ააგე Python Harness Validator, რომელიც LLM Tool Call-მდე ამოწმებს წესებს.",
+      "time_horizon": "mid-term",
+      "what_could_change": "აგენტური ჩარჩოები გადავლენ Prompt Engineering-იდან System Harness Engineering-ზე საიმედოობის უზრუნველსაყოფად.",
+      "risks": [
+        "Harness Validation Logic-ის რთული მხარდაჭერა",
+        "არასაკმარისი Test Case-ები Edge Case-ების დასაჭერად"
+      ],
+      "non_obvious_opportunity": "შეგიძლია შექმნა მსუბუქი Open-Source Python Harness ბიბლიოთეკა, რომელიც ამოწმებს LLM-ის Tool Call-ებს ვალიდურ წესებზე Execution-მდე.",
+      "fit_assessment": "პირდაპირ ეხება აგენტების Reliability-ს და State/Graph მართვის უნარებს, რაც აუცილებელია Business Agent-ებისთვის."
+    },
+    {
+      "event_id": "evt-freelm-free-llm-apis-infrastructure",
+      "title": "freelm და Free LLM API Router: 0-ლარიანი ინფრასტრუქტურა აგენტების უწყვეტი მუშაობისთვის",
+      "category": "აგენტების ინფრასტრუქტურა და MCP",
+      "primary_url": "https://github.com/topics/free-llm-apis",
+      "supporting_urls": [
+        "https://github.com/12britz/awesome-free-models"
+      ],
+      "importance": 7,
+      "relevance": 10,
+      "actionability": 9,
+      "source_quality": 8,
+      "confidence": 85,
+      "tldr": "Open-source ინსტრუმენტი freelm უზრუნველყოფს უფასო LLM API-ების ავტომატურ Failover-ს და Key Rotation-ს OpenAI-compatible API-ს მეშვეობით.",
+      "what_happened": "გამოქვეყნდა და განახლდა open-source LLM Proxy ინსტრუმენტები უფასო API პროვაიდერების (Gemini, Groq, Cloudflare) გაერთიანებისთვის.",
+      "what_changed": "ცალკეული API Key-ების ხელით მართვა -> ერთიანი OpenAI-compatible Endpoint ავტომატური Fallback-ით.",
+      "why_it_matters": "საშუალებას გაძლევს ჩაატარო აგენტების ევალუაცია და გაუშვა Telegram ბოტები API გადასახადების გარეშე.",
+      "key_takeaways": [
+        "ერთი /v1/chat/completions ენდპოინტი ყველა უფასო პროვაიდერისთვის",
+        "ავტომატური Failover ერთი პროვაიდერის Rate Limit-ისას",
+        "თავსებადია Claude Code CLI-სთან და სტანდარტულ Python SDK-ებთან"
+      ],
+      "technical_architecture": [
+        "Local LiteLLM/OpenRouter proxy layer",
+        "Key Rotation Engine",
+        "Provider API Fallback Chain (Gemini -> Groq -> OpenRouter)"
+      ],
+      "technical_details": [
+        "Python: `base_url='http://localhost:8000/v1'` მითითება სტანდარტულ OpenAI client-ში",
+        "Rate limit HTTP 429 შეცდომის დროს ავტომატური გადართვა შემდეგ API key-ზე"
+      ],
+      "potential_impact": "ხდის აგენტების დეველოპმენტს 100%-ით უფასოს და ხელმისაწვდომს.",
+      "action_type": "TRY",
+      "action": "დააყენე `freelm` ლოკალურად, შეაერთე Gemini და Groq უფასო გასაღებები და გაუშვი შენი Python agent loop ამ Proxy-ს მეშვეობით.",
+      "evidence": [],
+      "factuality_level": "corroborated",
+      "classification": [
+        "Real Technical Skill",
+        "Short-term Opportunity"
+      ],
+      "verified_facts": [
+        "freelm არის Python/Node.js ბიბლიოთეკა, რომელიც აერთიანებს Gemini, Groq, OpenRouter, Cloudflare, NIM API-ებს ერთი OpenAI-compatible /v1…",
+        "მოიცავს ავტომატურ Key Rotation, LLM Fallback და Failover მექანიზმებს API Rate Limit-ების დროს",
+        "მუშაობს Claude Code და Codex CLI-სთან უფასო Tier მოდელების გამოყენებით"
+      ],
+      "interpretation": "შეგიძლია ააგო სრულიად უფასო, 100% Uptime-ის მქონე Agent Gateway მრავალი უფასო LLM პროვაიდერის როტაციით.",
+      "uncertainty": "უფასო API Tier-ების Rate Limit-ები და availability შესაძლოა შეიცვალოს პროვაიდერების მხრიდან.",
+      "counter_argument": "მრავალი პროვაიდერის როტაციამ შესაძლოა გამოიწვიოს Output Format-ის უმნიშვნელო ვარიაციები.",
+      "strategic_assessment": "გამოიყენე freelm ან ანალოგიური Proxy შენს Local Agent Architecture-ში, რომ არასოდეს შეგექმნას Rate Limit-ის პრობლემა.",
+      "time_horizon": "short-term",
+      "what_could_change": "დაბალი ბიუჯეტის დეველოპერები შეძლებენ Production-ready აგენტების გაშვებას 0 API ხარჯით.",
+      "risks": [
+        "სხვადასხვა პროვაიდერის მოდელებს შორის Tool Calling ფორმატის განსხვავებები",
+        "პროვაიდერების მხრიდან Free Tier-ის პოლიტიკის მოულოდნელი ცვლილება"
+      ],
+      "non_obvious_opportunity": "შეგიძლია შექმნა ავტომატური Agent Failover Wrapper, რომელიც Gemini 2.5 Flash-ის შეფერხებისას გადადის Groq/Llama-3.3-ზე შეუმჩნევლად.",
+      "fit_assessment": "100%-ით ფარავს მომხმარებლის შეზღუდვას (0 capital) და საშუალებას აძლევს ააგოს რთული აგენტები უფასოდ."
     }
   ],
   "topics": {
@@ -6940,7 +6952,7 @@
     "AI Coding Tools / Agent Architecture": 2,
     "LLM API / Agent Frameworks": 1,
     "AI Research / LLM Infrastructure": 1,
-    "AI Research / Agent Architecture": 94,
+    "AI Research / Agent Architecture": 95,
     "AI Research / Agent Memory": 1,
     "AI Research / RAG & Embeddings": 1,
     "AI Evaluation / Agent Reliability": 1,
@@ -6974,7 +6986,7 @@
     "AI Research & Agent Optimization": 1,
     "AI Research & Agent Infrastructure": 1,
     "AI Coding Tools და Agent Architecture": 1,
-    "აგენტების ინფრასტრუქტურა და MCP": 52,
+    "აგენტების ინფრასტრუქტურა და MCP": 53,
     "აგენტების ინფრასტრუქტურა და უსაფრთხოება": 2,
     "": 1,
     "AI Research & RAG": 1,
@@ -6987,7 +6999,7 @@
     "RAG & Database Architecture": 2,
     "აგენტის არქიტექტურა და Cost Optimization": 1,
     "აგენტების უსაფრთხოება და Sandbox": 3,
-    "AI Evaluation & საიმედოობა": 55,
+    "AI Evaluation & საიმედოობა": 56,
     "აგენტის არქიტექტურა და ხელსაწყოები": 4,
     "Long-Term Career Strategy": 1,
     "უსაფრთხოება და ღია კოდი": 1,
@@ -7013,7 +7025,7 @@
     "აგენტის არქიტექტურა და საიმედოობა": 1,
     "Open Source AI & Model Architecture": 1,
     "აგენტის არქიტექტურა და ინფრასტრუქტურა": 2,
-    "აგენტის არქიტექტურა და წარმოება": 33,
+    "აგენტის არქიტექტურა და წარმოება": 34,
     "AI Research / Self-Improvement": 1,
     "აგენტების არქიტექტურა და ინფრასტრუქტურა": 1,
     "აგენტის არქიტექტურა და Open Source": 2,
@@ -7029,187 +7041,6 @@
     "კარიერა და Open Source": 1
   },
   "reports": [
-    {
-      "date": "2026-12-16",
-      "summary": "დღევანდელი ანალიზი ფოკუსირდება ბიზნეს აგენტების პრაქტიკულ ინფრასტრუქტურასა და არქიტექტურაზე. Google Workspace-მა 9 ოფიციალური MCP სერვერი გააშვა, რაც აგენტებს Gmail, Drive და Sheets-თან სტანდარტულად აკავშირებს. პარალელურად, მულტი-აგენტური პარალელიზმი enterprise output tokens-ის 76%-ს შეადგენს, ხოლო CPGLM და MemTensor კვლევები აჩვენებს, რატომ სჭირდება ბიზნეს აგენტებს დეტერმინისტული ვალიდაციის ფენა და vendor-independent მეხსიერება.",
-      "events": [
-        {
-          "event_id": "evt-cpglm-deterministic-rule-agent-architecture",
-          "title": "CPGLM არქიტექტურა: დეტერმინისტული ბიზნეს ლოგიკისა და LLM გენერაციის განცალკევება საწარმოო აგენტებში",
-          "category": "AI Research / Agent Architecture",
-          "primary_url": "https://arxiv.org/abs/2612.25099",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 8,
-          "confidence": 90,
-          "tldr": "CPGLM კვლევა ადასტურებს: საუკეთესო აგენტები დეტერმინისტულ Python წესებს იყენებენ გადაწყვეტილებებისთვის, ხოლო LLM-ს მხოლოდ ექსტრაქციისთვის.",
-          "what_happened": "წარმოდგენილ იქნა CPGLM არქიტექტურა, სადაც 100%-იანი ვალიდაცია მიიღწევა LLM-ისა და დეტერმინისტული Rule Engine-ის განცალკევებით.",
-          "what_changed": "Pure LLM Generation -> Hybrid Architecture (Deterministic Rules + LLM Annotations).",
-          "why_it_matters": "ბიზნეს აგენტის აწყობისას ჰალუცინაციის რისკი ნულდება, თუ კრიტიკულ ბიზნეს ლოგიკას Python-ის if/else და SQL შემოწმებებს მიანდობ.",
-          "key_takeaways": [
-            "100% consistency მიიღწევა დეტერმინისტული Traceability checks-ით",
-            "LLM გამოიყენება მხოლოდ extraction-ისთვის და პროზაული რევიუისთვის",
-            "Rules Engine მართავს ქულების მინიჭებას და სავალდებულო ვალიდაციის პირობებს"
-          ],
-          "technical_architecture": [
-            "PICO Guided Search & Extraction -> GRADE-style Profile -> Rule Verification -> Output",
-            "Consistency Pass Rate: 100% on evidence-to-recommendation mapping",
-            "MID Context Accuracy: 28.2% baseline with 100% decision threshold linkage"
-          ],
-          "technical_details": [
-            "Model independence: Tested across 8 LLM configurations",
-            "Validation pipeline: Separate adversarial review node with strict schema checks"
-          ],
-          "potential_impact": "ამაღლებს AI აგენტების საიმედოობის სტანდარტს მაღალი პასუხისმგებლობის ინდუსტრიებში.",
-          "action_type": "APPLY",
-          "action": "გადააკეთე შენი აგენტის ლოგიკა: LLM-ს მოსთხოვე მხოლოდ JSON Output, ხოლო ბიზნეს ვალიდაცია დაატარე Pydantic validator-ებით Python-ში.",
-          "evidence": [],
-          "factuality_level": "corroborated",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "CPGLM ფრეიმვორკი ყოფს აგენტს ორ ნაწილად: დეტერმინისტული წესების ძრავა და LLM ენობრივი მოდული",
-            "წესების ძრავა მართავს ვალიდაციას, ქულების მინიჭებას და მიკუთვნებულობას, ხოლო LLM აკეთებს ტექსტის ექსტრაქციასა და ანოტაციას",
-            "არქიტექტურამ მიაღწია 100%-იან pass rate-ს evidence-to-recommendation consistency შემოწმებებზე"
-          ],
-          "interpretation": "სანდო ბიზნეს აგენტები არ უნდა ენდობოდნენ LLM-ის შიდა მსჯელობას კრიტიკულ გადაწყვეტილებებში; ბიზნეს წესები Python/Code-ში უნდა ეწეროს.",
-          "uncertainty": "კვლევა ჩატარდა სამედიცინო Clinical Practice Guidelines-ზე და მოითხოვს ადაპტაციას სხვა ბიზნეს დომენებისთვის.",
-          "counter_argument": "ხისტი დეტერმინისტული წესები ამცირებს აგენტის მოქნილობას მოულოდნელ ზღვრულ შემთხვევებში (edge cases).",
-          "strategic_assessment": "არ მისცე LLM-ს უფლება თავად მიიღოს საბოლოო ფინანსური ან იურიდიული გადაწყვეტილება; გამოიყენე LLM მხოლოდ Data Extraction-ისთვის და Python Rules Logic გადაწყვეტილებისთვის.",
-          "time_horizon": "mid-term",
-          "what_could_change": "Pure LLM-based decision agents ჩანაცვლდება Hybrid Rule-LLM Agent Architecture-ით, სადაც კოდი აკონტროლებს Guardrails-ს.",
-          "risks": [
-            "დეტერმინისტული წესების ხელით წერის და შენარჩუნების მაღალი შრომატევადობა",
-            "LLM ექსტრაქციის შეცდომების გადაცემა Rule Engine-ზე"
-          ],
-          "non_obvious_opportunity": "ააგე მცირე SaaS აგენტი ქართველი ფრილანსერებისთვის, რომელიც ინვოისის მონაცემებს LLM-ით ამოიღებს, ხოლო საგადასახადო წესებს 100% Python Code-ით დაითვლის.",
-          "fit_assessment": "ასწავლის დეველოპერს, თუ როგორ აიცილოს თავიდან ჰალუცინაციები რეალურ ბიზნეს პროექტებში უფასო Python ლოგიკით."
-        },
-        {
-          "event_id": "evt-memtensor-cross-agent-skill-persistence",
-          "title": "Agent Experience Decoupling: აგენტის მეხსიერებისა და ნასწავლი უნარების გამოყოფა კონკრეტული LLM Vendor-ისგან",
-          "category": "აგენტის არქიტექტურა და წარმოება",
-          "primary_url": "https://huggingface.co/blog/MemTensor/the-best-agent-for-your-next-task-might-not-be-the",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 9,
-          "actionability": 8,
-          "source_quality": 8,
-          "confidence": 85,
-          "tldr": "OpenRouter-ზე ტოკენების 84% ახალ მოდელებზე მოდის; აგენტის ღირებულება მის Portable Memory-სა და ნასწავლ უნარებშია.",
-          "what_happened": "MemTensor-ის ანალიზმა აჩვენა, რომ rapid model rotation-ის ეპოქაში აგენტის მეხსიერების Vendor-agnostic შენახვა კრიტიკულია.",
-          "what_changed": "Model-bound context history -> Decoupled portable agent skill and memory layer.",
-          "why_it_matters": "თუ შენი აგენტის მეხსიერება ჩაკეტილია ერთი მოდელის prompt-ში, ახალ მოდელზე გადასვლისას მთელ გამოცდილებას კარგავ.",
-          "key_takeaways": [
-            "მოდელების 84% 3 თვეში ანაცვლებს წინამორბედს OpenRouter-ის ტრაფიკში",
-            "დეველოპერები თვეში 44-მდე სხვადასხვა მოდელს იყენებენ სხვადასხვა task-ისთვის",
-            "აგენტის გამოცდილება (past errors, decisions) უნდა ინახებოდეს Git/SQL ექსპლიციტურ ფაილებში"
-          ],
-          "technical_architecture": [
-            "Data Storage: SQLite / JSON Schema for agent memories",
-            "Abstraction: Model Routing Layer separating LLM API from Memory Layer",
-            "Token Distribution: 84% usage on <3-month-old models"
-          ],
-          "technical_details": [
-            "OpenRouter metrics: 44 models per enterprise user/month",
-            "Memory persistence pattern: Markdown / Vector + Structural JSON logs"
-          ],
-          "potential_impact": "ცვლის აგენტების არქიტექტურას: LLM ხდება დროებითი Compute Engine, ხოლო Memory - ძირითადი Asset.",
-          "action_type": "BUILD",
-          "action": "დაწერე Python სკრიპტი, რომელიც შენი Telegram ბოტის შეცდომებსა და მომხმარებლის შესწორებებს Structured JSON file-ში ინახავს.",
-          "evidence": [],
-          "factuality_level": "corroborated",
-          "classification": [
-            "Real Technical Skill",
-            "Long-Term Career Value"
-          ],
-          "verified_facts": [
-            "OpenRouter-ის მონაცემებით ტოკენების 84% მოდის მოდელებზე, რომლებიც 3 თვეზე ნაკლები ხნის წინ გაეშვა",
-            "High-spending ანგარიშები საშუალოდ 44 სხვადასხვა მოდელს იყენებენ თვეში",
-            "ლოკალურად შენახული agent memory და skills კარგავს ეფექტურობას ახალ მოდელებზე გადასვლისას, თუ არქიტექტურა vendor-agnostic არ…"
-          ],
-          "interpretation": "მოდელები ჩანაცვლებადი გახდა. პროექტის მთავარი ღირებულება აგენტის მიერ დაგროვილი გამოცდილება (learned skills, error logs, user prefs) და მისი portability-ია.",
-          "uncertainty": "ჯერ არ არსებობს ერთიანი ღია სტანდარტი cross-agent skill and memory format-ისთვის.",
-          "counter_argument": "ყოველ ახალ მოდელს განსხვავებული instruction following უნარი აქვს, რის გამოც გადატანილი memory prompt შესაძლოა არასწორად აღიქვას.",
-          "strategic_assessment": "შეინახე აგენტის მეხსიერება და ნასწავლი წესები JSON/SQL ბაზაში და არა კონკრეტული LLM framework-ის შიდა სესიაში.",
-          "time_horizon": "long-term",
-          "what_could_change": "ლოკალური LLM wrapper-ები გაუფასურდება, ხოლო Portable Agent Memory Layer გახდება მთავარი საინჟინრო პროდუქტი.",
-          "risks": [
-            "სხვადასხვა მოდელის მიერ შენახული context schema-ების უთანხვედრა",
-            "ძველი მოდელის მიერ დაშვებული შეცდომების პერპეტუაცია ახალ მოდელში"
-          ],
-          "non_obvious_opportunity": "შექმენი მცირე Open-Source Python ბიბლიოთეკა, რომელიც Claude Code-ის და Cursor-ის memory markdown ფაილებს იატაკზე ერთიან SQLite ბაზაში ასინქრონულად აერთიანებს.",
-          "fit_assessment": "ეხმარება 16 წლის დეველოპერს შექმნას durable IP, რომელიც არ არის დამოკიდებული ძვირადღირებულ Proprietary API-ებზე."
-        },
-        {
-          "event_id": "evt-openai-enterprise-agentic-tokens-shift",
-          "title": "OpenAI Enterprise ანგარიში: Output Tokens-ის 76% აგენტურ პროდუქტებზე მოდის, 8.1x გაიზარდა სხვაობა Frontier კომპანიებთან",
-          "category": "აგენტის არქიტექტურა და წარმოება",
-          "primary_url": "https://openai.com/index/enterprise-ai-in-2027",
-          "supporting_urls": [],
-          "importance": 8,
-          "relevance": 8,
-          "actionability": 7,
-          "source_quality": 10,
-          "confidence": 90,
-          "tldr": "Enterprise AI-ში ტოკენების 76% აგენტურ სისტემებზე მოდის; Asana-მ 4 პარალელური აგენტით 5 წლის სამუშაო 2 კვირაში დაასრულა.",
-          "what_happened": "OpenAI-მ გამოაქვეყნა 2026 წლის Enterprise მონაცემები, სადაც აგენტური ტოკენების წილი 3%-იდან 76%-მდე გაიზარდა.",
-          "what_changed": "Single Chat queries -> Multi-agent orchestration and automated software modification.",
-          "why_it_matters": "გვაჩვენებს, რომ რეალური ბიზნეს ღირებულება არა ჩატბოტებში, არამედ პარალელურად მომუშავე აგენტურ გუნდებშია.",
-          "key_takeaways": [
-            "Enterprise ტოკენების 76% აგენტურ პროდუქტებს უკავშირდება",
-            "Frontier კომპანიები 7-ჯერ მეტად იყენებენ web navigation და browser აგენტებს",
-            "Multi-agent parallel execution 100x ამცირებს კოდის მიგრაციის დროებს"
-          ],
-          "technical_architecture": [
-            "Product proxies: Codex, ChatGPT Work, Dots",
-            "Agentic token growth: 3% (2025) -> 38% (May 2026) -> 76% (Nov 2026)",
-            "Frontier gap multiple: 4.9x (May 2026) -> 8.1x (Nov 2026)"
-          ],
-          "technical_details": [
-            "Manufacturing sector agentic share: 82%",
-            "Finance & Insurance agentic share: 62%",
-            "Asana legacy system migration: 5 years reduced to 2 weeks"
-          ],
-          "potential_impact": "აჩქარებს გადასვლას Agentic Software Engineering-ზე, სადაც დეველოპერი აგენტების არქიტექტორია.",
-          "action_type": "LEARN",
-          "action": "წაიკითხე Asana-ს 4-Codex parallel execution პატერნი და გამოსცადე 2 პარალელური Python sub-agent-ის გაშვება asyncio-თი.",
-          "evidence": [],
-          "factuality_level": "verified",
-          "classification": [
-            "Long-Term Career Value",
-            "Real Business Opportunity"
-          ],
-          "verified_facts": [
-            "2026 წლის ნოემბრისთვის enterprise output tokens-ის 76% agentic products-ზე modioda (6 თვის წინ 38% იყო)",
-            "Top 10% frontier firms 8.1-ჯერ მეტ ტოკენს იყენებენ ვიდრე საშუალო კომპანიები",
-            "Asana-მ 4 Codex აგენტი გამოიყენა პარალელურად და 5-წლიანი legacy test migration 2 კვირაში დაასრულა"
-          ],
-          "interpretation": "უბრალო AI Chat-იდან ინდუსტრია გადავიდა Multi-Agent Parallel Execution-ზე, სადაც აგენტები რთულ საინჟინრო ამოცანებს ავტონომიურად ასრულებენ.",
-          "uncertainty": "მონაცემები ასახავს OpenAI-ის enterprise კლიენტების ქცევას და შესაძლოა სრულად არ მოიცავდეს open-source LLM ეფექტს.",
-          "counter_argument": "მაღალი ტოკენების მოხმარება ყოველთვის არ ნიშნავს პროდუქტიულობის ზრდას; შესაძლოა ასახავდეს უეფექტო agentic loops-ს.",
-          "strategic_assessment": "ფოკუსირდი Multi-Agent Parallel execution architecture-ის სწავლაზე single-agent prompt execution-ის ნაცვლად.",
-          "time_horizon": "mid-term",
-          "what_could_change": "კომპანიები შეწყვეტენ junior engineers-ის აყვანას მარტივ ტესტირებაზე და მოითხოვენ multi-agent coordinator-ის უნარებს.",
-          "risks": [
-            "პარალელური აგენტების გაშვებისას API Token ხარჯების სწრაფი ზრდა",
-            "აგენტებს შორის კონფლიქტური state update-ები shared repository-ში"
-          ],
-          "non_obvious_opportunity": "შექმენი multi-agent parallel test runner მცირე Open Source პროექტებისთვის GitHub Actions-ში.",
-          "fit_assessment": "ადასტურებს, რომ single-prompt developer skills იაფდება და საჭიროა agent orchestration-ის სწავლა."
-        }
-      ],
-      "trends": [
-        "Google Workspace და სხვა გიგანტების მიერ MCP (Model Context Protocol) სტანდარტის საყოველთაო დანერგვა",
-        "გადავლა Single Chat LLM-ებიდან Multi-Agent Parallel Orchestration-ზე Enterprise სექტორში",
-        "Vendor-Agnostic Agent Memory & Skill Persistence-ის პრიორიტეტიზაცია მოდელების სწრაფი ჩანაცვლების ფონზე",
-        "Hybrid Agent Architecture: დეტერმინისტული Python validation-ისა და LLM extraction-ის გაერთიანება"
-      ]
-    },
     {
       "date": "2026-12-17",
       "summary": "დღევანდელი ბრიფინგი ფოკუსირებულია ბიზნეს აგენტების პრაქტიკულ არქიტექტურასა და დეტერმინისტულ ვალიდაციაზე. Pyl.Tech-მა დაამტკიცა, რომ MCP სერვერებისა და Python/SQL გამოთვლების განცალკევებით შესაძლებელია პროექტების მარჟის 6%-ით დაცვა. პარალელურად, PCBUnit და Prediction-Powered Inference (PPI) წარმოადგენენ აგენტების ავტონომიური შეფასებისა და LLM bias-ის კორექციის ახალ სტანდარტებს.",
@@ -10940,14 +10771,253 @@
         "CoT Trace Auditing: ევალუაციის გადასვლა final answer check-იდან internal reasoning evaluation-ზე",
         "Harness-driven Performance: მოდელის შეცვლის გარეშე აგენტის ეფექტურობის გაზრდა არქიტექტურული harness-ის ოპტიმიზაციით"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "summary": "დღევანდელი ანალიზი ფოკუსირდება ახალ GPT-6.2 მოდელების არქიტექტურაზე, საწარმოო აგენტების საიმედოობის ხარვეზებზე და უფასო API ინფრასტრუქტურის ოპტიმიზაციაზე. OpenAI-მ წარადგინა GPT-6.2 Astra და Sol, სადაც Prompt Caching 60%-ით ამცირებს API ხარჯებს. AWS-ისა და HyperCLOVA-ს კვლევები ადასტურებენ, რომ აგენტის საიმედოობა დამოკიდებულია System Harness-სა და Idempotent API-ზე და არა მხოლოდ Prompt-ზე.",
+      "events": [
+        {
+          "event_id": "evt-openai-gpt-6-2-astra-sol-release",
+          "title": "OpenAI GPT-6.2 Astra და Sol: ახალი ბენჩმარკები და Prompt Caching ეკონომიკა",
+          "category": "AI Research / Agent Architecture",
+          "primary_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+          "supporting_urls": [],
+          "importance": 9,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 10,
+          "confidence": 95,
+          "tldr": "OpenAI-მ გამოაშვება GPT-6.2 Astra და Sol. Caching ინფრასტრუქტურა იძლევა საშუალებას Agentic Workflow-ები გაეშვას მკვეთრად შემცირებული API ხარჯებით.",
+          "what_happened": "OpenAI-მ გამოაქვეყნა GPT-6.2 Astra (frontier) და Sol (efficient) მოდელები გაუმჯობესებული Agentic, Coding და Science ბენჩმარკებით.",
+          "what_changed": "ძველი GPT-6 Astra -> GPT-6.2 Astra 60%-იანი Caching ფასდაკლებით ($0.40/1M) და გაზრდილი სიზუსტით long-horizon ამოცანებში.",
+          "why_it_matters": "დაბალი Input/Caching ფასი იძლევა საშუალებას ააგო რთული Agent Harness ძვირადღირებული API ბიუჯეტის გარეშე.",
+          "key_takeaways": [
+            "Astra-ს Cached Input ღირს $0.40 per 1M ტოკენზე",
+            "Sol აღწევს თითქმის Frontier დონის შედეგებს 5-ჯერ ნაკლებ ფასად",
+            "Agents' Last Exam ბენჩმარკში Astra პირველ ადგილზეა"
+          ],
+          "technical_architecture": [
+            "Input: $8/1M tokens, Cached Input: $0.40/1M tokens",
+            "Output: $40/1M tokens",
+            "Benchmarks: Agents' Last Exam, Terminal-Bench-Science 0.1, FrontierCode 2.0"
+          ],
+          "technical_details": [
+            "System prompt-ის გაგზავნა `cache_control: {type: 'ephemeral'}` პარამეტრით",
+            "Token optimization: ნაკლები Output token იგივე ამოცანის შესასრულებლად"
+          ],
+          "potential_impact": "მკვეთრად მცირდება AI აგენტების შენახვისა და გაშვების საექსპლუატაციო ხარჯები დეველოპერებისთვის.",
+          "action_type": "TRY",
+          "action": "გამოცადე GPT-6.2 Sol API შენს Telegram bot agent-ში Prompt Caching-ის ჩართვით და გაზომე ხარჯების შემცირება.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Short-term Opportunity"
+          ],
+          "verified_facts": [
+            "GPT-6.2 Astra-ს ფასი: $8 input, $0.40 cached input (60% ფასდაკლება), $40 output 1M ტოკენზე",
+            "Agents' Last Exam ბენჩმარკში Astra-მ 5.2 ქულით გადაასწრო GPT-6 Astra-ს და 5.5 ქულით Claude Fable…",
+            "GPT-6.2 Sol აღწევს FrontierCode 2.0-ზე Astra-ს შედეგის 0.5 ქულის ფარგლებში 5-ჯერ ნაკლებ ფასად"
+          ],
+          "interpretation": "GPT-6.2 არქიტექტურა აჩვენებს, რომ ეფექტური CoT და Prompt Caching საშუალებას იძლევა რთული Agentic Workflow-ები შესრულდეს 5-ჯერ დაბალი ბიუჯეტით.",
+          "uncertainty": "უცნობია ზუსტი Latency მაჩვენებლები მაღალი დატვირთვის დროს API-ის რეალურ Production გარემოში.",
+          "counter_argument": "მოდელის მაღალი Performance ბენჩმარკებზე არ იძლევა გარანტიას non-deterministic გარემოში აგენტის შეცდომების გარეშე მუშაობაზე.",
+          "strategic_assessment": "გამოიყენე GPT-6.2 Sol როგორც ძირითადი LLM agentic loops-ისთვის, ხოლო Astra ჩართე მხოლოდ რთული Code Generation და Verification ეტაპებზე.",
+          "time_horizon": "short-term",
+          "what_could_change": "LLM API ხარჯების შემცირება გაზრდის მრავალეტაპიანი Agent Loops-ის გამოყენებას მცირე ბიზნესის ავტომატიზაციაში.",
+          "risks": [
+            "Output Token-ების მაღალი ფასი ($40/1M)",
+            "Rate limit შეზღუდვები უფასო და დაბალი ტარიფის ანგარიშებზე"
+          ],
+          "non_obvious_opportunity": "Prompt Caching ($0.40/1M) იძლევა შესაძლებლობას უზარმაზარი System Prompt და MCP Schema ინტეგრირდეს თითოეულ Agent Loop-ში მინიმალურ ფასად.",
+          "fit_assessment": "იდეალურად ერგება 16 წლის დეველოპერის ბიუჯეტს: იაფი Sol მოდელი და Caching ამცირებს API ხარჯებს 80%-ით."
+        },
+        {
+          "event_id": "evt-aws-agent-modernization-reuse-layer",
+          "title": "AWS: საწარმოო AI აგენტების არქიტექტურული ხარვეზები და Reuse Layer პატერნი",
+          "category": "აგენტის არქიტექტურა და წარმოება",
+          "primary_url": "https://aws.amazon.com/blogs/migration-and-modernization/from-legacy-to-agentic-how-modernization-accelerates-agentic-ai-outcomes",
+          "supporting_urls": [
+            "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room"
+          ],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 8,
+          "source_quality": 10,
+          "confidence": 90,
+          "tldr": "AWS აქვეყნებს კვლევას: აგენტები იშლებიან Production-ში non-idempotent API-ების და უსაფრთხოების მეტამონაცემების არარსებობის გამო.",
+          "what_happened": "AWS-მა წარადგინა პრაქტიკული არქიტექტურა საწარმოო აგენტების დასანერგად და Reuse Layer-ის შესაქმნელად.",
+          "what_changed": "ხელით დაწერილი Integration Layer -> Idempotent API, Audit Logging, და Intent-based Asset Discovery.",
+          "why_it_matters": "ბიზნეს აგენტის აგებისას უმთავრესია API-ს ჰქონდეს Retry Safety (Idempotency) და Per-Agent Identity Traceability.",
+          "key_takeaways": [
+            "ყველა Tool Call უნდა იყოს Idempotent დუბლირების თავიდან ასაცილებლად",
+            "აგენტს უნდა ჰქონდეს ინდივიდუალური API Key/Identity და არა shared service account",
+            "Intent-based discovery აჩქარებს აგენტის მიერ სწორი ინსტრუმენტის პოვნას"
+          ],
+          "technical_architecture": [
+            "Idempotent API endpoints (X-Request-ID headers)",
+            "Intent-based Asset Catalog metadata",
+            "Agent Audit Trail and OpenTelemetry logging"
+          ],
+          "technical_details": [
+            "HTTP header `X-Idempotency-Key` დანერგვა POST/PUT მოთხოვნებში",
+            "JSON Schema-ში tool metadata-ს обогащение უსაფრთხოების სტატუსით"
+          ],
+          "potential_impact": "თავიდან აგაცილებს კრიტიკულ შეცდომებს რეალურ კლიენტებთან აგენტების დანერგვისას.",
+          "action_type": "BUILD",
+          "action": "დაამატე Idempotency Key-ის შემოწმება შენს Python FastAPI/Flask სერვერზე, რომელსაც LLM აგენტი იძახებს.",
+          "evidence": [],
+          "factuality_level": "verified",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "legacy სისტემებში Idempotency-ს არარსებობა იწვევს აგენტის მიერ განმეორებითი ტრანზაქციების (double payment) გაშვებას retry-ს დროს",
+            "AWS Reuse Layer მოიცავს 23 ღია კომპონენტს, რომლებიც ამცირებენ დეველოპმენტის დროს თვეებიდან კვირებამდე",
+            "Shared service ანგარიშებით აუტენტინფიცირება კარგავს Traceability-ს აგენტის მიერ განხორციელებულ Call-ებზე"
+          ],
+          "interpretation": "რეალურ ბიზნესში AI აგენტების წარუმატებლობის მიზეზი LLM-ის სუსტი მსჯელობა კი არა, არამედ legacy API-ების არასათანადო არქიტექტურაა.",
+          "uncertainty": "AWS Service Catalog-ის სპეციფიკური ინსტრუმენტები მოითხოვს AWS Cloud ინფრასტრუქტურას.",
+          "counter_argument": "მცირე პროექტებში რთული Reuse Layer-ის დანერგვამ შესაძლოა გაზარდოს არქიტექტურული Overhead.",
+          "strategic_assessment": "ისწავლე Idempotency Key-ების და Structured Metadata Logging-ის დამატება შენს Python API/MCP ინსტრუმენტებში.",
+          "time_horizon": "mid-term",
+          "what_could_change": "კომპანიები დაიწყებენ API-ების გადაწერას სპეციალურად Machine-Speed Agent Call-ების მოთხოვნების შესაბამისად.",
+          "risks": [
+            "Legacy სისტემებთან ინტეგრაციის სირთულე API-ს არარსებობისას",
+            "Retry loop-ების დროს მონაცემთა დუბლირების საფრთხე"
+          ],
+          "non_obvious_opportunity": "შეგიძლია შესთავაზო მცირე ბიზნესებს მათი არსებული API-ების ადაპტაცია AI აგენტებისთვის (Agent-Ready API Adapter Engine).",
+          "fit_assessment": "გაძლევს ძლიერ არქიტექტურულ ცოდნას, თუ როგორ ავაგოთ რეალური Business Agent და არა უბრალოდ Demo."
+        },
+        {
+          "event_id": "evt-hyperclova-x-omni-harness-policy-control",
+          "title": "HyperCLOVA X OMNI: System Harness-ით აგენტების Policy Adherence-ის გაზრდა",
+          "category": "AI Evaluation & საიმედოობა",
+          "primary_url": "https://huggingface.co/papers/2612.43893",
+          "supporting_urls": [],
+          "importance": 8,
+          "relevance": 9,
+          "actionability": 7,
+          "source_quality": 8,
+          "confidence": 88,
+          "tldr": "HyperCLOVA X OMNI-ს კვლევა ადასტურებს: აგენტის მიერ წესების დაცვა 34%-დან 47%-მდე იზრდება, როდესაც Harness მართავს კონტექსტს.",
+          "what_happened": "NAVER Cloud-მა წარადგინა HyperCLOVA X OMNI მოდელი და System Harness არქიტექტურა ვებ-აგენტების საიმედოობისთვის.",
+          "what_changed": "Prompt-Only Policy Enforcement -> System Harness Context Structuring & Pre-execution Policy Checks.",
+          "why_it_matters": "ბიზნეს აგენტის აგებისას Harness კოდი პასუხისმგებელია წესების დაცვაზე და არა მხოლოდ LLM-ის შიდა მსჯელობა.",
+          "key_takeaways": [
+            "Prompt-ში გაწერილი წესები ხშირად ირღვევა long-horizon ამოცანებში",
+            "System Harness-ში ფაქტების პირველ ადგილზე დაყენება ზრდის policy compliance-ს",
+            "ვებ-აგენტის გაშვების ხარჯი ჩამოვიდა $0.0046 per task დონეზე"
+          ],
+          "technical_architecture": [
+            "MoE Multimodal Agent Architecture",
+            "External System Harness with Pre-Execution Rules Engine",
+            "K-OnlineWebArena evaluation harness"
+          ],
+          "technical_details": [
+            "Request facts extraction before policy evaluation",
+            "Vision-based input parsing for low token cost"
+          ],
+          "potential_impact": "ზრდის რეალურ სერვისებში დანერგილი აგენტების უსაფრთხოებასა და სტაბილურობას.",
+          "action_type": "LEARN",
+          "action": "გადაიკითხე შენი აგენტის Python კოდი და დაამატე Pre-tool-execution validation ფუნქცია, რომელიც წესების დარღვევას ბლოკავს.",
+          "evidence": [],
+          "factuality_level": "corroborated",
+          "classification": [
+            "Real Technical Skill",
+            "Long-Term Career Value"
+          ],
+          "verified_facts": [
+            "K-OnlineWebArena ბენჩმარკზე 692 რეალურ ვებ-ამოცანაში მიღწეულია 88.3% წარმატება $0.0046 თითო ამოცანაზე",
+            "System Prompt-ში მხოლოდ პოლიტიკის გაწერა საკმარისი არ არის — System Harness-ის ჩარევით Policy Adherence გაიზარდა…",
+            "In-context მაგალითების ეფექტური გამოყენება მოითხოვს სპეციალურ SFT წვრთნას"
+          ],
+          "interpretation": "მოდელის შიდა Guardrail-ები საკმარისი არ არის. აგენტის საიმედოობა მიიღწევა გარარე System Harness-ით, რომელიც ამოწმებს Input/Output-ს.",
+          "uncertainty": "ბენჩმარკის ნაწილი ჩატარდა კორეულ ვებ-სერვისებზე, რაც შესაძლოა ოდნავ განსხვავდებოდეს გლობალური ინგლისურენოვანი საიტებისგან.",
+          "counter_argument": "System Harness-ის დამატება ზრდის კოდის სირთულეს და ინფერენციის Latency-ს.",
+          "strategic_assessment": "ნუ ეყრდნობი მხოლოდ Prompt-ს უსაფრთხოებისთვის. ააგე Python Harness Validator, რომელიც LLM Tool Call-მდე ამოწმებს წესებს.",
+          "time_horizon": "mid-term",
+          "what_could_change": "აგენტური ჩარჩოები გადავლენ Prompt Engineering-იდან System Harness Engineering-ზე საიმედოობის უზრუნველსაყოფად.",
+          "risks": [
+            "Harness Validation Logic-ის რთული მხარდაჭერა",
+            "არასაკმარისი Test Case-ები Edge Case-ების დასაჭერად"
+          ],
+          "non_obvious_opportunity": "შეგიძლია შექმნა მსუბუქი Open-Source Python Harness ბიბლიოთეკა, რომელიც ამოწმებს LLM-ის Tool Call-ებს ვალიდურ წესებზე Execution-მდე.",
+          "fit_assessment": "პირდაპირ ეხება აგენტების Reliability-ს და State/Graph მართვის უნარებს, რაც აუცილებელია Business Agent-ებისთვის."
+        },
+        {
+          "event_id": "evt-freelm-free-llm-apis-infrastructure",
+          "title": "freelm და Free LLM API Router: 0-ლარიანი ინფრასტრუქტურა აგენტების უწყვეტი მუშაობისთვის",
+          "category": "აგენტების ინფრასტრუქტურა და MCP",
+          "primary_url": "https://github.com/topics/free-llm-apis",
+          "supporting_urls": [
+            "https://github.com/12britz/awesome-free-models"
+          ],
+          "importance": 7,
+          "relevance": 10,
+          "actionability": 9,
+          "source_quality": 8,
+          "confidence": 85,
+          "tldr": "Open-source ინსტრუმენტი freelm უზრუნველყოფს უფასო LLM API-ების ავტომატურ Failover-ს და Key Rotation-ს OpenAI-compatible API-ს მეშვეობით.",
+          "what_happened": "გამოქვეყნდა და განახლდა open-source LLM Proxy ინსტრუმენტები უფასო API პროვაიდერების (Gemini, Groq, Cloudflare) გაერთიანებისთვის.",
+          "what_changed": "ცალკეული API Key-ების ხელით მართვა -> ერთიანი OpenAI-compatible Endpoint ავტომატური Fallback-ით.",
+          "why_it_matters": "საშუალებას გაძლევს ჩაატარო აგენტების ევალუაცია და გაუშვა Telegram ბოტები API გადასახადების გარეშე.",
+          "key_takeaways": [
+            "ერთი /v1/chat/completions ენდპოინტი ყველა უფასო პროვაიდერისთვის",
+            "ავტომატური Failover ერთი პროვაიდერის Rate Limit-ისას",
+            "თავსებადია Claude Code CLI-სთან და სტანდარტულ Python SDK-ებთან"
+          ],
+          "technical_architecture": [
+            "Local LiteLLM/OpenRouter proxy layer",
+            "Key Rotation Engine",
+            "Provider API Fallback Chain (Gemini -> Groq -> OpenRouter)"
+          ],
+          "technical_details": [
+            "Python: `base_url='http://localhost:8000/v1'` მითითება სტანდარტულ OpenAI client-ში",
+            "Rate limit HTTP 429 შეცდომის დროს ავტომატური გადართვა შემდეგ API key-ზე"
+          ],
+          "potential_impact": "ხდის აგენტების დეველოპმენტს 100%-ით უფასოს და ხელმისაწვდომს.",
+          "action_type": "TRY",
+          "action": "დააყენე `freelm` ლოკალურად, შეაერთე Gemini და Groq უფასო გასაღებები და გაუშვი შენი Python agent loop ამ Proxy-ს მეშვეობით.",
+          "evidence": [],
+          "factuality_level": "corroborated",
+          "classification": [
+            "Real Technical Skill",
+            "Short-term Opportunity"
+          ],
+          "verified_facts": [
+            "freelm არის Python/Node.js ბიბლიოთეკა, რომელიც აერთიანებს Gemini, Groq, OpenRouter, Cloudflare, NIM API-ებს ერთი OpenAI-compatible /v1…",
+            "მოიცავს ავტომატურ Key Rotation, LLM Fallback და Failover მექანიზმებს API Rate Limit-ების დროს",
+            "მუშაობს Claude Code და Codex CLI-სთან უფასო Tier მოდელების გამოყენებით"
+          ],
+          "interpretation": "შეგიძლია ააგო სრულიად უფასო, 100% Uptime-ის მქონე Agent Gateway მრავალი უფასო LLM პროვაიდერის როტაციით.",
+          "uncertainty": "უფასო API Tier-ების Rate Limit-ები და availability შესაძლოა შეიცვალოს პროვაიდერების მხრიდან.",
+          "counter_argument": "მრავალი პროვაიდერის როტაციამ შესაძლოა გამოიწვიოს Output Format-ის უმნიშვნელო ვარიაციები.",
+          "strategic_assessment": "გამოიყენე freelm ან ანალოგიური Proxy შენს Local Agent Architecture-ში, რომ არასოდეს შეგექმნას Rate Limit-ის პრობლემა.",
+          "time_horizon": "short-term",
+          "what_could_change": "დაბალი ბიუჯეტის დეველოპერები შეძლებენ Production-ready აგენტების გაშვებას 0 API ხარჯით.",
+          "risks": [
+            "სხვადასხვა პროვაიდერის მოდელებს შორის Tool Calling ფორმატის განსხვავებები",
+            "პროვაიდერების მხრიდან Free Tier-ის პოლიტიკის მოულოდნელი ცვლილება"
+          ],
+          "non_obvious_opportunity": "შეგიძლია შექმნა ავტომატური Agent Failover Wrapper, რომელიც Gemini 2.5 Flash-ის შეფერხებისას გადადის Groq/Llama-3.3-ზე შეუმჩნევლად.",
+          "fit_assessment": "100%-ით ფარავს მომხმარებლის შეზღუდვას (0 capital) და საშუალებას აძლევს ააგოს რთული აგენტები უფასოდ."
+        }
+      ],
+      "trends": [
+        "Prompt Caching ეკონომიკა ხდება სტანდარტი — API პროვაიდერები 60%+ ფასდაკლებას იძლევიან განმეორებად Context-ზე",
+        "გადავლა Prompt Engineering-იდან System Harness Engineering-ზე აგენტების უსაფრთხოებისა და Policy Adherence-ის უზრუნველსაყოფად",
+        "API Idempotency და Audit Logging ხდება მთავარი მოთხოვნა LLM Tool Calling-ის წარმოებაში დანერგვისას"
+      ]
     }
   ],
   "learning_queue": [
-    "OpenAI / Anthropic Code-First Agent SDK-ების პრინციპები (Sessions, Threads, Local Execution)",
-    "OAuth2 Token Pass-Through და Header Injection MCP (Model Context Protocol) სერვერებში",
-    "Process-Level Evals: Chain-of-Thought Trace Grading-ის რეალიზაცია Python-ში"
+    "Prompt Caching მექანიზმები OpenAI და Anthropic API-ებში (cache_control და ephemeral state)",
+    "API Idempotency პატერნები (X-Idempotency-Key) და Transaction Retry Safety Python FastAPI-ში",
+    "System Harness Architecture: ვალიდაციის შენება LLM Output-სა და Tool Execution-ს შორის"
   ],
-  "last_run": "2026-12-29T17:43:22.598137+00:00",
+  "last_run": "2026-12-30T21:15:55.856023+00:00",
   "seen_dedup_keys": [
     "arxiv:2609.17708",
     "arxiv:2609.19128",
@@ -11169,12 +11239,13 @@
     "arxiv:2612.41447",
     "arxiv:2612.35524",
     "arxiv:2612.45343",
-    "arxiv:2612.45380"
+    "arxiv:2612.45380",
+    "arxiv:2612.43893"
   ],
   "last_report_files": {
-    "markdown": "data/reports/2026-12-29/report.md",
-    "json": "data/reports/2026-12-29/report.json",
-    "newsletter": "data/reports/2026-12-29/newsletter.md",
-    "social": "data/reports/2026-12-29/social_posts.txt"
+    "markdown": "data/reports/2026-12-30/report.md",
+    "json": "data/reports/2026-12-30/report.json",
+    "newsletter": "data/reports/2026-12-30/newsletter.md",
+    "social": "data/reports/2026-12-30/social_posts.txt"
   }
 }
